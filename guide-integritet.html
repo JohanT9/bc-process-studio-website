@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integritet och maskering – BC Process Studio</title>
+<meta name="description" content="Guide: vad BC Process Studio sparar på datorn, vad som lämnar den och hur du döljer känsliga värden innan du delar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/13-integritet.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <a href="index.html" data-i18n="k40">Produkten</a>
+      <a href="guider.html" aria-current="page" data-i18n="k41">Guider</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k42">Guider</a><span aria-hidden="true">›</span><span data-i18n="k43">Inställningar och IT</span></nav>
+    <p class="eyebrow" data-i18n="k44">Guide · Inställningar och IT</p>
+    <h1 data-i18n="k45">Integritet och maskering</h1>
+    <p class="lead" data-i18n="k46">Inspelningar och dokument stannar i din webbläsare tills du själv väljer att dela dem. Här ser du exakt vad som lämnar datorn, och hur du döljer känsliga värden.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k47">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k48">För alla, och för den som ansvarar för dataskydd</span></span>
+      
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k49">Innehåll</p><a href="#lokalt" data-i18n="k27">Vad stannar på datorn?</a><a href="#lamnar" data-i18n="k28">Vad lämnar datorn?</a><a href="#fore" data-i18n="k29">Innan du spelar in</a><a href="#felrapport" data-i18n="k30">Maskera värden i felrapporter</a><a href="#dokument" data-i18n="k31">Känsliga värden i dokument</a><a href="#it" data-i18n="k32">För IT och dataskydd</a></nav>
+    <div class="g-main">
+
+<section id="lokalt" class="g-sec"><h2><span class="n">1</span><span data-i18n="k21">Vad stannar på datorn?</span></h2><div class="txt"><p data-i18n="k1">Inspelningar, skärmbilder, inmatade värden, dokument, dokumentmallar och tester sparas i webbläsaren på din dator, tills någon själv exporterar, mejlar, delar eller synkar dem.</p></div></section>
+<section id="lamnar" class="g-sec"><h2><span class="n">2</span><span data-i18n="k22">Vad lämnar datorn?</span></h2><div class="tips">
+          <div><h3 data-i18n="k2">Licensen</h3><p data-i18n="k3">Tenant-ID, tilläggets version, ett slumpat installations-ID och den inloggade användarens Entra-identitet.</p></div>
+          <div><h3 data-i18n="k4">Statistik</h3><p data-i18n="k5">Dokumenttyp, tidpunkt och ett hashvärde av dokumentets ID. Inga titlar, steg eller bilder.</p></div>
+          <div><h3 data-i18n="k6">När du väljer det</h3><p data-i18n="k7">Dela länk lägger Word-filen i din egen OneDrive. E-posta PDF skapar ett utkast i ditt eget Outlook. Synka skriver till mappen du valt. Inget av det händer utan att du väljer det.</p></div>
+        </div></section>
+<section id="fore" class="g-sec"><h2><span class="n">3</span><span data-i18n="k23">Innan du spelar in</span></h2><div class="txt"><p data-i18n="k8">Skärmbilderna visar det som syns på skärmen. Det enklaste skyddet är att spela in i ett testföretag eller med testdata när processen rör kunder, priser eller personuppgifter.</p></div></section>
+<section id="felrapport" class="g-sec"><h2><span class="n">4</span><span data-i18n="k24">Maskera värden i felrapporter</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k9">Bocka i <span class="ui">Maskera värden</span> i felrapporten.</li><li data-i18n="k10">Belopp, namn, e-postadresser och id:n ersätts i stegen. Belopp, namn och kontaktuppgifter täcks i skärmbilderna.</li><li data-i18n="k11">Välj <span class="ui">Justera maskering</span> för att se vad som täcks. Dra över bilden för att täcka mer, eller välj ett område för att visa det igen.</li></ol><p data-i18n="k12">Maskeringen gäller i rapporten, PDF:en, mejlet och sammanfattningen. Lösenord maskeras alltid.</p></div><figure class="shot" data-shot="integritet-maskera"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-top"><b data-i18n="k13">Justera maskering</b><span class="sp"></span><span class="xb pri" data-i18n="k14">Klar</span></div>
+            <div class="xp-body"><div class="ximg big"><span class="fld" style="left:8%;top:44px;width:30%"></span><span class="mask" style="left:52%;top:40px;width:32%;height:16px"></span><span class="fld" style="left:8%;top:68px;width:30%"></span><span class="mask" style="left:52%;top:64px;width:22%;height:16px"></span><span class="mask" style="left:8%;top:92px;width:40%;height:16px"></span></div>
+            <div class="xbtns" style="justify-content:flex-start"><span class="xb" data-i18n="k15">Lägg till område</span><span class="xb ghost" data-i18n="k16">Återställ automatiska områden</span></div></div></div></div><figcaption data-i18n="k17">Täckta områden är mörka. Du ser exakt vad mottagaren inte får se.</figcaption></figure></div><div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><p data-i18n="k18">Felmeddelandet från Business Central maskeras inte, eftersom det är det mottagaren behöver. Läs det innan du skickar.</p></div></section>
+<section id="dokument" class="g-sec"><h2><span class="n">5</span><span data-i18n="k25">Känsliga värden i dokument</span></h2><div class="txt"><p data-i18n="k19">I ett processdokument väljer du själv vad som syns. I granskningen kan du skriva om stegen, välja en annan skärmbild eller visa bara en del av bilden med <span class="ui">Eget utsnitt</span>. Se <a href="guide-granska.html#bild">Byt och markera bilder</a>.</p></div></section>
+<section id="it" class="g-sec"><h2><span class="n">6</span><span data-i18n="k26">För IT och dataskydd</span></h2><div class="txt"><p data-i18n="k20">Inloggning, behörigheter, nätverksadresser och licens per tenant beskrivs i <a href="kom-igang.html#it">guiden för IT och Entra</a>.</p></div></section>
+
+
+<section class="g-sec"><h2><span data-i18n="k33">Nästa steg</span></h2><div class="next"><a href="guide-felrapport.html"><small data-i18n="k34">Guide</small><b data-i18n="k35">Skapa en felrapport</b><span data-i18n="k36">Maskering steg för steg i en rapport.</span></a><a href="kom-igang.html#it"><small data-i18n="k37">Guide</small><b data-i18n="k38">För IT och Entra</b><span data-i18n="k39">Samtycke, utrullning och nätverk.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k50">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k51">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" data-contact href="#" data-i18n="k52">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k53">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k54">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Privacy and masking – BC Process Studio","_desc":"Guide: what BC Process Studio stores on the computer, what leaves it and how to hide sensitive values before you share.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Recordings, screenshots, entered values, documents, document templates and tests are stored in the browser on your computer, until someone exports, emails, shares or syncs them.","k2":"The license","k3":"Tenant ID, the extension version, a random installation ID and the signed-in user's Entra identity.","k4":"Statistics","k5":"Document type, time and a hash of the document's ID. No titles, steps or images.","k6":"When you choose it","k7":"Share link puts the Word file in your own OneDrive. Email PDF creates a draft in your own Outlook. Sync writes to the folder you chose. None of it happens unless you choose it.","k8":"The screenshots show what is on the screen. The simplest protection is to record in a test company or with test data when the process involves customers, prices or personal data.","k9":"Tick \u003cspan class=\"ui\">Mask values\u003c/span> in the bug report.","k10":"Amounts, names, email addresses and IDs are replaced in the steps. Amounts, names and contact details are covered in the screenshots.","k11":"Choose \u003cspan class=\"ui\">Adjust masking\u003c/span> to see what is covered. Drag over the image to cover more, or choose a region to show it again.","k12":"The masking applies in the report, the PDF, the email and the summary. Passwords are always masked.","k13":"Adjust masking","k14":"Done","k15":"Add region","k16":"Restore automatic regions","k17":"Covered regions are dark. You see exactly what the recipient will not see.","k18":"The error message from Business Central is not masked, because it is what the recipient needs. Read it before you send.","k19":"In a process document you choose what shows. In the review you can rewrite the steps, choose another screenshot or show only part of the image with \u003cspan class=\"ui\">Own selection\u003c/span>. See \u003ca href=\"guide-granska.html#bild\">Change and mark up images\u003c/a>.","k20":"Sign-in, permissions, network addresses and license per tenant are described in \u003ca href=\"kom-igang.html#it\">the guide for IT and Entra\u003c/a>.","k21":"What stays on the computer?","k22":"What leaves the computer?","k23":"Before you record","k24":"Mask values in bug reports","k25":"Sensitive values in documents","k26":"For IT and data protection","k27":"What stays on the computer?","k28":"What leaves the computer?","k29":"Before you record","k30":"Mask values in bug reports","k31":"Sensitive values in documents","k32":"For IT and data protection","k33":"Next steps","k34":"Guide","k35":"Create a bug report","k36":"Masking step by step in a report.","k37":"Guide","k38":"For IT and Entra","k39":"Consent, rollout and network.","k40":"Product","k41":"Guides","k42":"Guides","k43":"Settings and IT","k44":"Guide · Settings and IT","k45":"Privacy and masking","k46":"Recordings and documents stay in your browser until you choose to share them. Here you see exactly what leaves the computer, and how to hide sensitive values.","k47":"about 4 minutes to read","k48":"For everyone, and for whoever is responsible for data protection","k49":"Contents","k50":"Stuck somewhere?","k51":"Write to us and we will help you on.","k52":"Contact us","k53":"To all guides","k54":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

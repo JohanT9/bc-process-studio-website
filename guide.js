@@ -1,0 +1,95 @@
+// Gemensamt för guidebiblioteket och guiderna: språkväxling, sök och innehållsförteckning.
+// Svenska står i sidan. Varje sida lägger sin engelska text i window.GUIDE_EN före den här filen.
+(function () {
+  const CONTACT_EMAIL = "kontakt@example.com";
+  const SUBJECT = { sv: "Fråga om BC Process Studio", en: "Question about BC Process Studio" };
+  const EN = window.GUIDE_EN || {};
+  const nodes = [...document.querySelectorAll("[data-i18n]")];
+  const attrNodes = [...document.querySelectorAll("[data-i18n-attr]")];
+  const desc = document.querySelector('meta[name="description"]');
+  const SV = { _title: document.title, _desc: desc ? desc.content : "" };
+  for (const el of nodes) if (!(el.dataset.i18n in SV)) SV[el.dataset.i18n] = el.innerHTML;
+  // data-i18n-attr="placeholder:key;aria-label:key2"
+  const pairs = el => el.dataset.i18nAttr.split(";").map(p => p.split(":"));
+  for (const el of attrNodes) for (const [attr, key] of pairs(el)) if (!(key in SV)) SV[key] = el.getAttribute(attr);
+
+  let current = "sv";
+  function setLang(lang, remember) {
+    current = lang;
+    const dict = lang === "en" ? EN : SV;
+    const text = key => (dict[key] != null ? dict[key] : SV[key]);
+    for (const el of nodes) el.innerHTML = text(el.dataset.i18n);
+    for (const el of attrNodes) for (const [attr, key] of pairs(el)) el.setAttribute(attr, text(key));
+    document.documentElement.lang = lang;
+    document.title = text("_title");
+    if (desc) desc.content = text("_desc");
+    for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    for (const a of document.querySelectorAll("[data-contact]"))
+      a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(SUBJECT[lang]);
+    // Interna länkar behåller språket.
+    for (const a of document.querySelectorAll("a[href]")) {
+      const href = a.getAttribute("href");
+      if (!/^[a-z0-9-]+\.html/i.test(href)) continue;
+      const [path, hash] = href.split("#");
+      a.setAttribute("href", path.split("?")[0] + "?lang=" + lang + (hash ? "#" + hash : ""));
+    }
+    if (remember) { try { localStorage.setItem("bcps-lang", lang); } catch { /* Språket gäller ändå på sidan. */ } }
+    document.dispatchEvent(new CustomEvent("guide:lang", { detail: lang }));
+  }
+
+  let start = new URLSearchParams(location.search).get("lang");
+  if (start !== "sv" && start !== "en") { try { start = localStorage.getItem("bcps-lang"); } catch { start = null; } }
+  if (start !== "sv" && start !== "en") start = (navigator.language || "sv").toLowerCase().startsWith("sv") ? "sv" : "en";
+  setLang(start, false);
+  for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang, true));
+  const yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
+
+  // Guidebiblioteket: sök och kategorier.
+  const search = document.getElementById("search");
+  if (search) {
+    const cards = [...document.querySelectorAll(".lib .card")];
+    const cats = [...document.querySelectorAll(".lib .cat")];
+    const buttons = [...document.querySelectorAll(".filters [data-filter]")];
+    const empty = document.getElementById("empty");
+    let filter = "all";
+    const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    function apply() {
+      const words = norm(search.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const card of cards) {
+        const hay = norm(card.textContent + " " + (card.dataset.words || ""));
+        const ok = (filter === "all" || card.dataset.cat === filter) && words.every(w => hay.includes(w));
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const cat of cats) cat.hidden = !cat.querySelector(".card:not([hidden])");
+      empty.classList.toggle("on", shown === 0);
+    }
+    search.addEventListener("input", apply);
+    for (const b of buttons) b.addEventListener("click", () => {
+      filter = b.dataset.filter;
+      for (const o of buttons) o.setAttribute("aria-pressed", String(o === b));
+      apply();
+    });
+    document.getElementById("clear").addEventListener("click", () => {
+      search.value = ""; filter = "all";
+      for (const o of buttons) o.setAttribute("aria-pressed", String(o.dataset.filter === "all"));
+      apply(); search.focus();
+    });
+    document.addEventListener("guide:lang", apply);
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) search.value = q;
+    apply();
+  }
+
+  // En guide: markera avsnittet som syns i innehållsförteckningen.
+  const toc = [...document.querySelectorAll(".toc a[href^='#']")];
+  if (toc.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting)
+        toc.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    }, { rootMargin: "-12% 0px -78% 0px" });
+    for (const a of toc) { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); }
+  }
+})();

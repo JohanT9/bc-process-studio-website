@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentmallar – BC Process Studio</title>
+<meta name="description" content="Guide: ge dokumenten från BC Process Studio er logotyp, färg, typsnitt, sidfot och avsnitt med dokumentmallar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/03-mallar.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <a href="index.html" data-i18n="k67">Produkten</a>
+      <a href="guider.html" aria-current="page" data-i18n="k68">Guider</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k69">Guider</a><span aria-hidden="true">›</span><span data-i18n="k70">Dokumentera</span></nav>
+    <p class="eyebrow" data-i18n="k71">Guide · Dokumentera</p>
+    <h1 data-i18n="k72">Dokumentmallar</h1>
+    <p class="lead" data-i18n="k73">Mallen bestämmer hur dokumenten ser ut och vilka avsnitt de har. Gör den en gång, så får alla nya dokument ert utseende.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k74">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k75">För den som äger dokumentens utseende</span></span>
+      
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k76">Innehåll</p><a href="#skapa" data-i18n="k46">Gör en egen mall</a><a href="#utseende" data-i18n="k47">Utseende</a><a href="#avsnitt" data-i18n="k48">Avsnitt och standardtexter</a><a href="#anvand" data-i18n="k49">Använd mallen</a><a href="#dela" data-i18n="k50">Ge mallen till kollegor</a><a href="#problem" data-i18n="k51">Fungerar det inte?</a></nav>
+    <div class="g-main">
+
+<section id="skapa" class="g-sec"><h2><span class="n">1</span><span data-i18n="k41">Gör en egen mall</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k1">Öppna Dokumentbiblioteket och välj <b>Inställningar</b>.</li><li data-i18n="k2">Under <b>Dokumentmallar</b>: välj en inbyggd mall och sedan <span class="ui">Kopiera och redigera</span>. Inbyggda mallar kan inte ändras.</li><li data-i18n="k3">Ge mallen ett namn, till exempel ert företagsnamn.</li></ol><p data-i18n="k4">Allt sparas medan du arbetar. Förhandsvisningen visar direkt hur dokumentet börjar i Word.</p></div><figure class="shot" data-shot="mallar-redigera"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-top"><small data-i18n="k5">← Alla mallar</small><span class="sp"></span><span class="xb pin" data-pin="3" data-i18n="k6">Gör till standard</span></div>
+            <div class="xp-body" style="grid-template-columns:1fr 1fr">
+              <div style="display:grid;gap:8px;align-content:start">
+                <span class="xf"><span data-i18n="k7">Mallens namn</span><i>Contoso</i></span>
+                <span class="xf"><span data-i18n="k8">Logotyp</span><i><span data-i18n="k9">Välj logotyp…</span></i></span>
+                <span class="xf pin" data-pin="1"><span data-i18n="k10">Färg</span><span class="sw"><i style="background:#008489"></i><i class="on" style="background:#6d28d9"></i><i style="background:#0f6cbd"></i><i style="background:#b42318"></i></span></span>
+                <span class="xf"><span data-i18n="k11">Sidfot</span><i>{dokument} · {datum} · {sida}</i></span>
+              </div>
+              <div class="doc pin" data-pin="2" style="--doc:#6d28d9;padding:10px 12px"><div class="hd"><span class="logo"></span>Contoso</div><h5 data-i18n="k12">Skapa inköpsorder</h5><h6 data-i18n="k13">Syfte</h6><p style="height:30px;background:repeating-linear-gradient(#e2e8ee 0 2px,transparent 2px 8px)"></p><div class="ft"><span>Contoso</span><span>1</span></div></div>
+            </div></div></div><figcaption data-i18n="k14">Färg (1) syns direkt i förhandsvisningen (2). Gör till standard (3) ger nya dokument mallen.</figcaption></figure></div></section>
+<section id="utseende" class="g-sec"><h2><span class="n">2</span><span data-i18n="k42">Utseende</span></h2><div class="tips">
+          <div><h3 data-i18n="k15">Logotyp</h3><p data-i18n="k16">PNG, JPG, SVG eller WebP, högst 2 MB. Visas i sidhuvudet på varje sida och större på första sidan.</p></div>
+          <div><h3 data-i18n="k17">Företagsnamn</h3><p data-i18n="k18">Visas i sidhuvudet på varje sida och på första sidan.</p></div>
+          <div><h3 data-i18n="k19">Färg och typsnitt</h3><p data-i18n="k20">Välj en färg eller en egen. Är den för ljus görs den mörkare i dokumentet så att texten går att läsa.</p></div>
+          <div><h3 data-i18n="k21">Sidfot</h3><p data-i18n="k22">Skriv {dokument}, {datum} eller {sida} för dokumentets namn, datumet och sidnumret.</p></div>
+        </div></section>
+<section id="avsnitt" class="g-sec"><h2><span class="n">3</span><span data-i18n="k43">Avsnitt och standardtexter</span></h2><div class="duo"><div class="txt"><p data-i18n="k23">Under <b>Avsnitt i dokumentet</b> väljer du vad dokumentet innehåller: försättsblad, innehållsförteckning, syfte, förutsättningar, förväntat resultat och versionshistorik. Arbetsgången är alltid med.</p><p data-i18n="k24">Ett avsnitt du tar bort försvinner bara ur dokumentet. Det som står i det finns kvar och visas igen om du markerar avsnittet.</p><p data-i18n="k25"><b>Standardtext för Syfte</b> och <b>Förväntat resultat</b> används i dokument som saknar egen text.</p></div><figure class="shot" data-shot="mallar-avsnitt"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body"><b data-i18n="k26">Avsnitt i dokumentet</b>
+            <span class="xc"><i class="y">✓</i><span data-i18n="k27">Försättsblad</span></span>
+            <span class="xc"><i class="y">✓</i><span data-i18n="k28">Innehållsförteckning</span></span>
+            <span class="xc"><i class="y">✓</i><span data-i18n="k29">Syfte</span></span>
+            <span class="xc"><i></i><span data-i18n="k30">Förutsättningar</span></span>
+            <span class="xc"><i class="y">✓</i><span data-i18n="k31">Arbetsgång (alltid med)</span></span>
+            <span class="xc"><i class="y">✓</i><span data-i18n="k32">Förväntat resultat</span></span>
+            <span class="xc"><i></i><span data-i18n="k33">Versionshistorik</span></span></div></div></div><figcaption data-i18n="k34">Avsnitt utan bock visas inte i dokumentet.</figcaption></figure></div></section>
+<section id="anvand" class="g-sec"><h2><span class="n">4</span><span data-i18n="k44">Använd mallen</span></h2><div class="txt"><ol class="do"><li data-i18n="k35">Välj <span class="ui">Gör till standard</span>, så får alla nya dokument mallen.</li><li data-i18n="k36">Befintliga dokument byter mall med <b>Mall</b> i biblioteket. Markera flera dokument och välj <span class="ui">Ändra taggar, mall och författare</span> för att byta på en gång.</li><li data-i18n="k37">Ändrar du en mall syns det direkt i alla dokument som använder den. Innehållet i dokumenten ändras inte.</li></ol></div></section>
+<section id="dela" class="g-sec"><h2><span class="n">5</span><span data-i18n="k45">Ge mallen till kollegor</span></h2><div class="txt"><p data-i18n="k38">Mallarna följer med när du exporterar eller synkroniserar dokument. Vill du ge en mall till en kollega öppnar du mallen och väljer <span class="ui">Spara som fil</span>. Kollegan väljer <span class="ui">Importera mall…</span>.</p><p data-i18n="k39">Finns mallen redan hos kollegan får hen välja mellan <span class="ui">Behåll båda</span> och <span class="ui">Ersätt min mall</span>, och ser vilken som ändrades senast.</p></div><div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><p data-i18n="k40"><b>Ta bort mallen</b> går inte att ångra. Dokument som använder den får en annan mall, men deras innehåll ändras inte.</p></div></section>
+
+<section id="problem" class="g-sec"><h2><span data-i18n="k52">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k53">Logotypen går inte att lägga till</summary><div><p class="says" data-i18n="k54">Mallen visar: ”Bilden är större än 2 MB.”</p><p data-i18n="k55">Välj en mindre bild i PNG, JPG, SVG eller WebP. En logotyp på några hundra pixlar räcker.</p></div></details><details><summary data-i18n="k56">Mallen finns inte på den här datorn</summary><div><p data-i18n="k57">Dokumentet kommer från en kollega vars mall du inte har. Det visas med en annan mall tills du importerar mallen eller synkar biblioteket.</p></div></details><details><summary data-i18n="k58">Innehållsförteckningen är tom i Word</summary><div><p data-i18n="k59">Svara Ja när Word frågar om fälten ska uppdateras, så fylls den i.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k60">Nästa steg</span></h2><div class="next"><a href="guide-word.html"><small data-i18n="k61">Guide</small><b data-i18n="k62">Word-dokument och dokumentspråk</b><span data-i18n="k63">Hämta dokumentet med den nya mallen.</span></a><a href="guide-bibliotek.html"><small data-i18n="k64">Guide</small><b data-i18n="k65">Dokumentbiblioteket</b><span data-i18n="k66">Byt mall på många dokument på en gång.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k77">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k78">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" data-contact href="#" data-i18n="k79">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k80">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k81">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Document templates – BC Process Studio","_desc":"Guide: give BC Process Studio documents your logo, colour, font, footer and sections with document templates.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open the Document Library and choose \u003cb>Settings\u003c/b>.","k2":"Under \u003cb>Document templates\u003c/b>: choose a built-in template, then \u003cspan class=\"ui\">Copy and edit\u003c/span>. Built-in templates cannot be changed.","k3":"Give the template a name, for example your company name.","k4":"Everything is saved as you work. The preview shows right away how the document starts in Word.","k5":"← All templates","k6":"Make default","k7":"Template name","k8":"Logo","k9":"Choose logo…","k10":"Colour","k11":"Footer","k12":"Create purchase order","k13":"Purpose","k14":"The colour (1) shows right away in the preview (2). Make default (3) gives new documents the template.","k15":"Logo","k16":"PNG, JPG, SVG or WebP, at most 2 MB. Shown in the header of every page and larger on the first page.","k17":"Company name","k18":"Shown in the header of every page and on the first page.","k19":"Colour and font","k20":"Choose a colour or your own. If it is too light, it is darkened in the document so the text stays readable.","k21":"Footer","k22":"Type {document}, {date} or {page} for the document's name, the date and the page number.","k23":"Under \u003cb>Sections in the document\u003c/b> you choose what the document contains: cover page, table of contents, purpose, prerequisites, expected result and revision history. The workflow is always included.","k24":"A section you remove only disappears from the document. What it contains is kept and shown again if you select the section.","k25":"\u003cb>Default text for Purpose\u003c/b> and \u003cb>Expected result\u003c/b> are used in documents that have no text of their own.","k26":"Sections in the document","k27":"Cover page","k28":"Table of contents","k29":"Purpose","k30":"Prerequisites","k31":"Workflow (always included)","k32":"Expected result","k33":"Revision history","k34":"Sections without a tick are not shown in the document.","k35":"Choose \u003cspan class=\"ui\">Make default\u003c/span>, and every new document gets the template.","k36":"Existing documents change template with \u003cb>Template\u003c/b> in the library. Select several documents and choose \u003cspan class=\"ui\">Change tags, template and author\u003c/span> to change them all at once.","k37":"If you change a template, it shows right away in every document that uses it. The documents' content does not change.","k38":"Templates come along when you export or synchronize documents. To give a template to a colleague, open the template and choose \u003cspan class=\"ui\">Save as file\u003c/span>. The colleague chooses \u003cspan class=\"ui\">Import template…\u003c/span>.","k39":"If the colleague already has the template, they choose between \u003cspan class=\"ui\">Keep both\u003c/span> and \u003cspan class=\"ui\">Replace my template\u003c/span>, and see which one was changed last.","k40":"\u003cb>Remove template\u003c/b> cannot be undone. Documents that use it get another template, but their content does not change.","k41":"Make your own template","k42":"Look","k43":"Sections and default texts","k44":"Use the template","k45":"Give the template to colleagues","k46":"Make your own template","k47":"Look","k48":"Sections and default texts","k49":"Use the template","k50":"Give the template to colleagues","k51":"Not working?","k52":"Not working?","k53":"The logo cannot be added","k54":"The template shows: “The image is larger than 2 MB.”","k55":"Choose a smaller PNG, JPG, SVG or WebP image. A logo a few hundred pixels wide is enough.","k56":"The template is not on this computer","k57":"The document comes from a colleague whose template you do not have. It is shown with another template until you import the template or sync the library.","k58":"The table of contents is empty in Word","k59":"Answer Yes when Word asks whether to update the fields, and it is filled in.","k60":"Next steps","k61":"Guide","k62":"Word documents and document language","k63":"Download the document with the new template.","k64":"Guide","k65":"The Document Library","k66":"Change the template of many documents at once.","k67":"Product","k68":"Guides","k69":"Guides","k70":"Document","k71":"Guide · Document","k72":"Document templates","k73":"The template decides how documents look and which sections they have. Make it once, and every new document gets your look.","k74":"about 4 minutes to read","k75":"For whoever owns the documents' look","k76":"Contents","k77":"Stuck somewhere?","k78":"Write to us and we will help you on.","k79":"Contact us","k80":"To all guides","k81":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

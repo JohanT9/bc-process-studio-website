@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egna appar och partnerappar – BC Process Studio</title>
+<meta name="description" content="Guide: lägg till .app-filer för era egna tillägg och partnerappar så att BC Process Studio känner igen dem i felrapporter och dokument.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/11-egna-appar.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <a href="index.html" data-i18n="k36">Produkten</a>
+      <a href="guider.html" aria-current="page" data-i18n="k37">Guider</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k38">Guider</a><span aria-hidden="true">›</span><span data-i18n="k39">Rapportera fel</span></nav>
+    <p class="eyebrow" data-i18n="k40">Guide · Rapportera fel</p>
+    <h1 data-i18n="k41">Egna appar och partnerappar</h1>
+    <p class="lead" data-i18n="k42">Har ni tillägg eller partnerappar i Business Central? Lägg till deras .app-filer, så känner felrapporter igen deras fel och dokumenten deras sidor, åtgärder och fält, på alla språk appen är översatt till.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k43">ca 3 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k44">För partner, konsulter och IT</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k45">Kräver: appens .app-fil</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k46">Innehåll</p><a href="#lagg-till" data-i18n="k21">Lägg till appar</a><a href="#vad" data-i18n="k22">Vad det ger</a><a href="#integritet" data-i18n="k23">Var läses filerna?</a><a href="#problem" data-i18n="k24">Fungerar det inte?</a></nav>
+    <div class="g-main">
+
+<section id="lagg-till" class="g-sec"><h2><span class="n">1</span><span data-i18n="k18">Lägg till appar</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k1">Öppna Dokumentbiblioteket och välj <b>Inställningar</b>.</li><li data-i18n="k2">Under <b>Egna appar</b>, välj <span class="ui">Lägg till .app-filer…</span>.</li><li data-i18n="k3">Välj en eller flera .app-filer. Listan visar varje app med version och hur många felmeddelanden och namn som hittades.</li></ol></div><figure class="shot" data-shot="appar-lista"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body"><b data-i18n="k4">Egna appar</b>
+            <div class="xr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg></span><span><b>Contoso Weighing</b><small data-i18n="k5">version 3.2.0.14 · 46 felmeddelanden</small></span><span class="r"><span class="xb ghost" data-i18n="k6">Ta bort</span></span></div>
+            <div class="xr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg></span><span><b>Fabrikam Quality</b><small data-i18n="k7">version 1.8.0.0 · 210 namn på sidor, åtgärder och fält</small></span><span class="r"><span class="xb ghost" data-i18n="k8">Ta bort</span></span></div>
+            <span class="xb pri hot" style="justify-self:start" data-i18n="k9">Lägg till .app-filer…</span></div></div></div><figcaption data-i18n="k10">Varje app visas med version och vad som hittades i den.</figcaption></figure></div></section>
+<section id="vad" class="g-sec"><h2><span class="n">2</span><span data-i18n="k19">Vad det ger</span></h2><div class="tips">
+          <div><h3 data-i18n="k11">Felrapporter</h3><p data-i18n="k12">Möjlig orsak kan visa vilken app och vilket objekt som visar ett fel, och vilka åtgärder felet erbjuder.</p></div>
+          <div><h3 data-i18n="k13">Dokument</h3><p data-i18n="k14">Appens namn på sidor, åtgärder och fält hjälper till att känna igen stegen, på alla språk som appen är översatt till.</p></div>
+          <div><h3 data-i18n="k15">Uppdatering</h3><p data-i18n="k16">Lägg till en nyare version av samma app, så uppdateras den i listan.</p></div>
+        </div></section>
+<section id="integritet" class="g-sec"><h2><span class="n">3</span><span data-i18n="k20">Var läses filerna?</span></h2><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k17">Filerna läses på den här datorn och inget skickas. Du kan ta bort en app när som helst, och Ångra tar tillbaka den.</p></div></section>
+
+<section id="problem" class="g-sec"><h2><span data-i18n="k25">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k26">Filen är ingen Business Central-appfil</summary><div><p data-i18n="k27">Välj filen som slutar på .app, den som publiceras till Business Central. Källkodsmappar och andra filer går inte att läsa.</p></div></details><details><summary data-i18n="k28">Inga felmeddelanden hittades</summary><div><p data-i18n="k29">Appen innehåller inga felmeddelanden eller namn som går att läsa, och lades inte till. Fråga leverantören efter en version med översättningsfiler.</p></div></details><details><summary data-i18n="k30">Det står att felen hittades via textnamnen</summary><div><p data-i18n="k31">Filen saknar källkod, så felmeddelandena hittades via namnen på texterna. Några kan vara andra meddelanden än fel. Det fungerar ändå.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k32">Nästa steg</span></h2><div class="next"><a href="guide-felrapport.html"><small data-i18n="k33">Guide</small><b data-i18n="k34">Skapa en felrapport</b><span data-i18n="k35">Se möjlig orsak i en felrapport.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k47">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k48">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" data-contact href="#" data-i18n="k49">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k50">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k51">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Your own apps and partner apps – BC Process Studio","_desc":"Guide: add .app files for your own extensions and partner apps so BC Process Studio recognises them in bug reports and documents.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open the Document Library and choose \u003cb>Settings\u003c/b>.","k2":"Under \u003cb>Your own apps\u003c/b>, choose \u003cspan class=\"ui\">Add .app files…\u003c/span>.","k3":"Choose one or more .app files. The list shows each app with its version and how many error messages and names were found.","k4":"Your own apps","k5":"version 3.2.0.14 · 46 error messages","k6":"Remove","k7":"version 1.8.0.0 · 210 names of pages, actions and fields","k8":"Remove","k9":"Add .app files…","k10":"Each app is shown with its version and what was found in it.","k11":"Bug reports","k12":"Possible cause can show which app and which object shows an error, and which actions the error offers.","k13":"Documents","k14":"The app's names for pages, actions and fields help recognise the steps, in every language the app is translated into.","k15":"Updates","k16":"Add a newer version of the same app, and it is updated in the list.","k17":"The files are read on this computer and nothing is sent. You can remove an app at any time, and Undo brings it back.","k18":"Add apps","k19":"What it gives you","k20":"Where are the files read?","k21":"Add apps","k22":"What it gives you","k23":"Where are the files read?","k24":"Not working?","k25":"Not working?","k26":"The file is not a Business Central app file","k27":"Choose the file ending in .app, the one published to Business Central. Source folders and other files cannot be read.","k28":"No error messages were found","k29":"The app contains no error messages or names that can be read, and was not added. Ask the vendor for a version with translation files.","k30":"It says the errors were found through the text names","k31":"The file has no source code, so the error messages were found through the names of the texts. Some may be messages other than errors. It still works.","k32":"Next steps","k33":"Guide","k34":"Create a bug report","k35":"See the possible cause in a bug report.","k36":"Product","k37":"Guides","k38":"Guides","k39":"Report issues","k40":"Guide · Report issues","k41":"Your own apps and partner apps","k42":"Do you have extensions or partner apps in Business Central? Add their .app files, and bug reports recognise their errors and documents their pages, actions and fields, in every language the app is translated into.","k43":"about 3 minutes to read","k44":"For partners, consultants and IT","k45":"Requires: the app's .app file","k46":"Contents","k47":"Stuck somewhere?","k48":"Write to us and we will help you on.","k49":"Contact us","k50":"To all guides","k51":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

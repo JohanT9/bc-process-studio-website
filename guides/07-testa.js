@@ -1,0 +1,84 @@
+// Testa en process. Etiketter från test.* och testHistory.* i src/ui/i18n.js.
+module.exports = h => {
+  const { t, p, steps, note, txt, duo, fig } = h;
+  const st = (n, sv, en, tag, last) => `<div class="rp-st${last ? " last" : ""}"><div class="rp-row"><span class="rp-n">${n}</span><div>${t(sv, en, "div", 'class="rp-t"')}${tag || ""}</div><span></span></div></div>`;
+  return {
+    file: "guide-testa.html", cat: "test",
+    title: ["Testa en process", "Test a process"],
+    desc: ["Guide: testa en process i Business Central med BC Process Studio, få resultat per steg och ett testprotokoll.",
+      "Guide: test a process in Business Central with BC Process Studio, get results per step and a test protocol."],
+    lead: ["Ett dokument blir ett test. Du gör samma steg igen i Business Central, stegen bockas av medan du arbetar, och du får ett protokoll som visar vad som fungerade.",
+      "A document becomes a test. You do the same steps again in Business Central, the steps are checked off while you work, and you get a protocol that shows what worked."],
+    time: ["ca 5 minuter att läsa", "about 5 minutes to read"],
+    who: ["För testare, superanvändare och konsulter", "For testers, key users and consultants"],
+    need: ["Kräver: ett sparat dokument", "Requires: a saved document"],
+    sections: [
+      { id: "starta", title: ["Starta testet", "Start the test"], body:
+        duo(txt(steps([
+            ["Välj <span class=\"ui\">Starta test</span> i inspelningspanelen direkt efter inspelningen, eller <span class=\"ui\">Kör test</span> i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Start test</span> in the recording panel right after recording, or <span class=\"ui\">Run test</span> in the document's <b>⋯</b> menu in the library."],
+            ["Gå till Business Central-fliken. Klicka på BC Process Studio-knappen och välj <span class=\"ui\">Starta testet</span>.", "Go to the Business Central tab. Click the BC Process Studio button and choose <span class=\"ui\">Start the test</span>."],
+            ["Testpanelen öppnas bredvid Business Central. Det behövs för att skärmbilder ska fungera.", "The test panel opens beside Business Central. This is needed for screenshots to work."]
+          ])),
+          fig("testa-starta", `<div class="pop-stage">${h.chrome("businesscentral.dynamics.com", h.extIcon(1))}<div class="pop"><div class="ph">${t("Pågående test", "Test in progress", "small")}<b>BC Process Studio</b></div><div class="pb">
+            ${t("Skapa och släppa inköpsorder", "Create and release a purchase order", "div", 'class="st"')}
+            <div class="opt hot pin" data-pin="2">${t("Starta testet", "Start the test", "b")}${t("Startar inspelningen och öppnar testet bredvid Business Central, med skärmbilder.", "Starts the recording and opens the test beside Business Central, with screenshots.")}</div>
+            ${t("Avsluta testet", "End test", "div", 'class="lib"')}</div></div></div>`,
+            "Knappen i verktygsfältet (1) och Starta testet (2).", "The toolbar button (1) and Start the test (2)."))
+      },
+      { id: "gor", title: ["Gör stegen i Business Central", "Do the steps in Business Central"], body:
+        duo(txt(p("Arbeta som vanligt. Panelen visar stegen, och varje steg du utför godkänns enligt inspelningen medan du arbetar. Visar Business Central ett fel underkänns steget.",
+            "Work as usual. The panel shows the steps, and each step you do is passed according to the recording while you work. If Business Central shows an error, the step is failed."),
+          p("För varje steg kan du öppna <b>Förväntat resultat och kommentar</b>, ta en skärmbild med <span class=\"ui\">Ta skärmbild</span> eller sätta resultatet själv: <b>Godkänd</b>, <b>Underkänd</b> eller <b>Överhoppad</b>.",
+            "For each step you can open <b>Expected result and comment</b>, take a screenshot with <span class=\"ui\">Take screenshot</span> or set the result yourself: <b>Passed</b>, <b>Failed</b> or <b>Skipped</b>.")),
+          fig("testa-panel", `<div class="rp"><div class="rp-h"><div class="rp-s"><i></i>${t("Testet spelas in", "The test is being recorded")}<em>${t("3 av 7", "3 of 7")}</em></div>${t("3 av 7 steg utförda enligt inspelningen.", "3 of 7 steps done according to the recording.", "div", 'class="rp-m"')}</div>
+            <div class="rp-b">${st(2, "Välj <b>Ny</b>.", "Choose <b>New</b>.", t("Godkänd enligt inspelningen", "Passed according to the recording", "span", 'class="xt ok"'))}
+            ${st(3, "Ange <b>10000</b> i <b>Leverantörsnr</b>.", "Enter <b>10000</b> in <b>Vendor No.</b>", t("Godkänd enligt inspelningen", "Passed according to the recording", "span", 'class="xt ok"'))}
+            ${st(4, "Ange <b>5</b> i <b>Antal</b>.", "Enter <b>5</b> in <b>Quantity</b>.", `<div class="rp-tools" style="padding:5px 0 0">${t("Godkänd", "Passed", "span", 'class="rp-c"')}${t("Underkänd", "Failed", "span", 'class="rp-c"')}${t("Ta skärmbild", "Take screenshot", "span", 'class="rp-c"')}</div>`, true)}</div>
+            <div class="rp-f">${t("Avsluta testet", "Finish the test", "span", 'class="rp-btn pri"')}</div></div>`,
+            "Stegen bockas av medan du arbetar. Resultatet kan alltid ändras.", "The steps are checked off while you work. The result can always be changed."))
+      },
+      { id: "avsluta", title: ["Avsluta och kontrollera", "Finish and check"], body:
+        txt(steps([
+          ["Välj <span class=\"ui\">Avsluta testet</span>. Inspelningen jämförs med testet.", "Choose <span class=\"ui\">Finish the test</span>. The recording is compared with the test."],
+          ["Panelen visar hur många steg som utfördes. Välj <span class=\"ui\">Godkänn alla utförda steg utan fel</span> om allt stämmer.", "The panel shows how many steps were done. Choose <span class=\"ui\">Approve all done steps without errors</span> if everything is right."],
+          ["Steg som inte hittades i inspelningen ger du ett resultat själv.", "Steps that were not found in the recording you give a result yourself."]
+        ])) + note("Ett steg som godkänns enligt inspelningen visar att steget gjordes utan fel i Business Central. Om resultatet blev rätt i sak avgör du med förväntat resultat.", "A step passed according to the recording shows that the step was done without an error in Business Central. Whether the outcome was right is something you decide with the expected result.")
+      },
+      { id: "fel", title: ["När ett steg inte fungerar", "When a step does not work"], body:
+        txt(p("Underkänn steget och beskriv vad som hände i stället. Visade Business Central ett fel kan du välja <span class=\"ui\">Underkänn steget med felmeddelandet</span>.",
+          "Fail the step and describe what happened instead. If Business Central showed an error, you can choose <span class=\"ui\">Fail the step with the error message</span>."),
+          p("Välj sedan <span class=\"ui\">Skapa felrapport från steget</span>. Felrapporten får stegen, felet och din beskrivning, och öppnas i en ny flik. När felet är rättat och steget godkänns i ett senare test kan du markera felrapporten som löst.",
+            "Then choose <span class=\"ui\">Create bug report from this step</span>. The bug report gets the steps, the error and your description, and opens in a new tab. When the error is fixed and the step passes in a later test, you can mark the bug report as resolved."))
+      },
+      { id: "protokoll", title: ["Testprotokoll", "Test protocol"], body:
+        duo(txt(p("Välj <span class=\"ui\">Testprotokoll</span> för att få ett protokoll med alla steg och resultat, miljön som testades och plats för underskrifter: <b>Testat av</b> och <b>Godkänt av</b>.",
+            "Choose <span class=\"ui\">Test protocol</span> to get a protocol with every step and result, the environment tested and room for signatures: <b>Tested by</b> and <b>Approved by</b>."),
+          p("Välj <span class=\"ui\">Skriv ut eller spara som PDF</span> och sedan Spara som PDF i utskriftsdialogen. Resultaten kan också exporteras till Excel (CSV) eller Markdown.",
+            "Choose <span class=\"ui\">Print or save as PDF</span>, then Save as PDF in the print dialog. The results can also be exported to Excel (CSV) or Markdown.")),
+          fig("testa-protokoll", `<div class="doc">${t("Testprotokoll", "Test protocol", "h5")}<p>${t("Skapa och släppa inköpsorder · BC 28 Sandbox", "Create and release a purchase order · BC 28 Sandbox")}</p>
+            <div class="xtbl"><div>${t("Steg", "Step", "span")}${t("Resultat", "Result", "span")}<span></span></div><div><span>1–3</span>${t("Godkänd", "Passed", "span", 'class="xt ok"')}<span></span></div><div><span>4</span>${t("Underkänd", "Failed", "span", 'class="xt bad"')}<span></span></div><div><span>5–7</span>${t("Godkänd", "Passed", "span", 'class="xt ok"')}<span></span></div></div>
+            ${t("Underskrifter", "Signatures", "h6")}<div class="ft">${t("Testat av", "Tested by")}<span>${t("Godkänt av", "Approved by")}</span></div></div>`,
+            "Protokollet går att skriva ut eller spara som PDF.", "The protocol can be printed or saved as PDF."))
+      },
+      { id: "testdata", title: ["Förutsättningar och testdata", "Prerequisites and test data"], body:
+        txt(p("I testet kan du skriva <b>Förutsättningar</b>, till exempel en öppen order eller behörigheter, och <b>Testdata</b> med namngivna värden. Skriv namnet inom klamrar i ett förväntat resultat, så visas värdet där.",
+          "In the test you can write <b>Prerequisites</b>, for example an open order or permissions, and <b>Test data</b> with named values. Write the name in braces in an expected result, and the value is shown there."))
+      }
+    ],
+    faq: [
+      { q: ["Skärmbilden kunde inte tas", "The screenshot could not be taken"], says: ["Panelen visar: ”Edge kräver att du först klickar på BC Process Studio-ikonen i verktygsfältet (markerad med !)”", "The panel shows: “Edge requires you to first click the BC Process Studio icon in the toolbar (marked with !)”"],
+        a: ["Klicka på BC Process Studio-ikonen och välj Fortsätt test. Är ikonen inte fäst, klicka på pusselbiten i verktygsfältet först. Ta sedan skärmbilden igen.", "Click the BC Process Studio icon and choose Continue test. If the icon is not pinned, click the puzzle piece in the toolbar first. Then take the screenshot again."] },
+      { q: ["En annan inspelning pågår", "Another recording is in progress"],
+        a: ["Stoppa den andra inspelningen med BC Process Studio-knappen innan du startar testet.", "Stop the other recording with the BC Process Studio button before you start the test."] },
+      { q: ["Jag måste avbryta mitt i", "I have to stop halfway"],
+        a: ["Stäng bara panelen. Resultaten sparas automatiskt, och du fortsätter med Fortsätt test. I biblioteket kan du också avbryta testet och återuppta det senare.", "Just close the panel. The results are saved automatically, and you carry on with Continue test. In the library you can also cancel the test and resume it later."] },
+      { q: ["Testet säger att det skapades innan inspelningar kunde jämföras", "The test says it was made before recordings could be compared"],
+        a: ["Skapa testet på nytt från dokumentet, så jämförs inspelningen med testet.", "Create the test again from the document, and the recording is compared with the test."] }
+    ],
+    next: [
+      ["guide-testsviter.html", "Testsviter efter en uppdatering", "Test suites after an update", "Testa många processer och se vad som ändrats.", "Test many processes and see what changed."],
+      ["guide-page-scripting.html", "Page Scripting-test", "Page Scripting test", "Låt Business Central spela upp testet själv.", "Let Business Central replay the test by itself."],
+      ["guide-felrapport.html", "Skapa en felrapport", "Create a bug report", "Gör ett underkänt steg till en felrapport.", "Turn a failed step into a bug report."]
+    ]
+  };
+};

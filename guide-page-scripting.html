@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Scripting-test – BC Process Studio</title>
+<meta name="description" content="Guide: gör en inspelning i BC Process Studio till ett test som Business Central kan spela upp med Page Scripting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/09-page-scripting.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <a href="index.html" data-i18n="k51">Produkten</a>
+      <a href="guider.html" aria-current="page" data-i18n="k52">Guider</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k53">Guider</a><span aria-hidden="true">›</span><span data-i18n="k54">Testa</span></nav>
+    <p class="eyebrow" data-i18n="k55">Guide · Testa</p>
+    <h1 data-i18n="k56">Page Scripting-test</h1>
+    <p class="lead" data-i18n="k57">Samma inspelning som blev ett dokument kan bli ett test som Business Central spelar upp själv, med Microsofts verktyg Page Scripting (Sidskript på svenska).</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k58">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k59">För testare och konsulter</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k60">Kräver: Page Scripting i Business Central</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k61">Innehåll</p><a href="#spara" data-i18n="k25">Spara testet</a><a href="#spela" data-i18n="k26">Spela upp i Business Central</a><a href="#vad" data-i18n="k27">Vad kommer med i testet?</a><a href="#kort" data-i18n="k28">Börja från listan, inte kortet</a><a href="#tips" data-i18n="k29">Tips</a><a href="#problem" data-i18n="k30">Fungerar det inte?</a></nav>
+    <div class="g-main">
+
+<section id="spara" class="g-sec"><h2><span class="n">1</span><span data-i18n="k21">Spara testet</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k1">Spela in processen som vanligt.</li><li data-i18n="k2">Välj <span class="ui">Hämta som Page Scripting-fil</span> i inspelningspanelen, eller <span class="ui">Spara som Page Scripting-test</span> i dokumentets meny <b>⋯</b> i biblioteket.</li><li data-i18n="k3">Filen hamnar bland dina nedladdningar och har dokumentets namn. Meddelandet säger hur många steg testet har.</li></ol></div><figure class="shot" data-shot="ps-spara"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body"><div class="xr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span><b data-i18n="k4">Skapa och släppa inköpsorder</b><small data-i18n="k5">Processdokumentation</small></span><span class="r"><span class="xdots hot">⋯</span></span></div>
+            <div class="xm"><span data-i18n="k6">Granska</span><span data-i18n="k7">Exportera Word</span><span data-i18n="k8">Dela länk</span><hr><span data-i18n="k9">Kör test</span><span class="on" data-i18n="k10">Spara som Page Scripting-test</span></div>
+            <div class="xs ok"><span data-i18n="k11">Page Scripting-testet ”Skapa och släppa inköpsorder.yml” med 7 steg lämnades till dina nedladdningar.</span></div></div></div></div><figcaption data-i18n="k12">Testet sparas från dokumentets meny.</figcaption></figure></div></section>
+<section id="spela" class="g-sec"><h2><span class="n">2</span><span data-i18n="k22">Spela upp i Business Central</span></h2><div class="txt"><ol class="do"><li data-i18n="k13">Öppna Page Scripting i Business Central.</li><li data-i18n="k14">Öppna filen du hämtade.</li><li data-i18n="k15">Spela upp testet. Business Central gör stegen och visar om något stoppar.</li></ol><p data-i18n="k16">Uppspelningen är Microsofts. BC Process Studio skriver filen.</p></div><div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><p data-i18n="k17">Testet gör stegen på riktigt, till exempel skapar och bokför. Spela upp i en sandlåda eller ett testföretag.</p></div></section>
+<section id="vad" class="g-sec"><h2><span class="n">3</span><span data-i18n="k23">Vad kommer med i testet?</span></h2><div class="txt"><p data-i18n="k18">Testet görs av det du gjorde, inte av varje klick. En post du valde i en lista skrivs som sitt nummer, text du skrev och raderade tas inte med och upprepade klick räknas en gång.</p><p data-i18n="k19">Steg som inte kan spelas upp tas bort i stället för att stoppa testet. Meddelandet säger vilka. Kontrollera testet i Page Scripting innan du litar på det.</p></div></section>
+<section id="kort" class="g-sec"><h2><span class="n">4</span><span data-i18n="k24">Börja från listan, inte kortet</span></h2><div class="txt"><p data-i18n="k20">Ett test som börjar på ett kort, till exempel en öppen inköpsorder, spelas upp på den post som är öppen när du spelar upp det, inte på den du spelade in. Börja inspelningen från listan, så använder testet rätt post.</p></div></section>
+<section id="tips" class="g-sec"><h2><span data-i18n="k31">Tips</span></h2><div class="tips"><div><h3 data-i18n="k32">Stega för skärmbilder</h3><p data-i18n="k33">Spelar du in testet med BC Process Studio medan Page Scripting spelar upp? Stega fram ett steg i taget med ▷|, så får varje steg en skärmbild.</p></div><div><h3 data-i18n="k34">Korta tester</h3><p data-i18n="k35">Ett test per process är lättare att felsöka än ett långt som gör allt.</p></div></div></section>
+<section id="problem" class="g-sec"><h2><span data-i18n="k36">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k37">Inget test kunde skapas</summary><div><p class="says" data-i18n="k38">BC Process Studio visar: ”det spelades in innan BC Process Studio kunde läsa det som Page Scripting behöver.”</p><p data-i18n="k39">Inspelningen är gjord med en äldre version. Spela in processen igen.</p></div></details><details><summary data-i18n="k40">Några steg saknas i testet</summary><div><p data-i18n="k41">Meddelandet namnger stegen som inte kunde tas med. Steg som händer i ett fönster som de saknade stegen öppnar tas också bort. Lägg till dem i Page Scripting eller spela in dem på ett annat sätt.</p></div></details><details><summary data-i18n="k42">Testet använder fel post</summary><div><p data-i18n="k43">Testet började troligen på ett kort. Spela in igen och börja från listan.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k44">Nästa steg</span></h2><div class="next"><a href="guide-testa.html"><small data-i18n="k45">Guide</small><b data-i18n="k46">Testa en process</b><span data-i18n="k47">Testa själv, steg för steg, med protokoll.</span></a><a href="guide-spela-in.html"><small data-i18n="k48">Guide</small><b data-i18n="k49">Spela in en process</b><span data-i18n="k50">Så blir inspelningen bra från början.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k62">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k63">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" data-contact href="#" data-i18n="k64">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k65">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k66">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Page Scripting test – BC Process Studio","_desc":"Guide: turn a BC Process Studio recording into a test that Business Central can replay with Page Scripting.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Record the process as usual.","k2":"Choose \u003cspan class=\"ui\">Download as Page Scripting file\u003c/span> in the recording panel, or \u003cspan class=\"ui\">Save as Page Scripting test\u003c/span> in the document's \u003cb>⋯\u003c/b> menu in the library.","k3":"The file goes to your downloads and has the document's name. The message says how many steps the test has.","k4":"Create and release a purchase order","k5":"Process documentation","k6":"Review","k7":"Export Word","k8":"Share link","k9":"Run test","k10":"Save as Page Scripting test","k11":"The Page Scripting test “Create and release a purchase order.yml” with 7 steps was handed to your downloads.","k12":"The test is saved from the document's menu.","k13":"Open Page Scripting in Business Central.","k14":"Open the file you downloaded.","k15":"Play the test. Business Central does the steps and shows if anything stops.","k16":"The replay is Microsoft's. BC Process Studio writes the file.","k17":"The test does the steps for real, for example creating and posting. Replay it in a sandbox or a test company.","k18":"The test is made from what you did, not from every click. A record you chose in a list is written as its number, text you typed and erased is left out, and repeated clicks count once.","k19":"Steps that cannot be replayed are left out instead of stopping the test. The message says which ones. Check the test in Page Scripting before you rely on it.","k20":"A test that starts on a card, for example an open purchase order, replays on whichever record is open when you replay it, not the one you recorded. Start the recording from the list, and the test uses the right record.","k21":"Save the test","k22":"Replay in Business Central","k23":"What goes into the test?","k24":"Start from the list, not the card","k25":"Save the test","k26":"Replay in Business Central","k27":"What goes into the test?","k28":"Start from the list, not the card","k29":"Tips","k30":"Not working?","k31":"Tips","k32":"Step for screenshots","k33":"Recording the test with BC Process Studio while Page Scripting replays? Step forward one step at a time with ▷|, and every step gets a screenshot.","k34":"Short tests","k35":"One test per process is easier to troubleshoot than a long one that does everything.","k36":"Not working?","k37":"No test could be created","k38":"BC Process Studio shows: “it was recorded before BC Process Studio could read what Page Scripting needs.”","k39":"The recording was made with an older version. Record the process again.","k40":"Some steps are missing from the test","k41":"The message names the steps that could not be included. Steps that happen in a window the missing steps open are left out too. Add them in Page Scripting or record them another way.","k42":"The test uses the wrong record","k43":"The test probably started on a card. Record again and start from the list.","k44":"Next steps","k45":"Guide","k46":"Test a process","k47":"Test it yourself, step by step, with a protocol.","k48":"Guide","k49":"Record a process","k50":"How to make a good recording from the start.","k51":"Product","k52":"Guides","k53":"Guides","k54":"Test","k55":"Guide · Test","k56":"Page Scripting test","k57":"The same recording that became a document can become a test that Business Central replays by itself, with Microsoft's Page Scripting tool.","k58":"about 4 minutes to read","k59":"For testers and consultants","k60":"Requires: Page Scripting in Business Central","k61":"Contents","k62":"Stuck somewhere?","k63":"Write to us and we will help you on.","k64":"Contact us","k65":"To all guides","k66":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

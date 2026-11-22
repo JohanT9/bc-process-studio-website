@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testsviter efter en uppdatering – BC Process Studio</title>
+<meta name="description" content="Guide: samla tester i en testsvit, fördela dem till kollegor och se vad som slutade fungera efter en uppdatering av Business Central.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/08-testsviter.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <a href="index.html" data-i18n="k71">Produkten</a>
+      <a href="guider.html" aria-current="page" data-i18n="k72">Guider</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k73">Guider</a><span aria-hidden="true">›</span><span data-i18n="k74">Testa</span></nav>
+    <p class="eyebrow" data-i18n="k75">Guide · Testa</p>
+    <h1 data-i18n="k76">Testsviter efter en uppdatering</h1>
+    <p class="lead" data-i18n="k77">När Business Central uppdateras vill du veta vad som slutade fungera. En testsvit samlar processerna som ska testas, fördelar dem i teamet och jämför med förra omgången.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k78">ca 6 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k79">För den som leder test och uppgraderingar</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k80">Kräver: dokument för processerna som ska testas</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k81">Innehåll</p><a href="#skapa" data-i18n="k43">Skapa en testsvit</a><a href="#tilldela" data-i18n="k44">Fördela testerna</a><a href="#folj" data-i18n="k45">Följ upp</a><a href="#omgang" data-i18n="k46">Nästa uppdatering: ny omgång</a><a href="#tips" data-i18n="k47">Tips</a><a href="#problem" data-i18n="k48">Fungerar det inte?</a></nav>
+    <div class="g-main">
+
+<section id="skapa" class="g-sec"><h2><span class="n">1</span><span data-i18n="k39">Skapa en testsvit</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k1">Öppna <b>Tester</b> i biblioteket och fliken <b>Processer</b>. Där ser du senaste resultatet för varje process.</li><li data-i18n="k2">Markera processerna som ska testas och välj <span class="ui">Skapa testsvit</span>.</li><li data-i18n="k3">Fyll i <b>Miljö</b> och <b>Business Central-version</b>, till exempel BC 28. Namnet föreslås från dem.</li><li data-i18n="k4">Välj <span class="ui">Skapa</span>. Ett test skapas för varje process.</li></ol></div><figure class="shot" data-shot="sviter-skapa"><div class="mock" aria-hidden="true"><div class="xp"><div class="xd" style="margin:12px"><h4 data-i18n="k5">Skapa testsvit</h4>
+            <p data-i18n="k6">Ett test skapas för varje valt dokument. Sviten samlar testerna med miljön och versionen som testas.</p>
+            <span class="xf"><span data-i18n="k7">Miljö</span><i>Sandbox UAT</i></span>
+            <span class="xf"><span data-i18n="k8">Business Central-version</span><i>BC 28</i></span>
+            <span class="xf"><span data-i18n="k9">Namn</span><i>Sandbox UAT · BC 28</i><small data-i18n="k10">Föreslås från miljö och version. Du kan ändra det.</small></span>
+            <div class="xbtns"><span class="xb" data-i18n="k11">Avbryt</span><span class="xb pri" data-i18n="k12">Skapa</span></div></div></div></div><figcaption data-i18n="k13">Miljö och version gör det lätt att jämföra omgångar.</figcaption></figure></div></section>
+<section id="tilldela" class="g-sec"><h2><span class="n">2</span><span data-i18n="k40">Fördela testerna</span></h2><div class="txt"><ol class="do"><li data-i18n="k14">Öppna sviten och välj <span class="ui">Tilldela tester</span>.</li><li data-i18n="k15">Välj testerna och personen. En ny person anges med namn och e-post, och känns igen på kontot hen loggar in med.</li><li data-i18n="k16">Bocka i <span class="ui">Skicka ett e-postmeddelande till personen</span> så får hen en lista med sina tester från ditt Outlook.</li></ol><p data-i18n="k17">Var och en väljer <span class="ui">Visa bara mina tester</span> och ser vad som är kvar att göra.</p></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k18">Kollegor ser sviten när ni delar biblioteket via en synkad mapp. Se <a href="guide-bibliotek.html#synka">Dela biblioteket med teamet</a>.</p></div></section>
+<section id="folj" class="g-sec"><h2><span class="n">3</span><span data-i18n="k41">Följ upp</span></h2><div class="duo"><div class="txt"><p data-i18n="k19">Sviten visar hur många tester som är körda och hur många som är underkända. Kolumnen <b>Jämfört med förra omgången</b> visar vad som är nytt.</p><ol class="do"><li data-i18n="k20"><b>Nytt fel sedan förra körningen:</b> det här är troligen uppdateringens fel.</li><li data-i18n="k21"><b>Underkänt även förra gången:</b> ett känt problem.</li><li data-i18n="k22"><b>Godkänt nu men underkänt förra gången:</b> något har rättats.</li></ol></div><figure class="shot" data-shot="sviter-oversikt"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-top"><b data-i18n="k23">Sandbox UAT · BC 28</b><span class="sp"></span><small data-i18n="k24">Omgång 2</small></div>
+            <div class="xp-body"><div class="xprog"><i style="width:70%"></i></div><small style="font-size:11px;color:#526273" data-i18n="k25">Körda tester: 7 av 10 · Underkända: 1</small>
+            <div class="xtbl"><div><span data-i18n="k26">Process</span><span data-i18n="k27">Resultat</span><span data-i18n="k28">Ändring</span></div>
+              <div><span data-i18n="k29">Inköpsorder</span><span class="xt bad" data-i18n="k30">Underkänd</span><span class="xt warn" data-i18n="k31">Nytt fel</span></div>
+              <div><span data-i18n="k32">Försäljningsorder</span><span class="xt ok" data-i18n="k33">Godkänd</span><span></span></div>
+              <div><span data-i18n="k34">Lagerplockning</span><span class="xt" data-i18n="k35">Ej testad</span><span></span></div></div></div></div></div><figcaption data-i18n="k36">Nya fel sticker ut, så du vet var du ska börja.</figcaption></figure></div></section>
+<section id="omgang" class="g-sec"><h2><span class="n">4</span><span data-i18n="k42">Nästa uppdatering: ny omgång</span></h2><div class="txt"><p data-i18n="k37">Välj <span class="ui">Ny omgång</span> på sviten. Samma tester körs igen i en ny svit, alla steg börjar som ej testade, och det du skrev om förväntat resultat följer med. Jämförelsen med förra omgången kommer av sig själv.</p><p data-i18n="k38">Färdiga sviter kan arkiveras. Protokollet för hela sviten, med översikt och varje test, får du med <b>Protokoll för testsvit</b>.</p></div></section>
+<section id="tips" class="g-sec"><h2><span data-i18n="k49">Tips</span></h2><div class="tips"><div><h3 data-i18n="k50">Börja med det som kostar mest</h3><p data-i18n="k51">Ta med de processer som stoppar fakturering, leverans eller bokslut om de slutar fungera.</p></div><div><h3 data-i18n="k52">Samma miljö varje gång</h3><p data-i18n="k53">Jämförelsen blir tydligast när omgångarna körs i samma miljö med samma testdata.</p></div><div><h3 data-i18n="k54">Felrapport direkt</h3><p data-i18n="k55">Gör en felrapport från det underkända steget medan du har felet framför dig.</p></div></div></section>
+<section id="problem" class="g-sec"><h2><span data-i18n="k56">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k57">Kollegan ser inte sviten</summary><div><p class="says" data-i18n="k58">BC Process Studio visar: ”Testsviten har inte kommit till den här datorn ännu.”</p><p data-i18n="k59">Sviten kommer via den delade mappen. Kollegan väljer Synka i biblioteket, så öppnas sviten så fort den har kommit.</p></div></details><details><summary data-i18n="k60">Alla dokument blev inte tester</summary><div><p data-i18n="k61">Felrapporter och dokument utan steg kan inte bli tester. Sviten säger vilka som inte togs med.</p></div></details><details><summary data-i18n="k62">Det är oklart om e-posten skickades</summary><div><p data-i18n="k63">Tilldelningen är sparad. Titta i Skickat i Outlook innan du försöker igen, så får kollegan inte två mejl.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k64">Nästa steg</span></h2><div class="next"><a href="guide-testa.html"><small data-i18n="k65">Guide</small><b data-i18n="k66">Testa en process</b><span data-i18n="k67">Så går ett enskilt test till.</span></a><a href="guide-felrapport.html"><small data-i18n="k68">Guide</small><b data-i18n="k69">Skapa en felrapport</b><span data-i18n="k70">Rapportera det som slutade fungera.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k82">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k83">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" data-contact href="#" data-i18n="k84">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k85">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k86">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Test suites after an update – BC Process Studio","_desc":"Guide: collect tests in a test suite, assign them to colleagues and see what stopped working after a Business Central update.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open \u003cb>Tests\u003c/b> in the library and the \u003cb>Processes\u003c/b> tab. There you see the latest result for each process.","k2":"Select the processes to test and choose \u003cspan class=\"ui\">Create test suite\u003c/span>.","k3":"Fill in \u003cb>Environment\u003c/b> and \u003cb>Business Central version\u003c/b>, for example BC 28. The name is suggested from them.","k4":"Choose \u003cspan class=\"ui\">Create\u003c/span>. A test is created for each process.","k5":"Create test suite","k6":"A test is created for each selected document. The suite groups the tests with the environment and version being tested.","k7":"Environment","k8":"Business Central version","k9":"Name","k10":"Suggested from the environment and version. You can change it.","k11":"Cancel","k12":"Create","k13":"Environment and version make rounds easy to compare.","k14":"Open the suite and choose \u003cspan class=\"ui\">Assign tests\u003c/span>.","k15":"Choose the tests and the person. A new person is entered with name and email, and is recognised by the account they sign in with.","k16":"Tick \u003cspan class=\"ui\">Email the person\u003c/span> and they get a list of their tests from your Outlook.","k17":"Everyone can choose \u003cspan class=\"ui\">Show only my tests\u003c/span> and see what is left to do.","k18":"Colleagues see the suite when you share the library through a synced folder. See \u003ca href=\"guide-bibliotek.html#synka\">Share the library with the team\u003c/a>.","k19":"The suite shows how many tests have been run and how many failed. The column \u003cb>Compared with the previous round\u003c/b> shows what is new.","k20":"\u003cb>New failure since the previous run:\u003c/b> this is probably the update's fault.","k21":"\u003cb>Failed last time too:\u003c/b> a known problem.","k22":"\u003cb>Passed now but failed last time:\u003c/b> something was fixed.","k23":"Sandbox UAT · BC 28","k24":"Round 2","k25":"Tests run: 7 of 10 · Failed: 1","k26":"Process","k27":"Result","k28":"Change","k29":"Purchase order","k30":"Failed","k31":"New failure","k32":"Sales order","k33":"Passed","k34":"Warehouse pick","k35":"Not tested","k36":"New failures stand out, so you know where to start.","k37":"Choose \u003cspan class=\"ui\">New round\u003c/span> on the suite. The same tests run again in a new suite, every step starts as not tested, and what you wrote about expected results comes along. The comparison with the previous round comes by itself.","k38":"Finished suites can be archived. The protocol for the whole suite, with an overview and every test, you get with \u003cb>Test suite protocol\u003c/b>.","k39":"Create a test suite","k40":"Assign the tests","k41":"Follow up","k42":"Next update: a new round","k43":"Create a test suite","k44":"Assign the tests","k45":"Follow up","k46":"Next update: a new round","k47":"Tips","k48":"Not working?","k49":"Tips","k50":"Start with what costs most","k51":"Include the processes that stop invoicing, delivery or closing if they stop working.","k52":"The same environment every time","k53":"The comparison is clearest when the rounds run in the same environment with the same test data.","k54":"Bug report right away","k55":"Make a bug report from the failed step while the error is in front of you.","k56":"Not working?","k57":"The colleague does not see the suite","k58":"BC Process Studio shows: “The test suite has not reached this computer yet.”","k59":"The suite comes through the shared folder. The colleague chooses Sync in the library, and the suite opens as soon as it has arrived.","k60":"Not every document became a test","k61":"Bug reports and documents without steps cannot become tests. The suite says which ones were left out.","k62":"It is unclear whether the email was sent","k63":"The assignment is saved. Look in Sent in Outlook before you try again, so the colleague does not get two emails.","k64":"Next steps","k65":"Guide","k66":"Test a process","k67":"How a single test works.","k68":"Guide","k69":"Create a bug report","k70":"Report what stopped working.","k71":"Product","k72":"Guides","k73":"Guides","k74":"Test","k75":"Guide · Test","k76":"Test suites after an update","k77":"When Business Central is updated, you want to know what stopped working. A test suite gathers the processes to test, spreads them across the team and compares with the previous round.","k78":"about 6 minutes to read","k79":"For whoever leads testing and upgrades","k80":"Requires: documents for the processes to test","k81":"Contents","k82":"Stuck somewhere?","k83":"Write to us and we will help you on.","k84":"Contact us","k85":"To all guides","k86":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kom igång – BC Process Studio</title>
+<meta name="description" content="Kom igång med BC Process Studio: en snabbguide för användare och en guide för IT och Microsoft Entra.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12' y1='8' x2='116' y2='120' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2300a6a6'/%3E%3Cstop offset='1' stop-color='%23006b70'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='url(%23g)'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --teal-900:#04282b; --teal-800:#063b40; --teal-700:#005a60; --teal-600:#006f75; --teal-500:#00838a;
+  --teal-400:#00a6a6; --teal-200:#8dd6d6; --teal-100:#d7efef; --teal-50:#eef8f8;
+  --ink:#0e2326; --ink-2:#3d5357; --ink-3:#6a7f83; --line:#dbe4e5; --line-2:#eaf0f0;
+  --bg:#f6f8f8; --card:#fff; --blue:#0f6cbd; --amber:#f2a900; --red:#c4314b; --green:#107c41;
+  --radius:14px; --shadow:0 1px 2px rgba(6,59,64,.06),0 12px 32px -12px rgba(6,59,64,.22);
+  --font:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--teal-600)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+code{font:.88em var(--mono);background:var(--teal-50);border:1px solid var(--teal-100);border-radius:5px;padding:1px 5px;color:var(--teal-800);overflow-wrap:anywhere}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:.78rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-500)}
+.lead{font-size:1.12rem;color:var(--ink-2);max-width:64ch}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:.98rem;padding:12px 20px;border-radius:8px;border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--teal-500);color:#fff}
+.btn-primary:hover{background:var(--teal-600)}
+.btn-light{background:#fff;color:var(--teal-800)}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+mark.todo{background:#fff4d6;color:#7a5b00;border:1px dashed #e0b84d;border-radius:5px;padding:0 5px;font-weight:600}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(4,40,43,.94);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;color:#fff;text-decoration:none;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.back{margin-left:auto;color:rgba(255,255,255,.78);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.back:hover{color:#fff}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden;flex:none}
+.lang button{font:inherit;font-size:.8rem;font-weight:650;padding:5px 10px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal-800)}
+
+/* Hero */
+.hero{background:radial-gradient(900px 420px at 85% 0,rgba(0,166,166,.3),transparent 62%),linear-gradient(170deg,var(--teal-900),var(--teal-800));color:#fff;padding:64px 0 120px}
+.hero .eyebrow{color:var(--teal-200)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.3rem);font-weight:650;margin:14px 0 16px}
+.hero .lead{color:rgba(255,255,255,.82)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:-76px;position:relative}
+.path{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;text-decoration:none;color:var(--ink);display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;border:2px solid transparent;transition:transform .2s,border-color .2s}
+.path:hover{transform:translateY(-3px);border-color:var(--teal-400)}
+.path .ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(150deg,var(--teal-400),var(--teal-600))}
+.path.it .ic{background:linear-gradient(150deg,#3b8fd9,var(--blue))}
+.path .ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.path h2{font-size:1.2rem;font-weight:650}
+.path p{font-size:.93rem;color:var(--ink-2);margin-top:3px}
+.path .time{font-size:.78rem;font-weight:700;color:var(--teal-600);background:var(--teal-50);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.path.it .time{color:var(--blue);background:#e8f1fb}
+
+/* Tabs */
+.tabs{position:sticky;top:60px;z-index:40;background:rgba(246,248,248,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:48px}
+.tabs .wrap{display:flex;gap:6px}
+.tabs a{padding:14px 16px;text-decoration:none;color:var(--ink-3);font-weight:600;font-size:.95rem;border-bottom:3px solid transparent}
+.tabs a.on{color:var(--teal-700);border-color:var(--teal-500)}
+
+/* Guide */
+.guide{padding:64px 0 32px}
+.guide-head{display:grid;gap:10px;margin-bottom:36px}
+.guide-head h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:650}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
+.step{counter-increment:st;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px 20px 74px;position:relative;display:grid;gap:7px}
+.step::before{content:counter(st);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:11px;background:var(--teal-500);color:#fff;font-weight:700;display:grid;place-items:center;font-size:1.02rem}
+.it-guide .step::before{background:var(--blue)}
+.step h3{font-size:1.08rem;font-weight:650}
+.step p,.step li{color:var(--ink-2);font-size:.97rem}
+.step ul{margin:4px 0 0;padding-left:20px;display:grid;gap:4px}
+.req{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.req.must{background:#fdecef;color:var(--red)}
+.req.opt{background:var(--teal-50);color:var(--teal-700)}
+aside.side{position:sticky;top:132px;display:grid;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:10px}
+.box h3{font-size:1rem;font-weight:650}
+.box p,.box li{font-size:.92rem;color:var(--ink-2)}
+.box ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.box.tip{background:var(--teal-50);border-color:var(--teal-100)}
+.box.warn{background:#fff8e6;border-color:#f1d78f}
+
+/* Popup mock */
+.popup{background:#f4f4f4;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(6,59,64,.55);border:1px solid #ddd;font-size:12.5px}
+.popup .ph{background:#141c2b;color:#fff;padding:12px 14px}
+.popup .ph small{display:block;font-size:9.5px;letter-spacing:.14em;opacity:.65}
+.popup .ph b{font-size:15px}
+.popup .pb{padding:12px;display:grid;gap:8px}
+.popup .st{background:#e4e6e8;border-radius:6px;padding:7px 10px;font-weight:600;color:#333}
+.popup .opt{background:#fff;border:1px solid #d6d6d6;border-radius:6px;padding:9px 11px}
+.popup .opt b{display:block;font-size:12.5px}
+.popup .opt span{color:#555;font-size:11.5px}
+.popup .opt.bug{background:#0f6cbd;border-color:#0f6cbd;color:#fff}
+.popup .opt.bug span{color:rgba(255,255,255,.85)}
+.popup .lib{text-align:center;border:1px solid #cfcfcf;background:#fff;border-radius:6px;padding:7px}
+
+/* Consent mock */
+.consent{background:#fff;border-radius:10px;border:1px solid #d9d9d9;box-shadow:0 18px 40px -20px rgba(0,0,0,.45);padding:18px 18px 14px;font-size:12.5px;display:grid;gap:10px}
+.consent .acct{color:#555;font-size:11.5px}
+.consent h4{margin:0;font-size:15px;font-weight:600}
+.consent ul{margin:0;padding-left:16px;color:#333;display:grid;gap:3px}
+.consent .chk{display:flex;gap:8px;align-items:flex-start;background:#fff8e6;border:2px solid var(--amber);border-radius:6px;padding:8px}
+.consent .chk i{flex:none;width:14px;height:14px;border-radius:3px;background:var(--blue);color:#fff;font-style:normal;font-size:10px;display:grid;place-items:center;margin-top:1px}
+.consent .btns{display:flex;justify-content:flex-end;gap:8px}
+.consent .btns span{padding:5px 14px;border-radius:4px;border:1px solid #8a8a8a}
+.consent .btns span:last-child{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* Tables */
+.tbl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}
+th{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:#fafcfc}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+pre{margin:6px 0 0;background:#0f1c27;color:#c6d3de;border-radius:10px;padding:14px 16px;font:12px/1.65 var(--mono);overflow-x:auto}
+pre b{color:#7fd6d6;font-weight:400}
+
+.sep{height:1px;background:var(--line);margin:48px 0 0}
+.final{background:var(--teal-900);color:#fff;text-align:center;padding:72px 0;margin-top:64px}
+.final h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:650;margin-bottom:12px}
+.final .lead{margin:0 auto 26px;color:rgba(255,255,255,.8)}
+.final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{background:#031d20;color:rgba(255,255,255,.6);font-size:.84rem;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+footer p{max-width:70ch}
+
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr}
+  aside.side{position:static}
+  .paths{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .brand span{display:none}
+  .top .wrap{gap:12px}
+  .path{grid-template-columns:auto 1fr;padding:18px}
+  .path .time{grid-column:2;justify-self:start}
+  .step{padding:18px 18px 18px 64px}
+  .step::before{left:16px;width:34px;height:34px}
+  .tabs a{padding:12px 10px;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <a class="back" href="index.html" data-i18n="back">← Till startsidan</a>
+    <a class="back" href="guider.html" data-i18n="guides" style="margin-left:0">Alla guider</a>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="h_eyebrow">Kom igång</p>
+    <h1 data-i18n="h_title">Från installation till första dokument</h1>
+    <p class="lead" data-i18n="h_lead">Två korta guider: en för dig som ska spela in processer, och en för IT som ska godkänna inloggningen och rulla ut tillägget.</p>
+  </div>
+</section>
+
+<div class="wrap paths">
+  <a class="path" href="#anvandare">
+    <span class="ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="5"/><path d="M6 27c1.5-5.5 5.5-8 10-8s8.5 2.5 10 8"/></svg></span>
+    <div><h2 data-i18n="p1_t">För användare</h2><p data-i18n="p1_p">Installera, logga in och spela in din första process.</p></div>
+    <span class="time" data-i18n="p1_time">ca 5 min</span>
+  </a>
+  <a class="path it" href="#it">
+    <span class="ic"><svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 6.5-4.3 11-10 13-5.700-2-10-6.500-10-13V8z"/><path d="M11.5 16l3.2 3.2 6-6.4"/></svg></span>
+    <div><h2 data-i18n="p2_t">För IT och Entra</h2><p data-i18n="p2_p">Samtycke i Entra, utrullning, nätverk och data.</p></div>
+    <span class="time" data-i18n="p2_time">ca 15 min</span>
+  </a>
+</div>
+
+<nav class="tabs" aria-label="Guider">
+  <div class="wrap">
+    <a href="#anvandare" data-tab="anvandare" class="on" data-i18n="p1_t">För användare</a>
+    <a href="#it" data-tab="it" data-i18n="p2_t">För IT och Entra</a>
+  </div>
+</nav>
+
+<!-- ============ ANVÄNDARE ============ -->
+<section id="anvandare" class="guide">
+  <div class="wrap">
+    <div class="guide-head">
+      <p class="eyebrow" data-i18n="u_eyebrow">Guide för användare</p>
+      <h2 data-i18n="u_title">Din första inspelning på fem minuter</h2>
+      <p class="lead" data-i18n="u_lead">Du behöver Microsoft Edge, tillgång till Business Central online och ett Microsoft-konto i jobbet.</p>
+    </div>
+    <div class="layout">
+      <ol class="steps">
+        <li class="step">
+          <h3 data-i18n="u1_t">Installera tillägget</h3>
+          <p data-i18n="u1_p">Öppna tilläggets sida i Microsoft Edge Add-ons och välj <strong>Hämta</strong>. Godkänn behörigheterna som Edge visar.</p>
+          <p data-i18n="u1_link"><mark class="todo">Länk till Edge Add-ons läggs in här</mark></p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u2_t">Fäst ikonen i verktygsfältet</h3>
+          <p data-i18n="u2_p">Klicka på pusselbiten uppe till höger i Edge och välj ögat bredvid BC Process Studio. Då har du ikonen nära till hands.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u3_t">Öppna Business Central och logga in</h3>
+          <p data-i18n="u3_p">Gå till den miljö och det företag du vill dokumentera, och klicka på ikonen. Första gången godkänner du registreringsinformationen och loggar in med ditt Microsoft-konto.</p>
+          <p data-i18n="u3_p2">Om er tenant inte har någon licens startar första inloggningen ett test på 30 dagar för hela tenanten.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u4_t">Starta en inspelning</h3>
+          <p data-i18n="u4_p">Välj <strong>Dokumentera en process</strong> för en instruktion, eller <strong>Rapportera ett fel</strong> för att återskapa ett problem. Inspelningspanelen öppnas bredvid Business Central och inspelningen startar. Arbeta sedan som vanligt.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u5x_t">Se dokumentet växa fram</h3>
+          <p data-i18n="u5x_p">Panelen visar varje steg med de ord det får i dokumentet, med sida och skärmbild. Du kan ändra direkt: välj <strong>Ny sektion efter</strong> och skriv ett namn som <em>Skapa order</em>, välj <strong>Ta inte med</strong> för ett steg som inte ska med, eller klicka på en miniatyr för att välja en annan skärmbild. <strong>Ångra</strong> tar tillbaka den senaste ändringen, och inspelningen i sig ändras aldrig.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u5_t">Avsluta och spara</h3>
+          <p data-i18n="u5_p">Välj <strong>Avsluta och spara</strong> i panelen. Ge dokumentet ett namn och bekräfta dokumentspråket. Panelen visar sedan en sammanfattning av dokumentet och tar dig vidare till granskningen. Inspelningen fortsätter tills du sparar.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u6_t">Granska</h3>
+          <p data-i18n="u6_p">I granskningsvyn kan du skriva om instruktioner, slå ihop, dela och flytta steg, byta skärmbild och rita på bilderna. Originalinspelningen finns alltid kvar.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u7_t">Skapa ditt resultat</h3>
+          <ul>
+            <li data-i18n="u7_a"><strong>Processdokument:</strong> exportera till Word.</li>
+            <li data-i18n="u7_b"><strong>Felrapport:</strong> komplettera med förväntat resultat och skicka som PDF via Outlook, eller spara lokalt.</li>
+            <li data-i18n="u7_c"><strong>Test:</strong> välj <em>Kör test</em> på dokumentet i biblioteket och sedan <em>Starta testet</em> under BC Process Studio-knappen på Business Central-fliken. Testet öppnas bredvid Business Central, och stegen du gör bockas av.</li>
+          </ul>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u9_t">Ge dokumenten ert utseende <span class="req opt">Valfritt</span></h3>
+          <p data-i18n="u9_p">Under <strong>Inställningar → Dokument → Dokumentmallar</strong> kopierar du en mall och ger den er logotyp, färg, typsnitt och sidfot. Välj <strong>Gör till standard</strong> så får nya dokument mallen.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="u8_t">Dela med teamet <span class="req opt">Valfritt</span></h3>
+          <p data-i18n="u8_p">Biblioteket kan synkas via en gemensam mapp, till exempel i OneDrive eller i en Teams-kanals filer. Välj <strong>Synka</strong> i biblioteket och peka ut mappen på varje dator. Dokumentmallar och testsviter följer med.</p>
+        </li>
+      </ol>
+
+      <aside class="side">
+        <div class="popup" aria-hidden="true">
+          <div class="ph"><small>BC PROCESS STUDIO</small><b data-i18n="m_title">Ny inspelning</b></div>
+          <div class="pb">
+            <div class="st" data-i18n="m_state">Inte aktiv</div>
+            <div class="opt"><b data-i18n="m_doc">Dokumentera en process</b><span data-i18n="m_doc2">Spela in och skapa steg-för-steg-dokumentation.</span></div>
+            <div class="opt bug"><b data-i18n="m_bug">Rapportera ett fel</b><span data-i18n="m_bug2">Återskapa felet och skapa en teknisk felrapport.</span></div>
+            <div class="lib" data-i18n="m_lib">Öppna Dokumentbibliotek</div>
+          </div>
+        </div>
+        <div class="box tip">
+          <h3 data-i18n="t_title">Tips under inspelningen</h3>
+          <ul>
+            <li data-i18n="t_a">Namnge sektionerna medan du spelar in – namnen blir dokumentets rubriker.</li>
+            <li data-i18n="t_b">Klicka på ett stegs miniatyr för att välja vilken skärmbild dokumentet visar.</li>
+            <li data-i18n="t_c">Under <strong>Ändra…</strong> kan du ändra även tidigare steg.</li>
+            <li data-i18n="t_d">Ett steg som inte tas med finns kvar överstruket och kan tas med igen.</li>
+          </ul>
+          <p data-i18n="t_e">Arbeta i lugnt tempo och vänta tills sidan har laddat klart innan nästa klick.</p>
+        </div>
+        <div class="box warn">
+          <h3 data-i18n="w_title">Fungerar inte inloggningen?</h3>
+          <p data-i18n="w_p">Om du ser ett meddelande om att administratörens godkännande krävs, skicka <a href="#it">guiden för IT</a> till er IT-avdelning.</p>
+        </div>
+        <div class="box">
+          <h3 data-i18n="v_title">Vilken version har jag?</h3>
+          <p data-i18n="v_p">Skriv <code>edge://extensions</code> i adressfältet och leta upp BC Process Studio. Edge uppdaterar tillägget automatiskt.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="sep"></div></div>
+
+<!-- ============ IT OCH ENTRA ============ -->
+<section id="it" class="guide it-guide">
+  <div class="wrap">
+    <div class="guide-head">
+      <p class="eyebrow" style="color:var(--blue)" data-i18n="i_eyebrow">Guide för IT</p>
+      <h2 data-i18n="i_title">Godkänn, rulla ut och kontrollera</h2>
+      <p class="lead" data-i18n="i_lead">BC Process Studio är bara ett tillägg för Microsoft Edge. Inget installeras i Windows, ingen tjänst körs på datorn och ingenting installeras i Business Central.</p>
+    </div>
+    <div class="layout">
+      <ol class="steps">
+        <li class="step">
+          <h3 data-i18n="i1_t">Förstå inloggningen</h3>
+          <p data-i18n="i1_p">Tillägget loggar in användaren med Microsoft Entra som en publik klient, med auktoriseringskod och PKCE. Inga lösenord, klienthemligheter eller uppdateringstoken sparas i tillägget.</p>
+          <p data-i18n="i1_p2">Appen tillhör utgivaren (Thinknine) och registreras i er tenant som en företagsapp vid första godkännandet. Den heter <strong>BC Process Studio Edge Client</strong>. Samtidigt läggs <strong>BC Process Studio License API</strong> till, som tillhandahåller licensbehörigheten.</p>
+          <div class="tbl"><table>
+            <thead><tr><th data-i18n="th_perm">Behörighet</th><th data-i18n="th_use">Används till</th><th data-i18n="th_when">När</th></tr></thead>
+            <tbody>
+              <tr><td><code>openid</code>, <code>profile</code></td><td data-i18n="pm1">Identifiera användaren</td><td><span class="req must" data-i18n="must">Krävs</span></td></tr>
+              <tr><td><code>offline_access</code></td><td data-i18n="pm2">Hålla inloggningen aktiv utan ny inloggning varje timme</td><td><span class="req must" data-i18n="must">Krävs</span></td></tr>
+              <tr><td><code>License.Check</code></td><td data-i18n="pm3">Kontrollera licensen för er Business Central-tenant</td><td><span class="req must" data-i18n="must">Krävs</span></td></tr>
+              <tr><td><code>Mail.ReadWrite</code></td><td data-i18n="pm4">Skapa ett utkast i Outlook med felrapporten som PDF</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
+              <tr><td><code>Mail.Send</code></td><td data-i18n="pm5">Skicka felrapporten, eller ett mejl om tilldelade tester, direkt från tillägget</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
+              <tr><td><code>People.Read</code></td><td data-i18n="pm6">Föreslå mottagare och kollegor att tilldela tester</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
+            </tbody>
+          </table></div>
+          <p data-i18n="i1_p3">De valfria Graph-behörigheterna efterfrågas först när användaren använder funktionen. Nekas de fungerar tillägget ändå: felrapporten kan sparas som fil, och ett mejl om tilldelade tester kan öppnas i det egna e-postprogrammet.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="i2_t">Ge samtycke för organisationen <span class="req must" data-i18n="must">Krävs</span></h3>
+          <p data-i18n="i2_p">Om användare i er organisation får godkänna appar själva behöver ni inte göra något. Annars ser användaren ett meddelande om att administratörens godkännande krävs.</p>
+          <p data-i18n="i2_p2">Så här ger ni samtycke en gång för alla:</p>
+          <ul>
+            <li data-i18n="i2_a">Installera tillägget i Edge och öppna Business Central.</li>
+            <li data-i18n="i2_b">Logga in i tillägget med ett konto som har rollen Global administratör, Cloud Application Administrator eller Application Administrator.</li>
+            <li data-i18n="i2_c">Markera <strong>Godkänn för organisationens räkning</strong> i godkännandedialogen och välj <strong>Godkänn</strong>.</li>
+          </ul>
+          <p data-i18n="i2_p3">Efteråt finns <strong>BC Process Studio Edge Client</strong> under <strong>Företagsprogram</strong> i Entra administrationscenter. Där kan ni begränsa vilka användare som får logga in.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="i3_t">Rulla ut tillägget</h3>
+          <p data-i18n="i3_p">Antingen installerar varje användare själv från Edge Add-ons, eller så tvingar ni fram installationen med Edge-policyn <code>ExtensionSettings</code> via Intune eller grupprincip. Edge sköter uppdateringarna i båda fallen.</p>
+<pre>{
+  "<b><mark class="todo">tilläggets-id</mark></b>": {
+    "installation_mode": "force_installed",
+    "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx"
+  }
+}</pre>
+        </li>
+        <li class="step">
+          <h3 data-i18n="i4_t">Öppna nätverket</h3>
+          <p data-i18n="i4_p">Tillägget behöver kunna nå följande adresser över HTTPS:</p>
+          <div class="tbl"><table>
+            <thead><tr><th data-i18n="th_addr">Adress</th><th data-i18n="th_use">Används till</th></tr></thead>
+            <tbody>
+              <tr><td><code>businesscentral.dynamics.com</code></td><td data-i18n="n1">Business Central, där inspelningen sker</td></tr>
+              <tr><td><code>login.microsoftonline.com</code></td><td data-i18n="n2">Inloggning med Microsoft Entra</td></tr>
+              <tr><td><code>thinknine-bc-license-…azurewebsites.net</code></td><td data-i18n="n3">Licenskontroll (Azure, Sverige)</td></tr>
+              <tr><td><code>graph.microsoft.com</code></td><td data-i18n="n4">Outlook-utkast och e-post, om det används</td></tr>
+            </tbody>
+          </table></div>
+        </li>
+        <li class="step">
+          <h3 data-i18n="i6_t">Styr inställningar centralt <span class="req opt" data-i18n="opt">Valfri</span></h3>
+          <p data-i18n="i6_p">Tekniska diagnostikverktyg kan slås på eller av för alla med policyn <code>technicalDiagnosticsEnabled</code>, som sätts via Edge-policy för tillägget.</p>
+<pre>HKLM\Software\Policies\Microsoft\Edge\3rdparty\extensions\<b><mark class="todo">tilläggets-id</mark></b>\policy
+  technicalDiagnosticsEnabled  (REG_DWORD)  0 eller 1</pre>
+        </li>
+      </ol>
+
+      <aside class="side">
+        <div class="consent" aria-hidden="true">
+          <span class="acct">admin@contoso.onmicrosoft.com</span>
+          <h4 data-i18n="c_title">Begärda behörigheter</h4>
+          <ul>
+            <li data-i18n="c_a">Logga in och läsa din profil</li>
+            <li data-i18n="c_b">Behålla åtkomst till data du har gett åtkomst till</li>
+            <li data-i18n="c_c">Kontrollera licens för BC Process Studio</li>
+          </ul>
+          <div class="chk"><i>✓</i><span data-i18n="c_chk">Godkänn för organisationens räkning</span></div>
+          <div class="btns"><span data-i18n="c_no">Avbryt</span><span data-i18n="c_yes">Godkänn</span></div>
+        </div>
+        <div class="box">
+          <h3 data-i18n="d_title">Vad lämnar datorn?</h3>
+          <ul>
+            <li data-i18n="d_a">Till licenstjänsten: tenant-ID, tilläggets version, ett slumpat installations-ID och den inloggade användarens Entra-identitet.</li>
+            <li data-i18n="d_b">Statistik: dokumenttyp, tidpunkt och ett hashvärde av dokumentets ID. Inga titlar, steg eller bilder.</li>
+          </ul>
+          <h3 style="margin-top:6px" data-i18n="d_title2">Vad stannar lokalt?</h3>
+          <ul>
+            <li data-i18n="d_c">Inspelningar, skärmbilder, inmatade värden, dokument, dokumentmallar och tester – tills någon själv exporterar, mejlar eller synkar dem.</li>
+          </ul>
+        </div>
+        <div class="box warn">
+          <h3 data-i18n="l_title">Licens per tenant</h3>
+          <p data-i18n="l_p">Licensen gäller hela Business Central-tenanten. Licenssvaret sparas i högst en timme, och nya inspelningar kräver att licenstjänsten går att nå. Befintliga dokument går alltid att öppna.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="guide-head" style="margin-top:56px">
+      <h2 data-i18n="f_title">Felsökning</h2>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th data-i18n="th_sym">Det här händer</th><th data-i18n="th_fix">Gör så här</th></tr></thead>
+      <tbody>
+        <tr><td data-i18n="f1_s">”Administratörens godkännande krävs”</td><td data-i18n="f1_f">Ge samtycke för organisationen enligt steg 2.</td></tr>
+        <tr><td data-i18n="f2_s">Inloggningsfönstret stängs utan resultat</td><td data-i18n="f2_f">Kontrollera att popup-fönster inte blockeras och att <code>login.microsoftonline.com</code> går att nå.</td></tr>
+        <tr><td data-i18n="f3_s">”Licensen kunde inte kontrolleras”</td><td data-i18n="f3_f">Kontrollera att licenstjänsten går att nå genom brandväggen. Befintliga dokument fungerar under tiden.</td></tr>
+        <tr><td data-i18n="f4_s">Outlook-knappen fungerar inte</td><td data-i18n="f4_f">Graph-behörigheten kan vara nekad av en policy. Spara rapporten som fil i stället, eller godkänn <code>Mail.ReadWrite</code>.</td></tr>
+        <tr><td data-i18n="f5_s">Tillägget har fel version</td><td data-i18n="f5_f">Avsluta pågående inspelning, stäng alla Edge-fönster och öppna Edge igen.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="e_title">Fastnat någonstans?</h2>
+    <p class="lead" data-i18n="e_lead">Hör av dig, så hjälper vi dig att komma igång.</p>
+    <div class="row">
+      <a class="btn btn-light" data-contact href="#" data-i18n="e_cta">Kontakta oss</a>
+      <a class="btn btn-light" href="guider.html" data-i18n="e_guides">Se alla guider</a>
+      <a class="btn btn-ghost" href="index.html" data-i18n="e_back">Läs mer om produkten</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Thinknine · BC Process Studio</span>
+    <p data-i18n="foot">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+  </div>
+</footer>
+
+<script>
+// Samma adress som på startsidan.
+const CONTACT_EMAIL = "kontakt@example.com";
+
+const EN = {
+  _title: "Get started – BC Process Studio",
+  _desc: "Get started with BC Process Studio: a quick guide for users and a guide for IT and Microsoft Entra.",
+  back: "← Back to home", guides: "All guides",
+  h_eyebrow: "Get started", h_title: "From installation to your first document",
+  h_lead: "Two short guides: one for you who will record processes, and one for IT who will approve the sign-in and roll out the extension.",
+  p1_t: "For users", p1_p: "Install, sign in and record your first process.", p1_time: "about 5 min",
+  p2_t: "For IT and Entra", p2_p: "Consent in Entra, rollout, network and data.", p2_time: "about 15 min",
+  u_eyebrow: "Guide for users", u_title: "Your first recording in five minutes",
+  u_lead: "You need Microsoft Edge, access to Business Central online and a work Microsoft account.",
+  u1_t: "Install the extension", u1_p: "Open the extension's page in Microsoft Edge Add-ons and choose <strong>Get</strong>. Approve the permissions that Edge shows.",
+  u1_link: "<mark class=\"todo\">Edge Add-ons link goes here</mark>",
+  u2_t: "Pin the icon to the toolbar", u2_p: "Click the puzzle piece at the top right in Edge and choose the eye next to BC Process Studio. The icon is then always within reach.",
+  u3_t: "Open Business Central and sign in", u3_p: "Go to the environment and company you want to document, and click the icon. The first time, you accept the registration notice and sign in with your Microsoft account.",
+  u3_p2: "If your tenant has no license, the first sign-in starts a 30-day trial for the whole tenant.",
+  u4_t: "Start a recording", u4_p: "Choose <strong>Document a process</strong> for an instruction, or <strong>Report a bug</strong> to reproduce a problem. The recording panel opens beside Business Central and recording starts. Then work as usual.",
+  u5x_t: "Watch the document take shape", u5x_p: "The panel shows each step in the words it will have in the document, with its page and screenshot. You can change it right away: choose <strong>New section after</strong> and type a name such as <em>Create order</em>, choose <strong>Leave out</strong> for a step that should not be included, or click a thumbnail to choose another screenshot. <strong>Undo</strong> takes back the latest change, and the recording itself is never changed.",
+  u5_t: "Finish and save", u5_p: "Choose <strong>Finish and save</strong> in the panel. Give the document a name and confirm the document language. The panel then shows a summary of the document and takes you on to the review. Recording continues until you save.",
+  u6_t: "Review", u6_p: "In the review view you can rewrite instructions, merge, split and move steps, change screenshots and draw on the images. The original recording is always kept.",
+  u7_t: "Create your result",
+  u7_a: "<strong>Process document:</strong> export to Word.",
+  u7_b: "<strong>Bug report:</strong> add the expected result and send it as a PDF through Outlook, or save it locally.",
+  u7_c: "<strong>Test:</strong> choose <em>Run test</em> on the document in the library, then <em>Start the test</em> under the BC Process Studio button on the Business Central tab. The test opens beside Business Central, and the steps you take are checked off.",
+  u9_t: "Give the documents your look <span class=\"req opt\">Optional</span>", u9_p: "Under <strong>Settings → Document → Document templates</strong>, copy a template and give it your logo, colour, font and footer. Choose <strong>Make default</strong> and new documents get the template.",
+  u8_t: "Share with the team <span class=\"req opt\">Optional</span>", u8_p: "The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Choose <strong>Sync</strong> in the library and select the folder on each computer. Document templates and test suites come along.",
+  m_title: "New recording", m_state: "Not active",
+  m_doc: "Document a process", m_doc2: "Record and create step-by-step documentation.",
+  m_bug: "Report a bug", m_bug2: "Reproduce the error and create a technical bug report.", m_lib: "Open Document Library",
+  t_title: "Tips while recording",
+  t_a: "Name the sections while you record – the names become the document's headings.", t_b: "Click a step's thumbnail to choose which screenshot the document shows.", t_c: "Under <strong>Change…</strong> you can change earlier steps too.", t_d: "A step left out stays in the list, struck through, and can be included again.",
+  t_e: "Work at a calm pace and wait until the page has finished loading before the next click.",
+  w_title: "Sign-in not working?", w_p: "If you see a message that administrator approval is required, send <a href=\"#it\">the IT guide</a> to your IT department.",
+  v_title: "Which version do I have?", v_p: "Type <code>edge://extensions</code> in the address bar and find BC Process Studio. Edge updates the extension automatically.",
+  i_eyebrow: "Guide for IT", i_title: "Approve, roll out and verify",
+  i_lead: "BC Process Studio is only an extension for Microsoft Edge. Nothing is installed in Windows, no service runs on the computer and nothing is installed in Business Central.",
+  i1_t: "Understand the sign-in", i1_p: "The extension signs the user in with Microsoft Entra as a public client, using authorization code and PKCE. No passwords, client secrets or refresh tokens are stored in the extension.",
+  i1_p2: "The app belongs to the publisher (Thinknine) and is registered in your tenant as an enterprise application at the first consent. It is called <strong>BC Process Studio Edge Client</strong>. <strong>BC Process Studio License API</strong>, which provides the license permission, is added at the same time.",
+  th_perm: "Permission", th_use: "Used for", th_when: "When",
+  pm1: "Identify the user", pm2: "Keep the sign-in active without signing in again every hour", pm3: "Check the license for your Business Central tenant",
+  pm4: "Create an Outlook draft with the bug report as a PDF", pm5: "Send the bug report, or an email about assigned tests, directly from the extension", pm6: "Suggest recipients and colleagues to assign tests to",
+  must: "Required", opt: "Optional",
+  i1_p3: "The optional Graph permissions are requested only when the user uses the feature. If they are denied the extension still works: the bug report can be saved as a file, and an email about assigned tests can be opened in the user's own email program.",
+  i2_t: "Grant consent for the organization <span class=\"req must\">Required</span>",
+  i2_p: "If users in your organization are allowed to consent to apps themselves, you do not need to do anything. Otherwise the user sees a message that administrator approval is required.",
+  i2_p2: "Grant consent once for everyone:",
+  i2_a: "Install the extension in Edge and open Business Central.",
+  i2_b: "Sign in to the extension with an account that has the Global Administrator, Cloud Application Administrator or Application Administrator role.",
+  i2_c: "Select <strong>Consent on behalf of your organization</strong> in the consent dialog and choose <strong>Accept</strong>.",
+  i2_p3: "Afterwards <strong>BC Process Studio Edge Client</strong> is listed under <strong>Enterprise applications</strong> in the Entra admin center. There you can restrict which users are allowed to sign in.",
+  i3_t: "Roll out the extension", i3_p: "Either each user installs it from Edge Add-ons, or you force the installation with the Edge policy <code>ExtensionSettings</code> through Intune or Group Policy. Edge handles updates in both cases.",
+  i4_t: "Open the network", i4_p: "The extension needs to reach the following addresses over HTTPS:", th_addr: "Address",
+  n1: "Business Central, where recording happens", n2: "Sign-in with Microsoft Entra", n3: "License check (Azure, Sweden)", n4: "Outlook drafts and email, if used",
+  i6_t: "Manage settings centrally <span class=\"req opt\">Optional</span>",
+  i6_p: "Technical diagnostic tools can be turned on or off for everyone with the policy <code>technicalDiagnosticsEnabled</code>, set through Edge policy for the extension.",
+  c_title: "Permissions requested", c_a: "Sign you in and read your profile", c_b: "Maintain access to data you have given it access to", c_c: "Check the license for BC Process Studio",
+  c_chk: "Consent on behalf of your organization", c_no: "Cancel", c_yes: "Accept",
+  d_title: "What leaves the computer?",
+  d_a: "To the license service: tenant ID, the extension version, a random installation ID and the signed-in user's Entra identity.",
+  d_b: "Statistics: document type, time and a hash of the document's ID. No titles, steps or images.",
+  d_title2: "What stays local?", d_c: "Recordings, screenshots, entered values, documents, document templates and tests – until someone exports, emails or synchronizes them.",
+  l_title: "License per tenant", l_p: "The license applies to the whole Business Central tenant. The license response is stored for at most one hour, and new recordings require that the license service can be reached. Existing documents can always be opened.",
+  f_title: "Troubleshooting", th_sym: "What happens", th_fix: "What to do",
+  f1_s: "“Administrator approval required”", f1_f: "Grant consent for the organization as described in step 2.",
+  f2_s: "The sign-in window closes without a result", f2_f: "Check that pop-up windows are not blocked and that <code>login.microsoftonline.com</code> can be reached.",
+  f3_s: "“The license could not be checked”", f3_f: "Check that the license service can be reached through the firewall. Existing documents keep working meanwhile.",
+  f4_s: "The Outlook button does not work", f4_f: "The Graph permission may be denied by a policy. Save the report as a file instead, or approve <code>Mail.ReadWrite</code>.",
+  f5_s: "The extension has the wrong version", f5_f: "Finish any ongoing recording, close all Edge windows and open Edge again.",
+  e_title: "Stuck somewhere?", e_lead: "Get in touch and we will help you get started.", e_cta: "Contact us", e_guides: "See all guides", e_back: "Read more about the product",
+  foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."
+};
+
+document.documentElement.classList.add("js");
+const nodes = [...document.querySelectorAll("[data-i18n]")];
+const SV = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content };
+for (const el of nodes) if (!(el.dataset.i18n in SV)) SV[el.dataset.i18n] = el.innerHTML;
+const SUBJECT = { sv: "Hjälp att komma igång med BC Process Studio", en: "Help getting started with BC Process Studio" };
+
+function setLang(lang, remember) {
+  const dict = lang === "en" ? EN : SV;
+  for (const el of nodes) { const v = dict[el.dataset.i18n]; if (v != null) el.innerHTML = v; }
+  document.documentElement.lang = lang;
+  document.title = dict._title;
+  document.querySelector('meta[name="description"]').content = dict._desc;
+  for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  for (const a of document.querySelectorAll("[data-contact]"))
+    a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(SUBJECT[lang]);
+  for (const a of document.querySelectorAll('a[href="index.html"]')) a.href = "index.html?lang=" + lang;
+  if (remember) { try { localStorage.setItem("bcps-lang", lang); } catch { /* Språkvalet gäller ändå för sidvisningen. */ } }
+}
+
+let start = new URLSearchParams(location.search).get("lang");
+if (start !== "sv" && start !== "en") { try { start = localStorage.getItem("bcps-lang"); } catch { start = null; } }
+if (start !== "sv" && start !== "en") start = (navigator.language || "sv").toLowerCase().startsWith("sv") ? "sv" : "en";
+setLang(start, false);
+for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang, true));
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// Markera den flik vars guide syns.
+const tabs = document.querySelectorAll("[data-tab]");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting)
+      tabs.forEach(t => t.classList.toggle("on", t.dataset.tab === e.target.id));
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  ["anvandare", "it"].forEach(id => io.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>

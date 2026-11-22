@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spela in en process – BC Process Studio</title>
+<meta name="description" content="Guide: spela in en process i Business Central med BC Process Studio, forma dokumentet under inspelningen och använd det direkt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <a href="index.html" data-i18n="nav_home">Produkten</a>
+      <a href="guider.html" aria-current="page" data-i18n="nav_guides">Guider</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="nav_guides">Guider</a><span aria-hidden="true">›</span><span data-i18n="c_doc">Dokumentera</span></nav>
+    <p class="eyebrow" data-i18n="h_eyebrow">Guide · Dokumentera</p>
+    <h1 data-i18n="h_title">Spela in en process</h1>
+    <p class="lead" data-i18n="h_lead">Du arbetar som vanligt i Business Central. BC Process Studio skriver stegen åt dig, tar skärmbilderna och visar dokumentet medan det växer fram, så att du kan forma det redan under inspelningen.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="ch_time">ca 6 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="ch_who">För alla som dokumenterar</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="ch_need">Kräver: tillägget installerat och inloggat</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label">
+      <p data-i18n="toc_label">Innehåll</p>
+      <a href="#fore" data-i18n="s1_toc">Innan du börjar</a>
+      <a href="#starta" data-i18n="s2_toc">Starta inspelningen</a>
+      <a href="#arbeta" data-i18n="s3_toc">Arbeta som vanligt</a>
+      <a href="#sektioner" data-i18n="s4_toc">Dela upp i sektioner</a>
+      <a href="#bild" data-i18n="s5_toc">Välj skärmbild</a>
+      <a href="#ta-bort" data-i18n="s6_toc">Ta inte med ett steg</a>
+      <a href="#spara" data-i18n="s7_toc">Avsluta och spara</a>
+      <a href="#klart" data-i18n="s8_toc">Använd dokumentet direkt</a>
+      <a href="#tips" data-i18n="tips_toc">Tips för bra inspelningar</a>
+      <a href="#problem" data-i18n="faq_toc">Fungerar det inte?</a>
+    </nav>
+
+    <div class="g-main">
+      <div class="learn">
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><p><b data-i18n="l1_t">Spela in</b><span data-i18n="l1_p">Starta, arbeta som vanligt och se stegen komma.</span></p></div>
+        <div><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg><p><b data-i18n="l2_t">Forma under tiden</b><span data-i18n="l2_p">Sektioner, skärmbilder och steg som inte ska med.</span></p></div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 7"/></svg><p><b data-i18n="l3_t">Använd direkt</b><span data-i18n="l3_p">Word-fil, test eller en lista att klistra in.</span></p></div>
+      </div>
+
+      <!-- 1 -->
+      <section id="fore" class="g-sec">
+        <h2><span class="n">1</span><span data-i18n="s1_t">Innan du börjar</span></h2>
+        <div class="txt">
+          <p data-i18n="s1_p">Öppna Business Central i Microsoft Edge och gå till den miljö och det företag där du vill spela in. Tänk igenom processen en gång: var börjar den, och när är den klar? En inspelning per process ger det tydligaste dokumentet.</p>
+        </div>
+        <div class="note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+          <p data-i18n="s1_note">Skärmbilderna visar det som syns på skärmen. Spela gärna in i ett testföretag eller med testdata när processen rör kunder, priser eller personuppgifter.</p>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section id="starta" class="g-sec">
+        <h2><span class="n">2</span><span data-i18n="s2_t">Starta inspelningen</span></h2>
+        <div class="duo">
+          <ol class="do">
+            <li data-i18n="s2_a">Klicka på <b>BC Process Studio-knappen</b> i webbläsarens verktygsfält.</li>
+            <li data-i18n="s2_b">Välj <span class="ui">Dokumentera en process</span> under <b>Ny inspelning</b>.</li>
+            <li data-i18n="s2_c">Inspelningspanelen öppnas bredvid Business Central. Den kontrollerar licensen och anslutningen, och sedan startar inspelningen.</li>
+          </ol>
+          <figure class="shot" data-shot="spela-in-starta">
+            <div class="mock" aria-hidden="true">
+              <div class="pop-stage">
+                <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">businesscentral.dynamics.com</span><span class="ext hot pin" data-pin="1"><svg viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="26" fill="#00838a"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial" font-size="64" font-weight="700" text-anchor="middle">B</text></svg></span></div>
+                <div class="pop">
+                  <div class="ph"><small data-i18n="m_new">Ny inspelning</small><b>BC Process Studio</b></div>
+                  <div class="pb">
+                    <div class="st" data-i18n="m_inactive">Inte aktiv</div>
+                    <div class="opt hot pin" data-pin="2"><b data-i18n="m_doc">Dokumentera en process</b><span data-i18n="m_doc2">Spela in och skapa steg-för-steg-dokumentation.</span></div>
+                    <div class="opt bug"><b data-i18n="m_bug">Rapportera ett fel</b><span data-i18n="m_bug2">Återskapa felet och skapa en teknisk felrapport.</span></div>
+                    <div class="lib" data-i18n="m_lib">Öppna Dokumentbibliotek</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption data-i18n="s2_cap">Knappen i verktygsfältet (1) öppnar menyn. Välj Dokumentera en process (2).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section id="arbeta" class="g-sec">
+        <h2><span class="n">3</span><span data-i18n="s3_t">Arbeta som vanligt</span></h2>
+        <div class="txt">
+          <p data-i18n="s3_p">Gör processen i Business Central i din vanliga takt. Varje gång du väljer en åtgärd, fyller i ett fält eller öppnar en sida dyker ett steg upp i panelen, med samma ord som det får i dokumentet, sidan det hände på och en skärmbild.</p>
+          <p data-i18n="s3_p2">Det senaste steget är markerat. Ibland skrivs ett steg om när fler händelser kommer in, till exempel när Business Central fyller i namnet efter ett nummer. Det är meningen: steget blir mer exakt.</p>
+        </div>
+        <figure class="shot" data-shot="spela-in-arbeta">
+          <div class="mock" aria-hidden="true">
+            <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">businesscentral.dynamics.com</span></div>
+            <div class="split">
+              <div class="bc">
+                <div class="bar"><i></i>Dynamics 365 Business Central</div>
+                <div class="ttl"><small data-i18n="m_bc_page">Inköpsorder</small><b>106001 · Fabrikam</b><div class="acts"><span data-i18n="m_bc_release">Släpp</span><span data-i18n="m_bc_post">Bokför</span></div></div>
+                <div class="fields">
+                  <div class="f"><span data-i18n="m_bc_vno">Leverantörsnr</span><b>10000</b></div>
+                  <div class="f"><span data-i18n="m_bc_vname">Leverantörsnamn</span><b>Fabrikam, Inc.</b></div>
+                  <div class="f"><span data-i18n="m_bc_date">Bokföringsdatum</span><b>2026-11-22</b></div>
+                  <div class="f"><span>Status</span><b data-i18n="m_bc_open">Öppen</b></div>
+                  <div class="lines"><div><span data-i18n="m_bc_no">Nr</span><span data-i18n="m_bc_desc">Beskrivning</span><span data-i18n="m_bc_qty">Antal</span></div><div><span>1000</span><span>Bicycle</span><span class="f hot"><b style="border:0">5</b></span></div></div>
+                </div>
+              </div>
+              <div class="rp">
+                <div class="rp-h">
+                  <div class="rp-s"><i></i><span data-i18n="m_rec">Spelar in en process</span><em>02:14</em></div>
+                  <div class="rp-m" data-i18n="m_counts">Händelser: 31 · Skärmbilder: 5</div>
+                </div>
+                <div class="rp-b">
+                  <p class="rp-intro" data-i18n="m_intro">Så här blir dokumentet. Stegen skrivs medan du arbetar i Business Central, och du kan ändra dem direkt.</p>
+                  <div class="rp-st"><div class="rp-row"><span class="rp-n">1</span><div><div class="rp-t" data-i18n="m_st1">Öppna listan <b>Inköpsorder</b>.</div><div class="rp-w" data-i18n="m_w_list">Inköpsorder</div></div><span class="rp-th"></span></div></div>
+                  <div class="rp-st"><div class="rp-row"><span class="rp-n">2</span><div><div class="rp-t" data-i18n="m_st2">Välj <b>Ny</b>.</div><div class="rp-w" data-i18n="m_w_list">Inköpsorder</div></div><span class="rp-th"></span></div></div>
+                  <div class="rp-st"><div class="rp-row"><span class="rp-n">3</span><div><div class="rp-t" data-i18n="m_st3">Ange <b>10000</b> i <b>Leverantörsnr</b>.</div><div class="rp-w" data-i18n="m_w_page">Inköpsorder</div></div><span class="rp-th"></span></div></div>
+                  <div class="rp-st last pin" data-pin="1"><div class="rp-row"><span class="rp-n">4</span><div><div class="rp-t" data-i18n="m_st4">Ange <b>5</b> i <b>Antal</b>.</div><div class="rp-w" data-i18n="m_w_page">Inköpsorder</div></div><span class="rp-th"><small>2</small></span></div>
+                    <div class="rp-tools"><span class="rp-c" data-i18n="m_chip_sec">Ny sektion efter</span><span class="rp-c" data-i18n="m_chip_ign">Ta inte med</span></div></div>
+                  <div class="rp-wait pin" data-pin="2"><i></i><span data-i18n="m_wait">Fortsätt i Business Central – nästa steg visas här.</span></div>
+                </div>
+                <div class="rp-f"><span class="rp-btn pri" data-i18n="m_stop">Avsluta och spara</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption data-i18n="s3_cap">Business Central till vänster, panelen till höger. Det senaste steget (1) är markerat, och nästa steg visas där det väntar (2).</figcaption>
+        </figure>
+        <div class="note">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+          <p data-i18n="s3_note">Råkade du stänga panelen? Inspelningen fortsätter ändå. Klicka på BC Process Studio-knappen och välj <b>Visa inspelningen bredvid Business Central</b> för att få tillbaka den.</p>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section id="sektioner" class="g-sec">
+        <h2><span class="n">4</span><span data-i18n="s4_t">Dela upp i sektioner</span></h2>
+        <div class="duo">
+          <div class="txt">
+            <p data-i18n="s4_p">Sektioner blir rubriker i dokumentet och gör långa processer lätta att följa. Skapa dem när ett nytt moment börjar, till exempel efter att ordern är skapad och innan den släpps.</p>
+            <ol class="do">
+              <li data-i18n="s4_a">Välj <span class="ui">Ny sektion efter</span> på det senaste steget. För ett tidigare steg väljer du först <span class="ui">Ändra…</span>.</li>
+              <li data-i18n="s4_b">Välj <span class="ui">Namnge</span> och skriv ett namn, till exempel <em>Släpp ordern</em>.</li>
+              <li data-i18n="s4_c">Välj <span class="ui">Klar</span>. Du kan byta namn eller ta bort sektionen senare.</li>
+            </ol>
+          </div>
+          <figure class="shot" data-shot="spela-in-sektion">
+            <div class="mock" aria-hidden="true">
+              <div class="rp">
+                <div class="rp-h"><div class="rp-s"><i></i><span data-i18n="m_rec">Spelar in en process</span><em>03:02</em></div></div>
+                <div class="rp-b">
+                  <div class="rp-sec"><span data-i18n="m_sec1">Skapa inköpsorder</span><u data-i18n="m_rename">Byt namn</u></div>
+                  <div class="rp-st"><div class="rp-row"><span class="rp-n">4</span><div><div class="rp-t" data-i18n="m_st4">Ange <b>5</b> i <b>Antal</b>.</div></div><span class="rp-th"></span></div>
+                    <div class="rp-tools"><span class="rp-c on" data-i18n="m_chip_sec">Ny sektion efter</span><span class="rp-c" data-i18n="m_chip_ign">Ta inte med</span></div></div>
+                  <div class="rp-rule"></div>
+                  <div class="rp-sec edit pin" data-pin="2"><span data-i18n="m_sec2">Släpp ordern</span><b data-i18n="m_done">Klar</b></div>
+                  <div class="rp-st last"><div class="rp-row"><span class="rp-n">5</span><div><div class="rp-t" data-i18n="m_st5">Välj <b>Släpp</b>.</div></div><span class="rp-th"></span></div></div>
+                </div>
+                <div class="rp-f"><div class="rp-toast"><span data-i18n="m_toast_sec">En ny sektion börjar efter steg 4. Ge den ett namn, eller fortsätt.</span><u data-i18n="m_undo">Ångra</u></div></div>
+              </div>
+            </div>
+            <figcaption data-i18n="s4_cap">En ny sektion efter steg 4 får namnet Släpp ordern (2).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section id="bild" class="g-sec">
+        <h2><span class="n">5</span><span data-i18n="s5_t">Välj vilken skärmbild som visas</span></h2>
+        <div class="duo">
+          <div class="txt">
+            <p data-i18n="s5_p">Ett steg kan ha flera skärmbilder, till exempel före och efter att en sida laddats. BC Process Studio väljer en automatiskt, men du kan välja själv.</p>
+            <ol class="do">
+              <li data-i18n="s5_a">Klicka på stegets miniatyr. Siffran i hörnet visar hur många bilder steget har.</li>
+              <li data-i18n="s5_b">Välj den bild som ska visas i dokumentet. Den får en blå ram.</li>
+              <li data-i18n="s5_c">Ångrar du dig väljer du <span class="ui">Välj automatiskt</span>.</li>
+            </ol>
+          </div>
+          <figure class="shot" data-shot="spela-in-bild">
+            <div class="mock" aria-hidden="true">
+              <div class="rp">
+                <div class="rp-b">
+                  <div class="rp-st last"><div class="rp-row"><span class="rp-n">4</span><div><div class="rp-t" data-i18n="m_st4">Ange <b>5</b> i <b>Antal</b>.</div><div class="rp-w" data-i18n="m_w_page">Inköpsorder</div></div><span class="rp-th sel pin" data-pin="1"><small>3</small></span></div>
+                    <div class="rp-pick"><p data-i18n="m_pick">Steget har 3 bilder. Välj den som ska visas i dokumentet.</p><div><span></span><span class="on pin" data-pin="2"></span><span></span></div><u data-i18n="m_auto">Välj automatiskt</u></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption data-i18n="s5_cap">Miniatyren (1) öppnar bildvalet. Den valda bilden (2) visas i dokumentet.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section id="ta-bort" class="g-sec">
+        <h2><span class="n">6</span><span data-i18n="s6_t">Ta inte med ett steg</span></h2>
+        <div class="duo">
+          <div class="txt">
+            <p data-i18n="s6_p">Klickade du fel, eller öppnade du något som inte hör till processen? Välj <span class="ui">Ta inte med</span>. Steget stryks över och visas inte i dokumentet, men det finns kvar i inspelningen.</p>
+            <p data-i18n="s6_p2">Välj <span class="ui">Ta med igen</span> om du ångrar dig, eller <span class="ui">Ångra</span> direkt i meddelandet längst ner. Ingenting du gör i panelen ändrar själva inspelningen.</p>
+          </div>
+          <figure class="shot" data-shot="spela-in-ta-bort">
+            <div class="mock" aria-hidden="true">
+              <div class="rp">
+                <div class="rp-b">
+                  <div class="rp-st"><div class="rp-row"><span class="rp-n">5</span><div><div class="rp-t" data-i18n="m_st5">Välj <b>Släpp</b>.</div></div><span class="rp-th"></span></div></div>
+                  <div class="rp-st off pin" data-pin="1"><div class="rp-row"><span class="rp-n">6</span><div><div class="rp-t" data-i18n="m_st6">Välj <b>Statistik</b>.</div></div><span class="rp-th"></span></div>
+                    <div class="rp-off"><span data-i18n="m_ignored">Visas inte i dokumentet.</span><u data-i18n="m_include">Ta med igen</u></div></div>
+                </div>
+                <div class="rp-f"><div class="rp-toast pin" data-pin="2"><span data-i18n="m_toast_ign">Steg 6 tas inte med i dokumentet. Det finns kvar i inspelningen.</span><u data-i18n="m_undo">Ångra</u></div></div>
+              </div>
+            </div>
+            <figcaption data-i18n="s6_cap">Steget som inte tas med stryks över (1). Ångra finns i meddelandet (2).</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section id="spara" class="g-sec">
+        <h2><span class="n">7</span><span data-i18n="s7_t">Avsluta och spara</span></h2>
+        <div class="duo">
+          <ol class="do">
+            <li data-i18n="s7_a">Välj <span class="ui">Avsluta och spara</span> längst ner i panelen när processen är klar.</li>
+            <li data-i18n="s7_b">Ge dokumentet ett <b>namn</b>. Det är så det syns i Dokumentbiblioteket.</li>
+            <li data-i18n="s7_c">Kontrollera <b>dokumentspråket</b>. Det kan vara ett annat än tilläggets språk.</li>
+            <li data-i18n="s7_d">Välj <span class="ui">Spara och stoppa</span>. Kom du på något mer? Välj <span class="ui">Fortsätt spela in</span>, för inspelningen fortsätter tills du sparar.</li>
+          </ol>
+          <figure class="shot" data-shot="spela-in-spara">
+            <div class="mock" aria-hidden="true">
+              <div class="rp">
+                <div class="rp-h"><div class="rp-s"><i></i><span data-i18n="m_rec">Spelar in en process</span><em>04:37</em></div></div>
+                <div class="rp-form">
+                  <h4 data-i18n="m_save_t">Spara inspelningen</h4>
+                  <label><span style="border:0;padding:0;font-weight:600" data-i18n="m_name">Namn</span><span data-i18n="m_name_v">Skapa och släppa inköpsorder</span><small data-i18n="m_name_h">Ange namnet som ska visas i Dokumentbiblioteket.</small></label>
+                  <label><span style="border:0;padding:0;font-weight:600" data-i18n="m_lang">Dokumentspråk</span><span data-i18n="m_lang_v">Svenska ▾</span></label>
+                  <small data-i18n="m_still">Inspelningen fortsätter tills du sparar.</small>
+                  <div class="rp-btns"><span class="rp-btn" data-i18n="m_cont">Fortsätt spela in</span><span class="rp-btn pri hot" data-i18n="m_savestop">Spara och stoppa</span></div>
+                  <span class="lnk" data-i18n="m_discard">Ta bort inspelningen</span>
+                </div>
+              </div>
+            </div>
+            <figcaption data-i18n="s7_cap">Namn och dokumentspråk, sedan Spara och stoppa.</figcaption>
+          </figure>
+        </div>
+        <div class="note warn">
+          <svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+          <p data-i18n="s7_note"><b>Ta bort inspelningen</b> raderar allt som spelats in. Panelen frågar först, och väljer du <b>Behåll inspelningen</b> händer ingenting.</p>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section id="klart" class="g-sec">
+        <h2><span class="n">8</span><span data-i18n="s8_t">Använd dokumentet direkt</span></h2>
+        <div class="duo">
+          <div class="txt">
+            <p data-i18n="s8_p">När dokumentet är sparat visar panelen vad du kan göra med det på en gång:</p>
+            <ol class="do">
+              <li data-i18n="s8_a"><b>Dokument att dela:</b> <span class="ui">Hämta Word-fil</span> med alla steg, skärmbilder och markeringar, eller <span class="ui">Dela länk</span>.</li>
+              <li data-i18n="s8_b"><b>Testa processen:</b> <span class="ui">Starta test</span> och gör samma steg igen, eller hämta ett test som Business Central själv kan spela upp.</li>
+              <li data-i18n="s8_c"><b>Kort lista att klistra in:</b> <span class="ui">Kopiera listan</span> med en rad per steg, till exempel till ett mejl, Teams eller ett ärende.</li>
+            </ol>
+            <p data-i18n="s8_p2">Vill du ändra något först? Välj <span class="ui">Granska dokumentet</span>. Allt kan hämtas igen efteråt, och då kommer dina ändringar med.</p>
+          </div>
+          <figure class="shot" data-shot="spela-in-klart">
+            <div class="mock" aria-hidden="true">
+              <div class="rp">
+                <div class="rp-h"><div class="rp-s ok"><i></i><span data-i18n="m_saved">Inspelningen är sparad</span></div></div>
+                <div class="rp-done">
+                  <h4 data-i18n="m_done_t">Dokumentet är sparat och klart</h4>
+                  <div class="rp-name" data-i18n="m_name_v">Skapa och släppa inköpsorder</div>
+                  <div class="rp-lead" data-i18n="m_usenow">Använd det direkt</div>
+                  <div class="rp-card"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></i><b data-i18n="m_word_t">Dokument att dela</b><span data-i18n="m_word_p">Word-fil med alla steg, skärmbilder och markeringar.</span><div><span class="rp-btn pri" data-i18n="m_word_a">Hämta Word-fil</span><u data-i18n="m_share">Dela länk</u></div></div>
+                  <div class="rp-card"><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 9l2 2 4-4M9 16l2 2 4-4"/></svg></i><b data-i18n="m_test_t">Testa processen</b><span data-i18n="m_test_p">Gör samma steg igen som ett test.</span><div><span class="rp-btn" data-i18n="m_test_a">Starta test</span><u data-i18n="m_script">Hämta som Page Scripting-fil</u></div></div>
+                  <div class="rp-card"><i><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg></i><b data-i18n="m_list_t">Kort lista att klistra in</b><span data-i18n="m_list_p">En rad per steg.</span><div><span class="rp-btn" data-i18n="m_copy">Kopiera listan</span></div></div>
+                </div>
+              </div>
+            </div>
+            <figcaption data-i18n="s8_cap">Tre sätt att använda dokumentet direkt efter inspelningen.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Tips -->
+      <section id="tips" class="g-sec">
+        <h2 data-i18n="tips_t">Tips för bra inspelningar</h2>
+        <div class="tips">
+          <div><h3 data-i18n="t1_t">Lugnt tempo</h3><p data-i18n="t1_p">Vänta tills sidan har laddat klart innan nästa klick. Då får varje steg rätt skärmbild.</p></div>
+          <div><h3 data-i18n="t2_t">Namnge medan du minns</h3><p data-i18n="t2_p">Sektionsnamn är lättast att skriva medan du står i momentet. De blir dokumentets rubriker.</p></div>
+          <div><h3 data-i18n="t3_t">En process i taget</h3><p data-i18n="t3_p">Två korta dokument är lättare att använda och testa än ett långt som blandar flera processer.</p></div>
+          <div><h3 data-i18n="t4_t">Fel klick gör inget</h3><p data-i18n="t4_p">Välj Ta inte med och fortsätt. Du behöver inte börja om.</p></div>
+        </div>
+      </section>
+
+      <!-- Problem -->
+      <section id="problem" class="g-sec">
+        <h2 data-i18n="faq_t">Fungerar det inte?</h2>
+        <div class="faq">
+          <details>
+            <summary data-i18n="q1_q">Inspelningen kunde inte starta</summary>
+            <div><p class="says" data-i18n="q1_s">Panelen visar: ”Inspelningen kunde inte starta”.</p><p data-i18n="q1_a">Kontrollera att Business Central är öppet i den aktiva fliken och att du är inloggad, och välj sedan <b>Försök igen</b>. Kommer meddelandet tillbaka kan licensen inte kontrolleras: se <a href="kom-igang.html#it">guiden för IT</a>.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q2_q">Inga steg dyker upp i panelen</summary>
+            <div><p class="says" data-i18n="q2_s">Panelen visar: ”Stegen kan inte visas just nu. Inspelningen fortsätter och inget går förlorat.”</p><p data-i18n="q2_a">Fortsätt arbeta. Stegen spelas in ändå och finns i dokumentet när du sparar.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q3_q">Steget har ingen skärmbild</summary>
+            <div><p class="says" data-i18n="q3_s">Panelen visar: ”Senaste steget har ingen skärmbild ännu.”</p><p data-i18n="q3_a">Skärmbilden tas strax efter steget. Vänta en sekund tills antalet skärmbilder överst i panelen har ökat, och försök igen.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q4_q">Panelen öppnas inte bredvid Business Central</summary>
+            <div><p data-i18n="q4_a">Vissa webbläsare kan inte visa en sidopanel. Inspelningen fungerar ändå: använd rutan som visas på Business Central-sidan i stället. Panelen fungerar i Microsoft Edge.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q5_q">Ett steg har fel text</summary>
+            <div><p data-i18n="q5_a">Vänta en stund, steg skrivs ibland om när fler händelser kommer in. Stämmer det inte ändå kan du skriva om steget i granskningen efter att du sparat. Originalinspelningen finns alltid kvar.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="g-sec" aria-labelledby="next-t">
+        <h2 id="next-t" data-i18n="nx_t">Nästa steg</h2>
+        <div class="next">
+          <a href="guide-granska.html"><small data-i18n="nx_k">Guide</small><b data-i18n="nx1_t">Granska och redigera</b><span data-i18n="nx1_p">Gör dokumentet färdigt: texter, bilder och markeringar.</span></a>
+          <a href="guide-testa.html"><small data-i18n="nx_k">Guide</small><b data-i18n="nx2_t">Testa en process</b><span data-i18n="nx2_p">Gör samma steg igen och få ett testprotokoll.</span></a>
+          <a href="guider.html"><small data-i18n="nx_all_k">Alla guider</small><b data-i18n="nx3_t">Guidebiblioteket</b><span data-i18n="nx3_p">Se allt du kan göra med BC Process Studio.</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="e_title">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="e_lead">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" data-contact href="#" data-i18n="e_cta">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="e_back">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="foot">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {
+  _title: "Record a process – BC Process Studio",
+  _desc: "Guide: record a process in Business Central with BC Process Studio, shape the document while you record and use it right away.",
+  nav_label: "Site", nav_home: "Product", nav_guides: "Guides", cr_label: "You are here", c_doc: "Document",
+  h_eyebrow: "Guide · Document", h_title: "Record a process",
+  h_lead: "You work as usual in Business Central. BC Process Studio writes the steps for you, takes the screenshots and shows the document as it takes shape, so you can shape it while you record.",
+  ch_time: "about 6 minutes to read", ch_who: "For everyone who documents", ch_need: "Requires: the extension installed and signed in",
+  toc_label: "Contents",
+  s1_toc: "Before you start", s2_toc: "Start the recording", s3_toc: "Work as usual", s4_toc: "Split into sections",
+  s5_toc: "Choose the screenshot", s6_toc: "Leave out a step", s7_toc: "Finish and save", s8_toc: "Use the document right away",
+  tips_toc: "Tips for good recordings", faq_toc: "Not working?",
+  l1_t: "Record", l1_p: "Start, work as usual and watch the steps arrive.",
+  l2_t: "Shape it as you go", l2_p: "Sections, screenshots and steps to leave out.",
+  l3_t: "Use it right away", l3_p: "A Word file, a test or a list to paste.",
+  s1_t: "Before you start",
+  s1_p: "Open Business Central in Microsoft Edge and go to the environment and company where you want to record. Think the process through once: where does it start, and when is it done? One recording per process gives the clearest document.",
+  s1_note: "The screenshots show what is on the screen. Consider recording in a test company or with test data when the process involves customers, prices or personal data.",
+  s2_t: "Start the recording",
+  s2_a: "Click the <b>BC Process Studio button</b> in the browser toolbar.",
+  s2_b: "Choose <span class=\"ui\">Document a process</span> under <b>New recording</b>.",
+  s2_c: "The recording panel opens beside Business Central. It checks the license and the connection, and then the recording starts.",
+  m_new: "New recording", m_inactive: "Not active", m_doc: "Document a process", m_doc2: "Record and create step-by-step documentation.",
+  m_bug: "Report an issue", m_bug2: "Reproduce the error and create a technical bug report.", m_lib: "Open Document Library",
+  s2_cap: "The toolbar button (1) opens the menu. Choose Document a process (2).",
+  s3_t: "Work as usual",
+  s3_p: "Do the process in Business Central at your normal pace. Each time you choose an action, fill in a field or open a page, a step appears in the panel, in the same words it will have in the document, with the page it happened on and a screenshot.",
+  s3_p2: "The latest step is highlighted. Sometimes a step is rewritten as more events come in, for example when Business Central fills in the name after a number. That is intended: the step becomes more precise.",
+  m_bc_page: "Purchase Order", m_bc_release: "Release", m_bc_post: "Post", m_bc_vno: "Vendor No.", m_bc_vname: "Vendor Name",
+  m_bc_date: "Posting Date", m_bc_open: "Open", m_bc_no: "No.", m_bc_desc: "Description", m_bc_qty: "Quantity",
+  m_rec: "Recording a process", m_counts: "Events: 31 · Screenshots: 5",
+  m_intro: "This is how the document will look. The steps are written while you work in Business Central, and you can change them right away.",
+  m_st1: "Open the <b>Purchase Orders</b> list.", m_st2: "Choose <b>New</b>.", m_st3: "Enter <b>10000</b> in <b>Vendor No.</b>",
+  m_st4: "Enter <b>5</b> in <b>Quantity</b>.", m_st5: "Choose <b>Release</b>.", m_st6: "Choose <b>Statistics</b>.",
+  m_w_list: "Purchase Orders", m_w_page: "Purchase Order",
+  m_chip_sec: "New section after", m_chip_ign: "Leave out", m_wait: "Continue in Business Central – the next step appears here.", m_stop: "Finish and save",
+  s3_cap: "Business Central on the left, the panel on the right. The latest step (1) is highlighted, and the next step appears where it is waiting (2).",
+  s3_note: "Closed the panel by accident? The recording continues anyway. Click the BC Process Studio button and choose <b>Show the recording beside Business Central</b> to get it back.",
+  s4_t: "Split into sections",
+  s4_p: "Sections become headings in the document and make long processes easy to follow. Create them when a new part begins, for example after the order is created and before it is released.",
+  s4_a: "Choose <span class=\"ui\">New section after</span> on the latest step. For an earlier step, first choose <span class=\"ui\">Change…</span>.",
+  s4_b: "Choose <span class=\"ui\">Name</span> and type a name, for example <em>Release the order</em>.",
+  s4_c: "Choose <span class=\"ui\">Done</span>. You can rename or remove the section later.",
+  m_sec1: "Create purchase order", m_rename: "Rename", m_sec2: "Release the order", m_done: "Done",
+  m_toast_sec: "A new section starts after step 4. Give it a name, or continue.", m_undo: "Undo",
+  s4_cap: "A new section after step 4 gets the name Release the order (2).",
+  s5_t: "Choose which screenshot is shown",
+  s5_p: "A step can have several screenshots, for example before and after a page has loaded. BC Process Studio chooses one automatically, but you can choose yourself.",
+  s5_a: "Click the step’s thumbnail. The number in the corner shows how many images the step has.",
+  s5_b: "Choose the image to show in the document. It gets a blue frame.",
+  s5_c: "Changed your mind? Choose <span class=\"ui\">Choose automatically</span>.",
+  m_pick: "The step has 3 images. Choose the one to show in the document.", m_auto: "Choose automatically",
+  s5_cap: "The thumbnail (1) opens the image choice. The chosen image (2) is shown in the document.",
+  s6_t: "Leave out a step",
+  s6_p: "Clicked the wrong thing, or opened something that does not belong to the process? Choose <span class=\"ui\">Leave out</span>. The step is struck through and not shown in the document, but it stays in the recording.",
+  s6_p2: "Choose <span class=\"ui\">Include again</span> if you change your mind, or <span class=\"ui\">Undo</span> right away in the message at the bottom. Nothing you do in the panel changes the recording itself.",
+  m_ignored: "Not shown in the document.", m_include: "Include again",
+  m_toast_ign: "Step 6 is left out of the document. It stays in the recording.",
+  s6_cap: "The step that is left out is struck through (1). Undo is in the message (2).",
+  s7_t: "Finish and save",
+  s7_a: "Choose <span class=\"ui\">Finish and save</span> at the bottom of the panel when the process is done.",
+  s7_b: "Give the document a <b>name</b>. That is how it appears in the Document Library.",
+  s7_c: "Check the <b>document language</b>. It can differ from the extension’s language.",
+  s7_d: "Choose <span class=\"ui\">Save and stop</span>. Thought of something more? Choose <span class=\"ui\">Continue recording</span>, because the recording continues until you save.",
+  m_save_t: "Save the recording", m_name: "Name", m_name_v: "Create and release a purchase order",
+  m_name_h: "Enter the name to display in the Document Library.", m_lang: "Document language", m_lang_v: "English ▾",
+  m_still: "The recording continues until you save.", m_cont: "Continue recording", m_savestop: "Save and stop", m_discard: "Delete recording",
+  s7_cap: "Name and document language, then Save and stop.",
+  s7_note: "<b>Delete recording</b> deletes everything that was recorded. The panel asks first, and if you choose <b>Keep the recording</b> nothing happens.",
+  s8_t: "Use the document right away",
+  s8_p: "When the document is saved, the panel shows what you can do with it at once:",
+  s8_a: "<b>A document to share:</b> <span class=\"ui\">Download Word file</span> with every step, screenshot and highlight, or <span class=\"ui\">Share link</span>.",
+  s8_b: "<b>Test the process:</b> <span class=\"ui\">Start test</span> and do the same steps again, or download a test that Business Central can replay by itself.",
+  s8_c: "<b>A short list to paste:</b> <span class=\"ui\">Copy the list</span> with one line per step, for example into an email, Teams or a ticket.",
+  s8_p2: "Want to change something first? Choose <span class=\"ui\">Review the document</span>. You can download everything again afterwards, and your changes come along.",
+  m_saved: "The recording is saved", m_done_t: "The document is saved and ready", m_usenow: "Use it right away",
+  m_word_t: "A document to share", m_word_p: "A Word file with every step, screenshot and highlight.", m_word_a: "Download Word file", m_share: "Share link",
+  m_test_t: "Test the process", m_test_p: "Do the same steps again as a test.", m_test_a: "Start test", m_script: "Download as Page Scripting file",
+  m_list_t: "A short list to paste", m_list_p: "One line per step.", m_copy: "Copy the list",
+  s8_cap: "Three ways to use the document right after recording.",
+  tips_t: "Tips for good recordings",
+  t1_t: "A calm pace", t1_p: "Wait until the page has finished loading before the next click. Then every step gets the right screenshot.",
+  t2_t: "Name while you remember", t2_p: "Section names are easiest to write while you are in that part. They become the document’s headings.",
+  t3_t: "One process at a time", t3_p: "Two short documents are easier to use and test than one long one that mixes several processes.",
+  t4_t: "A wrong click does no harm", t4_p: "Choose Leave out and carry on. You do not need to start over.",
+  faq_t: "Not working?",
+  q1_q: "The recording could not start", q1_s: "The panel shows: “The recording could not start”.",
+  q1_a: "Check that Business Central is open in the active tab and that you are signed in, then choose <b>Try again</b>. If the message comes back, the license cannot be checked: see <a href=\"kom-igang.html#it\">the IT guide</a>.",
+  q2_q: "No steps appear in the panel", q2_s: "The panel shows: “The steps cannot be shown right now. The recording continues and nothing is lost.”",
+  q2_a: "Keep working. The steps are recorded anyway and are in the document when you save.",
+  q3_q: "The step has no screenshot", q3_s: "The panel shows: “The latest step has no screenshot yet.”",
+  q3_a: "The screenshot is taken just after the step. Wait a second until the number of screenshots at the top of the panel has increased, and try again.",
+  q4_q: "The panel does not open beside Business Central",
+  q4_a: "Some browsers cannot show a side panel. Recording works anyway: use the box shown on the Business Central page instead. The panel works in Microsoft Edge.",
+  q5_q: "A step has the wrong text",
+  q5_a: "Wait a moment, steps are sometimes rewritten as more events come in. If it is still not right, you can rewrite the step in the review after you have saved. The original recording is always kept.",
+  nx_t: "Next steps", nx_k: "Guide", nx_all_k: "All guides",
+  nx1_t: "Review and edit", nx1_p: "Finish the document: texts, images and highlights.",
+  nx2_t: "Test a process", nx2_p: "Do the same steps again and get a test protocol.",
+  nx3_t: "The guide library", nx3_p: "See everything you can do with BC Process Studio.",
+  e_title: "Stuck somewhere?", e_lead: "Write to us and we will help you on.", e_cta: "Contact us", e_back: "To all guides",
+  foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."
+};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>

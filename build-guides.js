@@ -1,0 +1,181 @@
+// Bygger guidesidorna från guides/*.js:  node build-guides.js
+// Varje guide skrivs med svensk och engelsk text sida vid sida. Skriptet ger varje text en nyckel,
+// lägger svenskan i sidan och engelskan i window.GUIDE_EN, och guide.js byter språk.
+// guide-spela-in.html är handskriven och byggs inte här.
+const fs = require("fs");
+const path = require("path");
+const root = __dirname;
+
+const CATS = {
+  doc: ["Dokumentera", "Document"],
+  test: ["Testa", "Test"],
+  bug: ["Rapportera fel", "Report issues"],
+  admin: ["Inställningar och IT", "Settings and IT"]
+};
+
+function helpers() {
+  let n = 0;
+  const en = {};
+  const esc = s => String(s).replace(/&(?![a-z#0-9]+;)/gi, "&amp;");
+  const t = (sv, eng, tag = "span", attrs = "") => {
+    const key = "k" + (++n);
+    en[key] = eng;
+    return `<${tag}${attrs ? " " + attrs : ""} data-i18n="${key}">${esc(sv)}</${tag}>`;
+  };
+  const h = {
+    en, t,
+    p: (sv, eng) => t(sv, eng, "p"),
+    b: (sv, eng) => t(sv, eng, "b"),
+    steps: list => `<ol class="do">${list.map(([sv, eng]) => t(sv, eng, "li")).join("")}</ol>`,
+    note: (sv, eng, warn) => `<div class="note${warn ? " warn" : ""}">${warn
+      ? '<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>'
+      : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'}${t(sv, eng, "p")}</div>`,
+    txt: (...parts) => `<div class="txt">${parts.join("")}</div>`,
+    duo: (a, b) => `<div class="duo">${a}${b}</div>`,
+    fig: (shot, inner, capSv, capEn) =>
+      `<figure class="shot" data-shot="${shot}"><div class="mock" aria-hidden="true">${inner}</div>${t(capSv, capEn, "figcaption")}</figure>`,
+    chrome: (url = "businesscentral.dynamics.com", ext = "") =>
+      `<div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">${url}</span>${ext}</div>`,
+    extIcon: (pin) => `<span class="ext hot${pin ? " pin" : ""}"${pin ? ` data-pin="${pin}"` : ""}><svg viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="26" fill="#00838a"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial" font-size="64" font-weight="700" text-anchor="middle">B</text></svg></span>`,
+    pin: n => `class="pin" data-pin="${n}"`,
+    icon: {
+      doc: '<svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>',
+      bug: '<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>',
+      test: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 9l2 2 4-4M9 16l2 2 4-4"/></svg>',
+      folder: '<svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg>',
+      list: '<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg>'
+    }
+  };
+  return h;
+}
+
+const LEARN_ICONS = [
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 7"/></svg>'
+];
+
+function page(g, h) {
+  const { t } = h;
+  const [catSv, catEn] = CATS[g.cat];
+  const numbered = g.sections.filter(s => !s.plain);
+  let i = 0;
+  const sections = g.sections.map(s => {
+    const num = s.plain ? "" : `<span class="n">${++i}</span>`;
+    return `<section id="${s.id}" class="g-sec"><h2>${num}${t(s.title[0], s.title[1])}</h2>${s.body}</section>`;
+  }).join("\n");
+  const toc = [...g.sections.map(s => [s.id, s.toc || s.title]),
+    ...(g.tips ? [["tips", ["Tips", "Tips"]]] : []),
+    ...(g.faq ? [["problem", ["Fungerar det inte?", "Not working?"]]] : [])]
+    .map(([id, [sv, en]]) => t(sv, en, "a", `href="#${id}"`)).join("");
+  const learn = g.learn ? `<div class="learn">${g.learn.map(([tSv, tEn, pSv, pEn], k) =>
+    `<div>${LEARN_ICONS[k % 3]}<p>${t(tSv, tEn, "b")}${t(pSv, pEn)}</p></div>`).join("")}</div>` : "";
+  const tips = g.tips ? `<section id="tips" class="g-sec"><h2>${t("Tips", "Tips")}</h2><div class="tips">${g.tips.map(([a, b, c, d]) =>
+    `<div>${t(a, b, "h3")}${t(c, d, "p")}</div>`).join("")}</div></section>` : "";
+  const faq = g.faq ? `<section id="problem" class="g-sec"><h2>${t("Fungerar det inte?", "Not working?")}</h2><div class="faq">${g.faq.map(f =>
+    `<details>${t(f.q[0], f.q[1], "summary")}<div>${f.says ? t(f.says[0], f.says[1], "p", 'class="says"') : ""}${t(f.a[0], f.a[1], "p")}</div></details>`).join("")}</div></section>` : "";
+  const next = g.next ? `<section class="g-sec"><h2>${t("Nästa steg", "Next steps")}</h2><div class="next">${g.next.map(([href, tSv, tEn, pSv, pEn]) =>
+    `<a href="${href}">${t("Guide", "Guide", "small")}${t(tSv, tEn, "b")}${t(pSv, pEn)}</a>`).join("")}</div></section>` : "";
+  const chip = (svg, [sv, en]) => `<span class="chip">${svg}${t(sv, en)}</span>`;
+
+  const body = `<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${g.title[0]} – BC Process Studio</title>
+<meta name="description" content="${g.desc[0]}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/${g.src}. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      ${t("Produkten", "Product", "a", 'href="index.html"')}
+      ${t("Guider", "Guides", "a", 'href="guider.html" aria-current="page"')}
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label">${t("Guider", "Guides", "a", 'href="guider.html"')}<span aria-hidden="true">›</span>${t(catSv, catEn)}</nav>
+    ${t("Guide · " + catSv, "Guide · " + catEn, "p", 'class="eyebrow"')}
+    ${t(g.title[0], g.title[1], "h1")}
+    ${t(g.lead[0], g.lead[1], "p", 'class="lead"')}
+    <div class="chips">
+      ${chip('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', g.time)}
+      ${chip('<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg>', g.who)}
+      ${g.need ? chip('<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>', g.need) : ""}
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label">${t("Innehåll", "Contents", "p")}${toc}</nav>
+    <div class="g-main">
+${learn}
+${sections}
+${tips}
+${faq}
+${next}
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    ${t("Fastnade du någonstans?", "Stuck somewhere?", "h2")}
+    ${t("Skriv till oss, så hjälper vi dig vidare.", "Write to us and we will help you on.", "p", 'class="lead"')}
+    <div class="row">
+      ${t("Kontakta oss", "Contact us", "a", 'class="btn btn-primary" data-contact href="#"')}
+      ${t("Till alla guider", "To all guides", "a", 'class="btn btn-ghost" href="guider.html"')}
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    ${t("BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.",
+      "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies.", "p")}
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = ${JSON.stringify(Object.assign({
+    _title: g.title[1] + " – BC Process Studio", _desc: g.desc[1],
+    nav_label: "Site", cr_label: "You are here", toc_label: "Contents"
+  }, h.en), null, 0).replace(/</g, "\\u003c")};
+</script>
+<script src="guide.js"></script>
+</body>
+</html>
+`;
+  return body;
+}
+
+const dir = path.join(root, "guides");
+const built = [];
+for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort()) {
+  const h = helpers();
+  const g = require(path.join(dir, file))(h);
+  g.src = file;
+  const out = path.join(root, g.file);
+  fs.writeFileSync(out, page(g, h), "utf8");
+  built.push(g.file);
+}
+console.log("Byggde " + built.length + " guider: " + built.join(", "));
