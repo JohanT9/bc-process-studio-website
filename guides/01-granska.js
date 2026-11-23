@@ -90,7 +90,7 @@ module.exports = h => {
           steps([
             ["<span class=\"ui\">Exportera Word</span> skapar Word-filen. Se <a href=\"guide-word.html\">Word-dokument och dokumentspråk</a>.", "<span class=\"ui\">Export Word</span> creates the Word file. See <a href=\"guide-word.html\">Word documents and document language</a>."],
             ["<span class=\"ui\">Dela länk</span> lägger dokumentet i din OneDrive. Se <a href=\"guide-dela.html\">Dela ett dokument</a>.", "<span class=\"ui\">Share link</span> puts the document in your OneDrive. See <a href=\"guide-dela.html\">Share a document</a>."],
-            ["<span class=\"ui\">Visa mig</span> guidar en kollega genom processen i Business Central. Se <a href=\"guide-visa-mig.html\">Visa mig</a>.", "<span class=\"ui\">Show me</span> guides a colleague through the process in Business Central. See <a href=\"guide-visa-mig.html\">Show me</a>."]
+            ["<span class=\"ui\">Starta guidning</span> guidar en kollega genom processen i Business Central. Se <a href=\"guide-visa-mig.html\">Guidning i Business Central</a>.", "<span class=\"ui\">Start walkthrough</span> guides a colleague through the process in Business Central. See <a href=\"guide-visa-mig.html\">Walkthrough in Business Central</a>."]
           ]))
       }
     ],
@@ -112,7 +112,7 @@ module.exports = h => {
     next: [
       ["guide-word.html", "Word-dokument och dokumentspråk", "Word documents and document language", "Hämta dokumentet som Word-fil på det språk du väljer.", "Download the document as a Word file in the language you choose."],
       ["guide-mallar.html", "Dokumentmallar", "Document templates", "Ge dokumenten er logotyp, färg och sidfot.", "Give the documents your logo, colour and footer."],
-      ["guide-visa-mig.html", "Visa mig", "Show me", "Låt dokumentet guida en kollega i Business Central.", "Let the document guide a colleague in Business Central."]
+      ["guide-visa-mig.html", "Guidning i Business Central", "Walkthrough in Business Central", "Låt dokumentet guida en kollega i Business Central.", "Let the document guide a colleague in Business Central."]
     ]
   };
 };

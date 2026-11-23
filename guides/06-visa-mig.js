@@ -1,10 +1,10 @@
-// Visa mig. Etiketter från guide.* i src/ui/i18n.js, beteende enligt docs/SHOW_ME_GUIDE.md.
+// Guidning (hette Visa mig till 2026-11-23). Etiketter från guide.* i src/ui/i18n.js, beteende enligt docs/SHOW_ME_GUIDE.md.
 module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
-  const panel = (inner) => `<div class="rp"><div class="rp-h"><div class="rp-s ok"><i></i>${t("Visa mig", "Show me")}<em>${t("Steg 3 av 7", "Step 3 of 7")}</em></div></div>${inner}</div>`;
+  const panel = (inner) => `<div class="rp"><div class="rp-h"><div class="rp-s ok"><i></i>${t("Guidning", "Walkthrough")}<em>${t("Steg 3 av 7", "Step 3 of 7")}</em></div></div>${inner}</div>`;
   return {
     file: "guide-visa-mig.html", cat: "doc",
-    title: ["Visa mig", "Show me"],
+    title: ["Guidning i Business Central", "Walkthrough in Business Central"],
     desc: ["Guide: låt ett dokument från BC Process Studio guida dig eller en kollega steg för steg inne i Business Central.",
       "Guide: let a BC Process Studio document guide you or a colleague step by step inside Business Central."],
     lead: ["Ett dokument kan visa vägen inne i Business Central. Fältet eller knappen för varje steg ringas in, och guiden går vidare av sig själv när steget är gjort.",
@@ -13,10 +13,10 @@ module.exports = h => {
     who: ["För nya användare och den som lär upp dem", "For new users and whoever trains them"],
     need: ["Kräver: ett sparat dokument och Business Central öppet", "Requires: a saved document and Business Central open"],
     sections: [
-      { id: "starta", title: ["Starta guiden", "Start the guide"], body:
+      { id: "starta", title: ["Starta guidningen", "Start the walkthrough"], body:
         txt(steps([
           ["Öppna Business Central i en flik, på samma ställe där processen börjar.", "Open Business Central in a tab, where the process starts."],
-          ["Välj <span class=\"ui\">Visa mig</span> i granskningens verktygsfält, eller i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Show me</span> in the review toolbar, or in the document's <b>⋯</b> menu in the library."],
+          ["Välj <span class=\"ui\">Starta guidning</span> i granskningens verktygsfält, eller i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Start walkthrough</span> in the review toolbar, or in the document's <b>⋯</b> menu in the library."],
           ["En panel öppnas bredvid Business Central med första steget.", "A panel opens beside Business Central with the first step."]
         ]))
       },
@@ -41,7 +41,7 @@ module.exports = h => {
       { id: "klart", title: ["När du är klar", "When you are done"], body:
         txt(p("Efter sista steget säger panelen <em>Klart!</em>. Välj <span class=\"ui\">Gå igenom igen</span> för att öva en gång till, eller <span class=\"ui\">Starta som test</span> för att göra samma steg som ett test med resultat.",
           "After the last step the panel says <em>Done!</em>. Choose <span class=\"ui\">Go through it again</span> to practise once more, or <span class=\"ui\">Start as a test</span> to do the same steps as a test with results.")) +
-        note("Visa mig använder ditt eget Business Central och dina egna data. Guiden fyller inte i något själv, så det du gör blir på riktigt. Öva gärna i ett testföretag.", "Show me uses your own Business Central and your own data. The guide fills in nothing by itself, so what you do is real. Consider practising in a test company.", true)
+        note("Guidningen använder ditt eget Business Central och dina egna data. Guiden fyller inte i något själv, så det du gör blir på riktigt. Öva gärna i ett testföretag.", "The walkthrough uses your own Business Central and your own data. The guide fills in nothing by itself, so what you do is real. Consider practising in a test company.", true)
       }
     ],
     faq: [

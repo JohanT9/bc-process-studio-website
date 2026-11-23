@@ -50,7 +50,7 @@ module.exports = h => {
     ],
     next: [
       ["guide-word.html", "Word-dokument och dokumentspråk", "Word documents and document language", "Hämta filen i stället för att dela den.", "Download the file instead of sharing it."],
-      ["guide-visa-mig.html", "Visa mig", "Show me", "Låt dokumentet guida en kollega i Business Central.", "Let the document guide a colleague in Business Central."]
+      ["guide-visa-mig.html", "Guidning i Business Central", "Walkthrough in Business Central", "Låt dokumentet guida en kollega i Business Central.", "Let the document guide a colleague in Business Central."]
     ]
   };
 };
