@@ -6,7 +6,7 @@
 // (och till EN i index.html och kom-igang.html).
 const MENUS = [
   ["nav_product", "Produkt", [
-    ["doc", "index.html#dokument", "nav_doc", "Processdokument", "nav_doc_d", "Spela in en gång, få ett färdigt dokument med skärmbilder."],
+    ["doc", "processdokument.html", "nav_doc", "Processdokument", "nav_doc_d", "Spela in en gång, få ett färdigt dokument med skärmbilder."],
     ["tests", "tester.html", "nav_tests", "Tester", "nav_tests_d", "Gör dokument till tester, testsviter och testprotokoll."],
     ["bugs", "felrapporter.html", "nav_bugs", "Felrapporter", "nav_bugs_d", "Felmeddelande, tekniska detaljer och skärmbilder i en rapport."],
     ["golive", "go-live.html", "nav_golive", "Go-live-analys", "nav_golive_d", "Se vilka processer som är granskade, testade och klara."]

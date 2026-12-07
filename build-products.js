@@ -1,4 +1,4 @@
-// Bygger produktsidorna från products/*.js:  node build-products.js
+// Bygger produktsidorna (processdokument, tester, felrapporter, go-live) från products/*.js:  node build-products.js
 // Som guiderna skrivs varje text på svenska och engelska sida vid sida. Svenskan hamnar i sidan,
 // engelskan i window.GUIDE_EN, och guide.js byter språk. Stilen finns i guide.css och produkt.css.
 const fs = require("fs");

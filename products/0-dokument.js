@@ -1,0 +1,54 @@
+// Produktsidan Processdokument. Funktionerna beskrivs som i guiderna (guides/01–06, 12).
+module.exports = ({ t, ph }) => {
+  const step = (n, sv, en) =>
+    `<li><span class="n">${n}</span>${t(sv, en)}</li>`;
+  return {
+    file: "processdokument.html", cls: "p-doc", current: "doc",
+    title: ["Processdokument", "Process documents"],
+    desc: ["Spela in en process i Business Central och få ett färdigt dokument med steg, skärmbilder och markeringar. Granska, exportera till Word eller dela som länk.",
+      "Record a process in Business Central and get a finished document with steps, screenshots and highlights. Review it, export it to Word or share it as a link."],
+    eyebrow: ["Processdokument", "Process documents"],
+    h1: ["Färdiga processdokument medan du arbetar", "Finished process documents while you work"],
+    lead: ["Spela in en process i Business Central. Du får steg, skärmbilder och markeringar, redo att granska och dela.",
+      "Record a process in Business Central. You get steps, screenshots and highlights, ready to review and share."],
+    guide: ["guide-dokumentera.html", "Läs guiden", "Read the guide"],
+    exLabel: ["Exempel på ett processdokument med steg och skärmbild", "Example of a process document with steps and a screenshot"],
+    example: `<h3>${ph("[Processnamn]", "[Process name]")}</h3>
+      <p class="sub">${ph("[Företag]", "[Company]")} · ${ph("[Version]", "[Version]")} · ${ph("[Datum]", "[Date]")}</p>
+      <div class="ex-doc">
+        <ol class="ex-dsteps">
+          ${step(1, "Öppna sidan [Sida] i Business Central.", "Open the [Page] page in Business Central.")}
+          ${step(2, "Ange [värde] i fältet [Fält].", "Enter [value] in the [Field] field.")}
+          ${step(3, "Välj [Åtgärd].", "Choose [Action].")}
+        </ol>
+        <div class="ex-shot" aria-hidden="true"><span class="hl"></span></div>
+      </div>`,
+    blocks: [
+      { type: "steps", title: ["Från inspelning till färdigt dokument", "From recording to finished document"], items: [
+        ["Spela in", "Record", "Välj Dokumentera en process och arbeta som vanligt. Stegen visas i panelen bredvid medan du spelar in.",
+          "Choose Document a process and work as usual. The steps show in the panel beside it while you record."],
+        ["Granska", "Review", "Skriv om, slå ihop och flytta steg, byt skärmbild och rita på bilderna. Godkänn varje steg.",
+          "Rewrite, merge and move steps, change screenshots and draw on the images. Approve each step."],
+        ["Dela", "Share", "Exportera till Word med er mall, dela som länk eller låt dokumentet guida en kollega i Business Central.",
+          "Export to Word with your template, share it as a link or let the document guide a colleague in Business Central."]
+      ] },
+      { type: "feats", alt: true, title: ["Allt du behöver för dokumentationen", "Everything you need for documentation"], items: [
+        ["Word med er mall", "Word with your template", "Försättsblad, steg, skärmbilder och markeringar, med er logotyp, färg, typsnitt och sidfot.",
+          "Cover page, steps, screenshots and highlights, with your logo, colour, font and footer."],
+        ["Dela som länk", "Share as a link", "Dokumentet läggs i din OneDrive, och kollegor läser det i webbläsaren utan att installera något.",
+          "The document goes to your OneDrive, and colleagues read it in the browser without installing anything."],
+        ["Dokumentbibliotek", "Document library", "Hitta, ordna i mappar, arkivera och synka dokumenten med kollegor.",
+          "Find, organise in folders, archive and sync the documents with colleagues."],
+        ["Guidning i Business Central", "Guidance in Business Central", "Dokumentet ringar in fältet eller knappen för varje steg och går vidare när steget är gjort.",
+          "The document circles the field or button for each step and moves on when the step is done."],
+        ["Åtta språk", "Eight languages", "Skriv om dokumentet på ett annat språk, med de namn Business Central själv använder.",
+          "Rewrite the document in another language, with the names Business Central itself uses."],
+        ["Originalet sparas", "The original is kept", "Inspelningen finns kvar, så dokumentet kan alltid skrivas om från den.",
+          "The recording is kept, so the document can always be rewritten from it."]
+      ] }
+    ],
+    next: { title: ["Nästa steg: gör dokumentet till ett test", "Next step: turn the document into a test"],
+      text: ["Samma inspelning blir ett test som kan köras bredvid Business Central.", "The same recording becomes a test that can run beside Business Central."],
+      href: "tester.html", label: ["Läs om tester →", "Read about tests →"] }
+  };
+};

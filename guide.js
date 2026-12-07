@@ -1,7 +1,7 @@
 // Gemensamt för guidebiblioteket och guiderna: språkväxling, sök och innehållsförteckning.
 // Svenska står i sidan. Varje sida lägger sin engelska text i window.GUIDE_EN före den här filen.
 (function () {
-  const CONTACT_EMAIL = "kontakt@example.com";
+  const CONTACT_EMAIL = "info@bc-process-studio.com";
   const SUBJECT = { sv: "Fråga om BC Process Studio", en: "Question about BC Process Studio" };
   // Toppmenyn finns på alla sidor, så dess engelska text står här (kopia av NAV_EN i site-nav.js).
   const NAV_EN = {"nav_label": "Site", "nav_open": "Menu", "nav_product": "Product", "nav_who": "Who it's for", "nav_res": "Resources", "nav_cta": "Get started", "nav_doc": "Process documents", "nav_doc_d": "Record once, get a finished document with screenshots.", "nav_tests": "Tests", "nav_tests_d": "Turn documents into tests, test suites and test protocols.", "nav_bugs": "Bug reports", "nav_bugs_d": "Error message, technical details and screenshots in one report.", "nav_golive": "Go-live analysis", "nav_golive_d": "See which processes are reviewed, tested and ready.", "nav_who1": "Consultants and partners", "nav_who1_d": "Documentation and tests for every customer.", "nav_who2": "Key users", "nav_who2_d": "Teach colleagues your own processes step by step.", "nav_who3": "Test and project managers", "nav_who3_d": "Follow test status and see when you are ready for go-live.", "nav_start": "Get started", "nav_start_d": "Install and make your first recording.", "nav_guides": "Guides", "nav_guides_d": "Step by step for every feature.", "nav_news": "What's new", "nav_news_d": "What is new in each version.", "nav_privacy": "Privacy", "nav_privacy_d": "Where your data is stored and when it leaves your computer."};
