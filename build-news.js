@@ -1,6 +1,8 @@
 // Bygger nyheter.html från tilläggets publika release notes:  node build-news.js [sökväg till release-notes.json]
 // Standard är ../Thinknine-BC-Process-Intelligence/src/release-notes/release-notes.json.
 // Bara versioner med "status": "published" visas. Utkast och den interna CHANGELOG används aldrig.
+// news-gate.json spärrar dessutom nya versioner tills Edge Add-ons har certifierat dem: en version
+// från och med gateFrom visas först när butikens version (storeVersion) är minst lika ny.
 // Sidan har svenska och engelska, som resten av webbplatsen; guide.js byter språk.
 const fs = require("fs");
 const path = require("path");
@@ -14,7 +16,25 @@ if (data.schemaVersion !== 1 || !Array.isArray(data.releases)) {
   console.error("Okänt format på release notes (schemaVersion " + data.schemaVersion + "). Inget byggdes.");
   process.exit(1);
 }
-const published = data.releases.filter(r => r.status === "published");
+const parseVersion = v => {
+  const m = /^(\d+)\.(\d+)\.(\d+)$/.exec(String(v || "").trim());
+  return m ? m.slice(1).map(Number) : null;
+};
+const compareVersions = (a, b) => {
+  const x = parseVersion(a), y = parseVersion(b);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i];
+  return 0;
+};
+const gate = JSON.parse(fs.readFileSync(path.join(root, "news-gate.json"), "utf8"));
+if (!parseVersion(gate.gateFrom) || (gate.storeVersion != null && !parseVersion(gate.storeVersion))) {
+  console.error("news-gate.json: gateFrom eller storeVersion är inte ett versionsnummer (x.y.z). Inget byggdes.");
+  process.exit(1);
+}
+const certified = r => compareVersions(r.version, gate.gateFrom) < 0 ||
+  (gate.storeVersion != null && compareVersions(r.version, gate.storeVersion) <= 0);
+const approved = data.releases.filter(r => r.status === "published" && parseVersion(r.version));
+const waiting = approved.filter(r => !certified(r));
+const published = approved.filter(certified);
 for (const release of published) {
   for (const item of release.items) {
     if (!item.text?.["sv-SE"] || !item.text?.["en-US"]) {
@@ -110,6 +130,10 @@ window.GUIDE_EN = ${JSON.stringify(Object.assign({
 `;
 fs.writeFileSync(path.join(root, "nyheter.html"), html, "utf8");
 console.log(`Byggde nyheter.html med ${published.length} publicerade version(er).`);
+if (waiting.length) {
+  console.log(`Väntar på Edge-certifiering (butiken har ${gate.storeVersion || "ingen version än"}): ` +
+    waiting.map(r => r.version).join(", "));
+}
 
 // Ge CSS- och JS-länkarna en ny version så att webbläsarna inte visar gamla filer ur cachen.
 require("./stamp-assets");

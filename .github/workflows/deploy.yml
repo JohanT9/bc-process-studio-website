@@ -35,6 +35,9 @@ jobs:
             guides/**
             build-guides.js
             build-news.js
+            news-gate.json
+            update-news-gate.js
+            .news-source/**
             build-products.js
             products/**
             site-nav.js
