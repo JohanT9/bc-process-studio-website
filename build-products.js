@@ -194,3 +194,6 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort()) {
   built.push(g.file);
 }
 console.log("Byggde " + built.length + " produktsidor: " + built.join(", "));
+
+// Ge CSS- och JS-länkarna en ny version så att webbläsarna inte visar gamla filer ur cachen.
+require("./stamp-assets");

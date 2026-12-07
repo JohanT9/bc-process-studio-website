@@ -39,4 +39,5 @@ jobs:
             products/**
             site-nav.js
             serve.js
+            stamp-assets.js
             index.fore-*.html
