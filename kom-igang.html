@@ -189,6 +189,7 @@ footer p{max-width:70ch}
           <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
           <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
           <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+          <a href="kontakt.html"><b data-i18n="nav_contact">Kontakt</b><small data-i18n="nav_contact_d">Boka en demo eller ställ en fråga.</small></a>
         </div>
       </details>
       <a class="nav-cta" href="kom-igang.html" aria-current="page" data-i18n="nav_cta">Kom igång</a>
@@ -448,7 +449,7 @@ footer p{max-width:70ch}
     <h2 data-i18n="e_title">Fastnat någonstans?</h2>
     <p class="lead" data-i18n="e_lead">Hör av dig, så hjälper vi dig att komma igång.</p>
     <div class="row">
-      <a class="btn btn-light" data-contact href="#" data-i18n="e_cta">Kontakta oss</a>
+      <a class="btn btn-light" href="kontakt.html?amne=question" data-i18n="e_cta">Kontakta oss</a>
       <a class="btn btn-light" href="guider.html" data-i18n="e_guides">Se alla guider</a>
       <a class="btn btn-ghost" href="index.html" data-i18n="e_back">Läs mer om produkten</a>
     </div>
@@ -464,12 +465,10 @@ footer p{max-width:70ch}
 </footer>
 
 <script>
-// Samma adress som på startsidan.
-const CONTACT_EMAIL = "info@bc-process-studio.com";
 
 const EN = {
   // Toppmenyn (kopia av NAV_EN i site-nav.js).
-  "nav_label": "Site", "nav_open": "Menu", "nav_product": "Product", "nav_who": "Who it's for", "nav_res": "Resources", "nav_cta": "Get started", "nav_doc": "Process documents", "nav_doc_d": "Record once, get a finished document with screenshots.", "nav_tests": "Tests", "nav_tests_d": "Turn documents into tests, test suites and test protocols.", "nav_bugs": "Bug reports", "nav_bugs_d": "Error message, technical details and screenshots in one report.", "nav_golive": "Go-live analysis", "nav_golive_d": "See which processes are reviewed, tested and ready.", "nav_who1": "Consultants and partners", "nav_who1_d": "Documentation and tests for every customer.", "nav_who2": "Key users", "nav_who2_d": "Teach colleagues your own processes step by step.", "nav_who3": "Test and project managers", "nav_who3_d": "Follow test status and see when you are ready for go-live.", "nav_start": "Get started", "nav_start_d": "Install and make your first recording.", "nav_guides": "Guides", "nav_guides_d": "Step by step for every feature.", "nav_news": "What's new", "nav_news_d": "What is new in each version.", "nav_privacy": "Privacy", "nav_privacy_d": "Where your data is stored and when it leaves your computer.",
+  "nav_label": "Site", "nav_open": "Menu", "nav_product": "Product", "nav_who": "Who it's for", "nav_res": "Resources", "nav_cta": "Get started", "nav_doc": "Process documents", "nav_doc_d": "Record once, get a finished document with screenshots.", "nav_tests": "Tests", "nav_tests_d": "Turn documents into tests, test suites and test protocols.", "nav_bugs": "Bug reports", "nav_bugs_d": "Error message, technical details and screenshots in one report.", "nav_golive": "Go-live analysis", "nav_golive_d": "See which processes are reviewed, tested and ready.", "nav_who1": "Consultants and partners", "nav_who1_d": "Documentation and tests for every customer.", "nav_who2": "Key users", "nav_who2_d": "Teach colleagues your own processes step by step.", "nav_who3": "Test and project managers", "nav_who3_d": "Follow test status and see when you are ready for go-live.", "nav_start": "Get started", "nav_start_d": "Install and make your first recording.", "nav_guides": "Guides", "nav_guides_d": "Step by step for every feature.", "nav_news": "What's new", "nav_news_d": "What is new in each version.", "nav_privacy": "Privacy", "nav_privacy_d": "Where your data is stored and when it leaves your computer.", "nav_contact": "Contact", "nav_contact_d": "Book a demo or ask a question.",
   _title: "Get started – BC Process Studio",
   _desc: "Get started with BC Process Studio: a quick guide for users and a guide for IT and Microsoft Entra.",
   back: "← Back to home", guides: "All guides",
@@ -544,7 +543,6 @@ document.documentElement.classList.add("js");
 const nodes = [...document.querySelectorAll("[data-i18n]")];
 const SV = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content };
 for (const el of nodes) if (!(el.dataset.i18n in SV)) SV[el.dataset.i18n] = el.innerHTML;
-const SUBJECT = { sv: "Hjälp att komma igång med BC Process Studio", en: "Help getting started with BC Process Studio" };
 
 function setLang(lang, remember) {
   const dict = lang === "en" ? EN : SV;
@@ -553,8 +551,6 @@ function setLang(lang, remember) {
   document.title = dict._title;
   document.querySelector('meta[name="description"]').content = dict._desc;
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-  for (const a of document.querySelectorAll("[data-contact]"))
-    a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(SUBJECT[lang]);
   for (const a of document.querySelectorAll('a[href="index.html"]')) a.href = "index.html?lang=" + lang;
   if (remember) { try { localStorage.setItem("bcps-lang", lang); } catch { /* Språkvalet gäller ändå för sidvisningen. */ } }
 }
