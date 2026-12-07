@@ -15,6 +15,8 @@
 .top nav .menu-panel a[aria-current="page"]{background:var(--teal-50)}
 .top nav .menu-panel a[aria-current="page"] b{color:var(--teal-700)}
 .top nav .menu-panel a[aria-current="page"] small{font-weight:400}
+.top nav .nav-link{color:rgba(255,255,255,.8);font-size:.93rem;padding:7px 11px;border-radius:7px;text-decoration:none;white-space:nowrap}
+.top nav .nav-link:hover,.top nav .nav-link[aria-current="page"]{color:#fff;background:rgba(255,255,255,.1)}
 .top nav .nav-cta{margin-left:10px;background:var(--teal-500);color:#fff;font-weight:600;font-size:.9rem;padding:8px 15px;border-radius:8px;text-decoration:none;white-space:nowrap}
 .top nav .nav-cta:hover{background:var(--teal-400);color:#fff}
 .top nav .nav-cta[aria-current="page"]{background:var(--teal-400)}
@@ -31,6 +33,7 @@
   .top.nav-open nav{display:flex}
   .top nav .menu summary{padding:12px 6px;font-size:1rem;justify-content:space-between}
   .top nav .menu-panel{position:static;width:auto;box-shadow:none;margin:0 0 8px}
+  .top nav .nav-link{padding:12px 6px;font-size:1rem}
   .top nav .nav-cta{margin:10px 0 0;text-align:center;padding:12px}
   .top .lang{margin-left:0}
 }

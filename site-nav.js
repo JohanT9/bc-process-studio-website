@@ -17,11 +17,9 @@ const MENUS = [
     ["who3", "projektledare.html", "nav_who3", "Test- och projektledare", "nav_who3_d", "Följ testläget och se när ni är redo för go-live."]
   ]],
   ["nav_res", "Resurser", [
-    ["start", "kom-igang.html", "nav_start", "Kom igång", "nav_start_d", "Installera och gör din första inspelning."],
     ["guides", "guider.html", "nav_guides", "Guider", "nav_guides_d", "Steg för steg för varje funktion."],
     ["news", "nyheter.html", "nav_news", "Nyheter", "nav_news_d", "Vad som är nytt i varje version."],
-    ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."],
-    ["contact", "kontakt.html", "nav_contact", "Kontakt", "nav_contact_d", "Boka en demo eller ställ en fråga."]
+    ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."]
   ]]
 ];
 
@@ -58,6 +56,7 @@ function nav(current) {
   return `<button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
     <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       ${menus}
+      <a class="nav-link" href="kontakt.html"${current === "contact" ? ' aria-current="page"' : ""} data-i18n="nav_contact">Kontakt</a>
       <a class="nav-cta" href="kom-igang.html"${current === "start" ? ' aria-current="page"' : ""} data-i18n="nav_cta">Kom igång</a>
     </nav>`;
 }
