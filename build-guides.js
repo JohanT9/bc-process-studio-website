@@ -139,7 +139,7 @@ ${next}
     ${t("Fastnade du någonstans?", "Stuck somewhere?", "h2")}
     ${t("Skriv till oss, så hjälper vi dig vidare.", "Write to us and we will help you on.", "p", 'class="lead"')}
     <div class="row">
-      ${t("Kontakta oss", "Contact us", "a", 'class="btn btn-primary" data-contact href="#"')}
+      ${t("Kontakta oss", "Contact us", "a", 'class="btn btn-primary" href="kontakt.html?amne=question"')}
       ${t("Till alla guider", "To all guides", "a", 'class="btn btn-ghost" href="guider.html"')}
     </div>
   </div>

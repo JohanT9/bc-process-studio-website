@@ -20,7 +20,8 @@ const MENUS = [
     ["start", "kom-igang.html", "nav_start", "Kom igång", "nav_start_d", "Installera och gör din första inspelning."],
     ["guides", "guider.html", "nav_guides", "Guider", "nav_guides_d", "Steg för steg för varje funktion."],
     ["news", "nyheter.html", "nav_news", "Nyheter", "nav_news_d", "Vad som är nytt i varje version."],
-    ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."]
+    ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."],
+    ["contact", "kontakt.html", "nav_contact", "Kontakt", "nav_contact_d", "Boka en demo eller ställ en fråga."]
   ]]
 ];
 
@@ -37,7 +38,8 @@ const NAV_EN = {
   nav_start: "Get started", nav_start_d: "Install and make your first recording.",
   nav_guides: "Guides", nav_guides_d: "Step by step for every feature.",
   nav_news: "What's new", nav_news_d: "What is new in each version.",
-  nav_privacy: "Privacy", nav_privacy_d: "Where your data is stored and when it leaves your computer."
+  nav_privacy: "Privacy", nav_privacy_d: "Where your data is stored and when it leaves your computer.",
+  nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question."
 };
 
 function nav(current) {
