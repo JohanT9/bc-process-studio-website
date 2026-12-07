@@ -35,5 +35,8 @@ jobs:
             guides/**
             build-guides.js
             build-news.js
+            build-products.js
+            products/**
+            site-nav.js
             serve.js
             index.fore-*.html

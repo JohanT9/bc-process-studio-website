@@ -3,7 +3,8 @@
 (function () {
   const CONTACT_EMAIL = "kontakt@example.com";
   const SUBJECT = { sv: "Fråga om BC Process Studio", en: "Question about BC Process Studio" };
-  const EN = window.GUIDE_EN || {};
+  // Produktmenyn finns på alla sidor, så dess engelska text står här.
+  const EN = Object.assign({ nav_overview: "Overview", nav_tests: "Tests", nav_bugs: "Bug reports", nav_golive: "Go-live" }, window.GUIDE_EN || {});
   const nodes = [...document.querySelectorAll("[data-i18n]")];
   const attrNodes = [...document.querySelectorAll("[data-i18n-attr]")];
   const desc = document.querySelector('meta[name="description"]');
@@ -42,6 +43,11 @@
   if (start !== "sv" && start !== "en") start = (navigator.language || "sv").toLowerCase().startsWith("sv") ? "sv" : "en";
   setLang(start, false);
   for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang, true));
+  // Produktmenyn stängs vid klick utanför och med Esc.
+  for (const menu of document.querySelectorAll("details.menu")) {
+    document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+  }
   const yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 

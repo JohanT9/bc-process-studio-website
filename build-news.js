@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = __dirname;
+const nav = require("./site-nav");
 const source = path.resolve(process.argv[2] ||
   path.join(root, "..", "Thinknine-BC-Process-Intelligence", "src", "release-notes", "release-notes.json"));
 
@@ -61,11 +62,7 @@ const html = `<!doctype html>
       <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
       <span>BC Process Studio</span>
     </a>
-    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
-      <a href="index.html" data-i18n="nav_home">Produkten</a>
-      <a href="guider.html" data-i18n="nav_guides">Guider</a>
-      <a href="nyheter.html" aria-current="page" data-i18n="nav_news">Nyheter</a>
-    </nav>
+    ${nav("news")}
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>

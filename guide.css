@@ -39,6 +39,18 @@ code{font:.88em var(--mono);background:var(--teal-50);border:1px solid var(--tea
 .top nav a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.93rem;padding:6px 10px;border-radius:7px;white-space:nowrap}
 .top nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
 .top nav a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
+/* Produktmenyn i toppfältet */
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;color:rgba(255,255,255,.78);font-size:.93rem;padding:6px 10px;border-radius:7px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.menu[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.menu summary:hover,.menu[open] summary{color:#fff;background:rgba(255,255,255,.08)}
+.menu summary.on{color:#fff;background:rgba(255,255,255,.12)}
+.menu-panel{position:absolute;top:calc(100% + 8px);left:0;min-width:210px;background:#fff;border-radius:12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45),0 0 0 1px rgba(6,59,64,.08);padding:6px;display:grid;z-index:60}
+.top nav .menu-panel a{color:var(--ink);padding:9px 12px;border-radius:8px;font-size:.93rem}
+.top nav .menu-panel a:hover{background:var(--teal-50);color:var(--ink)}
+.top nav .menu-panel a[aria-current="page"]{background:var(--teal-50);color:var(--teal-700);font-weight:650}
 .lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden;flex:none}
 .lang button{font:inherit;font-size:.8rem;font-weight:650;padding:5px 10px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer}
 .lang button[aria-pressed="true"]{background:#fff;color:var(--teal-800)}
@@ -373,7 +385,8 @@ footer p{max-width:70ch}
   .wrap{width:calc(100% - 32px)}
   .brand span{display:none}
   .top .wrap{gap:10px}
-  .top nav a{padding:6px 7px;font-size:.88rem}
+  .top nav a,.menu summary{padding:6px 7px;font-size:.88rem}
+  .menu-panel{left:auto;right:-60px}
   .split{grid-template-columns:1fr}
   .bc{display:none}
   .cards{grid-template-columns:1fr}

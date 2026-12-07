@@ -44,10 +44,23 @@ section{padding:92px 0}
 .top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .brand svg{width:30px;height:30px;flex:none}
-.nav{display:flex;gap:22px;margin-left:auto}
+.nav{display:flex;gap:16px;margin-left:auto}
 .nav a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.93rem;white-space:nowrap}
 @media (max-width:1180px){.nav{display:none}.lang{margin-left:auto}}
 .nav a:hover{color:#fff}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;color:rgba(255,255,255,.78);font-size:.93rem;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.menu[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.menu summary:hover,.menu[open] summary{color:#fff}
+.menu-panel{position:absolute;top:calc(100% + 14px);left:-12px;min-width:210px;background:#fff;border-radius:12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45),0 0 0 1px rgba(6,59,64,.08);padding:6px;display:grid;z-index:60}
+.nav .menu-panel a{color:var(--ink);padding:9px 12px;border-radius:8px}
+.nav .menu-panel a:hover{background:var(--teal-50);color:var(--ink)}
+.more{font-weight:650;text-decoration:none}
+.more:hover{text-decoration:underline}
+.dark .more{color:var(--teal-200)}
+.more-row{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px}
 .lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden;flex:none}
 .lang button{font:inherit;font-size:.8rem;font-weight:650;padding:5px 10px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer}
 .lang button[aria-pressed="true"]{background:#fff;color:var(--teal-800)}
@@ -311,7 +324,15 @@ footer p{max-width:70ch}
       <span>BC Process Studio</span>
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#resultat" data-i18n="nav1">Produkt</a>
+      <details class="menu">
+        <summary data-i18n="nav1">Produkt</summary>
+        <div class="menu-panel">
+          <a href="#resultat" data-i18n="nav_overview">Översikt</a>
+          <a href="tester.html" data-i18n="nav_tests">Tester</a>
+          <a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a>
+          <a href="go-live.html" data-i18n="nav_golive">Go-live</a>
+        </div>
+      </details>
       <a href="#flode" data-i18n="nav2">Så fungerar det</a>
       <a href="#testning" data-i18n="nav7">Testning</a>
       <a href="#bc" data-i18n="nav3">Varför BC-specifikt</a>
@@ -428,6 +449,7 @@ footer p{max-width:70ch}
           <li data-i18n="o2_b">Steg för att återskapa felet, med skärmbilder</li>
           <li data-i18n="o2_c">Skicka som PDF via Outlook eller spara lokalt</li>
         </ul>
+        <a class="more" href="felrapporter.html" data-i18n="o2_more">Läs mer om felrapporter →</a>
       </article>
       <article class="card reveal">
         <div class="art test"><span class="badge">TEST</span><div class="checks"><div><i>✓</i><u></u></div><div><i>✓</i><u></u></div><div class="no"><i>✕</i><u></u></div><div><i>✓</i><u></u></div></div></div>
@@ -439,6 +461,7 @@ footer p{max-width:70ch}
           <li data-i18n="o3_c">Testprotokoll med skärmbilder att skriva ut eller spara som PDF</li>
           <li data-i18n="o3_d">Spara inspelningen som ett Page Scripting-test</li>
         </ul>
+        <a class="more" href="tester.html" data-i18n="o3_more">Läs mer om tester →</a>
       </article>
     </div>
   </div>
@@ -506,6 +529,7 @@ footer p{max-width:70ch}
         <li data-i18n="r_b">Anropsstacken struktureras per objekt och rad</li>
         <li data-i18n="r_c">Känsliga värden kan maskeras i text och skärmbilder</li>
       </ul>
+      <div class="more-row"><a class="more" href="felrapporter.html" data-i18n="r_more">Läs mer om felrapporter →</a></div>
     </div>
   </div>
 </section>
@@ -523,6 +547,7 @@ footer p{max-width:70ch}
         <li data-i18n="s_d">Se hur varje process gick senast, i vilken miljö och version, och av vem</li>
         <li data-i18n="s_e">Testprotokoll för hela sviten, med plats för underskrift vid godkännande</li>
       </ul>
+      <div class="more-row"><a class="more" href="tester.html" data-i18n="s_more">Läs mer om tester →</a><a class="more" href="go-live.html" data-i18n="s_more2">Se vilka processer som är redo för go-live →</a></div>
     </div>
     <div class="suite reveal" aria-hidden="true">
       <header><b data-i18n="s_m_name">UAT – BC 28 · omgång 2</b><span data-i18n="s_m_env">UAT · 28.0</span></header>
@@ -679,7 +704,7 @@ const CONTACT_EMAIL = "kontakt@example.com";
 const EN = {
   _title: "BC Process Studio – Record once, get documentation, tests and bug reports",
   _desc: "Record a process in Microsoft Dynamics 365 Business Central once. The recording becomes reviewed documentation in your own look, tests you can run again after every update, complete bug reports and guides that show the way in Business Central.",
-  nav1: "Product", nav2: "How it works", nav3: "Why BC-specific", nav4: "Trust", nav5: "FAQ", nav6: "Get started", nav7: "Testing", nav8: "Guides", nav9: "What's new",
+  nav1: "Product", nav_overview: "Overview", nav_tests: "Tests", nav_bugs: "Bug reports", nav_golive: "Go-live", nav2: "How it works", nav3: "Why BC-specific", nav4: "Trust", nav5: "FAQ", nav6: "Get started", nav7: "Testing", nav8: "Guides", nav9: "What's new",
   cta: "Book a demo",
   h_eyebrow: "For Microsoft Dynamics 365 Business Central",
   h_title: "Record once. Get <em>documentation, tests, bug reports and guides</em>.",
@@ -706,9 +731,9 @@ const EN = {
   o1_t: "Process documentation", o1_p: "Step-by-step instructions with screenshots where the clicked field is highlighted.",
   o1_a: "See and change the steps while you record, then polish them in the review", o1_b: "Draw and comment directly on the screenshots", o1_c: "Export to Word in the document language you choose", o1_d: "Your own document template with logo, colour, font and footer",
   o2_badge: "BUG REPORT", o2_t: "Technical bug report", o2_p: "Reproduce the error once. The report contains what support would otherwise have to ask for.",
-  o2_a: "Exact error message and AL call stack", o2_b: "Steps to reproduce, with screenshots", o2_c: "Send as PDF through Outlook or save locally",
+  o2_more: "Read more about bug reports →", o2_a: "Exact error message and AL call stack", o2_b: "Steps to reproduce, with screenshots", o2_c: "Send as PDF through Outlook or save locally",
   o3_t: "Test", o3_p: "Turn the document into a test that can be run again after every update – by a person or with Business Central Page Scripting.",
-  o3_a: "Steps are checked off as you test beside Business Central", o3_b: "Gather tests in a test suite and see what changed since the last round", o3_c: "Test protocol with screenshots to print or save as PDF", o3_d: "Save the recording as a Page Scripting test",
+  o3_more: "Read more about tests →", o3_a: "Steps are checked off as you test beside Business Central", o3_b: "Gather tests in a test suite and see what changed since the last round", o3_c: "Test protocol with screenshots to print or save as PDF", o3_d: "Save the recording as a Page Scripting test",
   f_eyebrow: "How it works", f_title: "From click to knowledge in five steps",
   f1_t: "Record", f1_p: "Work as usual in Business Central. The panel beside it shows the steps as they will appear in the document.",
   f2_t: "Review", f2_p: "Adjust text, order and images. The original is always kept.",
@@ -732,13 +757,14 @@ const EN = {
   r_lead: "Less back and forth with the partner or the vendor. The report is created from what actually happened on screen.",
   r_a: "The Business Central error dialog is captured automatically, with the exact text",
   r_b: "The call stack is structured by object and line",
-  r_c: "Sensitive values can be masked in text and screenshots",
+  r_c: "Sensitive values can be masked in text and screenshots", r_more: "Read more about bug reports →",
   s_eyebrow: "Testing", s_title: "Do you know what stopped working after the update?",
   s_lead: "The documents you already have become tests. Gather them in a test suite, run a new round after every update and see at once what is a new failure and what is fixed.",
   s_a: "Test beside Business Central: the steps you take are checked off, and an error in Business Central fails the step with its message",
   s_b: "Play the test back with Page Scripting – the steps count and get screenshots",
   s_c: "Assign tests to colleagues, who get an email with a link to their tests",
   s_d: "See how each process went last time, in which environment and version, and by whom",
+  s_more: "Read more about tests →", s_more2: "See which processes are ready for go-live →",
   s_e: "A test protocol for the whole suite, with room for a signature at sign-off",
   s_m_name: "UAT – BC 28 · round 2", s_m_env: "UAT · 28.0", s_m_new: "New failure", s_m_fixed: "Fixed", s_m_same: "Unchanged",
   s_m_t1: "Post purchase order", s_m_t2: "Ship and invoice sales order", s_m_t3: "Receipt to bin", s_m_t4: "Credit memo to customer",
@@ -810,6 +836,12 @@ if (start !== "sv" && start !== "en") {
 if (start !== "sv" && start !== "en") start = (navigator.language || "sv").toLowerCase().startsWith("sv") ? "sv" : "en";
 setLang(start, false);
 for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang, true));
+
+for (const menu of document.querySelectorAll("details.menu")) {
+  document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
+  menu.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+  for (const a of menu.querySelectorAll("a")) a.addEventListener("click", () => { menu.open = false; });
+}
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 

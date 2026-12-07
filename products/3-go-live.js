@@ -1,0 +1,43 @@
+// Produktsidan Go-live. Begrepp som i tillägget (goLive.* i src/ui/i18n.js, se guides/14-go-live.js).
+module.exports = ({ t, ph }) => {
+  const tile = (sv, en) => `<div>${t(sv, en)}<b>[X]</b></div>`;
+  return {
+    file: "go-live.html", cls: "p-live", current: "golive",
+    title: ["Go-live", "Go-live"],
+    desc: ["Go-live-analysen i BC Process Studio visar vilka processer i Business Central som är granskade, testade och utan öppna felrapporter.",
+      "The go-live analysis in BC Process Studio shows which Business Central processes are reviewed, tested and free of open bug reports."],
+    eyebrow: ["Go-live-analys", "Go-live analysis"],
+    h1: ["Se vilka processer som är redo för go-live", "See which processes are ready for go-live"],
+    lead: ["Granskning, tester och felrapporter samlade i ett svar. Du ser vad som återstår och vad du gör härnäst.",
+      "Reviews, tests and bug reports gathered in one answer. You see what is left and what to do next."],
+    guide: ["guide-go-live.html", "Läs guiden", "Read the guide"],
+    exLabel: ["Exempel på go-live-analysen med svaret och tre rutor", "Example of the go-live analysis with the answer and three tiles"],
+    example: `<h3>${ph()} ${t("av", "of")} ${ph()} ${t("processer är redo för go-live", "processes are ready for go-live")}</h3>
+      <p class="sub">${t("Bedöms mot", "Assessed against")} ${ph("[Testsvit]", "[Test suite]")} · ${ph("[Datum]", "[Date]")}</p>
+      <div class="ex-tiles">
+        ${tile("Granskade", "Reviewed")}
+        ${tile("Testade och godkända", "Tested and passed")}
+        ${tile("Öppna felrapporter", "Open bug reports")}
+      </div>`,
+    blocks: [
+      { type: "steps", check: true, title: ["En process är redo när tre saker stämmer", "A process is ready when three things are true"],
+        lead: ["Samma definition för alla processer, så att svaret går att lita på.", "The same definition for every process, so you can trust the answer."], items: [
+        ["Granskad", "Reviewed", "Granskningen av dokumentet är klar.", "The review of the document is complete."],
+        ["Testad och godkänd", "Tested and passed", "Det senaste testet i den version ni bedömer gick igenom.", "The latest test in the version you are assessing passed."],
+        ["Inga öppna felrapporter", "No open bug reports", "Inga felrapporter från processens tester är fortfarande öppna.", "No bug reports from the process's tests are still open."]
+      ] },
+      { type: "feats", alt: true, title: ["Från läge till nästa steg", "From status to next step"], items: [
+        ["Vad återstår", "What is left", "Processerna grupperas efter vad som ska göras, med knappar för nästa steg.", "The processes are grouped by what needs doing, with buttons for the next step."],
+        ["Per område", "By area", "Se hur många som är redo inom försäljning, inköp, lager och andra områden.", "See how many are ready in sales, purchasing, inventory and other areas."],
+        ["Kritiska processer först", "Critical processes first", "Markera processer som kritiska eller som inte behövs för go-live.", "Mark processes as critical or as not needed for go-live."],
+        ["Luckor i testningen", "Gaps in the testing", "Processer som ingen testsvit täcker visas, och kan läggas till med ett klick.", "Processes no test suite covers are shown, and can be added with one click."],
+        ["Rapport att dela", "A report to share", "Skriv ut eller spara go-live-rapporten som PDF och dela den med projektet.", "Print or save the go-live report as PDF and share it with the project."],
+        ["Ett ärligt svar", "An honest answer", "Arkiverade processer räknas inte bort i tysthet, och ett gammalt test räknas inte som klart.", "Archived processes are not quietly left out, and an old test does not count as done."]
+      ] },
+      { type: "quote", text: ["Analysen visar läget. Beslutet att gå live fattar ni.", "The analysis shows where you stand. The decision to go live is yours."] }
+    ],
+    next: { title: ["Börja med testerna", "Start with the tests"],
+      text: ["Go-live-analysen bygger på testerna ni kör i BC Process Studio.", "The go-live analysis builds on the tests you run in BC Process Studio."],
+      href: "tester.html", label: ["Läs om tester →", "Read about tests →"] }
+  };
+};
