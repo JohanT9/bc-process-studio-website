@@ -38,8 +38,8 @@ module.exports = h => {
       { id: "godkann", title: ["Gå igenom stegen", "Go through the steps"], body:
         txt(p("Läs varje steg och titta på skärmbilden. Stämmer det, välj <span class=\"ui\">Godkänn och nästa</span>. Med <span class=\"ui\">Nästa ogranskade</span>, eller <kbd>Alt</kbd>+<kbd>N</kbd>, hoppar du till nästa steg som inte är granskat.",
           "Read each step and look at the screenshot. If it is right, choose <span class=\"ui\">Approve and next</span>. With <span class=\"ui\">Next unreviewed</span>, or <kbd>Alt</kbd>+<kbd>N</kbd>, you jump to the next step that has not been reviewed."),
-          p("När alla steg är godkända väljer du <span class=\"ui\">Slutför granskning</span>. Du kan alltid öppna dokumentet och ändra mer efteråt.",
-            "When every step is approved, choose <span class=\"ui\">Complete review</span>. You can always open the document and change more afterwards.")) +
+          p("När alla steg är godkända väljer du <span class=\"ui\">Slutför granskning</span>. Sedan blir <span class=\"ui\">Exportera Word</span> huvudknappen i verktygsfältet. Du kan alltid öppna dokumentet och ändra mer efteråt.",
+            "When every step is approved, choose <span class=\"ui\">Complete review</span>. Then <span class=\"ui\">Export Word</span> becomes the main button in the toolbar. You can always open the document and change more afterwards.")) +
         note("Ett godkänt steg betyder att texten och bilden stämmer med det som spelades in. Det säger inte att processen i Business Central gick rätt. Det visar ett test.",
           "An approved step means the text and image match what was recorded. It does not say the process in Business Central went right. A test shows that.")
       },
@@ -48,7 +48,7 @@ module.exports = h => {
             ["Dubbelklicka på stegets text, eller markera steget och tryck <kbd>Enter</kbd>.", "Double-click the step's text, or select the step and press <kbd>Enter</kbd>."],
             ["Skriv som du vill att läsaren ska se det. Namnen från Business Central kan du behålla eller ändra.", "Write it the way you want the reader to see it. You can keep or change the names from Business Central."],
             ["Spara med <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Ändringen sparas automatiskt.", "Save with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. The change is saved automatically."]
-          ]), p("Vill du tillbaka till den skrivna texten finns <b>Återställ instruktion</b> på steget.", "To go back to the generated text, use <b>Reset instruction</b> on the step.")),
+          ]), p("Vill du tillbaka till den skrivna texten väljer du <b>Återställ text</b> i stegets meny <b>⋯</b>.", "To go back to the generated text, choose <b>Reset text</b> in the step's <b>⋯</b> menu.")),
           fig("granska-text", `<div class="xp"><div class="xp-body">
             <div class="xstep sel"><span class="n">4</span><div class="tx"><span class="xf"><i>${t("Ange antalet i <b>Antal</b>, till exempel 5.", "Enter the number in <b>Quantity</b>, for example 5.")}</i></span>${t("Ctrl+Enter sparar", "Ctrl+Enter saves", "small")}</div><span class="ximg"></span></div>
             <div class="xs ok">${t("Ändringen sparas automatiskt.", "The change is saved automatically.")}</div></div></div>`,
@@ -62,7 +62,7 @@ module.exports = h => {
           <div>${t("Dela", "Split", "h3")}${p("Placera markören i texten och välj Dela vid markören, så blir det två steg.", "Place the cursor in the text and choose Split at cursor, and it becomes two steps.")}</div>
           <div>${t("Flytta", "Move", "h3")}${p("Dra steget dit det ska, eller använd Flytta upp och Flytta ned.", "Drag the step to where it belongs, or use Move up and Move down.")}</div>
           <div>${t("Lägg till steg", "Add step", "h3")}${p("Lägg till ett informationssteg med text du skriver själv, till exempel något som görs utanför Business Central.", "Add an information step with text you write yourself, for example something done outside Business Central.")}</div>
-          <div>${t("Dölj", "Hide", "h3")}${p("Ett steg som inte ska synas i dokumentet kan döljas. Välj Ångra i meddelandet om du ändrar dig.", "A step that should not show in the document can be hidden. Choose Undo in the message if you change your mind.")}</div>
+          <div>${t("Dölj", "Hide", "h3")}${p("Välj <b>Dölj</b> på ett steg som inte ska synas i dokumentet. Välj Ångra om du ändrar dig.", "Choose <b>Hide</b> on a step that should not show in the document. Choose Undo if you change your mind.")}</div>
           <div>${t("Ångra", "Undo", "h3")}${p("Ångra och Gör om fungerar för alla ändringar. Återställ struktur tar tillbaka stegen som de skrevs från inspelningen.", "Undo and Redo work for every change. Reset structure brings back the steps as they were written from the recording.")}</div>
         </div>`
       },
@@ -70,7 +70,7 @@ module.exports = h => {
         duo(txt(
           p("Varje steg har en skärmbild. Du kan byta den och rita på den utan att originalet ändras.", "Every step has a screenshot. You can change it and draw on it without changing the original."),
           steps([
-            ["<b>Byt bild:</b> välj bland skärmbilderna i inspelningen och sedan <span class=\"ui\">Använd vald bild</span>. Med <span class=\"ui\">Ta ny skärmbild</span> tas en bild från Business Central-fliken du senast använde.", "<b>Change image:</b> choose from the screenshots in the recording, then <span class=\"ui\">Use selected screenshot</span>. <span class=\"ui\">Capture new screenshot</span> takes an image from the Business Central tab you used last."],
+            ["<b>Byt bild</b> under skärmbilden: välj bland skärmbilderna i inspelningen och sedan <span class=\"ui\">Använd vald bild</span>. Med <span class=\"ui\">Ta ny skärmbild</span> tas en bild från Business Central-fliken du senast använde.", "<b>Change image</b> under the screenshot: choose from the screenshots in the recording, then <span class=\"ui\">Use selected screenshot</span>. <span class=\"ui\">Capture new screenshot</span> takes an image from the Business Central tab you used last."],
             ["<b>Redigera bild:</b> välj <span class=\"ui\">Rektangel</span> eller <span class=\"ui\">Pil</span> och dra på bilden. Markera en ram för att flytta den, eller tryck <kbd>Delete</kbd> för att ta bort den.", "<b>Edit image:</b> choose <span class=\"ui\">Rectangle</span> or <span class=\"ui\">Arrow</span> and drag on the image. Select a frame to move it, or press <kbd>Delete</kbd> to remove it."],
             ["<b>Zoom i dokumentet:</b> välj <span class=\"ui\">Hela bilden</span> eller <span class=\"ui\">Eget utsnitt</span> och dra runt den del som ska synas.", "<b>Zoom in the document:</b> choose <span class=\"ui\">Whole image</span> or <span class=\"ui\">Own selection</span> and drag around the part that should show."]
           ])),
@@ -90,7 +90,7 @@ module.exports = h => {
           steps([
             ["<span class=\"ui\">Exportera Word</span> skapar Word-filen. Se <a href=\"guide-word.html\">Word-dokument och dokumentspråk</a>.", "<span class=\"ui\">Export Word</span> creates the Word file. See <a href=\"guide-word.html\">Word documents and document language</a>."],
             ["<span class=\"ui\">Dela länk</span> lägger dokumentet i din OneDrive. Se <a href=\"guide-dela.html\">Dela ett dokument</a>.", "<span class=\"ui\">Share link</span> puts the document in your OneDrive. See <a href=\"guide-dela.html\">Share a document</a>."],
-            ["<span class=\"ui\">Starta guidning</span> guidar en kollega genom processen i Business Central. Se <a href=\"guide-visa-mig.html\">Guidning i Business Central</a>.", "<span class=\"ui\">Start walkthrough</span> guides a colleague through the process in Business Central. See <a href=\"guide-visa-mig.html\">Walkthrough in Business Central</a>."]
+            ["<span class=\"ui\">Starta guidning</span> under <span class=\"ui\">Fler åtgärder</span> guidar en kollega genom processen i Business Central. Se <a href=\"guide-visa-mig.html\">Guidning i Business Central</a>.", "<span class=\"ui\">Start walkthrough</span> under <span class=\"ui\">More actions</span> guides a colleague through the process in Business Central. See <a href=\"guide-visa-mig.html\">Walkthrough in Business Central</a>."]
           ]))
       }
     ],
