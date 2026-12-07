@@ -1,4 +1,4 @@
-// Bygger produktsidorna från products/*.js:  node build-products.js
+// Bygger produktsidorna (processdokument, tester, felrapporter, go-live) från products/*.js:  node build-products.js
 // Som guiderna skrivs varje text på svenska och engelska sida vid sida. Svenskan hamnar i sidan,
 // engelskan i window.GUIDE_EN, och guide.js byter språk. Stilen finns i guide.css och produkt.css.
 const fs = require("fs");
@@ -54,6 +54,7 @@ function page(g, h) {
 <meta name="description" content="${g.desc[0]}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="site-nav.css">
 <link rel="stylesheet" href="produkt.css">
 </head>
 <body class="${g.cls}">
@@ -109,7 +110,7 @@ ${g.blocks.map(b => block(b, h)).join("\n\n")}
 <section class="final" style="margin-top:0">
   <div class="wrap">
     ${t("Se det med era egna processer", "See it with your own processes", "h2")}
-    ${t("Installera tillägget och prova i 30 dagar, eller hör av dig så visar vi.", "Install the extension and try it for 30 days, or get in touch and we will show you.", "p", 'class="lead"')}
+    ${t("Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.", "Install the extension and try it for 14 days, or get in touch and we will show you.", "p", 'class="lead"')}
     <div class="row">
       ${t("Kom igång", "Get started", "a", 'class="btn btn-primary" href="kom-igang.html"')}
       ${t("Kontakta oss", "Contact us", "a", 'class="btn btn-ghost" data-contact href="#"')}
@@ -129,10 +130,11 @@ ${g.blocks.map(b => block(b, h)).join("\n\n")}
 <script>
 window.GUIDE_EN = ${JSON.stringify(Object.assign({
     _title: g.title[1] + " – BC Process Studio", _desc: g.desc[1],
-    nav_label: "Site", nav_home: "Product", nav_guides: "Guides", nav_news: "What's new", ex_label: g.exLabel[1]
+    nav_label: "Site", ex_label: g.exLabel[1]
   }, h.en), null, 0).replace(/</g, "\\u003c")};
 </script>
 <script src="guide.js"></script>
+<script src="site-menu.js"></script>
 </body>
 </html>
 `;

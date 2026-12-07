@@ -7,6 +7,7 @@
 <meta name="description" content="Det som är nytt i varje version av BC Process Studio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 <!-- Genererad av build-news.js. Ändra i tilläggets src/release-notes/release-notes.json, inte här. -->
@@ -17,18 +18,35 @@
       <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
       <span>BC Process Studio</span>
     </a>
-    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       <details class="menu">
-        <summary data-i18n="nav_home">Produkten</summary>
+        <summary data-i18n="nav_product">Produkt</summary>
         <div class="menu-panel">
-          <a href="index.html" data-i18n="nav_overview">Översikt</a>
-          <a href="tester.html" data-i18n="nav_tests">Tester</a>
-          <a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a>
-          <a href="go-live.html" data-i18n="nav_golive">Go-live</a>
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
         </div>
       </details>
-      <a href="guider.html" data-i18n="nav_guides">Guider</a>
-      <a href="nyheter.html" aria-current="page" data-i18n="nav_news">Nyheter</a>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="index.html#konsulter"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="index.html#nyckelanvandare"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="index.html#projektledare"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary class="on" data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="kom-igang.html"><b data-i18n="nav_start">Kom igång</b><small data-i18n="nav_start_d">Installera och gör din första inspelning.</small></a>
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html" aria-current="page"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
@@ -67,8 +85,9 @@
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"What's new – BC Process Studio","_desc":"What is new in each version of BC Process Studio.","nav_label":"Site","nav_home":"Product","nav_guides":"Guides","nav_news":"What's new","h_eyebrow":"What's new","h_title":"What's new in BC Process Studio","h_lead":"The extension updates itself in Edge. Here you see what each version gives you.","foot":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies.","n1":"Version 5.0.1","n2":"December 4, 2026","n3":"Play the test now finds BC Process Studio Player when you have installed it from Microsoft Edge Add-ons. Before, it said that the player was not installed.","n4":"Version 5.0.0","n5":"December 3, 2026","n6":"Record a process once while you work in Business Central as usual. BC Process Studio writes the steps with screenshots and shows them in a panel beside Business Central as you go.","n7":"Review the document step by step: edit texts and sections, adjust screenshots and highlights, and approve each step. The original recording is kept, so the document can be written again from it.","n8":"Export to Word with your own templates for logo, colours and sections, publish versions, and share a document as a OneDrive link that colleagues open in the browser without BC Process Studio.","n9":"Keep everything in the Document Library: search, quick filters, folders and archive, a separate library for each customer, and export, import and sync to move documents between computers.","n10":"Walkthrough: let a document lead a colleague step by step through the process in Business Central.","n11":"Turn a document into a test. Run it beside Business Central or let BC Process Studio Player play it back, gather tests in test suites with test rounds, and get a test protocol.","n12":"Go-live analysis shows which processes are reviewed, tested and free of open bug reports, with a report you can share.","n13":"Report a problem in Business Central with the error message, technical details and screenshots attached. Mask values in the screenshots, then email the report as a PDF through Outlook or post it in Teams.","n14":"Use the interface and write documents in Swedish, English, French, German, Spanish, Danish, Finnish or Norwegian, chosen separately, with Business Central's own names in each language.","n15":"Get started in three short steps, try the example documents first, and find every function explained in the built-in manual.","n16":"Your recordings and documents are kept in your browser. They leave your computer only when you export, sync, share or email them yourself."};
+window.GUIDE_EN = {"_title":"What's new – BC Process Studio","_desc":"What is new in each version of BC Process Studio.","nav_label":"Site","h_eyebrow":"What's new","h_title":"What's new in BC Process Studio","h_lead":"The extension updates itself in Edge. Here you see what each version gives you.","foot":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies.","n1":"Version 5.0.1","n2":"December 4, 2026","n3":"Play the test now finds BC Process Studio Player when you have installed it from Microsoft Edge Add-ons. Before, it said that the player was not installed.","n4":"Version 5.0.0","n5":"December 3, 2026","n6":"Record a process once while you work in Business Central as usual. BC Process Studio writes the steps with screenshots and shows them in a panel beside Business Central as you go.","n7":"Review the document step by step: edit texts and sections, adjust screenshots and highlights, and approve each step. The original recording is kept, so the document can be written again from it.","n8":"Export to Word with your own templates for logo, colours and sections, publish versions, and share a document as a OneDrive link that colleagues open in the browser without BC Process Studio.","n9":"Keep everything in the Document Library: search, quick filters, folders and archive, a separate library for each customer, and export, import and sync to move documents between computers.","n10":"Walkthrough: let a document lead a colleague step by step through the process in Business Central.","n11":"Turn a document into a test. Run it beside Business Central or let BC Process Studio Player play it back, gather tests in test suites with test rounds, and get a test protocol.","n12":"Go-live analysis shows which processes are reviewed, tested and free of open bug reports, with a report you can share.","n13":"Report a problem in Business Central with the error message, technical details and screenshots attached. Mask values in the screenshots, then email the report as a PDF through Outlook or post it in Teams.","n14":"Use the interface and write documents in Swedish, English, French, German, Spanish, Danish, Finnish or Norwegian, chosen separately, with Business Central's own names in each language.","n15":"Get started in three short steps, try the example documents first, and find every function explained in the built-in manual.","n16":"Your recordings and documents are kept in your browser. They leave your computer only when you export, sync, share or email them yourself."};
 </script>
 <script src="guide.js"></script>
+<script src="site-menu.js"></script>
 </body>
 </html>

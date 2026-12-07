@@ -1,5 +1,6 @@
-/* Produktsidorna (tester.html, felrapporter.html, go-live.html), byggda av build-products.js.
+/* Produktsidorna (processdokument.html, tester.html, felrapporter.html, go-live.html), byggda av build-products.js.
    Läggs ovanpå guide.css. Varje sida sätter sin accentfärg med en klass på <body>. */
+.p-doc{--acc:#00838a;--acc-2:#005a60;--acc-soft:#d7efef;--acc-tint:#eef8f8;--acc-hero:#8dd6d6}
 .p-test{--acc:#107c41;--acc-2:#0b6534;--acc-soft:#e7f5ec;--acc-tint:#f1faf4;--acc-hero:#86e0a9}
 .p-bug{--acc:#b45309;--acc-2:#92400e;--acc-soft:#fdf0dc;--acc-tint:#fffaf1;--acc-hero:#fcd38a}
 .p-live{--acc:#6d28d9;--acc-2:#5b21b6;--acc-soft:#ede9fe;--acc-tint:#f7f5ff;--acc-hero:#c9b8fd}
@@ -20,6 +21,15 @@
 .p-ex .sub{color:var(--ink-3);font-size:.92rem;margin-bottom:22px}
 .p-ex .ph{color:var(--ink-3);font-weight:600}
 .p-cap{text-align:center;color:var(--ink-3);font-size:.88rem;margin-top:14px}
+
+/* Exempel: processdokument */
+.ex-doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;border-top:3px solid var(--acc);padding-top:18px}
+.ex-dsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ex-dsteps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center}
+.ex-dsteps .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--acc-soft);color:var(--acc-2)}
+.ex-shot{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,var(--acc-tint),#dcecf6);border:1px solid var(--line);position:relative}
+.ex-shot .hl{position:absolute;left:26%;top:40%;width:40%;height:18%;border:2px solid #e8434f;border-radius:4px}
+@media (max-width:620px){.ex-doc{grid-template-columns:1fr}}
 
 /* Exempel: testkörning */
 .ex-bar{height:8px;border-radius:99px;background:var(--line-2);overflow:hidden;margin:-8px 0 20px}
