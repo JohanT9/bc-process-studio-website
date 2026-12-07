@@ -12,9 +12,9 @@ const MENUS = [
     ["golive", "go-live.html", "nav_golive", "Go-live-analys", "nav_golive_d", "Se vilka processer som är granskade, testade och klara."]
   ]],
   ["nav_who", "För vem", [
-    ["who1", "index.html#konsulter", "nav_who1", "Konsulter och partner", "nav_who1_d", "Dokumentation och tester till varje kund."],
-    ["who2", "index.html#nyckelanvandare", "nav_who2", "Nyckelanvändare", "nav_who2_d", "Lär kollegor era egna processer steg för steg."],
-    ["who3", "index.html#projektledare", "nav_who3", "Test- och projektledare", "nav_who3_d", "Följ testläget och se när ni är redo för go-live."]
+    ["who1", "konsulter.html", "nav_who1", "Konsulter och partner", "nav_who1_d", "Dokumentation och tester till varje kund."],
+    ["who2", "nyckelanvandare.html", "nav_who2", "Nyckelanvändare", "nav_who2_d", "Lär kollegor era egna processer steg för steg."],
+    ["who3", "projektledare.html", "nav_who3", "Test- och projektledare", "nav_who3_d", "Följ testläget och se när ni är redo för go-live."]
   ]],
   ["nav_res", "Resurser", [
     ["start", "kom-igang.html", "nav_start", "Kom igång", "nav_start_d", "Installera och gör din första inspelning."],
