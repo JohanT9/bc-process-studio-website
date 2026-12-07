@@ -1,0 +1,39 @@
+# Publishes the website to the web host (Inleed) over FTP on every push to main.
+# Needs these repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER      the FTP server name from Inleed's control panel
+#   FTP_USERNAME    the FTP user
+#   FTP_PASSWORD    the FTP user's password
+#   FTP_SERVER_DIR  the site's folder on the server, ending with /, e.g. public_html/
+# Only changed files are sent. Files removed here are removed on the server too.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-website
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          protocol: ftps
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            guides/**
+            build-guides.js
+            build-news.js
+            serve.js
+            index.fore-*.html
