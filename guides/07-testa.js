@@ -1,4 +1,4 @@
-// Testa en process. Etiketter från test.* och testHistory.* i src/ui/i18n.js.
+// Testa en process. Etiketter från test.*, player.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.0.1).
 module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
   const st = (n, sv, en, tag, last) => `<div class="rp-st${last ? " last" : ""}"><div class="rp-row"><span class="rp-n">${n}</span><div>${t(sv, en, "div", 'class="rp-t"')}${tag || ""}</div><span></span></div></div>`;
@@ -7,11 +7,11 @@ module.exports = h => {
     title: ["Testa en process", "Test a process"],
     desc: ["Guide: testa en process i Business Central med BC Process Studio, få resultat per steg och ett testprotokoll.",
       "Guide: test a process in Business Central with BC Process Studio, get results per step and a test protocol."],
-    lead: ["Ett dokument blir ett test. Du gör samma steg igen i Business Central, stegen bockas av medan du arbetar, och du får ett protokoll som visar vad som fungerade.",
-      "A document becomes a test. You do the same steps again in Business Central, the steps are checked off while you work, and you get a protocol that shows what worked."],
+    lead: ["Ett dokument blir ett test. Du gör samma steg igen i Business Central, eller låter BC Process Studio göra dem åt dig, och du får ett protokoll som visar vad som fungerade.",
+      "A document becomes a test. You do the same steps again in Business Central, or let BC Process Studio do them for you, and you get a protocol that shows what worked."],
     time: ["ca 5 minuter att läsa", "about 5 minutes to read"],
     who: ["För testare, superanvändare och konsulter", "For testers, key users and consultants"],
-    need: ["Kräver: ett sparat dokument", "Requires: a saved document"],
+    need: ["Kräver: ett sparat dokument och en licens", "Requires: a saved document and a license"],
     sections: [
       { id: "starta", title: ["Starta testet", "Start the test"], body:
         duo(txt(steps([
@@ -24,6 +24,20 @@ module.exports = h => {
             <div class="opt hot pin" data-pin="2">${t("Starta testet", "Start the test", "b")}${t("Startar inspelningen och öppnar testet bredvid Business Central, med skärmbilder.", "Starts the recording and opens the test beside Business Central, with screenshots.")}</div>
             ${t("Avsluta testet", "End test", "div", 'class="lib"')}</div></div></div>`,
             "Knappen i verktygsfältet (1) och Starta testet (2).", "The toolbar button (1) and Start the test (2)."))
+      },
+      { id: "spela-upp", title: ["Låt BC Process Studio göra stegen", "Let BC Process Studio do the steps"], body:
+        txt(p("I stället för att klicka dig igenom testet själv kan du låta BC Process Studio göra stegen i Business Central. Den fyller i fält, klickar på knappar och väntar tills Business Central är klart innan nästa steg.",
+            "Instead of clicking through the test yourself, you can let BC Process Studio do the steps in Business Central. It fills in fields, clicks buttons and waits until Business Central is ready before the next step."),
+          steps([
+            ["Öppna testet bredvid Business Central: <span class=\"ui\">Kör bredvid Business Central</span> på testsidan, eller <span class=\"ui\">Fortsätt test</span> under BC Process Studio-knappen.", "Open the test beside Business Central: <span class=\"ui\">Run beside Business Central</span> on the test page, or <span class=\"ui\">Continue test</span> under the BC Process Studio button."],
+            ["Högst upp i panelen, under <b>Spela upp testet</b>, väljer du <span class=\"ui\">Ett steg i taget</span> eller <span class=\"ui\">Alla steg i följd</span>. Bocka i <span class=\"ui\">Stanna före bokföring, släpp och borttagning</span> om du vill bestämma själv över de stegen.", "At the top of the panel, under <b>Play the test</b>, choose <span class=\"ui\">One step at a time</span> or <span class=\"ui\">All steps in a row</span>. Tick <span class=\"ui\">Stop before posting, releasing and deleting</span> if you want to decide those steps yourself."],
+            ["Välj <span class=\"ui\">Spela upp från steg 1</span>. Varje steg får sitt resultat och en skärmbild med det som klickades eller fylldes i inringat.", "Choose <span class=\"ui\">Play from step 1</span>. Each step gets its result and a screenshot with what was clicked or filled in outlined."],
+            ["Steg som uppspelningen inte kan göra säger panelen till om. Gör steget själv, välj resultat och sedan <span class=\"ui\">Fortsätt</span>.", "The panel tells you about steps playback cannot do. Do the step yourself, choose the result and then <span class=\"ui\">Continue</span>."]
+          ]),
+          p("Uppspelningen görs av tillägget BC Process Studio Player, som installeras i Edge bredvid BC Process Studio. Panelen säger till om det behöver installeras, uppdateras eller godkännas. Medan testet spelas upp visar Edge en list om att uppspelaren felsöker webbläsaren; den försvinner när uppspelningen slutar.",
+            "Playback is done by the BC Process Studio Player extension, which is installed in Edge beside BC Process Studio. The panel tells you if it needs to be installed, updated or approved. While the test plays, Edge shows a bar saying that the player is debugging the browser; it goes away when playback ends.")) +
+        note("Uppspelningen skapar och ändrar riktiga poster, och bokför om du tillåter det. Använd en testmiljö. Ser miljön ut att vara en produktionsmiljö frågar BC Process Studio först, varje gång.",
+          "Playback creates and changes real records, and posts if you allow it. Use a test environment. If the environment looks like production, BC Process Studio asks first, every time.", true)
       },
       { id: "gor", title: ["Gör stegen i Business Central", "Do the steps in Business Central"], body:
         duo(txt(p("Arbeta som vanligt. Panelen visar stegen, och varje steg du utför godkänns enligt inspelningen medan du arbetar. Visar Business Central ett fel underkänns steget.",
@@ -66,6 +80,10 @@ module.exports = h => {
       }
     ],
     faq: [
+      { q: ["Uppspelaren är inte installerad", "The player is not installed"], says: ["Panelen visar: ”Uppspelningen görs av tillägget BC Process Studio Player, som inte är installerat.”", "The panel shows: “Playback is done by the extension BC Process Studio Player, which is not installed.”"],
+        a: ["Installera BC Process Studio Player i Edge och välj Uppdatera i panelen. Kan tillägget inte installeras på din dator gör du stegen själv som vanligt.", "Install BC Process Studio Player in Edge and choose Update in the panel. If the extension cannot be installed on your computer, do the steps yourself as usual."] },
+      { q: ["Testet startar inte utan licens", "The test does not start without a license"], says: ["BC Process Studio visar: ”För att starta tester och få testprotokoll … krävs en aktiv BC Process Studio-licens”", "BC Process Studio shows: “Starting tests and getting test protocols … needs an active BC Process Studio license”"],
+        a: ["Tester, uppspelning och testprotokoll kräver en licens för den Business Central-tenant som dokumentet spelades in i. Logga in med Microsoft i BC Process Studio-knappens meny och kontrollera licensen. Tester som redan är gjorda kan du alltid läsa, och exempeldokumenten kan testas utan licens.", "Tests, playback and test protocols need a license for the Business Central tenant the document was recorded in. Sign in with Microsoft in the BC Process Studio button's menu and check the license. Tests already done can always be read, and the example documents can be tested without a license."] },
       { q: ["Skärmbilden kunde inte tas", "The screenshot could not be taken"], says: ["Panelen visar: ”Edge kräver att du först klickar på BC Process Studio-ikonen i verktygsfältet (markerad med !)”", "The panel shows: “Edge requires you to first click the BC Process Studio icon in the toolbar (marked with !)”"],
         a: ["Klicka på BC Process Studio-ikonen och välj Fortsätt test. Är ikonen inte fäst, klicka på pusselbiten i verktygsfältet först. Ta sedan skärmbilden igen.", "Click the BC Process Studio icon and choose Continue test. If the icon is not pinned, click the puzzle piece in the toolbar first. Then take the screenshot again."] },
       { q: ["En annan inspelning pågår", "Another recording is in progress"],

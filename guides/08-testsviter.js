@@ -16,7 +16,7 @@ module.exports = h => {
         duo(txt(steps([
             ["Öppna <b>Tester</b> i biblioteket och fliken <b>Processer</b>. Där ser du senaste resultatet för varje process.", "Open <b>Tests</b> in the library and the <b>Processes</b> tab. There you see the latest result for each process."],
             ["Markera processerna som ska testas och välj <span class=\"ui\">Skapa testsvit</span>.", "Select the processes to test and choose <span class=\"ui\">Create test suite</span>."],
-            ["Fyll i <b>Miljö</b> och <b>Business Central-version</b>, till exempel BC 28. Namnet föreslås från dem.", "Fill in <b>Environment</b> and <b>Business Central version</b>, for example BC 28. The name is suggested from them."],
+            ["Fyll i <b>Miljö</b> och <b>Business Central-version</b>, till exempel BC 28. Namnet föreslås från dem. Lägg gärna sviten i en <b>Testmapp</b>, till exempel Go-live Kund AB, så hålls projektets omgångar ihop.", "Fill in <b>Environment</b> and <b>Business Central version</b>, for example BC 28. The name is suggested from them. Put the suite in a <b>Test folder</b> if you like, for example Go-live Contoso, so the project's rounds stay together."],
             ["Välj <span class=\"ui\">Skapa</span>. Ett test skapas för varje process.", "Choose <span class=\"ui\">Create</span>. A test is created for each process."]
           ])),
           fig("sviter-skapa", `<div class="xp"><div class="xd" style="margin:12px">${t("Skapa testsvit", "Create test suite", "h4")}
@@ -54,8 +54,8 @@ module.exports = h => {
       { id: "omgang", title: ["Nästa uppdatering: ny omgång", "Next update: a new round"], body:
         txt(p("Välj <span class=\"ui\">Ny omgång</span> på sviten. Samma tester körs igen i en ny svit, alla steg börjar som ej testade, och det du skrev om förväntat resultat följer med. Jämförelsen med förra omgången kommer av sig själv.",
           "Choose <span class=\"ui\">New round</span> on the suite. The same tests run again in a new suite, every step starts as not tested, and what you wrote about expected results comes along. The comparison with the previous round comes by itself."),
-          p("Färdiga sviter kan arkiveras. Protokollet för hela sviten, med översikt och varje test, får du med <b>Protokoll för testsvit</b>.",
-            "Finished suites can be archived. The protocol for the whole suite, with an overview and every test, you get with <b>Test suite protocol</b>."))
+          p("Färdiga sviter kan arkiveras. Svitens testprotokoll finns som <b>Sammanfattning</b>, några sidor med resultatet och bara de underkända stegen, eller <b>Detaljerad</b>, med varje test. <span class=\"ui\">Kopiera</span> gör en ny svit med samma processer, till exempel för en annan kund.",
+            "Finished suites can be archived. The suite's test protocol comes as a <b>Summary</b>, a few pages with the result and only the failed steps, or <b>Detailed</b>, with every test. <span class=\"ui\">Copy</span> makes a new suite with the same processes, for example for another customer."))
       }
     ],
     tips: [
@@ -73,7 +73,8 @@ module.exports = h => {
     ],
     next: [
       ["guide-testa.html", "Testa en process", "Test a process", "Så går ett enskilt test till.", "How a single test works."],
-      ["guide-felrapport.html", "Skapa en felrapport", "Create a bug report", "Rapportera det som slutade fungera.", "Report what stopped working."]
+      ["guide-felrapport.html", "Skapa en felrapport", "Create a bug report", "Rapportera det som slutade fungera.", "Report what stopped working."],
+      ["guide-go-live.html", "Förbered go-live", "Prepare for go-live", "Se vilka processer som är klara.", "See which processes are ready."]
     ]
   };
 };

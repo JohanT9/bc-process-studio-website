@@ -153,6 +153,7 @@ footer p{max-width:70ch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="site-nav.css?v=774ef796">
 </head>
 <body>
 
@@ -162,8 +163,36 @@ footer p{max-width:70ch}
       <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
       <span>BC Process Studio</span>
     </a>
-    <a class="back" href="index.html" data-i18n="back">← Till startsidan</a>
-    <a class="back" href="guider.html" data-i18n="guides" style="margin-left:0">Alla guider</a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-cta" href="kom-igang.html" aria-current="page" data-i18n="nav_cta">Kom igång</a>
+    </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -213,7 +242,7 @@ footer p{max-width:70ch}
         <li class="step">
           <h3 data-i18n="u1_t">Installera tillägget</h3>
           <p data-i18n="u1_p">Öppna tilläggets sida i Microsoft Edge Add-ons och välj <strong>Hämta</strong>. Godkänn behörigheterna som Edge visar.</p>
-          <p data-i18n="u1_link"><mark class="todo">Länk till Edge Add-ons läggs in här</mark></p>
+          <p data-i18n="u1_link">Tillägget finns snart i Edge Add-ons, och länken kommer här när det är publicerat. Vill du börja redan nu? <a href="kontakt.html">Hör av dig</a>, så hjälper vi dig.</p>
         </li>
         <li class="step">
           <h3 data-i18n="u2_t">Fäst ikonen i verktygsfältet</h3>
@@ -222,11 +251,11 @@ footer p{max-width:70ch}
         <li class="step">
           <h3 data-i18n="u3_t">Öppna Business Central och logga in</h3>
           <p data-i18n="u3_p">Gå till den miljö och det företag du vill dokumentera, och klicka på ikonen. Första gången godkänner du registreringsinformationen och loggar in med ditt Microsoft-konto.</p>
-          <p data-i18n="u3_p2">Om er tenant inte har någon licens startar första inloggningen ett test på 30 dagar för hela tenanten.</p>
+          <p data-i18n="u3_p2">Har er tenant ingen licens kan du prova BC Process Studio: välj <strong>Starta 14-dagars trial</strong> i BC Process Studio-knappens meny. Vill du titta runt först, välj <strong>Läs in exempeldokument</strong> i Dokumentbiblioteket.</p>
         </li>
         <li class="step">
           <h3 data-i18n="u4_t">Starta en inspelning</h3>
-          <p data-i18n="u4_p">Välj <strong>Dokumentera en process</strong> för en instruktion, eller <strong>Rapportera ett fel</strong> för att återskapa ett problem. Inspelningspanelen öppnas bredvid Business Central och inspelningen startar. Arbeta sedan som vanligt.</p>
+          <p data-i18n="u4_p">Klicka på BC Process Studio-knappen. För en instruktion väljer du <strong>Dokumentera en process</strong>. För att visa hur ett fel uppstår väljer du <strong>Rapportera ett problem</strong> och sedan <strong>Nej, spela in stegen</strong>. Inspelningspanelen öppnas bredvid Business Central och inspelningen startar. Arbeta sedan som vanligt.</p>
         </li>
         <li class="step">
           <h3 data-i18n="u5x_t">Se dokumentet växa fram</h3>
@@ -244,8 +273,8 @@ footer p{max-width:70ch}
           <h3 data-i18n="u7_t">Skapa ditt resultat</h3>
           <ul>
             <li data-i18n="u7_a"><strong>Processdokument:</strong> exportera till Word.</li>
-            <li data-i18n="u7_b"><strong>Felrapport:</strong> komplettera med förväntat resultat och skicka som PDF via Outlook, eller spara lokalt.</li>
-            <li data-i18n="u7_c"><strong>Test:</strong> välj <em>Kör test</em> på dokumentet i biblioteket och sedan <em>Starta testet</em> under BC Process Studio-knappen på Business Central-fliken. Testet öppnas bredvid Business Central, och stegen du gör bockas av.</li>
+            <li data-i18n="u7_b"><strong>Felrapport:</strong> komplettera med förväntat resultat och skicka som PDF via Outlook, dela i Teams, eller spara lokalt.</li>
+            <li data-i18n="u7_c"><strong>Test:</strong> välj <em>Kör test</em> på dokumentet i biblioteket och sedan <em>Starta testet</em> under BC Process Studio-knappen på Business Central-fliken. Testet öppnas bredvid Business Central, och stegen du gör bockas av. Du kan också låta BC Process Studio spela upp stegen åt dig, se <a href="guide-testa.html#spela-upp">Testa en process</a>.</li>
           </ul>
         </li>
         <li class="step">
@@ -254,17 +283,17 @@ footer p{max-width:70ch}
         </li>
         <li class="step">
           <h3 data-i18n="u8_t">Dela med teamet <span class="req opt">Valfritt</span></h3>
-          <p data-i18n="u8_p">Biblioteket kan synkas via en gemensam mapp, till exempel i OneDrive eller i en Teams-kanals filer. Välj <strong>Synka</strong> i biblioteket och peka ut mappen på varje dator. Dokumentmallar och testsviter följer med.</p>
+          <p data-i18n="u8_p">Biblioteket kan synkas via en gemensam mapp, till exempel i OneDrive eller i en Teams-kanals filer. Välj <strong>Överför</strong> › <strong>Synka</strong> i biblioteket och peka ut mappen på varje dator. Dokumentmallar och testsviter följer med.</p>
         </li>
       </ol>
 
       <aside class="side">
         <div class="popup" aria-hidden="true">
-          <div class="ph"><small>BC PROCESS STUDIO</small><b data-i18n="m_title">Ny inspelning</b></div>
+          <div class="ph"><small>BC PROCESS STUDIO</small><b data-i18n="m_title">BC Process Studio</b></div>
           <div class="pb">
             <div class="st" data-i18n="m_state">Inte aktiv</div>
             <div class="opt"><b data-i18n="m_doc">Dokumentera en process</b><span data-i18n="m_doc2">Spela in och skapa steg-för-steg-dokumentation.</span></div>
-            <div class="opt bug"><b data-i18n="m_bug">Rapportera ett fel</b><span data-i18n="m_bug2">Återskapa felet och skapa en teknisk felrapport.</span></div>
+            <div class="opt bug"><b data-i18n="m_bug">Rapportera ett problem</b><span data-i18n="m_bug2">Syns problemet i Business Central nu?</span></div>
             <div class="lib" data-i18n="m_lib">Öppna Dokumentbibliotek</div>
           </div>
         </div>
@@ -316,6 +345,9 @@ footer p{max-width:70ch}
               <tr><td><code>Mail.ReadWrite</code></td><td data-i18n="pm4">Skapa ett utkast i Outlook med felrapporten som PDF</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
               <tr><td><code>Mail.Send</code></td><td data-i18n="pm5">Skicka felrapporten, eller ett mejl om tilldelade tester, direkt från tillägget</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
               <tr><td><code>People.Read</code></td><td data-i18n="pm6">Föreslå mottagare och kollegor att tilldela tester</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
+              <tr><td><code>Files.ReadWrite</code></td><td data-i18n="pm7">Lägga ett delat dokument i användarens OneDrive, och PDF:en till ett Teams-inlägg</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
+              <tr><td><code>Team.ReadBasic.All</code>, <code>Channel.ReadBasic.All</code></td><td data-i18n="pm8">Välja team och kanal för felrapporter i Teams</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
+              <tr><td><code>ChannelMessage.Send</code></td><td data-i18n="pm9">Publicera en felrapport i en Teams-kanal</td><td><span class="req opt" data-i18n="opt">Valfri</span></td></tr>
             </tbody>
           </table></div>
           <p data-i18n="i1_p3">De valfria Graph-behörigheterna efterfrågas först när användaren använder funktionen. Nekas de fungerar tillägget ändå: felrapporten kan sparas som fil, och ett mejl om tilldelade tester kan öppnas i det egna e-postprogrammet.</p>
@@ -335,7 +367,7 @@ footer p{max-width:70ch}
           <h3 data-i18n="i3_t">Rulla ut tillägget</h3>
           <p data-i18n="i3_p">Antingen installerar varje användare själv från Edge Add-ons, eller så tvingar ni fram installationen med Edge-policyn <code>ExtensionSettings</code> via Intune eller grupprincip. Edge sköter uppdateringarna i båda fallen.</p>
 <pre>{
-  "<b><mark class="todo">tilläggets-id</mark></b>": {
+  "<b>gleepkenpegagbbmabbffgncpclomape</b>": {
     "installation_mode": "force_installed",
     "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx"
   }
@@ -356,9 +388,12 @@ footer p{max-width:70ch}
         </li>
         <li class="step">
           <h3 data-i18n="i6_t">Styr inställningar centralt <span class="req opt" data-i18n="opt">Valfri</span></h3>
-          <p data-i18n="i6_p">Tekniska diagnostikverktyg kan slås på eller av för alla med policyn <code>technicalDiagnosticsEnabled</code>, som sätts via Edge-policy för tillägget.</p>
-<pre>HKLM\Software\Policies\Microsoft\Edge\3rdparty\extensions\<b><mark class="todo">tilläggets-id</mark></b>\policy
-  technicalDiagnosticsEnabled  (REG_DWORD)  0 eller 1</pre>
+          <p data-i18n="i6_p">Tekniska diagnostikverktyg kan slås på eller av för alla med policyn <code>technicalDiagnosticsEnabled</code>. Teams-kanalen för felrapporter kan sättas för alla med <code>teamsChannelLink</code> (länken från Hämta länk till kanal i Teams), <code>teamsTeamName</code> och <code>teamsChannelLocked</code>, som låser kanalen. Policyerna sätts via Edge-policy för tillägget, med Intune eller grupprincip.</p>
+<pre>HKLM\Software\Policies\Microsoft\Edge\3rdparty\extensions\<b>gleepkenpegagbbmabbffgncpclomape</b>\policy
+  technicalDiagnosticsEnabled  (REG_DWORD)  0 eller 1
+  teamsChannelLink             (REG_SZ)     https://teams.microsoft.com/l/channel/…
+  teamsTeamName                (REG_SZ)     Support
+  teamsChannelLocked           (REG_DWORD)  0 eller 1</pre>
         </li>
       </ol>
 
@@ -413,7 +448,7 @@ footer p{max-width:70ch}
     <h2 data-i18n="e_title">Fastnat någonstans?</h2>
     <p class="lead" data-i18n="e_lead">Hör av dig, så hjälper vi dig att komma igång.</p>
     <div class="row">
-      <a class="btn btn-light" data-contact href="#" data-i18n="e_cta">Kontakta oss</a>
+      <a class="btn btn-light" href="kontakt.html?amne=question" data-i18n="e_cta">Kontakta oss</a>
       <a class="btn btn-light" href="guider.html" data-i18n="e_guides">Se alla guider</a>
       <a class="btn btn-ghost" href="index.html" data-i18n="e_back">Läs mer om produkten</a>
     </div>
@@ -429,10 +464,10 @@ footer p{max-width:70ch}
 </footer>
 
 <script>
-// Samma adress som på startsidan.
-const CONTACT_EMAIL = "kontakt@example.com";
 
 const EN = {
+  // Toppmenyn (kopia av NAV_EN i site-nav.js).
+  "nav_label": "Site", "nav_open": "Menu", "nav_product": "Product", "nav_who": "Who it's for", "nav_res": "Resources", "nav_cta": "Get started", "nav_doc": "Process documents", "nav_doc_d": "Record once, get a finished document with screenshots.", "nav_tests": "Tests", "nav_tests_d": "Turn documents into tests, test suites and test protocols.", "nav_bugs": "Bug reports", "nav_bugs_d": "Error message, technical details and screenshots in one report.", "nav_golive": "Go-live analysis", "nav_golive_d": "See which processes are reviewed, tested and ready.", "nav_who1": "Consultants and partners", "nav_who1_d": "Documentation and tests for every customer.", "nav_who2": "Key users", "nav_who2_d": "Teach colleagues your own processes step by step.", "nav_who3": "Test and project managers", "nav_who3_d": "Follow test status and see when you are ready for go-live.", "nav_start": "Get started", "nav_start_d": "Install and make your first recording.", "nav_guides": "Guides", "nav_guides_d": "Step by step for every feature.", "nav_news": "What's new", "nav_news_d": "What is new in each version.", "nav_privacy": "Privacy", "nav_privacy_d": "Where your data is stored and when it leaves your computer.", "nav_contact": "Contact", "nav_contact_d": "Book a demo or ask a question.",
   _title: "Get started – BC Process Studio",
   _desc: "Get started with BC Process Studio: a quick guide for users and a guide for IT and Microsoft Entra.",
   back: "← Back to home", guides: "All guides",
@@ -443,23 +478,23 @@ const EN = {
   u_eyebrow: "Guide for users", u_title: "Your first recording in five minutes",
   u_lead: "You need Microsoft Edge, access to Business Central online and a work Microsoft account.",
   u1_t: "Install the extension", u1_p: "Open the extension's page in Microsoft Edge Add-ons and choose <strong>Get</strong>. Approve the permissions that Edge shows.",
-  u1_link: "<mark class=\"todo\">Edge Add-ons link goes here</mark>",
+  u1_link: "The extension will soon be available in Edge Add-ons, and the link will appear here once it is published. Want to start now? <a href=\"kontakt.html\">Get in touch</a> and we will help you.",
   u2_t: "Pin the icon to the toolbar", u2_p: "Click the puzzle piece at the top right in Edge and choose the eye next to BC Process Studio. The icon is then always within reach.",
   u3_t: "Open Business Central and sign in", u3_p: "Go to the environment and company you want to document, and click the icon. The first time, you accept the registration notice and sign in with your Microsoft account.",
-  u3_p2: "If your tenant has no license, the first sign-in starts a 30-day trial for the whole tenant.",
-  u4_t: "Start a recording", u4_p: "Choose <strong>Document a process</strong> for an instruction, or <strong>Report a bug</strong> to reproduce a problem. The recording panel opens beside Business Central and recording starts. Then work as usual.",
+  u3_p2: "If your tenant has no license, you can try BC Process Studio: choose <strong>Start 14-day trial</strong> in the BC Process Studio button's menu. To look around first, choose <strong>Load example documents</strong> in the Document Library.",
+  u4_t: "Start a recording", u4_p: "Click the BC Process Studio button. For an instruction, choose <strong>Document a process</strong>. To show how an error happens, choose <strong>Report a problem</strong> and then <strong>No, record the steps</strong>. The recording panel opens beside Business Central and recording starts. Then work as usual.",
   u5x_t: "Watch the document take shape", u5x_p: "The panel shows each step in the words it will have in the document, with its page and screenshot. You can change it right away: choose <strong>New section after</strong> and type a name such as <em>Create order</em>, choose <strong>Leave out</strong> for a step that should not be included, or click a thumbnail to choose another screenshot. <strong>Undo</strong> takes back the latest change, and the recording itself is never changed.",
   u5_t: "Finish and save", u5_p: "Choose <strong>Finish and save</strong> in the panel. Give the document a name and confirm the document language. The panel then shows a summary of the document and takes you on to the review. Recording continues until you save.",
   u6_t: "Review", u6_p: "In the review view you can rewrite instructions, merge, split and move steps, change screenshots and draw on the images. The original recording is always kept.",
   u7_t: "Create your result",
   u7_a: "<strong>Process document:</strong> export to Word.",
-  u7_b: "<strong>Bug report:</strong> add the expected result and send it as a PDF through Outlook, or save it locally.",
-  u7_c: "<strong>Test:</strong> choose <em>Run test</em> on the document in the library, then <em>Start the test</em> under the BC Process Studio button on the Business Central tab. The test opens beside Business Central, and the steps you take are checked off.",
+  u7_b: "<strong>Bug report:</strong> add the expected result and send it as a PDF through Outlook, share it in Teams, or save it locally.",
+  u7_c: "<strong>Test:</strong> choose <em>Run test</em> on the document in the library, then <em>Start the test</em> under the BC Process Studio button on the Business Central tab. The test opens beside Business Central, and the steps you take are checked off. You can also let BC Process Studio play the steps for you, see <a href=\"guide-testa.html#spela-upp\">Test a process</a>.",
   u9_t: "Give the documents your look <span class=\"req opt\">Optional</span>", u9_p: "Under <strong>Settings → Document → Document templates</strong>, copy a template and give it your logo, colour, font and footer. Choose <strong>Make default</strong> and new documents get the template.",
-  u8_t: "Share with the team <span class=\"req opt\">Optional</span>", u8_p: "The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Choose <strong>Sync</strong> in the library and select the folder on each computer. Document templates and test suites come along.",
-  m_title: "New recording", m_state: "Not active",
+  u8_t: "Share with the team <span class=\"req opt\">Optional</span>", u8_p: "The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Choose <strong>Transfer</strong> › <strong>Sync</strong> in the library and select the folder on each computer. Document templates and test suites come along.",
+  m_title: "BC Process Studio", m_state: "Not active",
   m_doc: "Document a process", m_doc2: "Record and create step-by-step documentation.",
-  m_bug: "Report a bug", m_bug2: "Reproduce the error and create a technical bug report.", m_lib: "Open Document Library",
+  m_bug: "Report a problem", m_bug2: "Is the problem showing in Business Central now?", m_lib: "Open Document Library",
   t_title: "Tips while recording",
   t_a: "Name the sections while you record – the names become the document's headings.", t_b: "Click a step's thumbnail to choose which screenshot the document shows.", t_c: "Under <strong>Change…</strong> you can change earlier steps too.", t_d: "A step left out stays in the list, struck through, and can be included again.",
   t_e: "Work at a calm pace and wait until the page has finished loading before the next click.",
@@ -471,7 +506,7 @@ const EN = {
   i1_p2: "The app belongs to the publisher (Thinknine) and is registered in your tenant as an enterprise application at the first consent. It is called <strong>BC Process Studio Edge Client</strong>. <strong>BC Process Studio License API</strong>, which provides the license permission, is added at the same time.",
   th_perm: "Permission", th_use: "Used for", th_when: "When",
   pm1: "Identify the user", pm2: "Keep the sign-in active without signing in again every hour", pm3: "Check the license for your Business Central tenant",
-  pm4: "Create an Outlook draft with the bug report as a PDF", pm5: "Send the bug report, or an email about assigned tests, directly from the extension", pm6: "Suggest recipients and colleagues to assign tests to",
+  pm4: "Create an Outlook draft with the bug report as a PDF", pm5: "Send the bug report, or an email about assigned tests, directly from the extension", pm6: "Suggest recipients and colleagues to assign tests to", pm7: "Put a shared document in the user's OneDrive, and the PDF for a Teams post", pm8: "Choose the team and channel for bug reports in Teams", pm9: "Post a bug report in a Teams channel",
   must: "Required", opt: "Optional",
   i1_p3: "The optional Graph permissions are requested only when the user uses the feature. If they are denied the extension still works: the bug report can be saved as a file, and an email about assigned tests can be opened in the user's own email program.",
   i2_t: "Grant consent for the organization <span class=\"req must\">Required</span>",
@@ -485,7 +520,7 @@ const EN = {
   i4_t: "Open the network", i4_p: "The extension needs to reach the following addresses over HTTPS:", th_addr: "Address",
   n1: "Business Central, where recording happens", n2: "Sign-in with Microsoft Entra", n3: "License check (Azure, Sweden)", n4: "Outlook drafts and email, if used",
   i6_t: "Manage settings centrally <span class=\"req opt\">Optional</span>",
-  i6_p: "Technical diagnostic tools can be turned on or off for everyone with the policy <code>technicalDiagnosticsEnabled</code>, set through Edge policy for the extension.",
+  i6_p: "Technical diagnostic tools can be turned on or off for everyone with the policy <code>technicalDiagnosticsEnabled</code>. The Teams channel for bug reports can be set for everyone with <code>teamsChannelLink</code> (the link from Get link to channel in Teams), <code>teamsTeamName</code> and <code>teamsChannelLocked</code>, which locks the channel. The policies are set through Edge policy for the extension, with Intune or Group Policy.",
   c_title: "Permissions requested", c_a: "Sign you in and read your profile", c_b: "Maintain access to data you have given it access to", c_c: "Check the license for BC Process Studio",
   c_chk: "Consent on behalf of your organization", c_no: "Cancel", c_yes: "Accept",
   d_title: "What leaves the computer?",
@@ -507,7 +542,6 @@ document.documentElement.classList.add("js");
 const nodes = [...document.querySelectorAll("[data-i18n]")];
 const SV = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content };
 for (const el of nodes) if (!(el.dataset.i18n in SV)) SV[el.dataset.i18n] = el.innerHTML;
-const SUBJECT = { sv: "Hjälp att komma igång med BC Process Studio", en: "Help getting started with BC Process Studio" };
 
 function setLang(lang, remember) {
   const dict = lang === "en" ? EN : SV;
@@ -516,9 +550,16 @@ function setLang(lang, remember) {
   document.title = dict._title;
   document.querySelector('meta[name="description"]').content = dict._desc;
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-  for (const a of document.querySelectorAll("[data-contact]"))
-    a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(SUBJECT[lang]);
-  for (const a of document.querySelectorAll('a[href="index.html"]')) a.href = "index.html?lang=" + lang;
+  // Interna länkar behåller språket, som i guide.js.
+  for (const a of document.querySelectorAll("a[href]")) {
+    const href = a.getAttribute("href");
+    if (!/^[a-z0-9-]+\.html/i.test(href)) continue;
+    const [path, hash] = href.split("#");
+    const [file, query] = path.split("?");
+    const params = new URLSearchParams(query || "");
+    params.set("lang", lang);
+    a.setAttribute("href", file + "?" + params + (hash ? "#" + hash : ""));
+  }
   if (remember) { try { localStorage.setItem("bcps-lang", lang); } catch { /* Språkvalet gäller ändå för sidvisningen. */ } }
 }
 
@@ -539,5 +580,6 @@ if ("IntersectionObserver" in window) {
   ["anvandare", "it"].forEach(id => io.observe(document.getElementById(id)));
 }
 </script>
+<script src="site-menu.js?v=a1637243"></script>
 </body>
 </html>

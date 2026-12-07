@@ -1,0 +1,42 @@
+// Produktsidan Felrapporter. Knappnamn som i tillägget (se guides/10-felrapport.js).
+module.exports = ({ t, ph }) => ({
+  file: "felrapporter.html", cls: "p-bug", current: "bugs",
+  title: ["Felrapporter", "Bug reports"],
+  desc: ["Felrapporter från Business Central med steg, felmeddelande, tekniska detaljer och skärmbilder. Skicka som PDF via Outlook eller dela i Teams.",
+    "Bug reports from Business Central with steps, the error message, technical details and screenshots. Send as PDF through Outlook or share in Teams."],
+  eyebrow: ["Felrapporter", "Bug reports"],
+  h1: ["Felrapporter som går att agera på direkt", "Bug reports someone can act on right away"],
+  lead: ["Visa felet en gång i Business Central. Rapporten får stegen, felmeddelandet, tekniska detaljer och skärmbilder.",
+    "Show the error once in Business Central. The report gets the steps, the error message, technical details and screenshots."],
+  guide: ["guide-felrapport.html", "Läs guiden", "Read the guide"],
+  exLabel: ["Exempel på en felrapport med felmeddelande, steg och skärmbilder", "Example of a bug report with the error message, steps and screenshots"],
+  example: `<h3>${ph("[Rubrik på felet]", "[Title of the bug]")}</h3>
+      <p class="sub">${ph("[Sida i Business Central]", "[Business Central page]")} · ${ph("[Företag]", "[Company]")} · ${ph("[Datum]", "[Date]")}</p>
+      <div class="ex-err">${t("Felmeddelande", "Error message", "b")}${ph("[Felmeddelandet som Business Central visade]", "[The error message Business Central showed]")}</div>
+      <div class="ex-cols">
+        <div>${t("Steg för att återskapa", "Steps to reproduce", "h4")}<ol><li>${ph("[Steg]", "[Step]")}</li><li>${ph("[Steg]", "[Step]")}</li><li>${ph("[Steg]", "[Step]")}</li></ol></div>
+        <div>${t("Skärmbilder", "Screenshots", "h4")}<div class="ex-pics"><span>[X]</span><span>[X]</span></div></div>
+      </div>
+      <div class="ex-btns">${t("E-posta PDF", "Email PDF", "span", 'class="main"')}${t("Dela i Teams", "Share in Teams")}${t("Exportera PDF", "Export PDF")}</div>`,
+  blocks: [
+    { type: "two", title: ["Två sätt att rapportera", "Two ways to report"], items: [
+      ["Spela in felet", "Record the bug", "Välj Rapportera ett problem och gör om det som gick fel. Inspelningen startar direkt och rapporten öppnas när du stoppar. Det fungerar även när Business Central inte visar något felmeddelande.",
+        "Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message."],
+      ["Rapportera felet som visas nu", "Report the error showing now", "Är felmeddelandet redan öppet? Rapportera det med ett klick, med meddelande, detaljer och skärmbild. Stegen skriver du själv.",
+        "Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself."]
+    ] },
+    { type: "feats", alt: true, title: ["Allt utvecklaren behöver i en rapport", "Everything the developer needs in one report"], items: [
+      ["Steg för att återskapa", "Steps to reproduce", "Stegen skrivs från inspelningen och går att redigera.", "The steps are written from the recording and can be edited."],
+      ["Felmeddelande och detaljer", "Error message and details", "Business Centrals felmeddelande och tekniska detaljer följer med som de visades.",
+        "Business Central's error message and technical details come along as they were shown."],
+      ["Skärmbilder", "Screenshots", "Skärmbilder från varje steg, och du kan maskera värden innan du skickar.", "Screenshots from every step, and you can mask values before you send."],
+      ["Vad borde ha hänt?", "What should have happened?", "Rapporten ber om det som saknas, så att inget viktigt glöms bort.", "The report asks for what is missing, so nothing important is forgotten."],
+      ["PDF via Outlook eller Teams", "PDF through Outlook or Teams", "Skicka rapporten som PDF via Outlook, dela den i Teams eller exportera den.",
+        "Send the report as PDF through Outlook, share it in Teams or export it."],
+      ["Sparas automatiskt", "Saved automatically", "Utkastet sparas medan du skriver, i din webbläsare.", "The draft is saved while you write, in your browser."]
+    ] }
+  ],
+  next: { title: ["Se felen i helheten", "See the bugs in the big picture"],
+    text: ["Go-live-analysen visar vilka processer som har öppna felrapporter.", "The go-live analysis shows which processes have open bug reports."],
+    href: "go-live.html", label: ["Läs om go-live →", "Read about go-live →"] }
+});

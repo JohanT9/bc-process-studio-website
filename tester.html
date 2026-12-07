@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tester – BC Process Studio</title>
+<meta name="description" content="Gör processdokumenten i Business Central till tester. Kör dem bredvid Business Central efter varje uppgradering och få ett testprotokoll.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=442eba5f">
+<link rel="stylesheet" href="site-nav.css?v=774ef796">
+<link rel="stylesheet" href="produkt.css?v=cbe4de0c">
+</head>
+<body class="p-test">
+<!-- Byggd av build-products.js från products/1-tester.js. Ändra där och kör node build-products.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary class="on" data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html" aria-current="page"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero p-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="p19">Tester</p>
+    <h1 data-i18n="p20">Testa processerna ni redan har dokumenterat</h1>
+    <p class="lead" data-i18n="p21">Gör ett processdokument till ett test med ett klick. Kör det igen efter varje uppgradering och få ett testprotokoll.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p22">Prova gratis</a>
+      <a class="btn btn-ghost" href="guide-testa.html" data-i18n="p23">Läs guiden</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap p-shot">
+  <figure class="p-frame" style="margin:0">
+    <div class="p-ex" role="img" data-i18n-attr="aria-label:ex_label" aria-label="Exempel på en testkörning med stegen och deras resultat">
+      <span class="ex" data-i18n="p24">Exempel</span>
+      <h3><span data-i18n="p1">Test:</span> <span class="ph" data-i18n="p2">[Processnamn]</span></h3>
+      <p class="sub"><span class="ph" data-i18n="p3">[Miljö]</span> · <span class="ph" data-i18n="p4">[Version]</span> · <span data-i18n="p5">Testade steg:</span> <span class="ph" data-i18n="p6">[X]</span> <span data-i18n="p7">av</span> <span class="ph" data-i18n="p8">[X]</span></p>
+      <div class="ex-bar"><i></i></div>
+      <ol class="ex-steps">
+        <li><span class="n">1</span><span class="ph" data-i18n="p9">[Steg från dokumentet]</span><span class="st ok" data-i18n="p10">Godkänt</span></li>
+        <li><span class="n">2</span><span class="ph" data-i18n="p11">[Steg från dokumentet]</span><span class="st ok" data-i18n="p12">Godkänt</span></li>
+        <li><span class="n">3</span><span class="ph" data-i18n="p13">[Steg från dokumentet]</span><span class="st no" data-i18n="p14">Underkänt</span></li>
+        <li><span class="n">4</span><span class="ph" data-i18n="p15">[Steg från dokumentet]</span><span class="st skip" data-i18n="p16">Överhoppat</span></li>
+        <li><span class="n">5</span><span class="ph" data-i18n="p17">[Steg från dokumentet]</span><span class="st todo" data-i18n="p18">Ej testat</span></li>
+      </ol>
+    </div>
+    <figcaption class="p-cap" data-i18n="p25">Förenklad exempelbild. [X] står för det som visas från era egna processer.</figcaption>
+  </figure>
+</div>
+
+<section class="p-sec">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="p26">Från dokument till testprotokoll</h2></div><ol class="p-steps"><li><span class="n" aria-hidden="true">1</span><h3 data-i18n="p27">Skapa testet</h3><p data-i18n="p28">Välj Kör test på ett dokument. Stegen och förväntat resultat följer med.</p></li><li><span class="n" aria-hidden="true">2</span><h3 data-i18n="p29">Kör steg för steg</h3><p data-i18n="p30">Markera varje steg som godkänt, underkänt eller överhoppat, med kommentar.</p></li><li><span class="n" aria-hidden="true">3</span><h3 data-i18n="p31">Få protokollet</h3><p data-i18n="p32">Testprotokollet visar resultatet. Skriv ut det, spara som PDF eller exportera till Excel eller Markdown.</p></li></ol>
+  </div>
+</section>
+
+<section class="p-sec alt">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="p33">Allt för acceptanstest och regressionstest</h2></div><div class="p-feats"><div><h3 data-i18n="p34">Kör bredvid Business Central</h3><p data-i18n="p35">Testet visas i en panel bredvid, steg för steg, medan du testar.</p></div><div><h3 data-i18n="p36">Uppspelning med Player</h3><p data-i18n="p37">Låt BC Process Studio Player spela upp testet åt dig.</p></div><div><h3 data-i18n="p38">Testsviter och testomgångar</h3><p data-i18n="p39">Samla tester i sviter och kör en ny omgång efter varje uppgradering.</p></div><div><h3 data-i18n="p40">Förutsättningar och testdata</h3><p data-i18n="p41">Ange vad som måste finnas på plats och vilka kunder eller artiklar testet använder.</p></div><div><h3 data-i18n="p42">Kör igen</h3><p data-i18n="p43">Starta en ny körning med samma steg och förväntade resultat.</p></div><div><h3 data-i18n="p44">Vidare till go-live</h3><p data-i18n="p45">Testresultaten visas i go-live-analysen tillsammans med granskning och felrapporter.</p></div></div>
+  </div>
+</section>
+
+<section class="p-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="p-next">
+      <div><h2 data-i18n="p46">Hittade testet ett fel?</h2><p data-i18n="p47">Skapa en felrapport med felmeddelande, tekniska detaljer och skärmbilder.</p></div>
+      <a class="btn btn-line" href="felrapporter.html" data-i18n="p48">Läs om felrapporter →</a>
+    </div>
+  </div>
+</section>
+
+<section class="final" style="margin-top:0">
+  <div class="wrap">
+    <h2 data-i18n="p49">Se det med era egna processer</h2>
+    <p class="lead" data-i18n="p50">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p51">Kom igång</a>
+      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p52">Kontakta oss</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="p53">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Tests – BC Process Studio","_desc":"Turn your Business Central process documents into tests. Run them beside Business Central after every upgrade and get a test protocol.","nav_label":"Site","ex_label":"Example of a test run with the steps and their results","p1":"Test:","p2":"[Process name]","p3":"[Environment]","p4":"[Version]","p5":"Steps tested:","p6":"[X]","p7":"of","p8":"[X]","p9":"[Step from the document]","p10":"Passed","p11":"[Step from the document]","p12":"Passed","p13":"[Step from the document]","p14":"Failed","p15":"[Step from the document]","p16":"Skipped","p17":"[Step from the document]","p18":"Not run","p19":"Tests","p20":"Test the processes you have already documented","p21":"Turn a process document into a test with one click. Run it again after every upgrade and get a test protocol.","p22":"Try it free","p23":"Read the guide","p24":"Example","p25":"Simplified example. [X] stands for what is shown from your own processes.","p26":"From document to test protocol","p27":"Create the test","p28":"Choose Run test on a document. The steps and the expected result come along.","p29":"Run step by step","p30":"Mark each step as passed, failed or skipped, with a comment.","p31":"Get the protocol","p32":"The test protocol shows the result. Print it, save it as PDF or export it to Excel or Markdown.","p33":"Everything for acceptance and regression testing","p34":"Run beside Business Central","p35":"The test is shown in a panel beside it, step by step, while you test.","p36":"Playback with Player","p37":"Let BC Process Studio Player play the test back for you.","p38":"Test suites and test rounds","p39":"Gather tests in suites and run a new round after every upgrade.","p40":"Prerequisites and test data","p41":"State what must be in place and which customers or items the test uses.","p42":"Run again","p43":"Start a new run with the same steps and expected results.","p44":"On to go-live","p45":"The test results show in the go-live analysis together with reviews and bug reports.","p46":"Did the test find a bug?","p47":"Create a bug report with the error message, technical details and screenshots.","p48":"Read about bug reports →","p49":"See it with your own processes","p50":"Install the extension and try it for 14 days, or get in touch and we will show you.","p51":"Get started","p52":"Contact us","p53":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=a23b3a9c"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>

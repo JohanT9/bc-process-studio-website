@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uppdatera ett dokument och ge ut en ny version – BC Process Studio</title>
+<meta name="description" content="Guide: ändra ett dokument när processen i Business Central ändras, och ge ut en ny version med versionsnummer och versionshistorik i Word-filen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=442eba5f">
+<link rel="stylesheet" href="site-nav.css?v=774ef796">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/15-ny-version.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary class="on" data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html" aria-current="page"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k58">Guider</a><span aria-hidden="true">›</span><span data-i18n="k59">Dokumentera</span></nav>
+    <p class="eyebrow" data-i18n="k60">Guide · Dokumentera</p>
+    <h1 data-i18n="k61">Uppdatera ett dokument och ge ut en ny version</h1>
+    <p class="lead" data-i18n="k62">Processer ändras: ett nytt fält, ett godkännande till, en annan rutin. Uppdatera dokumentet och ge ut en ny version, så vet läsarna vilken som gäller och vad som har ändrats.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k63">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k64">För den som äger dokumentationen</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k65">Kräver: ett sparat dokument</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k66">Innehåll</p><a href="#valj" data-i18n="k37">Ändra eller spela in igen?</a><a href="#andra" data-i18n="k38">Ändra i granskningen</a><a href="#regenerera" data-i18n="k39">Regenerera från inspelningen</a><a href="#version" data-i18n="k40">Ge ut den nya versionen</a><a href="#dela" data-i18n="k41">Ge kollegorna den nya versionen</a><a href="#problem" data-i18n="k42">Fungerar det inte?</a></nav>
+    <div class="g-main">
+
+<section id="valj" class="g-sec"><h2><span class="n">1</span><span data-i18n="k32">Ändra eller spela in igen?</span></h2><div class="tips">
+          <div><h3 data-i18n="k1">Liten ändring</h3><p data-i18n="k2">Ett fält till, en annan knapp, ett tips. Ändra direkt i granskningen: skriv om texten, lägg till ett steg eller byt bild.</p></div>
+          <div><h3 data-i18n="k3">Stor ändring</h3><p data-i18n="k4">Processen går till på ett nytt sätt. Spela in den igen, och arkivera det gamla dokumentet när det nya är klart.</p></div>
+          <div><h3 data-i18n="k5">Ny version av tillägget</h3><p data-i18n="k6">Skrivs stegen bättre i en nyare BC Process Studio? Regenerera från inspelningen, utan att spela in igen.</p></div>
+        </div></section>
+<section id="andra" class="g-sec"><h2><span class="n">2</span><span data-i18n="k33">Ändra i granskningen</span></h2><div class="txt"><ol class="do"><li data-i18n="k7">Öppna dokumentet från <b>Dokumentbiblioteket</b>.</li><li data-i18n="k8">Dubbelklicka på ett steg för att skriva om det. Ändringarna sparas av sig själva.</li><li data-i18n="k9">Ett nytt steg lägger du till med <span class="ui">Lägg till steg</span> under <span class="ui">Fler åtgärder</span>. Visar en bild fel sak väljer du <span class="ui">Byt bild</span> eller <span class="ui">Redigera bild</span> på steget.</li><li data-i18n="k10">Godkänn de ändrade stegen och välj <span class="ui">Slutför granskning</span>.</li></ol></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k11">Allt kan ångras med <span class="ui">Ångra</span>. Mer om allt du kan göra finns i guiden <a href="guide-granska.html">Granska och redigera</a>.</p></div></section>
+<section id="regenerera" class="g-sec"><h2><span class="n">3</span><span data-i18n="k34">Regenerera från inspelningen</span></h2><div class="txt"><p data-i18n="k12">BC Process Studio sparar den ursprungliga inspelningen, så dokumentet kan skrivas igen utifrån den.</p><ol class="do"><li data-i18n="k13">Välj <span class="ui">Regenerera från inspelning</span> under <span class="ui">Fler åtgärder</span> för hela dokumentet, eller markera några steg och välj <span class="ui">Regenerera valda steg</span>.</li><li data-i18n="k14">En förhandsgranskning visar vad som ändras innan något ersätts. Läs den och bekräfta.</li></ol></div><div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><p data-i18n="k15">Regenereringen ersätter de berörda stegens texter och bildval med nya från inspelningen. Har du skrivit om ett steg själv, regenerera bara de steg du vill förnya.</p></div></section>
+<section id="version" class="g-sec"><h2><span class="n">4</span><span data-i18n="k35">Ge ut den nya versionen</span></h2><div class="duo"><div class="txt"><p data-i18n="k16">En version ges ut när du bestämmer det, inte varje gång du sparar. Fram till dess märks Word-filer som utkast.</p><ol class="do"><li data-i18n="k17">Öppna fliken <span class="ui">Dela</span> och välj <span class="ui">Ge ut version 1.1…</span>. Numret föreslås från förra versionen.</li><li data-i18n="k18">Skriv under <span class="ui">Vad har ändrats?</span> vad läsaren behöver veta, till exempel ”Nytt godkännandesteg före släpp”.</li><li data-i18n="k19">Fyll i <span class="ui">Granskad av</span>. Är det en större ändring, bocka i <span class="ui">Större ändring – ge ut som 2.0</span>.</li><li data-i18n="k20">Välj <span class="ui">Ge ut version 1.1</span> och sedan <span class="ui">Exportera Word</span> i samma dialog. Filen får det nya versionsnumret och en rad i versionshistoriken.</li></ol></div><figure class="shot" data-shot="version-ge-ut"><div class="mock" aria-hidden="true"><div class="xp"><div class="xd" style="margin:12px"><h4 data-i18n="k21">Ge ut version</h4>
+            <span class="xf"><span data-i18n="k22">Vad har ändrats?</span><i><span data-i18n="k23">Nytt godkännandesteg före släpp</span></i></span>
+            <span class="xf"><span data-i18n="k24">Granskad av</span><i>Anna Berg</i></span>
+            <span class="xf"><i>☐ <span data-i18n="k25">Större ändring – ge ut som 2.0</span></i></span>
+            <div class="xbtns"><span class="xb" data-i18n="k26">Avbryt</span><span class="xb pri" data-i18n="k27">Ge ut version 1.1</span></div></div></div></div><figcaption data-i18n="k28">Det du skriver hamnar i dokumentets versionshistorik.</figcaption></figure></div></section>
+<section id="dela" class="g-sec"><h2><span class="n">5</span><span data-i18n="k36">Ge kollegorna den nya versionen</span></h2><div class="txt"><p data-i18n="k29">Har du delat dokumentet med en länk visar knappen <span class="ui">Delad · uppdatera</span>. Välj den, så får länken den nya versionen. Skickade du en Word-fil skickar du den nya filen.</p><p data-i18n="k30"><span class="ui">Utgivna versioner</span> i samma dialog listar tidigare versioner. Gav du ut för tidigt tar <span class="ui">Ångra utgivningen</span> tillbaka den senaste.</p></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k31">Finns det tester av processen följer de dokumentet som det var när testet skapades. Välj Kör test på dokumentet för att testa den nya versionen.</p></div></section>
+
+<section id="problem" class="g-sec"><h2><span data-i18n="k43">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k44">Word-filen säger utkast</summary><div><p class="says" data-i18n="k45">BC Process Studio visar: ”Filen är märkt som utkast 1.1. Välj Ge ut version när dokumentet är klart.”</p><p data-i18n="k46">Dokumentet har ändrats sedan senaste versionen gavs ut. Ge ut en ny version och exportera Word igen.</p></div></details><details><summary data-i18n="k47">Jag ändrade något efter utgivningen</summary><div><p data-i18n="k48">Då märks dokumentet som utkast till nästa version, så att ingen tror att den gamla versionen är oförändrad. Ge ut en ny version när ändringen är klar, eller ångra ändringen.</p></div></details><details><summary data-i18n="k49">Versionen kunde inte sparas</summary><div><p data-i18n="k50">Inget har getts ut. Försök igen. Det du skrev finns kvar i dialogen.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k51">Nästa steg</span></h2><div class="next"><a href="guide-dela.html"><small data-i18n="k52">Guide</small><b data-i18n="k53">Dela ett dokument</b><span data-i18n="k54">Ge kollegor en länk till den senaste versionen.</span></a><a href="guide-testa.html"><small data-i18n="k55">Guide</small><b data-i18n="k56">Testa en process</b><span data-i18n="k57">Kontrollera att den nya rutinen fungerar.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k67">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k68">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kontakt.html?amne=question" data-i18n="k69">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k70">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k71">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Update a document and publish a new version – BC Process Studio","_desc":"Guide: change a document when the process in Business Central changes, and publish a new version with a version number and version history in the Word file.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Small change","k2":"One more field, a different button, a tip. Edit directly in the review: rewrite the text, add a step or change the image.","k3":"Major change","k4":"The process works in a new way. Record it again, and archive the old document when the new one is ready.","k5":"New version of the extension","k6":"Are steps written better in a newer BC Process Studio? Regenerate from the recording, without recording again.","k7":"Open the document from the \u003cb>Document Library\u003c/b>.","k8":"Double-click a step to rewrite it. Changes are saved automatically.","k9":"Add a new step with \u003cspan class=\"ui\">Add step\u003c/span> under \u003cspan class=\"ui\">More actions\u003c/span>. If an image shows the wrong thing, choose \u003cspan class=\"ui\">Change image\u003c/span> or \u003cspan class=\"ui\">Edit image\u003c/span> on the step.","k10":"Approve the changed steps and choose \u003cspan class=\"ui\">Complete review\u003c/span>.","k11":"Everything can be undone with \u003cspan class=\"ui\">Undo\u003c/span>. More about everything you can do is in the guide \u003ca href=\"guide-granska.html\">Review and edit\u003c/a>.","k12":"BC Process Studio keeps the original recording, so the document can be written again from it.","k13":"Choose \u003cspan class=\"ui\">Regenerate from recording\u003c/span> under \u003cspan class=\"ui\">More actions\u003c/span> for the whole document, or select some steps and choose \u003cspan class=\"ui\">Regenerate selected Steps\u003c/span>.","k14":"A preview shows what will change before anything is replaced. Read it and confirm.","k15":"Regenerating replaces the texts and image choices of the steps concerned with new ones from the recording. If you rewrote a step yourself, regenerate only the steps you want renewed.","k16":"A version is published when you decide, not every time you save. Until then, Word files are marked as a draft.","k17":"Open the \u003cspan class=\"ui\">Share\u003c/span> tab and choose \u003cspan class=\"ui\">Publish version 1.1…\u003c/span>. The number is suggested from the previous version.","k18":"Under \u003cspan class=\"ui\">What has changed?\u003c/span> write what the reader needs to know, for example “New approval step before release”.","k19":"Fill in \u003cspan class=\"ui\">Reviewed by\u003c/span>. If it is a major change, tick \u003cspan class=\"ui\">Major change – publish as 2.0\u003c/span>.","k20":"Choose \u003cspan class=\"ui\">Publish version 1.1\u003c/span> and then \u003cspan class=\"ui\">Export Word\u003c/span> in the same dialog. The file gets the new version number and a line in the version history.","k21":"Publish version","k22":"What has changed?","k23":"New approval step before release","k24":"Reviewed by","k25":"Major change – publish as 2.0","k26":"Cancel","k27":"Publish version 1.1","k28":"What you write goes into the document's version history.","k29":"If you shared the document with a link, the button shows \u003cspan class=\"ui\">Shared · update\u003c/span>. Choose it, and the link gets the new version. If you sent a Word file, send the new file.","k30":"\u003cspan class=\"ui\">Published versions\u003c/span> in the same dialog lists earlier versions. If you published too early, \u003cspan class=\"ui\">Undo publishing\u003c/span> takes back the latest one.","k31":"If there are tests of the process, they follow the document as it was when the test was created. Choose Run test on the document to test the new version.","k32":"Edit or record again?","k33":"Edit in the review","k34":"Regenerate from the recording","k35":"Publish the new version","k36":"Give colleagues the new version","k37":"Edit or record again?","k38":"Edit in the review","k39":"Regenerate from the recording","k40":"Publish the new version","k41":"Give colleagues the new version","k42":"Not working?","k43":"Not working?","k44":"The Word file says draft","k45":"BC Process Studio shows: “The file is marked as draft 1.1. Choose Publish version when the document is ready.”","k46":"The document has changed since the latest version was published. Publish a new version and export Word again.","k47":"I changed something after publishing","k48":"Then the document is marked as a draft of the next version, so nobody thinks the old version is unchanged. Publish a new version when the change is done, or undo the change.","k49":"The version could not be saved","k50":"Nothing was published. Try again. What you wrote is still in the dialog.","k51":"Next steps","k52":"Guide","k53":"Share a document","k54":"Give colleagues a link to the latest version.","k55":"Guide","k56":"Test a process","k57":"Check that the new routine works.","k58":"Guides","k59":"Document","k60":"Guide · Document","k61":"Update a document and publish a new version","k62":"Processes change: a new field, one more approval, a different routine. Update the document and publish a new version, so readers know which one applies and what has changed.","k63":"about 4 minutes to read","k64":"For whoever owns the documentation","k65":"Requires: a saved document","k66":"Contents","k67":"Stuck somewhere?","k68":"Write to us and we will help you on.","k69":"Contact us","k70":"To all guides","k71":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=a23b3a9c"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>

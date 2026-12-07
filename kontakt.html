@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – BC Process Studio</title>
+<meta name="description" content="Kontakta BC Process Studio: boka en demo, ställ en fråga eller fråga om licenser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=442eba5f">
+<link rel="stylesheet" href="site-nav.css?v=774ef796">
+<link rel="stylesheet" href="produkt.css?v=cbe4de0c">
+</head>
+<body class="p-doc">
+<!-- Byggd av build-products.js från products/8-kontakt.js. Ändra där och kör node build-products.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="kontakt.html" aria-current="page" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero p-hero p-hero-solo">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="p1">Kontakt</p>
+    <h1 data-i18n="p2">Hör av dig</h1>
+    <p class="lead" data-i18n="p3">Boka en demo, ställ en fråga eller fråga om licenser. Skriv några rader, så svarar vi.</p>
+    
+  </div>
+</section>
+
+
+
+<section class="p-sec">
+  <div class="wrap">
+    <div class="c-wrap">
+    <form class="c-form" id="contact-form" action="contact.php" method="post" novalidate>
+      <fieldset class="c-topics">
+        <legend data-i18n="p4">Vad gäller det?</legend>
+        <label><input type="radio" name="topic" value="demo" checked><span data-i18n="p5">Boka en demo</span></label>
+        <label><input type="radio" name="topic" value="question"><span data-i18n="p6">Fråga</span></label>
+        <label><input type="radio" name="topic" value="license"><span data-i18n="p7">Licens</span></label>
+      </fieldset>
+      <div class="c-row">
+        <div class="c-field"><label for="c-name" data-i18n="p8">Namn</label><input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+        <div class="c-field"><label for="c-email" data-i18n="p9">E-post</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+      </div>
+      <div class="c-field"><label for="c-company" data-i18n="p10">Företag (valfritt)</label><input id="c-company" name="company" type="text" autocomplete="organization" maxlength="160"></div>
+      <div class="c-field"><label for="c-message" data-i18n="p11">Meddelande</label><textarea id="c-message" name="message" rows="6" required maxlength="5000"></textarea></div>
+      <div class="c-hp" aria-hidden="true"><label for="c-website">Webbplats</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="elapsed" value="0">
+      <input type="hidden" name="lang" value="sv">
+      <div class="c-send">
+        <button type="submit" class="btn btn-primary" data-i18n="p12">Skicka</button>
+        <p class="c-status" role="status" aria-live="polite"></p>
+      </div>
+      <span hidden data-msg="invalid" data-i18n="p13">Fyll i namn, en giltig e-postadress och ett meddelande.</span>
+      <span hidden data-msg="sending" data-i18n="p14">Skickar …</span>
+      <span hidden data-msg="ok" data-i18n="p15">Tack! Vi har fått ditt meddelande och svarar så snart vi kan.</span>
+      <span hidden data-msg="error" data-i18n="p16">Meddelandet kunde inte skickas. Mejla oss på info@bc-process-studio.com i stället.</span>
+    </form>
+    <aside class="c-aside">
+      <h3 data-i18n="p17">Mejla oss direkt</h3>
+      <p><a href="mailto:info@bc-process-studio.com">info@bc-process-studio.com</a></p>
+      <p data-i18n="p18">Skriv på svenska eller engelska.</p>
+      <h3 data-i18n="p19">Vill du prova själv?</h3>
+      <p data-i18n="p20">Installera tillägget och prova i 14 dagar.</p>
+      <a class="more" href="kom-igang.html" data-i18n="p21">Kom igång →</a>
+    </aside>
+  </div>
+  </div>
+</section>
+
+
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="p22">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Contact – BC Process Studio","_desc":"Contact BC Process Studio: book a demo, ask a question or ask about licenses.","nav_label":"Site","ex_label":"","p1":"Contact","p2":"Get in touch","p3":"Book a demo, ask a question or ask about licenses. Write a few lines and we will reply.","p4":"What is it about?","p5":"Book a demo","p6":"Question","p7":"License","p8":"Name","p9":"Email","p10":"Company (optional)","p11":"Message","p12":"Send","p13":"Fill in your name, a valid email address and a message.","p14":"Sending …","p15":"Thank you! We have received your message and will reply as soon as we can.","p16":"The message could not be sent. Email us at info@bc-process-studio.com instead.","p17":"Email us directly","p18":"Write in Swedish or English.","p19":"Want to try it yourself?","p20":"Install the extension and try it for 14 days.","p21":"Get started →","p22":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=a23b3a9c"></script>
+<script src="site-menu.js?v=a1637243"></script>
+<script src="kontakt.js?v=c70e199b"></script>
+</body>
+</html>

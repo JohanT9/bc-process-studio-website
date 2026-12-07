@@ -15,7 +15,7 @@ module.exports = h => {
       { id: "spara", title: ["Spara testet", "Save the test"], body:
         duo(txt(steps([
             ["Spela in processen som vanligt.", "Record the process as usual."],
-            ["Välj <span class=\"ui\">Hämta som Page Scripting-fil</span> i inspelningspanelen, eller <span class=\"ui\">Spara som Page Scripting-test</span> i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Download as Page Scripting file</span> in the recording panel, or <span class=\"ui\">Save as Page Scripting test</span> in the document's <b>⋯</b> menu in the library."],
+            ["Välj <span class=\"ui\">Spara som Page Scripting-test</span> i dokumentets meny <b>⋯</b> i biblioteket. På testsidan finns det också under <span class=\"ui\">Exportera</span>.", "Choose <span class=\"ui\">Save as Page Scripting test</span> in the document's <b>⋯</b> menu in the library. On the test page it is also under <span class=\"ui\">Export</span>."],
             ["Filen hamnar bland dina nedladdningar och har dokumentets namn. Meddelandet säger hur många steg testet har.", "The file goes to your downloads and has the document's name. The message says how many steps the test has."]
           ])),
           fig("ps-spara", `<div class="xp"><div class="xp-body"><div class="xr"><span class="ic">${h.icon.doc}</span><span>${t("Skapa och släppa inköpsorder", "Create and release a purchase order", "b")}${t("Processdokumentation", "Process documentation", "small")}</span><span class="r"><span class="xdots hot">⋯</span></span></div>

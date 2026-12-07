@@ -1,0 +1,67 @@
+// Toppmenyn för alla sidor: Produkt, För vem och Resurser, plus knappen Kom igång.
+// Används av build-guides.js, build-news.js och build-products.js. index.html, guider.html,
+// guide-spela-in.html och kom-igang.html är handskrivna och har en kopia: kör
+// node site-nav.js > /tmp/nav.html för att få markeringen att klistra in.
+// Stilen finns i site-nav.css. Engelska texter står i NAV_EN nedan och kopieras till guide.js
+// (och till EN i index.html och kom-igang.html).
+const MENUS = [
+  ["nav_product", "Produkt", [
+    ["doc", "processdokument.html", "nav_doc", "Processdokument", "nav_doc_d", "Spela in en gång, få ett färdigt dokument med skärmbilder."],
+    ["tests", "tester.html", "nav_tests", "Tester", "nav_tests_d", "Gör dokument till tester, testsviter och testprotokoll."],
+    ["bugs", "felrapporter.html", "nav_bugs", "Felrapporter", "nav_bugs_d", "Felmeddelande, tekniska detaljer och skärmbilder i en rapport."],
+    ["golive", "go-live.html", "nav_golive", "Go-live-analys", "nav_golive_d", "Se vilka processer som är granskade, testade och klara."]
+  ]],
+  ["nav_who", "För vem", [
+    ["who1", "konsulter.html", "nav_who1", "Konsulter och partner", "nav_who1_d", "Dokumentation och tester till varje kund."],
+    ["who2", "nyckelanvandare.html", "nav_who2", "Nyckelanvändare", "nav_who2_d", "Lär kollegor era egna processer steg för steg."],
+    ["who3", "projektledare.html", "nav_who3", "Test- och projektledare", "nav_who3_d", "Följ testläget och se när ni är redo för go-live."]
+  ]],
+  ["nav_res", "Resurser", [
+    ["guides", "guider.html", "nav_guides", "Guider", "nav_guides_d", "Steg för steg för varje funktion."],
+    ["news", "nyheter.html", "nav_news", "Nyheter", "nav_news_d", "Vad som är nytt i varje version."],
+    ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."]
+  ]]
+];
+
+const NAV_EN = {
+  nav_label: "Site", nav_open: "Menu",
+  nav_product: "Product", nav_who: "Who it's for", nav_res: "Resources", nav_cta: "Get started",
+  nav_doc: "Process documents", nav_doc_d: "Record once, get a finished document with screenshots.",
+  nav_tests: "Tests", nav_tests_d: "Turn documents into tests, test suites and test protocols.",
+  nav_bugs: "Bug reports", nav_bugs_d: "Error message, technical details and screenshots in one report.",
+  nav_golive: "Go-live analysis", nav_golive_d: "See which processes are reviewed, tested and ready.",
+  nav_who1: "Consultants and partners", nav_who1_d: "Documentation and tests for every customer.",
+  nav_who2: "Key users", nav_who2_d: "Teach colleagues your own processes step by step.",
+  nav_who3: "Test and project managers", nav_who3_d: "Follow test status and see when you are ready for go-live.",
+  nav_start: "Get started", nav_start_d: "Install and make your first recording.",
+  nav_guides: "Guides", nav_guides_d: "Step by step for every feature.",
+  nav_news: "What's new", nav_news_d: "What is new in each version.",
+  nav_privacy: "Privacy", nav_privacy_d: "Where your data is stored and when it leaves your computer.",
+  nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question."
+};
+
+function nav(current) {
+  const menus = MENUS.map(([key, sv, items]) => {
+    const on = items.some(([id]) => id === current);
+    const links = items.map(([id, href, k, label, dk, desc]) =>
+      `<a href="${href}"${id === current ? ' aria-current="page"' : ""}><b data-i18n="${k}">${label}</b><small data-i18n="${dk}">${desc}</small></a>`
+    ).join("\n          ");
+    return `<details class="menu">
+        <summary${on ? ' class="on"' : ""} data-i18n="${key}">${sv}</summary>
+        <div class="menu-panel">
+          ${links}
+        </div>
+      </details>`;
+  }).join("\n      ");
+  return `<button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      ${menus}
+      <a class="nav-link" href="kontakt.html"${current === "contact" ? ' aria-current="page"' : ""} data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-cta" href="kom-igang.html"${current === "start" ? ' aria-current="page"' : ""} data-i18n="nav_cta">Kom igång</a>
+    </nav>`;
+}
+
+module.exports = nav;
+module.exports.NAV_EN = NAV_EN;
+
+if (require.main === module) console.log(nav(process.argv[2] || ""));

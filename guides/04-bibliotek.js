@@ -17,7 +17,7 @@ module.exports = h => {
             "Click the BC Process Studio button in the toolbar and choose <span class=\"ui\">Open Document Library</span>. The library opens in a tab of its own."),
           p("Varje dokument har en meny <b>⋯</b> med allt du kan göra med just det dokumentet: granska, exportera, dela, testa och mer.",
             "Every document has a <b>⋯</b> menu with everything you can do with that document: review, export, share, test and more.")),
-          fig("bibliotek-lista", `<div class="xp"><div class="xp-top">${t("Dokumentbibliotek", "Document Library", "b")}<span class="sp"></span>${t("Synka", "Sync", "span", 'class="xb"')}${t("Exportera", "Export", "span", 'class="xb"')}</div>
+          fig("bibliotek-lista", `<div class="xp"><div class="xp-top">${t("Dokumentbibliotek", "Document Library", "b")}<span class="sp"></span>${t("Överför ▾", "Transfer ▾", "span", 'class="xb"')}</div>
             <div class="xp-bar"><span class="xf" style="flex:1"><i>${t("Titel, tagg eller arbetsflöde", "Title, tag or workflow", "span", 'style="color:#8392a5"')}</i></span>${t("Filter", "Filters", "span", 'class="xb"')}</div>
             <div class="xp-body">
               ${row("folder", "Inköp", "Purchasing", "4 dokument", "4 documents")}
@@ -37,15 +37,16 @@ module.exports = h => {
         txt(steps([
           ["Välj <span class=\"ui\">Ny mapp</span> och ge den ett namn, till exempel per process eller kund.", "Choose <span class=\"ui\">New folder</span> and give it a name, for example per process or customer."],
           ["Dra dokument till en mapp, eller markera dem och välj <span class=\"ui\">Flytta till mapp</span>.", "Drag documents to a folder, or select them and choose <span class=\"ui\">Move to folder</span>."],
-          ["Mappar kan ligga i mappar. <span class=\"ui\">Ta bort mapp</span> tar aldrig bort dokument: de flyttas upp en nivå.", "Folders can contain folders. <span class=\"ui\">Delete folder</span> never deletes documents: they move up one level."]
+          ["Mappar kan ligga i mappar. Menyn <span class=\"ui\">Mapp</span> vid mappens sökväg har <span class=\"ui\">Byt namn på mapp</span>, <span class=\"ui\">Flytta mapp</span>, <span class=\"ui\">Arkivera mapp</span> och <span class=\"ui\">Ta bort mapp</span>.", "Folders can contain folders. The <span class=\"ui\">Folder</span> menu by the folder path has <span class=\"ui\">Rename folder</span>, <span class=\"ui\">Move folder</span>, <span class=\"ui\">Archive folder</span> and <span class=\"ui\">Delete folder</span>."],
+          ["<span class=\"ui\">Arkivera mapp</span> arkiverar allt i mappen i ett steg, och <span class=\"ui\">Återställ mapp</span> tar tillbaka det. <span class=\"ui\">Ta bort mapp</span> frågar vad som ska hända med innehållet: <span class=\"ui\">Behåll innehållet</span> flyttar dokumenten upp en nivå.", "<span class=\"ui\">Archive folder</span> archives everything in the folder in one step, and <span class=\"ui\">Restore folder</span> brings it back. <span class=\"ui\">Delete folder</span> asks what should happen to the content: <span class=\"ui\">Keep the content</span> moves the documents up one level."]
         ]))
       },
       { id: "manga", title: ["Ändra många dokument på en gång", "Change many documents at once"], body:
         duo(txt(p("Markera dokument med kryssrutorna. Då visas det du kan göra med alla markerade:", "Select documents with the check boxes. Then you see what you can do with all of them:"),
           steps([
             ["<span class=\"ui\">Ändra taggar, mall och författare</span>. Det du lämnar tomt ändras inte.", "<span class=\"ui\">Change tags, template and author</span>. Anything you leave empty stays as it is."],
-            ["<span class=\"ui\">Flytta till mapp</span>, <span class=\"ui\">Exportera Word</span> eller <span class=\"ui\">Lägg till i testsvit</span>.", "<span class=\"ui\">Move to folder</span>, <span class=\"ui\">Export Word</span> or <span class=\"ui\">Add to test suite</span>."],
-            ["<span class=\"ui\">Arkivera</span> döljer dokument du inte använder längre. Det kan ångras: välj <span class=\"ui\">Återställ från arkivet</span>.", "<span class=\"ui\">Archive</span> hides documents you no longer use. It can be undone: choose <span class=\"ui\">Restore from archive</span>."]
+            ["<span class=\"ui\">Flytta till mapp</span> eller <span class=\"ui\">Exportera Word</span>. Testsviter gör du under <span class=\"ui\">Tester</span>.", "<span class=\"ui\">Move to folder</span> or <span class=\"ui\">Export Word</span>. Test suites are made under <span class=\"ui\">Tests</span>."],
+            ["<span class=\"ui\">Arkivera</span> döljer dokument du inte använder längre. Du hittar dem under Arkiverade, och det kan ångras: välj <span class=\"ui\">Återställ från arkivet</span>.", "<span class=\"ui\">Archive</span> hides documents you no longer use. You find them under Archived documents, and it can be undone: choose <span class=\"ui\">Restore from archive</span>."]
           ])),
           fig("bibliotek-val", `<div class="xp"><div class="xp-bar">${t("2 dokument valda", "2 documents selected", "b", 'style="font-size:12px;align-self:center"')}<span class="sp" style="flex:1"></span>${t("Ändra taggar, mall och författare", "Change tags, template and author", "span", 'class="xb hot"')}${t("Flytta till mapp", "Move to folder", "span", 'class="xb"')}</div>
             <div class="xd" style="margin:10px">${t("Ändra taggar, mall och författare", "Change tags, template and author", "h4")}${t("Valda dokument: 2. Det du lämnar tomt ändras inte.", "Selected documents: 2. Anything you leave empty stays as it is.", "p")}
@@ -59,7 +60,7 @@ module.exports = h => {
         duo(txt(
           p("Biblioteket kan synkas mellan datorer via en mapp som redan synkas, till exempel en tom mapp i OneDrive eller i en Teams-kanals filer.", "The library can be synced between computers through a folder that is already synced, for example an empty folder in OneDrive or in a Teams channel's files."),
           steps([
-            ["Välj <span class=\"ui\">Synka</span> i biblioteket och sedan <span class=\"ui\">Välj mapp…</span>.", "Choose <span class=\"ui\">Sync</span> in the library, then <span class=\"ui\">Choose folder…</span>."],
+            ["Välj <span class=\"ui\">Överför</span> uppe till höger i biblioteket, sedan <span class=\"ui\">Synka</span> och <span class=\"ui\">Välj mapp…</span>.", "Choose <span class=\"ui\">Transfer</span> at the top right of the library, then <span class=\"ui\">Sync</span> and <span class=\"ui\">Choose folder…</span>."],
             ["Välj samma mapp på varje dator. Dokumentmallar och testsviter följer med.", "Choose the same folder on every computer. Document templates and test suites come along."],
             ["Välj <span class=\"ui\">Synka nu</span> när du vill hämta och lämna ändringar. Synken kan ångras efteråt.", "Choose <span class=\"ui\">Sync now</span> when you want to fetch and hand over changes. The sync can be undone afterwards."]
           ])),
@@ -72,8 +73,8 @@ module.exports = h => {
         note("Tillägget skickar ingenting själv. Filerna flyttas av tjänsten som synkar mappen, och de innehåller inspelningar och skärmbilder. Välj en mapp som bara rätt personer kommer åt.", "The extension sends nothing itself. The files are moved by the service that syncs the folder, and they contain recordings and screenshots. Choose a folder only the right people can reach.")
       },
       { id: "flytta", title: ["Flytta dokument till en annan dator", "Move documents to another computer"], body:
-        txt(p("Utan en delad mapp väljer du <span class=\"ui\">Exportera</span> och sparar en fil. På den andra datorn väljer du <span class=\"ui\">Importera</span>. Finns samma dokument redan där väljer du om dina versioner ska behållas eller ersättas, och importen kan ångras.",
-          "Without a shared folder, choose <span class=\"ui\">Export</span> and save a file. On the other computer, choose <span class=\"ui\">Import</span>. If the same documents are already there, you choose whether to keep or replace your versions, and the import can be undone."))
+        txt(p("Utan en delad mapp väljer du <span class=\"ui\">Överför</span> › <span class=\"ui\">Exportera</span> och sparar en fil. På den andra datorn väljer du <span class=\"ui\">Överför</span> › <span class=\"ui\">Importera</span>. Finns samma dokument redan där väljer du om dina versioner ska behållas eller ersättas, och importen kan ångras.",
+          "Without a shared folder, choose <span class=\"ui\">Transfer</span> › <span class=\"ui\">Export</span> and save a file. On the other computer, choose <span class=\"ui\">Transfer</span> › <span class=\"ui\">Import</span>. If the same documents are already there, you choose whether to keep or replace your versions, and the import can be undone."))
       }
     ],
     faq: [

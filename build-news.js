@@ -7,6 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = __dirname;
+const nav = require("./site-nav");
 const source = path.resolve(process.argv[2] ||
   path.join(root, "..", "Thinknine-BC-Process-Intelligence", "src", "release-notes", "release-notes.json"));
 
@@ -71,6 +72,7 @@ const html = `<!doctype html>
 <meta name="description" content="Det som är nytt i varje version av BC Process Studio.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 <!-- Genererad av build-news.js. Ändra i tilläggets src/release-notes/release-notes.json, inte här. -->
@@ -81,11 +83,7 @@ const html = `<!doctype html>
       <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
       <span>BC Process Studio</span>
     </a>
-    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
-      <a href="index.html" data-i18n="nav_home">Produkten</a>
-      <a href="guider.html" data-i18n="nav_guides">Guider</a>
-      <a href="nyheter.html" aria-current="page" data-i18n="nav_news">Nyheter</a>
-    </nav>
+    ${nav("news")}
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -119,13 +117,14 @@ const html = `<!doctype html>
 window.GUIDE_EN = ${JSON.stringify(Object.assign({
   _title: "What's new – BC Process Studio",
   _desc: "What is new in each version of BC Process Studio.",
-  nav_label: "Site", nav_home: "Product", nav_guides: "Guides", nav_news: "What's new",
+  nav_label: "Site", 
   h_eyebrow: "What's new", h_title: "What's new in BC Process Studio",
   h_lead: "The extension updates itself in Edge. Here you see what each version gives you.",
   foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."
 }, en), null, 0).replace(/</g, "\\u003c")};
 </script>
 <script src="guide.js"></script>
+<script src="site-menu.js"></script>
 </body>
 </html>
 `;
@@ -135,3 +134,6 @@ if (waiting.length) {
   console.log(`Väntar på Edge-certifiering (butiken har ${gate.storeVersion || "ingen version än"}): ` +
     waiting.map(r => r.version).join(", "));
 }
+
+// Ge CSS- och JS-länkarna en ny version så att webbläsarna inte visar gamla filer ur cachen.
+require("./stamp-assets");

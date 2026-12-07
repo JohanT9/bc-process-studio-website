@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbeta med flera kunder – BC Process Studio</title>
+<meta name="description" content="Guide: ge varje kund ett eget bibliotek i BC Process Studio, med egna dokument, tester, felrapporter och synkmapp, och byt kund med ett val.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=442eba5f">
+<link rel="stylesheet" href="site-nav.css?v=774ef796">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/16-kunder.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary class="on" data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html" aria-current="page"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k60">Guider</a><span aria-hidden="true">›</span><span data-i18n="k61">Inställningar och IT</span></nav>
+    <p class="eyebrow" data-i18n="k62">Guide · Inställningar och IT</p>
+    <h1 data-i18n="k63">Arbeta med flera kunder</h1>
+    <p class="lead" data-i18n="k64">Arbetar du som konsult åt flera kunder vill du inte blanda ihop deras processer. Ge varje kund ett eget bibliotek och byt mellan dem med ett val.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k65">ca 3 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k66">För konsulter och partner</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k67">Kräver: BC Process Studio installerat</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k68">Innehåll</p><a href="#vad" data-i18n="k38">Vad hör till en kund?</a><a href="#lagg-till" data-i18n="k39">Lägg till en kund</a><a href="#byt" data-i18n="k40">Byt kund</a><a href="#team" data-i18n="k41">Dela en kund med teamet</a><a href="#ta-bort" data-i18n="k42">När uppdraget är slut</a><a href="#problem" data-i18n="k43">Fungerar det inte?</a></nav>
+    <div class="g-main">
+
+<section id="vad" class="g-sec"><h2><span class="n">1</span><span data-i18n="k33">Vad hör till en kund?</span></h2><div class="tips">
+          <div><h3 data-i18n="k1">Egna för varje kund</h3><p data-i18n="k2">Dokument, inspelningar, tester, testsviter, felrapporter och synkmappen.</p></div>
+          <div><h3 data-i18n="k3">Delas av alla kunder</h3><p data-i18n="k4">Inställningar, språk och dokumentmallar. Din logotyp och dina mallar följer med till varje kund.</p></div>
+          <div><h3 data-i18n="k5">Mitt bibliotek</h3><p data-i18n="k6">Det du hade innan du lade till kunder. Det kan inte tas bort, men du kan ge det ett namn, till exempel den kund du arbetat mest med.</p></div>
+        </div></section>
+<section id="lagg-till" class="g-sec"><h2><span class="n">2</span><span data-i18n="k34">Lägg till en kund</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k7">Öppna <b>Dokumentbiblioteket</b> från BC Process Studio-knappen och välj <span class="ui">Inställningar</span>.</li><li data-i18n="k8">Gå till <span class="ui">Kunder</span>.</li><li data-i18n="k9">Skriv kundens namn och välj <span class="ui">Lägg till kund</span>.</li><li data-i18n="k10">Välj <span class="ui">Byt till</span> när du vill arbeta med kunden. Biblioteket är tomt tills du spelar in eller importerar något.</li></ol></div><figure class="shot" data-shot="kunder-lista"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body">
+            <b style="font-size:12px" data-i18n="k11">Dina kunder</b>
+            <div class="xtbl"><div><span data-i18n="k12">Kund</span><span></span><span></span></div>
+              <div><span data-i18n="k13">Kund AB</span><span class="xt ok" data-i18n="k14">Används nu</span><span class="xt" data-i18n="k15">Byt namn</span></div>
+              <div><span data-i18n="k16">Bygg &amp; Montage</span><span class="xt info" data-i18n="k17">Byt till</span><span class="xt" data-i18n="k18">Ta bort</span></div>
+              <div><span data-i18n="k19">Mitt bibliotek</span><span class="xt info" data-i18n="k20">Byt till</span><span class="xt" data-i18n="k21">Byt namn</span></div></div>
+            </div></div></div><figcaption data-i18n="k22">Kunden som används nu är markerad.</figcaption></figure></div></section>
+<section id="byt" class="g-sec"><h2><span class="n">3</span><span data-i18n="k35">Byt kund</span></h2><div class="txt"><p data-i18n="k23">Det finns tre sätt att byta, och alla ger samma resultat:</p><ol class="do"><li data-i18n="k24">Högst upp i biblioteket: välj kunden under <span class="ui">Kund</span>.</li><li data-i18n="k25">I inställningarna: <span class="ui">Byt till</span> på kundens rad.</li><li data-i18n="k26">I startmenyn: har du använt det här Business Central för en annan kund säger menyn det och föreslår <span class="ui">Byt till</span> den kunden.</li></ol><p data-i18n="k27">Startmenyn visar alltid vilken kund som används, så att en inspelning hamnar rätt.</p></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k28">Avsluta inspelningen innan du byter kund. Ändringar som väntar i andra flikar sparas först.</p></div></section>
+<section id="team" class="g-sec"><h2><span class="n">4</span><span data-i18n="k36">Dela en kund med teamet</span></h2><div class="txt"><p data-i18n="k29">Synkmappen gäller bara kunden som används. Välj en egen delad mapp för varje kund, till exempel kundens projektmapp i OneDrive eller SharePoint, så ser kollegorna i projektet samma dokument och testsviter.</p><p data-i18n="k30">Hur du ställer in synkningen står i guiden <a href="guide-bibliotek.html#synka">Dokumentbiblioteket</a>.</p></div></section>
+<section id="ta-bort" class="g-sec"><h2><span class="n">5</span><span data-i18n="k37">När uppdraget är slut</span></h2><div class="txt"><p data-i18n="k31">Välj <span class="ui">Ta bort</span> på kundens rad i inställningarna. Byt först till en annan kund om du står i den.</p></div><div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><p data-i18n="k32">Alla dokument, inspelningar, tester och felrapporter för kunden tas bort från den här datorn, och det går inte att ångra. En delad synkmapp och filerna i den påverkas inte. Vill du spara något, exportera det först.</p></div></section>
+
+<section id="problem" class="g-sec"><h2><span data-i18n="k44">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k45">Inspelningen hamnade hos fel kund</summary><div><p data-i18n="k46">Exportera dokumentet från den kunden, byt till rätt kund och importera det där. Ta sedan bort det från den första kunden. Titta på kundnamnet i startmenyn innan nästa inspelning.</p></div></details><details><summary data-i18n="k47">Kunden kan inte bytas</summary><div><p class="says" data-i18n="k48">BC Process Studio visar: ”En synk, import eller ångring pågår. Byt kund när den är klar.”</p><p data-i18n="k49">Vänta tills synkningen eller importen är klar och försök igen. Pågår en inspelning, avsluta den först.</p></div></details><details><summary data-i18n="k50">En annan flik visar fel kund</summary><div><p class="says" data-i18n="k51">BC Process Studio visar: ”Kunden byttes i en annan flik medan den här sidan var öppen.”</p><p data-i18n="k52">Välj Ladda om sidan, så visas kunden som används nu.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k53">Nästa steg</span></h2><div class="next"><a href="guide-bibliotek.html"><small data-i18n="k54">Guide</small><b data-i18n="k55">Dokumentbiblioteket</b><span data-i18n="k56">Mappar, arkiv och synk med teamet.</span></a><a href="guide-mallar.html"><small data-i18n="k57">Guide</small><b data-i18n="k58">Dokumentmallar</b><span data-i18n="k59">Samma logotyp och färg i alla kunders dokument.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k69">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k70">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kontakt.html?amne=question" data-i18n="k71">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k72">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k73">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Work with several customers – BC Process Studio","_desc":"Guide: give each customer a library of its own in BC Process Studio, with its own documents, tests, bug reports and sync folder, and switch customer with one choice.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Separate for each customer","k2":"Documents, recordings, tests, test suites, bug reports and the sync folder.","k3":"Shared by all customers","k4":"Settings, languages and document templates. Your logo and templates come along to every customer.","k5":"My library","k6":"What you had before you added customers. It cannot be removed, but you can give it a name, for example the customer you have worked with most.","k7":"Open the \u003cb>Document Library\u003c/b> from the BC Process Studio button and choose \u003cspan class=\"ui\">Settings\u003c/span>.","k8":"Go to \u003cspan class=\"ui\">Customers\u003c/span>.","k9":"Type the customer's name and choose \u003cspan class=\"ui\">Add customer\u003c/span>.","k10":"Choose \u003cspan class=\"ui\">Switch to\u003c/span> when you want to work with the customer. The library is empty until you record or import something.","k11":"Your customers","k12":"Customer","k13":"Contoso","k14":"In use","k15":"Rename","k16":"Fabrikam","k17":"Switch to","k18":"Remove","k19":"My library","k20":"Switch to","k21":"Rename","k22":"The customer in use is marked.","k23":"There are three ways to switch, and all give the same result:","k24":"At the top of the library: choose the customer under \u003cspan class=\"ui\">Customer\u003c/span>.","k25":"In the settings: \u003cspan class=\"ui\">Switch to\u003c/span> on the customer's line.","k26":"In the start menu: if you have used this Business Central for another customer, the menu says so and suggests \u003cspan class=\"ui\">Switch to\u003c/span> that customer.","k27":"The start menu always shows which customer is in use, so a recording ends up in the right place.","k28":"Finish the recording before you switch customer. Edits waiting in other tabs are saved first.","k29":"The sync folder applies only to the customer in use. Choose a shared folder of its own for each customer, for example the customer's project folder in OneDrive or SharePoint, so colleagues on the project see the same documents and test suites.","k30":"How to set up syncing is in the guide \u003ca href=\"guide-bibliotek.html#synka\">Document Library\u003c/a>.","k31":"Choose \u003cspan class=\"ui\">Remove\u003c/span> on the customer's line in the settings. Switch to another customer first if it is in use.","k32":"All documents, recordings, tests and bug reports for the customer are removed from this computer, and it cannot be undone. A shared sync folder and the files in it are not affected. If you want to keep something, export it first.","k33":"What belongs to a customer?","k34":"Add a customer","k35":"Switch customer","k36":"Share a customer with the team","k37":"When the engagement ends","k38":"What belongs to a customer?","k39":"Add a customer","k40":"Switch customer","k41":"Share a customer with the team","k42":"When the engagement ends","k43":"Not working?","k44":"Not working?","k45":"The recording ended up with the wrong customer","k46":"Export the document from that customer, switch to the right customer and import it there. Then remove it from the first customer. Look at the customer name in the start menu before the next recording.","k47":"The customer cannot be switched","k48":"BC Process Studio shows: “A sync, import or undo is running. Switch customer when it has finished.”","k49":"Wait until the sync or import has finished and try again. If a recording is running, finish it first.","k50":"Another tab shows the wrong customer","k51":"BC Process Studio shows: “The customer was switched in another tab while this page was open.”","k52":"Choose Reload the page, and the customer in use is shown.","k53":"Next steps","k54":"Guide","k55":"Document Library","k56":"Folders, archive and sync with the team.","k57":"Guide","k58":"Document templates","k59":"The same logo and colour in every customer's documents.","k60":"Guides","k61":"Settings and IT","k62":"Guide · Settings and IT","k63":"Work with several customers","k64":"If you work as a consultant for several customers, you do not want to mix up their processes. Give each customer a library of its own and switch between them with one choice.","k65":"about 3 minutes to read","k66":"For consultants and partners","k67":"Requires: BC Process Studio installed","k68":"Contents","k69":"Stuck somewhere?","k70":"Write to us and we will help you on.","k71":"Contact us","k72":"To all guides","k73":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=a23b3a9c"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>

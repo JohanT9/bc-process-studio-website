@@ -38,5 +38,9 @@ jobs:
             news-gate.json
             update-news-gate.js
             .news-source/**
+            build-products.js
+            products/**
+            site-nav.js
             serve.js
+            stamp-assets.js
             index.fore-*.html

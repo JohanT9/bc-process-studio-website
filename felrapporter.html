@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felrapporter – BC Process Studio</title>
+<meta name="description" content="Felrapporter från Business Central med steg, felmeddelande, tekniska detaljer och skärmbilder. Skicka som PDF via Outlook eller dela i Teams.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=442eba5f">
+<link rel="stylesheet" href="site-nav.css?v=774ef796">
+<link rel="stylesheet" href="produkt.css?v=cbe4de0c">
+</head>
+<body class="p-bug">
+<!-- Byggd av build-products.js från products/2-felrapporter.js. Ändra där och kör node build-products.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary class="on" data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html" aria-current="page"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero p-hero">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="p15">Felrapporter</p>
+    <h1 data-i18n="p16">Felrapporter som går att agera på direkt</h1>
+    <p class="lead" data-i18n="p17">Visa felet en gång i Business Central. Rapporten får stegen, felmeddelandet, tekniska detaljer och skärmbilder.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p18">Prova gratis</a>
+      <a class="btn btn-ghost" href="guide-felrapport.html" data-i18n="p19">Läs guiden</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap p-shot">
+  <figure class="p-frame" style="margin:0">
+    <div class="p-ex" role="img" data-i18n-attr="aria-label:ex_label" aria-label="Exempel på en felrapport med felmeddelande, steg och skärmbilder">
+      <span class="ex" data-i18n="p20">Exempel</span>
+      <h3><span class="ph" data-i18n="p1">[Rubrik på felet]</span></h3>
+      <p class="sub"><span class="ph" data-i18n="p2">[Sida i Business Central]</span> · <span class="ph" data-i18n="p3">[Företag]</span> · <span class="ph" data-i18n="p4">[Datum]</span></p>
+      <div class="ex-err"><b data-i18n="p5">Felmeddelande</b><span class="ph" data-i18n="p6">[Felmeddelandet som Business Central visade]</span></div>
+      <div class="ex-cols">
+        <div><h4 data-i18n="p7">Steg för att återskapa</h4><ol><li><span class="ph" data-i18n="p8">[Steg]</span></li><li><span class="ph" data-i18n="p9">[Steg]</span></li><li><span class="ph" data-i18n="p10">[Steg]</span></li></ol></div>
+        <div><h4 data-i18n="p11">Skärmbilder</h4><div class="ex-pics"><span>[X]</span><span>[X]</span></div></div>
+      </div>
+      <div class="ex-btns"><span class="main" data-i18n="p12">E-posta PDF</span><span data-i18n="p13">Dela i Teams</span><span data-i18n="p14">Exportera PDF</span></div>
+    </div>
+    <figcaption class="p-cap" data-i18n="p21">Förenklad exempelbild. [X] står för det som visas från era egna processer.</figcaption>
+  </figure>
+</div>
+
+<section class="p-sec">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="p22">Två sätt att rapportera</h2></div><div class="p-two"><div><h3 data-i18n="p23">Spela in felet</h3><p data-i18n="p24">Välj Rapportera ett problem och gör om det som gick fel. Inspelningen startar direkt och rapporten öppnas när du stoppar. Det fungerar även när Business Central inte visar något felmeddelande.</p></div><div><h3 data-i18n="p25">Rapportera felet som visas nu</h3><p data-i18n="p26">Är felmeddelandet redan öppet? Rapportera det med ett klick, med meddelande, detaljer och skärmbild. Stegen skriver du själv.</p></div></div>
+  </div>
+</section>
+
+<section class="p-sec alt">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="p27">Allt utvecklaren behöver i en rapport</h2></div><div class="p-feats"><div><h3 data-i18n="p28">Steg för att återskapa</h3><p data-i18n="p29">Stegen skrivs från inspelningen och går att redigera.</p></div><div><h3 data-i18n="p30">Felmeddelande och detaljer</h3><p data-i18n="p31">Business Centrals felmeddelande och tekniska detaljer följer med som de visades.</p></div><div><h3 data-i18n="p32">Skärmbilder</h3><p data-i18n="p33">Skärmbilder från varje steg, och du kan maskera värden innan du skickar.</p></div><div><h3 data-i18n="p34">Vad borde ha hänt?</h3><p data-i18n="p35">Rapporten ber om det som saknas, så att inget viktigt glöms bort.</p></div><div><h3 data-i18n="p36">PDF via Outlook eller Teams</h3><p data-i18n="p37">Skicka rapporten som PDF via Outlook, dela den i Teams eller exportera den.</p></div><div><h3 data-i18n="p38">Sparas automatiskt</h3><p data-i18n="p39">Utkastet sparas medan du skriver, i din webbläsare.</p></div></div>
+  </div>
+</section>
+
+<section class="p-sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="p-next">
+      <div><h2 data-i18n="p40">Se felen i helheten</h2><p data-i18n="p41">Go-live-analysen visar vilka processer som har öppna felrapporter.</p></div>
+      <a class="btn btn-line" href="go-live.html" data-i18n="p42">Läs om go-live →</a>
+    </div>
+  </div>
+</section>
+
+<section class="final" style="margin-top:0">
+  <div class="wrap">
+    <h2 data-i18n="p43">Se det med era egna processer</h2>
+    <p class="lead" data-i18n="p44">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p45">Kom igång</a>
+      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p46">Kontakta oss</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="p47">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Bug reports – BC Process Studio","_desc":"Bug reports from Business Central with steps, the error message, technical details and screenshots. Send as PDF through Outlook or share in Teams.","nav_label":"Site","ex_label":"Example of a bug report with the error message, steps and screenshots","p1":"[Title of the bug]","p2":"[Business Central page]","p3":"[Company]","p4":"[Date]","p5":"Error message","p6":"[The error message Business Central showed]","p7":"Steps to reproduce","p8":"[Step]","p9":"[Step]","p10":"[Step]","p11":"Screenshots","p12":"Email PDF","p13":"Share in Teams","p14":"Export PDF","p15":"Bug reports","p16":"Bug reports someone can act on right away","p17":"Show the error once in Business Central. The report gets the steps, the error message, technical details and screenshots.","p18":"Try it free","p19":"Read the guide","p20":"Example","p21":"Simplified example. [X] stands for what is shown from your own processes.","p22":"Two ways to report","p23":"Record the bug","p24":"Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message.","p25":"Report the error showing now","p26":"Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself.","p27":"Everything the developer needs in one report","p28":"Steps to reproduce","p29":"The steps are written from the recording and can be edited.","p30":"Error message and details","p31":"Business Central's error message and technical details come along as they were shown.","p32":"Screenshots","p33":"Screenshots from every step, and you can mask values before you send.","p34":"What should have happened?","p35":"The report asks for what is missing, so nothing important is forgotten.","p36":"PDF through Outlook or Teams","p37":"Send the report as PDF through Outlook, share it in Teams or export it.","p38":"Saved automatically","p39":"The draft is saved while you write, in your browser.","p40":"See the bugs in the big picture","p41":"The go-live analysis shows which processes have open bug reports.","p42":"Read about go-live →","p43":"See it with your own processes","p44":"Install the extension and try it for 14 days, or get in touch and we will show you.","p45":"Get started","p46":"Contact us","p47":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=a23b3a9c"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>

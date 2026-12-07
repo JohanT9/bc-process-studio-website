@@ -16,7 +16,7 @@ module.exports = h => {
       { id: "starta", title: ["Starta guidningen", "Start the walkthrough"], body:
         txt(steps([
           ["Öppna Business Central i en flik, på samma ställe där processen börjar.", "Open Business Central in a tab, where the process starts."],
-          ["Välj <span class=\"ui\">Starta guidning</span> i granskningens verktygsfält, eller i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Start walkthrough</span> in the review toolbar, or in the document's <b>⋯</b> menu in the library."],
+          ["Välj <span class=\"ui\">Starta guidning</span> i dokumentets meny <b>⋯</b> i biblioteket, eller under <span class=\"ui\">Fler åtgärder</span> i granskningen.", "Choose <span class=\"ui\">Start walkthrough</span> in the document's <b>⋯</b> menu in the library, or under <span class=\"ui\">More actions</span> in the review."],
           ["En panel öppnas bredvid Business Central med första steget.", "A panel opens beside Business Central with the first step."]
         ]))
       },

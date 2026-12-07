@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Förbered go-live – BC Process Studio</title>
+<meta name="description" content="Guide: se vilka processer som är granskade, testade och utan öppna felrapporter inför go-live, och få en go-live-analys att visa styrgruppen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=442eba5f">
+<link rel="stylesheet" href="site-nav.css?v=774ef796">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/14-go-live.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary class="on" data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html" aria-current="page"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k87">Guider</a><span aria-hidden="true">›</span><span data-i18n="k88">Testa</span></nav>
+    <p class="eyebrow" data-i18n="k89">Guide · Testa</p>
+    <h1 data-i18n="k90">Förbered go-live</h1>
+    <p class="lead" data-i18n="k91">Inför go-live vill alla veta samma sak: är processerna klara? Go-live-analysen svarar på det för varje process, visar vad som återstår och ger en rapport att visa projektet.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k92">ca 5 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k93">För projektledare och testansvariga</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k94">Kräver: dokumenterade processer och gärna en testsvit</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k95">Innehåll</p><a href="#klar" data-i18n="k51">Vad betyder klar?</a><a href="#oppna" data-i18n="k52">Öppna go-live-analysen</a><a href="#prioritet" data-i18n="k53">Markera det som är kritiskt</a><a href="#aterstar" data-i18n="k54">Gör det som återstår</a><a href="#rapport" data-i18n="k55">Visa läget för projektet</a><a href="#tips" data-i18n="k56">Tips</a><a href="#problem" data-i18n="k57">Fungerar det inte?</a></nav>
+    <div class="g-main">
+<div class="learn"><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><p><b data-i18n="k58">Svaret</b><span data-i18n="k59">Hur många processer är klara, och är de kritiska klara?</span></p></div><div><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16"/></svg><p><b data-i18n="k60">Det som återstår</b><span data-i18n="k61">Granska, testa, testa klart eller rätta fel, med knappen som tar dig dit.</span></p></div><div><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 7"/></svg><p><b data-i18n="k62">Rapporten</b><span data-i18n="k63">En go-live-analys att skriva ut eller spara som PDF.</span></p></div></div>
+<section id="klar" class="g-sec"><h2><span class="n">1</span><span data-i18n="k46">Vad betyder klar?</span></h2><div class="txt"><p data-i18n="k1">En process är klar för go-live när tre saker stämmer:</p><ol class="do"><li data-i18n="k2"><b>Granskad:</b> granskningen av dokumentet är slutförd.</li><li data-i18n="k3"><b>Testad:</b> det senaste testet av processen är godkänt.</li><li data-i18n="k4"><b>Inga öppna fel:</b> ingen felrapport från processens tester har status Öppen.</li></ol></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k5">Godkänt betyder att testaren godkände varje steg. Det visar vad som har testats, inte att alla lägen fungerar. Beslutet om go-live tar ni.</p></div></section>
+<section id="oppna" class="g-sec"><h2><span class="n">2</span><span data-i18n="k47">Öppna go-live-analysen</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k6">Öppna <b>Dokumentbiblioteket</b> från BC Process Studio-knappen och välj <span class="ui">Tester</span> högst upp.</li><li data-i18n="k7">Fliken <span class="ui">Go-live-analys</span> öppnas först.</li><li data-i18n="k8">Under <span class="ui">Bedöm mot</span> väljer du vilka tester som räknas: en testmapp, testsviterna för en miljö och version, eller <span class="ui">Senaste testet, oavsett version</span>.</li><li data-i18n="k9">Under <span class="ui">Omfattning</span> väljer du vilka processer som bedöms: <span class="ui">Hela biblioteket</span>, <span class="ui">Processerna i testsviterna</span> eller ett område, alltså en av bibliotekets mappar.</li></ol></div><figure class="shot" data-shot="golive-svar"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body">
+            <span class="xf"><span data-i18n="k10">Bedöm mot</span><i><span data-i18n="k11">Testmappen Go-live Kund AB</span> ▾</i></span>
+            <div class="xs warn"><b><span data-i18n="k12">14 av 20 processer är klara för go-live</span></b></div>
+            <div style="display:flex;gap:6px"><div class="xs info" style="flex:1;flex-direction:column;gap:2px"><b style="font-size:15px" data-i18n="k13">18 av 20</b><span data-i18n="k14">Granskade</span></div><div class="xs info" style="flex:1;flex-direction:column;gap:2px"><b style="font-size:15px" data-i18n="k15">15 av 20</b><span data-i18n="k16">Testade och godkända</span></div><div class="xs info" style="flex:1;flex-direction:column;gap:2px"><b style="font-size:15px" data-i18n="k17">2</b><span data-i18n="k18">Öppna felrapporter</span></div></div>
+            </div></div></div><figcaption data-i18n="k19">Svaret högst upp, och rutor som visar var det brister.</figcaption></figure></div></section>
+<section id="prioritet" class="g-sec"><h2><span class="n">3</span><span data-i18n="k48">Markera det som är kritiskt</span></h2><div class="txt"><p data-i18n="k20">Alla processer är inte lika viktiga på dag ett. Ge varje process en <span class="ui">Prioritet för go-live</span>:</p><ol class="do"><li data-i18n="k21"><span class="ui">Kritisk</span>: måste fungera. Kritiska processer visas först, och svaret säger när alla kritiska är klara.</li><li data-i18n="k22"><span class="ui">Normal</span>: ska vara klar, men stoppar inte go-live.</li><li data-i18n="k23"><span class="ui">Behövs inte</span>: räknas inte i svaret. Ändra prioriteten för att ta med processen igen.</li></ol><p data-i18n="k24">När allt kritiskt är klart säger analysen <em>De kritiska processerna är klara för go-live</em>, även om det finns normala processer kvar.</p></div></section>
+<section id="aterstar" class="g-sec"><h2><span class="n">4</span><span data-i18n="k49">Gör det som återstår</span></h2><div class="duo"><div class="txt"><p data-i18n="k25">Under <span class="ui">Det här återstår</span> är arbetet uppdelat i fyra grupper. Varje rad har knappen som tar dig till nästa steg:</p><ol class="do"><li data-i18n="k26"><b>Slutför granskningen</b>: <span class="ui">Öppna dokumentet</span> och godkänn de steg som är kvar.</li><li data-i18n="k27"><b>Testa</b>: <span class="ui">Kör test</span>, eller <span class="ui">Lägg till i testsvit</span> om processen ska testas med de andra.</li><li data-i18n="k28"><b>Testa klart</b>: <span class="ui">Fortsätt test</span> där testaren slutade.</li><li data-i18n="k29"><b>Rätta fel</b>: <span class="ui">Öppna felrapport</span>. När felet är åtgärdat sätter du rapportens status till Löst och testar igen.</li></ol></div><figure class="shot" data-shot="golive-aterstar"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body">
+            <b style="font-size:12px" data-i18n="k30">Det här återstår</b>
+            <div class="xtbl"><div><span data-i18n="k31">Process</span><span data-i18n="k32">Återstår</span><span></span></div>
+              <div><span data-i18n="k33">Bokför inköpsfaktura</span><span class="xt bad" data-i18n="k34">Underkänd</span><span class="xt info" data-i18n="k35">Öppna felrapport</span></div>
+              <div><span data-i18n="k36">Plocka lagerorder</span><span class="xt" data-i18n="k37">Inte testad</span><span class="xt info" data-i18n="k38">Kör test</span></div>
+              <div><span data-i18n="k39">Skapa kreditnota</span><span class="xt warn" data-i18n="k40">Inte granskad</span><span class="xt info" data-i18n="k41">Öppna dokumentet</span></div></div>
+            </div></div></div><figcaption data-i18n="k42">Varje rad säger vad som saknas och har knappen dit.</figcaption></figure></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k43">Är processerna ordnade i mappar i biblioteket, till exempel Inköp och Lager, visar <span class="ui">Per område</span> hur långt varje område har kommit. Välj ett område för att se bara det.</p></div></section>
+<section id="rapport" class="g-sec"><h2><span class="n">5</span><span data-i18n="k50">Visa läget för projektet</span></h2><div class="txt"><p data-i18n="k44">Välj <span class="ui">Skapa go-live-analys</span>. Rapporten öppnas i en ny flik med sammanfattningen, vad den är bedömd mot, klara processer och det som återstår. Välj Skriv ut, eller Spara som PDF i utskriftsdialogen, och skicka den till styrgruppen.</p><p data-i18n="k45">Skapa en ny analys inför varje avstämning. Den räknas fram från testerna och felrapporterna som de ser ut just då.</p></div></section>
+<section id="tips" class="g-sec"><h2><span data-i18n="k64">Tips</span></h2><div class="tips"><div><h3 data-i18n="k65">En testmapp per projekt</h3><p data-i18n="k66">Lägg testsviterna i en testmapp, till exempel Go-live Kund AB, när du skapar dem. Då kan analysen bedömas mot just det projektet, med alla omgångar.</p></div><div><h3 data-i18n="k67">Markera kritiskt tidigt</h3><p data-i18n="k68">Bestäm prioriteterna med verksamheten innan testerna börjar. Då vet alla vad som måste vara klart.</p></div><div><h3 data-i18n="k69">Stäng lösta fel</h3><p data-i18n="k70">En felrapport räknas tills dess status är Löst. Glöm inte att ändra den när felet är åtgärdat.</p></div></div></section>
+<section id="problem" class="g-sec"><h2><span data-i18n="k71">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k72">Det finns inga processer att bedöma</summary><div><p class="says" data-i18n="k73">Analysen visar: ”Det finns inga processer att bedöma.”</p><p data-i18n="k74">Omfattningen är för snäv, eller så finns inga dokument än. Välj Hela biblioteket under Omfattning, eller spela in en process.</p></div></details><details><summary data-i18n="k75">En process räknas inte</summary><div><p class="says" data-i18n="k76">Analysen visar: ”1 process i samma områden finns inte i någon testsvit.”</p><p data-i18n="k77">Processen ligger i samma mapp men inte i testsviterna du bedömer mot. Välj Lägg till i testsvit om den ska testas, eller Behövs inte. Arkiverade dokument räknas inte heller; välj Återställ om processen ska med.</p></div></details><details><summary data-i18n="k78">Testet är godkänt men processen är inte klar</summary><div><p data-i18n="k79">Titta på raden under Det här återstår. Oftast är granskningen inte slutförd, eller så finns en felrapport som fortfarande är Öppen.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k80">Nästa steg</span></h2><div class="next"><a href="guide-testsviter.html"><small data-i18n="k81">Guide</small><b data-i18n="k82">Testsviter efter en uppdatering</b><span data-i18n="k83">Samla testerna och fördela dem i teamet.</span></a><a href="guide-felrapport.html"><small data-i18n="k84">Guide</small><b data-i18n="k85">Skapa en felrapport</b><span data-i18n="k86">Rapportera det som inte fungerade.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k96">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k97">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kontakt.html?amne=question" data-i18n="k98">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k99">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k100">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Prepare for go-live – BC Process Studio","_desc":"Guide: see which processes are reviewed, tested and free of open bug reports before go-live, and get a go-live analysis to show the steering group.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"A process is ready for go-live when three things are true:","k2":"\u003cb>Reviewed:\u003c/b> the review of the document is completed.","k3":"\u003cb>Tested:\u003c/b> the latest test of the process passed.","k4":"\u003cb>No open bugs:\u003c/b> no bug report from the process's tests has the status Open.","k5":"Passed means the tester passed every step. It shows what has been tested, not that every case works. The decision to go live is yours.","k6":"Open the \u003cb>Document Library\u003c/b> from the BC Process Studio button and choose \u003cspan class=\"ui\">Tests\u003c/span> at the top.","k7":"The \u003cspan class=\"ui\">Go-live analysis\u003c/span> tab opens first.","k8":"Under \u003cspan class=\"ui\">Assess against\u003c/span> you choose which tests count: a test folder, the test suites for an environment and version, or \u003cspan class=\"ui\">Latest test, any version\u003c/span>.","k9":"Under \u003cspan class=\"ui\">Scope\u003c/span> you choose which processes are assessed: \u003cspan class=\"ui\">The whole library\u003c/span>, \u003cspan class=\"ui\">The processes in the test suites\u003c/span> or an area, that is, one of the library's folders.","k10":"Assess against","k11":"Test folder Go-live Contoso","k12":"14 of 20 processes are ready for go-live","k13":"18 of 20","k14":"Reviewed","k15":"15 of 20","k16":"Tested and passed","k17":"2","k18":"Open bug reports","k19":"The answer at the top, and tiles that show where it falls short.","k20":"Not every process matters as much on day one. Give each process a \u003cspan class=\"ui\">Priority for go-live\u003c/span>:","k21":"\u003cspan class=\"ui\">Critical\u003c/span>: must work. Critical processes are shown first, and the answer says when all critical ones are ready.","k22":"\u003cspan class=\"ui\">Normal\u003c/span>: should be ready, but does not stop go-live.","k23":"\u003cspan class=\"ui\">Not needed\u003c/span>: not counted in the answer. Change the priority to include the process again.","k24":"When everything critical is ready, the analysis says \u003cem>The critical processes are ready for go-live\u003c/em>, even if normal processes are left.","k25":"Under \u003cspan class=\"ui\">What is left\u003c/span> the work is split into four groups. Each line has the button that takes you to the next step:","k26":"\u003cb>Complete the review\u003c/b>: \u003cspan class=\"ui\">Open document\u003c/span> and approve the steps that are left.","k27":"\u003cb>Test\u003c/b>: \u003cspan class=\"ui\">Run test\u003c/span>, or \u003cspan class=\"ui\">Add to test suite\u003c/span> if the process should be tested with the others.","k28":"\u003cb>Finish testing\u003c/b>: \u003cspan class=\"ui\">Continue test\u003c/span> where the tester stopped.","k29":"\u003cb>Fix failures\u003c/b>: \u003cspan class=\"ui\">Open bug report\u003c/span>. When the problem is fixed, set the report's status to Resolved and test again.","k30":"What is left","k31":"Process","k32":"Left","k33":"Post purchase invoice","k34":"Failed","k35":"Open bug report","k36":"Pick warehouse order","k37":"Not tested","k38":"Run test","k39":"Create credit memo","k40":"Not reviewed","k41":"Open document","k42":"Each line says what is missing and has the button to get there.","k43":"If the processes are arranged in folders in the library, for example Purchasing and Warehouse, \u003cspan class=\"ui\">By area\u003c/span> shows how far each area has come. Choose an area to see only that one.","k44":"Choose \u003cspan class=\"ui\">Create go-live analysis\u003c/span>. The report opens in a new tab with the summary, what it is assessed against, ready processes and what is left. Choose Print, or Save as PDF in the print dialog, and send it to the steering group.","k45":"Create a new analysis before each check-in. It is counted from the tests and bug reports as they are at that moment.","k46":"What does ready mean?","k47":"Open the go-live analysis","k48":"Mark what is critical","k49":"Do what is left","k50":"Show the status to the project","k51":"What does ready mean?","k52":"Open the go-live analysis","k53":"Mark what is critical","k54":"Do what is left","k55":"Show the status to the project","k56":"Tips","k57":"Not working?","k58":"The answer","k59":"How many processes are ready, and are the critical ones ready?","k60":"What is left","k61":"Review, test, finish testing or fix failures, with the button that takes you there.","k62":"The report","k63":"A go-live analysis to print or save as PDF.","k64":"Tips","k65":"One test folder per project","k66":"Put the test suites in a test folder, for example Go-live Contoso, when you create them. Then the analysis can be assessed against just that project, with every round.","k67":"Mark critical early","k68":"Agree the priorities with the business before testing starts. Then everyone knows what must be ready.","k69":"Close fixed bugs","k70":"A bug report counts until its status is Resolved. Remember to change it when the problem is fixed.","k71":"Not working?","k72":"There are no processes to assess","k73":"The analysis shows: “There are no processes to assess.”","k74":"The scope is too narrow, or there are no documents yet. Choose The whole library under Scope, or record a process.","k75":"A process is not counted","k76":"The analysis shows: “1 process in the same areas is in no test suite.”","k77":"The process is in the same folder but not in the test suites you assess against. Choose Add to test suite if it should be tested, or Not needed. Archived documents are not counted either; choose Restore if the process belongs in the go-live.","k78":"The test passed but the process is not ready","k79":"Look at the line under What is left. Usually the review is not completed, or a bug report is still Open.","k80":"Next steps","k81":"Guide","k82":"Test suites after an update","k83":"Gather the tests and spread them across the team.","k84":"Guide","k85":"Create a bug report","k86":"Report what did not work.","k87":"Guides","k88":"Test","k89":"Guide · Test","k90":"Prepare for go-live","k91":"Before go-live everyone wants to know the same thing: are the processes ready? The go-live analysis answers that for each process, shows what is left and gives a report to show the project.","k92":"about 5 minutes to read","k93":"For project managers and test leads","k94":"Requires: documented processes and preferably a test suite","k95":"Contents","k96":"Stuck somewhere?","k97":"Write to us and we will help you on.","k98":"Contact us","k99":"To all guides","k100":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=a23b3a9c"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>

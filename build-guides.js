@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = __dirname;
+const nav = require("./site-nav");
 
 const CATS = {
   doc: ["Dokumentera", "Document"],
@@ -87,6 +88,7 @@ function page(g, h) {
 <meta name="description" content="${g.desc[0]}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 <!-- Byggd av build-guides.js från guides/${g.src}. Ändra där och kör node build-guides.js. -->
@@ -96,11 +98,7 @@ function page(g, h) {
       <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
       <span>BC Process Studio</span>
     </a>
-    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
-      ${t("Produkten", "Product", "a", 'href="index.html"')}
-      ${t("Guider", "Guides", "a", 'href="guider.html" aria-current="page"')}
-      ${t("Nyheter", "What's new", "a", 'href="nyheter.html"')}
-    </nav>
+    ${nav(g.file === "guide-integritet.html" ? "privacy" : "guides")}
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -141,7 +139,7 @@ ${next}
     ${t("Fastnade du någonstans?", "Stuck somewhere?", "h2")}
     ${t("Skriv till oss, så hjälper vi dig vidare.", "Write to us and we will help you on.", "p", 'class="lead"')}
     <div class="row">
-      ${t("Kontakta oss", "Contact us", "a", 'class="btn btn-primary" data-contact href="#"')}
+      ${t("Kontakta oss", "Contact us", "a", 'class="btn btn-primary" href="kontakt.html?amne=question"')}
       ${t("Till alla guider", "To all guides", "a", 'class="btn btn-ghost" href="guider.html"')}
     </div>
   </div>
@@ -163,6 +161,7 @@ window.GUIDE_EN = ${JSON.stringify(Object.assign({
   }, h.en), null, 0).replace(/</g, "\\u003c")};
 </script>
 <script src="guide.js"></script>
+<script src="site-menu.js"></script>
 </body>
 </html>
 `;
@@ -180,3 +179,6 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort()) {
   built.push(g.file);
 }
 console.log("Byggde " + built.length + " guider: " + built.join(", "));
+
+// Ge CSS- och JS-länkarna en ny version så att webbläsarna inte visar gamla filer ur cachen.
+require("./stamp-assets");
