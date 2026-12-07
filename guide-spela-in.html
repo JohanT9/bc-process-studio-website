@@ -84,7 +84,7 @@
         <div class="duo">
           <ol class="do">
             <li data-i18n="s2_a">Klicka på <b>BC Process Studio-knappen</b> i webbläsarens verktygsfält.</li>
-            <li data-i18n="s2_b">Välj <span class="ui">Dokumentera en process</span> under <b>Ny inspelning</b>.</li>
+            <li data-i18n="s2_b">Välj <span class="ui">Dokumentera en process</span>.</li>
             <li data-i18n="s2_c">Inspelningspanelen öppnas bredvid Business Central. Den kontrollerar licensen och anslutningen, och sedan startar inspelningen.</li>
           </ol>
           <figure class="shot" data-shot="spela-in-starta">
@@ -92,11 +92,11 @@
               <div class="pop-stage">
                 <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">businesscentral.dynamics.com</span><span class="ext hot pin" data-pin="1"><svg viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="26" fill="#00838a"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial" font-size="64" font-weight="700" text-anchor="middle">B</text></svg></span></div>
                 <div class="pop">
-                  <div class="ph"><small data-i18n="m_new">Ny inspelning</small><b>BC Process Studio</b></div>
+                  <div class="ph"><small data-i18n="m_new">Record once. Document, test and go live.</small><b>BC Process Studio</b></div>
                   <div class="pb">
                     <div class="st" data-i18n="m_inactive">Inte aktiv</div>
                     <div class="opt hot pin" data-pin="2"><b data-i18n="m_doc">Dokumentera en process</b><span data-i18n="m_doc2">Spela in och skapa steg-för-steg-dokumentation.</span></div>
-                    <div class="opt bug"><b data-i18n="m_bug">Rapportera ett fel</b><span data-i18n="m_bug2">Återskapa felet och skapa en teknisk felrapport.</span></div>
+                    <div class="opt bug"><b data-i18n="m_bug">Rapportera ett problem</b><span data-i18n="m_bug2">Syns problemet i Business Central nu?</span></div>
                     <div class="lib" data-i18n="m_lib">Öppna Dokumentbibliotek</div>
                   </div>
                 </div>
@@ -112,7 +112,7 @@
         <h2><span class="n">3</span><span data-i18n="s3_t">Arbeta som vanligt</span></h2>
         <div class="txt">
           <p data-i18n="s3_p">Gör processen i Business Central i din vanliga takt. Varje gång du väljer en åtgärd, fyller i ett fält eller öppnar en sida dyker ett steg upp i panelen, med samma ord som det får i dokumentet, sidan det hände på och en skärmbild.</p>
-          <p data-i18n="s3_p2">Det senaste steget är markerat. Ibland skrivs ett steg om när fler händelser kommer in, till exempel när Business Central fyller i namnet efter ett nummer. Det är meningen: steget blir mer exakt.</p>
+          <p data-i18n="s3_p2">Ett rött band överst i panelen visar att inspelningen pågår. Det senaste steget är markerat. Ibland skrivs ett steg om när fler händelser kommer in, till exempel när Business Central fyller i namnet efter ett nummer. Det är meningen: steget blir mer exakt.</p>
         </div>
         <figure class="shot" data-shot="spela-in-arbeta">
           <div class="mock" aria-hidden="true">
@@ -195,7 +195,7 @@
             <p data-i18n="s5_p">Ett steg kan ha flera skärmbilder, till exempel före och efter att en sida laddats. BC Process Studio väljer en automatiskt, men du kan välja själv.</p>
             <ol class="do">
               <li data-i18n="s5_a">Klicka på stegets miniatyr. Siffran i hörnet visar hur många bilder steget har.</li>
-              <li data-i18n="s5_b">Välj den bild som ska visas i dokumentet. Den får en blå ram.</li>
+              <li data-i18n="s5_b">Välj den bild som ska visas i dokumentet. Den markeras som vald. <span class="ui">Visa större</span> visar bilderna stora, en i taget.</li>
               <li data-i18n="s5_c">Ångrar du dig väljer du <span class="ui">Välj automatiskt</span>.</li>
             </ol>
           </div>
@@ -279,7 +279,7 @@
             <p data-i18n="s8_p">När dokumentet är sparat visar panelen vad du kan göra med det på en gång:</p>
             <ol class="do">
               <li data-i18n="s8_a"><b>Dokument att dela:</b> <span class="ui">Hämta Word-fil</span> med alla steg, skärmbilder och markeringar, eller <span class="ui">Dela länk</span>.</li>
-              <li data-i18n="s8_b"><b>Testa processen:</b> <span class="ui">Starta test</span> och gör samma steg igen, eller hämta ett test som Business Central själv kan spela upp.</li>
+              <li data-i18n="s8_b"><b>Testa processen:</b> <span class="ui">Starta test</span> och gör samma steg igen. BC Process Studio kan också spela upp testet åt dig.</li>
               <li data-i18n="s8_c"><b>Kort lista att klistra in:</b> <span class="ui">Kopiera listan</span> med en rad per steg, till exempel till ett mejl, Teams eller ett ärende.</li>
             </ol>
             <p data-i18n="s8_p2">Vill du ändra något först? Välj <span class="ui">Granska dokumentet</span>. Allt kan hämtas igen efteråt, och då kommer dina ändringar med.</p>
@@ -293,7 +293,7 @@
                   <div class="rp-name" data-i18n="m_name_v">Skapa och släppa inköpsorder</div>
                   <div class="rp-lead" data-i18n="m_usenow">Använd det direkt</div>
                   <div class="rp-card"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></i><b data-i18n="m_word_t">Dokument att dela</b><span data-i18n="m_word_p">Word-fil med alla steg, skärmbilder och markeringar.</span><div><span class="rp-btn pri" data-i18n="m_word_a">Hämta Word-fil</span><u data-i18n="m_share">Dela länk</u></div></div>
-                  <div class="rp-card"><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 9l2 2 4-4M9 16l2 2 4-4"/></svg></i><b data-i18n="m_test_t">Testa processen</b><span data-i18n="m_test_p">Gör samma steg igen som ett test.</span><div><span class="rp-btn" data-i18n="m_test_a">Starta test</span><u data-i18n="m_script">Hämta som Page Scripting-fil</u></div></div>
+                  <div class="rp-card"><i><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M9 9l2 2 4-4M9 16l2 2 4-4"/></svg></i><b data-i18n="m_test_t">Testa processen</b><span data-i18n="m_test_p">Gör samma steg igen som ett test.</span><div><span class="rp-btn" data-i18n="m_test_a">Starta test</span></div></div>
                   <div class="rp-card"><i><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg></i><b data-i18n="m_list_t">Kort lista att klistra in</b><span data-i18n="m_list_p">En rad per steg.</span><div><span class="rp-btn" data-i18n="m_copy">Kopiera listan</span></div></div>
                 </div>
               </div>
@@ -321,6 +321,10 @@
           <details>
             <summary data-i18n="q1_q">Inspelningen kunde inte starta</summary>
             <div><p class="says" data-i18n="q1_s">Panelen visar: ”Inspelningen kunde inte starta”.</p><p data-i18n="q1_a">Kontrollera att Business Central är öppet i den aktiva fliken och att du är inloggad, och välj sedan <b>Försök igen</b>. Kommer meddelandet tillbaka kan licensen inte kontrolleras: se <a href="kom-igang.html#it">guiden för IT</a>.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q1b_q">Miljön har ingen licens</summary>
+            <div><p class="says" data-i18n="q1b_s">BC Process Studio visar: ”Den här Business Central-miljön har ingen licens.”</p><p data-i18n="q1b_a">Vill du prova BC Process Studio, klicka på BC Process Studio-knappen och välj <b>Starta 14-dagars trial</b>. En provperiod startas en gång per Business Central-tenant, av en användare i den organisation som äger miljön.</p></div>
           </details>
           <details>
             <summary data-i18n="q2_q">Inga steg dyker upp i panelen</summary>
@@ -392,14 +396,14 @@ window.GUIDE_EN = {
   s1_note: "The screenshots show what is on the screen. Consider recording in a test company or with test data when the process involves customers, prices or personal data.",
   s2_t: "Start the recording",
   s2_a: "Click the <b>BC Process Studio button</b> in the browser toolbar.",
-  s2_b: "Choose <span class=\"ui\">Document a process</span> under <b>New recording</b>.",
+  s2_b: "Choose <span class=\"ui\">Document a process</span>.",
   s2_c: "The recording panel opens beside Business Central. It checks the license and the connection, and then the recording starts.",
-  m_new: "New recording", m_inactive: "Not active", m_doc: "Document a process", m_doc2: "Record and create step-by-step documentation.",
-  m_bug: "Report an issue", m_bug2: "Reproduce the error and create a technical bug report.", m_lib: "Open Document Library",
+  m_new: "Record once. Document, test and go live.", m_inactive: "Not active", m_doc: "Document a process", m_doc2: "Record and create step-by-step documentation.",
+  m_bug: "Report a problem", m_bug2: "Is the problem showing in Business Central now?", m_lib: "Open Document Library",
   s2_cap: "The toolbar button (1) opens the menu. Choose Document a process (2).",
   s3_t: "Work as usual",
   s3_p: "Do the process in Business Central at your normal pace. Each time you choose an action, fill in a field or open a page, a step appears in the panel, in the same words it will have in the document, with the page it happened on and a screenshot.",
-  s3_p2: "The latest step is highlighted. Sometimes a step is rewritten as more events come in, for example when Business Central fills in the name after a number. That is intended: the step becomes more precise.",
+  s3_p2: "A red band at the top of the panel shows that the recording is running. The latest step is highlighted. Sometimes a step is rewritten as more events come in, for example when Business Central fills in the name after a number. That is intended: the step becomes more precise.",
   m_bc_page: "Purchase Order", m_bc_release: "Release", m_bc_post: "Post", m_bc_vno: "Vendor No.", m_bc_vname: "Vendor Name",
   m_bc_date: "Posting Date", m_bc_open: "Open", m_bc_no: "No.", m_bc_desc: "Description", m_bc_qty: "Quantity",
   m_rec: "Recording a process", m_counts: "Events: 31 · Screenshots: 5",
@@ -421,7 +425,7 @@ window.GUIDE_EN = {
   s5_t: "Choose which screenshot is shown",
   s5_p: "A step can have several screenshots, for example before and after a page has loaded. BC Process Studio chooses one automatically, but you can choose yourself.",
   s5_a: "Click the step’s thumbnail. The number in the corner shows how many images the step has.",
-  s5_b: "Choose the image to show in the document. It gets a blue frame.",
+  s5_b: "Choose the image to show in the document. It is marked as chosen. <span class=\"ui\">Show larger</span> shows the images large, one at a time.",
   s5_c: "Changed your mind? Choose <span class=\"ui\">Choose automatically</span>.",
   m_pick: "The step has 3 images. Choose the one to show in the document.", m_auto: "Choose automatically",
   s5_cap: "The thumbnail (1) opens the image choice. The chosen image (2) is shown in the document.",
@@ -444,12 +448,12 @@ window.GUIDE_EN = {
   s8_t: "Use the document right away",
   s8_p: "When the document is saved, the panel shows what you can do with it at once:",
   s8_a: "<b>A document to share:</b> <span class=\"ui\">Download Word file</span> with every step, screenshot and highlight, or <span class=\"ui\">Share link</span>.",
-  s8_b: "<b>Test the process:</b> <span class=\"ui\">Start test</span> and do the same steps again, or download a test that Business Central can replay by itself.",
+  s8_b: "<b>Test the process:</b> <span class=\"ui\">Start test</span> and do the same steps again. BC Process Studio can also play the test for you.",
   s8_c: "<b>A short list to paste:</b> <span class=\"ui\">Copy the list</span> with one line per step, for example into an email, Teams or a ticket.",
   s8_p2: "Want to change something first? Choose <span class=\"ui\">Review the document</span>. You can download everything again afterwards, and your changes come along.",
   m_saved: "The recording is saved", m_done_t: "The document is saved and ready", m_usenow: "Use it right away",
   m_word_t: "A document to share", m_word_p: "A Word file with every step, screenshot and highlight.", m_word_a: "Download Word file", m_share: "Share link",
-  m_test_t: "Test the process", m_test_p: "Do the same steps again as a test.", m_test_a: "Start test", m_script: "Download as Page Scripting file",
+  m_test_t: "Test the process", m_test_p: "Do the same steps again as a test.", m_test_a: "Start test",
   m_list_t: "A short list to paste", m_list_p: "One line per step.", m_copy: "Copy the list",
   s8_cap: "Three ways to use the document right after recording.",
   tips_t: "Tips for good recordings",
@@ -460,6 +464,7 @@ window.GUIDE_EN = {
   faq_t: "Not working?",
   q1_q: "The recording could not start", q1_s: "The panel shows: “The recording could not start”.",
   q1_a: "Check that Business Central is open in the active tab and that you are signed in, then choose <b>Try again</b>. If the message comes back, the license cannot be checked: see <a href=\"kom-igang.html#it\">the IT guide</a>.",
+  q1b_q: "The environment has no license", q1b_s: "BC Process Studio shows: “This Business Central environment has no license.”", q1b_a: "To try BC Process Studio, click the BC Process Studio button and choose <b>Start 14-day trial</b>. A trial is started once per Business Central tenant, by a user in the organization that owns the environment.",
   q2_q: "No steps appear in the panel", q2_s: "The panel shows: “The steps cannot be shown right now. The recording continues and nothing is lost.”",
   q2_a: "Keep working. The steps are recorded anyway and are in the document when you save.",
   q3_q: "The step has no screenshot", q3_s: "The panel shows: “The latest step has no screenshot yet.”",

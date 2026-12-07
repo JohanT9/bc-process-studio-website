@@ -1,12 +1,12 @@
-// Felrapport. Etiketter från recorder.*, recPanel.*, technical.*, outlook.* i src/ui/i18n.js och
+// Felrapport. Etiketter från recorder.*, recPanel.*, technical.*, outlook.*, teams.* i src/ui/i18n.js (5.0.1) och
 // src/bug-report/error-cause.js. Flöde enligt docs/BUG_REPORTING_USER_FLOW.md.
 module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-felrapport.html", cat: "bug",
     title: ["Skapa en felrapport", "Create a bug report"],
-    desc: ["Guide: återskapa ett fel i Business Central, få en felrapport med steg, felmeddelande och möjlig orsak, och skicka den som PDF.",
-      "Guide: reproduce an error in Business Central, get a bug report with steps, error message and possible cause, and send it as a PDF."],
+    desc: ["Guide: rapportera ett problem i Business Central, få en felrapport med steg, felmeddelande och möjlig orsak, och skicka den som PDF eller i Teams.",
+      "Guide: report a problem in Business Central, get a bug report with steps, error message and possible cause, and send it as a PDF or in Teams."],
     lead: ["Från ”det funkar inte” till en rapport som går att agera på. Du återskapar felet, BC Process Studio fångar stegen, felmeddelandet och de tekniska detaljerna, och du skickar rapporten som PDF.",
       "From “it doesn’t work” to a report someone can act on. You reproduce the error, BC Process Studio captures the steps, the error message and the technical details, and you send the report as a PDF."],
     time: ["ca 6 minuter att läsa", "about 6 minutes to read"],
@@ -14,16 +14,16 @@ module.exports = h => {
     need: ["Kräver: tillägget installerat och inloggat", "Requires: the extension installed and signed in"],
     sections: [
       { id: "valj", title: ["Välj hur du rapporterar", "Choose how to report"], body:
-        duo(txt(p("Klicka på BC Process Studio-knappen. Det finns två vägar:", "Click the BC Process Studio button. There are two ways:"),
+        duo(txt(p("Klicka på BC Process Studio-knappen och titta på kortet <span class=\"ui\">Rapportera ett problem</span>. Det frågar: <em>Syns problemet i Business Central nu?</em>", "Click the BC Process Studio button and look at the <span class=\"ui\">Report a problem</span> card. It asks: <em>Is the problem showing in Business Central now?</em>"),
           steps([
-            ["<span class=\"ui\">Rapportera ett fel</span> spelar in medan du återskapar felet. Bäst när mottagaren behöver se vägen dit, och fungerar även när inget felmeddelande visas.", "<span class=\"ui\">Report an issue</span> records while you reproduce the error. Best when the recipient needs to see the way there, and it works even when no error message is shown."],
-            ["<span class=\"ui\">Rapportera felet som visas</span> skapar en rapport direkt från felmeddelandet som är öppet just nu, utan inspelning. Du skriver stegen själv efteråt.", "<span class=\"ui\">Report the error shown now</span> creates a report right away from the error message that is open now, without recording. You write the steps yourself afterwards."]
+            ["<span class=\"ui\">Ja, rapportera det nu</span> skapar rapporten direkt, utan inspelning. Visar Business Central ett felmeddelande fångas det med sina detaljer och en skärmbild. Visas inget felmeddelande, till exempel vid en felaktig inställning eller ett värde som ser fel ut, bygger rapporten på en skärmbild av sidan, och du beskriver vad som är fel.", "<span class=\"ui\">Yes, report it now</span> creates the report right away, without recording. If Business Central shows an error message, it is captured with its details and a screenshot. If no error message is shown, for example a wrong setup or a value that looks wrong, the report is based on a screenshot of the page, and you describe what is wrong."],
+            ["<span class=\"ui\">Nej, spela in stegen</span> spelar in medan du återskapar problemet. Bäst när mottagaren behöver se vägen dit.", "<span class=\"ui\">No, record the steps</span> records while you reproduce the problem. Best when the recipient needs to see the way there."]
           ])),
-          fig("fel-popup", `<div class="pop-stage">${h.chrome("businesscentral.dynamics.com", h.extIcon())}<div class="pop"><div class="ph">${t("Ny inspelning", "New recording", "small")}<b>BC Process Studio</b></div><div class="pb">
+          fig("fel-popup", `<div class="pop-stage">${h.chrome("businesscentral.dynamics.com", h.extIcon())}<div class="pop"><div class="ph">${t("Record once. Document, test and go live.", "Record once. Document, test and go live.", "small")}<b>BC Process Studio</b></div><div class="pb">
             <div class="opt">${t("Dokumentera en process", "Document a process", "b")}${t("Spela in och skapa steg-för-steg-dokumentation.", "Record and create step-by-step documentation.")}</div>
-            <div class="opt bug pin" data-pin="1">${t("Rapportera ett fel", "Report an issue", "b")}${t("Återskapa felet och skapa en teknisk felrapport.", "Reproduce the error and create a technical bug report.")}</div>
-            <div class="opt pin" data-pin="2">${t("Rapportera felet som visas", "Report the error shown now", "b")}${t("Skapa en felrapport direkt, utan inspelning.", "Create a bug report right away, without recording.")}</div></div></div></div>`,
-            "Spela in felet (1), eller rapportera felmeddelandet som redan visas (2).", "Record the error (1), or report the error message already shown (2)."))
+            <div class="opt bug">${t("Rapportera ett problem", "Report a problem", "b")}${t("Syns problemet i Business Central nu?", "Is the problem showing in Business Central now?")}
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px">${t("Ja, rapportera det nu", "Yes, report it now", "span", 'class="pin" data-pin="1" style="background:#fff;color:#0f2a44;border-radius:5px;padding:4px 7px;font-size:10.5px;font-weight:600;display:inline-block;position:relative"')}${t("Nej, spela in stegen", "No, record the steps", "span", 'class="pin" data-pin="2" style="background:#fff;color:#0f2a44;border-radius:5px;padding:4px 7px;font-size:10.5px;font-weight:600;display:inline-block;position:relative"')}</div></div></div></div></div>`,
+            "Rapportera det som syns nu (1), eller spela in vägen dit (2).", "Report what is showing now (1), or record the way there (2)."))
       },
       { id: "aterskapa", title: ["Återskapa felet", "Reproduce the error"], body:
         duo(txt(p("Gör samma sak som när felet uppstod. Panelen bredvid Business Central visar stegen. Visar Business Central ett fel, visas det överst i panelen med en möjlig orsak när BC Process Studio känner igen felet.",
@@ -66,9 +66,11 @@ module.exports = h => {
       { id: "skicka", title: ["Skicka rapporten", "Send the report"], body:
         txt(steps([
           ["<span class=\"ui\">E-posta PDF</span> skapar ett utkast i Outlook med PDF:en bifogad. Du granskar och skickar själv, eller väljer <span class=\"ui\">Skicka direkt</span> och bekräftar mottagare, ämne och bilaga först.", "<span class=\"ui\">Email PDF</span> creates a draft in Outlook with the PDF attached. You review and send it yourself, or choose <span class=\"ui\">Send directly</span> and confirm recipient, subject and attachment first."],
+          ["<span class=\"ui\">Dela i Teams</span> publicerar rapportens sammanfattning och skärmbild i en Teams-kanal, där kollegor kan svara i tråden. Första gången väljer du team och kanal; kanalen sparas för kundbiblioteket. Bocka i om PDF:en ska läggas i din OneDrive och länkas från inlägget.", "<span class=\"ui\">Share in Teams</span> posts the report's summary and screenshot in a Teams channel, where colleagues can reply in the thread. The first time, you choose a team and channel; the channel is remembered for the customer library. Tick whether the PDF should be put in your OneDrive and linked from the post."],
           ["<span class=\"ui\">Exportera PDF</span> sparar PDF:en. Under Fler alternativ finns också Markdown.", "<span class=\"ui\">Export PDF</span> saves the PDF. Under More options there is also Markdown."],
           ["<span class=\"ui\">Kopiera sammanfattning</span> ger titel, steg, förväntat och faktiskt resultat som text för Teams, Azure DevOps eller ett ärende.", "<span class=\"ui\">Copy summary</span> gives title, steps, expected and actual result as text for Teams, Azure DevOps or a ticket."]
-        ]), p("Rapporten visar vem den skickats till och när, och säger till om den har ändrats sedan dess.", "The report shows who it was sent to and when, and tells you if it has changed since."))
+        ]), p("Rapporten, PDF:en och Teams-inlägget har länken <b>Öppna i Business Central</b>, som leder till sidan där problemet uppstod, med företaget och posten. Rapporten visar vem den skickats till och när, och säger till om den har ändrats sedan dess.", "The report, the PDF and the Teams post have the link <b>Open in Business Central</b>, which leads to the page where the problem happened, with the company and the record. The report shows who it was sent to and when, and tells you if it has changed since.")) +
+        note("Under <b>Inställningar</b> › <b>Felrapporter</b> kan du ange supportadressen, adresser som får en kopia (CC) och Teams-kanalen i förväg. IT kan också sätta Teams-kanalen för alla.", "Under <b>Settings</b> › <b>Bug reports</b> you can set the support address, addresses that get a copy (CC) and the Teams channel in advance. IT can also set the Teams channel for everyone.")
       },
       { id: "losta", title: ["När felet är rättat", "When the error is fixed"], body:
         txt(p("Markera rapporten som löst. Biblioteket visar <b>Öppet fel</b> tills dess, och filtret <span class=\"ui\">Öppna fel</span> visar allt som återstår. Godkänns steget i ett senare test föreslår BC Process Studio att rapporten markeras som löst.",
@@ -76,8 +78,8 @@ module.exports = h => {
       }
     ],
     faq: [
-      { q: ["Rapportera felet som visas säger att inget fel visas", "Report the error shown now says no error is shown"],
-        a: ["Felmeddelandet måste vara öppet i Business Central-fliken. Låt det vara öppet och försök igen, eller spela in problemet från början med Rapportera ett fel.", "The error message must be open in the Business Central tab. Leave it open and try again, or record the problem from the start with Report an issue."] },
+      { q: ["Rapporten säger att inget fel fångades", "The report says no error was captured"],
+        a: ["Du valde Ja, rapportera det nu när inget felmeddelande var öppet, så rapporten bygger på en skärmbild av sidan. Beskriv vad som är fel under Faktiskt resultat. Fanns det ett felmeddelande, låt det vara öppet och rapportera igen, eller välj Nej, spela in stegen och återskapa problemet.", "You chose Yes, report it now when no error message was open, so the report is based on a screenshot of the page. Describe what is wrong under Actual result. If there was an error message, leave it open and report again, or choose No, record the steps and reproduce the problem."] },
       { q: ["Outlook-utkastet skapades inte", "The Outlook draft was not created"],
         a: ["Outlook kan kräva att en administratör godkänner behörigheten. Välj Spara mejlfil (.eml) i stället, så öppnas mejlet i ditt e-postprogram.", "Outlook may require an administrator to approve the permission. Choose Save email file (.eml) instead, and the email opens in your email program."] },
       { q: ["Det är oklart om mejlet skickades", "It is unclear whether the email was sent"],

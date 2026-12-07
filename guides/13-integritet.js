@@ -20,7 +20,7 @@ module.exports = h => {
         `<div class="tips">
           <div>${t("Licensen", "The license", "h3")}${p("Tenant-ID, tilläggets version, ett slumpat installations-ID och den inloggade användarens Entra-identitet.", "Tenant ID, the extension version, a random installation ID and the signed-in user's Entra identity.")}</div>
           <div>${t("Statistik", "Statistics", "h3")}${p("Dokumenttyp, tidpunkt och ett hashvärde av dokumentets ID. Inga titlar, steg eller bilder.", "Document type, time and a hash of the document's ID. No titles, steps or images.")}</div>
-          <div>${t("När du väljer det", "When you choose it", "h3")}${p("Dela länk lägger Word-filen i din egen OneDrive. E-posta PDF skapar ett utkast i ditt eget Outlook. Synka skriver till mappen du valt. Inget av det händer utan att du väljer det.", "Share link puts the Word file in your own OneDrive. Email PDF creates a draft in your own Outlook. Sync writes to the folder you chose. None of it happens unless you choose it.")}</div>
+          <div>${t("När du väljer det", "When you choose it", "h3")}${p("Dela länk lägger Word-filen i din egen OneDrive. E-posta PDF skapar ett utkast i ditt eget Outlook. Dela i Teams publicerar en felrapport i kanalen du valt. Synka skriver till mappen du valt. Inget av det händer utan att du väljer det.", "Share link puts the Word file in your own OneDrive. Email PDF creates a draft in your own Outlook. Share in Teams posts a bug report in the channel you chose. Sync writes to the folder you chose. None of it happens unless you choose it.")}</div>
         </div>`
       },
       { id: "fore", title: ["Innan du spelar in", "Before you record"], body:
