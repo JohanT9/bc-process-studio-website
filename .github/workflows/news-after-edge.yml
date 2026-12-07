@@ -1,0 +1,63 @@
+# Publicerar en versions nyheter på webbplatsen först när Edge Add-ons har certifierat versionen.
+# Varannan timme: läser butikens version (update-news-gate.js), hämtar de godkända release notes
+# från tilläggets repo, bygger om nyheter.html (build-news.js) och, om sidan ändrades, sparar den
+# på main och startar "Publish website". Annars händer ingenting.
+# Kräver repository secret NEWS_SOURCE_TOKEN: en fine-grained token med bara
+# Contents: Read-only på JohanT9/Thinknine-BC-Process-Intelligence.
+name: Publish news after Edge certification
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: news-after-edge
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the approved release notes
+        uses: actions/checkout@v4
+        with:
+          repository: JohanT9/Thinknine-BC-Process-Intelligence
+          token: ${{ secrets.NEWS_SOURCE_TOKEN }}
+          path: .news-source
+          sparse-checkout: src/release-notes
+          sparse-checkout-cone-mode: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Read the version in Edge Add-ons
+        run: node update-news-gate.js
+
+      - name: Build nyheter.html
+        run: node build-news.js .news-source/src/release-notes/release-notes.json
+
+      - name: Save and publish if the page changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- nyheter.html news-gate.json; then
+            echo "Inget nytt att publicera."
+            exit 0
+          fi
+          version=$(node -p "require('./news-gate.json').storeVersion || ''")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add nyheter.html news-gate.json
+          git commit -m "Nyheter: publicera efter Edge-certifiering${version:+ (butiken har $version)}"
+          git push origin HEAD:main
+          # En push med GITHUB_TOKEN startar inga andra arbetsflöden, så publiceringen startas här.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches" -f ref=main
+          echo "### Nyheter publicerade (butiken har ${version:-ingen version})" >> "$GITHUB_STEP_SUMMARY"

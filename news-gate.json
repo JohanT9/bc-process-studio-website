@@ -1,0 +1,6 @@
+{
+  "_info": "Styr vilka versioner Nyheter visar. Versioner från och med gateFrom visas först när Edge Add-ons har certifierat dem, det vill säga när butikens version (storeVersion) är minst lika ny. Jobbet .github/workflows/news-after-edge.yml uppdaterar storeVersion av sig självt; ändra den inte för hand.",
+  "crxId": "gleepkenpegagbbmabbffgncpclomape",
+  "gateFrom": "5.0.2",
+  "storeVersion": null
+}
