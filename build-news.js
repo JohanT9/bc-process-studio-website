@@ -110,3 +110,6 @@ window.GUIDE_EN = ${JSON.stringify(Object.assign({
 `;
 fs.writeFileSync(path.join(root, "nyheter.html"), html, "utf8");
 console.log(`Byggde nyheter.html med ${published.length} publicerade version(er).`);
+
+// Ge CSS- och JS-länkarna en ny version så att webbläsarna inte visar gamla filer ur cachen.
+require("./stamp-assets");
