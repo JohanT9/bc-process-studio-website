@@ -380,3 +380,13 @@ footer p{max-width:70ch}
   .g-sec > h2 .n{width:34px;height:34px;border-radius:10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* Nyheter (nyheter.html, byggd av build-news.js). */
+.news{padding:48px 0 80px}
+.news-release{max-width:760px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+.news-release+.news-release{margin-top:20px}
+.news-release h2{margin:0 0 10px;font-size:1.25rem;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.news-release h2 small{font-size:.92rem;font-weight:500;color:var(--ink-3)}
+.news-release ul{margin:0;padding-left:22px;color:var(--ink-2)}
+.news-release li+li{margin-top:6px}
+.news-empty{color:var(--ink-2)}
