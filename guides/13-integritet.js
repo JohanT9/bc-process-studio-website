@@ -18,7 +18,7 @@ module.exports = h => {
       },
       { id: "lamnar", title: ["Vad lämnar datorn?", "What leaves the computer?"], body:
         `<div class="tips">
-          <div>${t("Licensen", "The license", "h3")}${p("Tenant-ID, tilläggets version, ett slumpat installations-ID och den inloggade användarens Entra-identitet.", "Tenant ID, the extension version, a random installation ID and the signed-in user's Entra identity.")}</div>
+          <div>${t("Licensen", "The license", "h3")}${p("Tenant-ID, tilläggets version, Business Central-miljöns namn och typ (produktion eller sandlåda), ett slumpat installations-ID och den inloggade användarens Entra-identitet.", "Tenant ID, the extension version, the Business Central environment's name and type (production or sandbox), a random installation ID and the signed-in user's Entra identity.")}</div>
           <div>${t("Statistik", "Statistics", "h3")}${p("Dokumenttyp, tidpunkt och ett hashvärde av dokumentets ID. Inga titlar, steg eller bilder.", "Document type, time and a hash of the document's ID. No titles, steps or images.")}</div>
           <div>${t("När du väljer det", "When you choose it", "h3")}${p("Dela länk lägger Word-filen i din egen OneDrive. E-posta PDF skapar ett utkast i ditt eget Outlook. Dela i Teams publicerar en felrapport i kanalen du valt. Synka skriver till mappen du valt. Inget av det händer utan att du väljer det.", "Share link puts the Word file in your own OneDrive. Email PDF creates a draft in your own Outlook. Share in Teams posts a bug report in the channel you chose. Sync writes to the folder you chose. None of it happens unless you choose it.")}</div>
         </div>`
