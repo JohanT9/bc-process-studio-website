@@ -74,7 +74,7 @@ function page(g, h) {
 </header>
 
 <main>
-<section class="hero p-hero">
+<section class="hero p-hero${g.example ? "" : " p-hero-solo"}">
   <div class="wrap">
     ${t(g.eyebrow[0], g.eyebrow[1], "p", 'class="eyebrow"')}
     ${t(g.h1[0], g.h1[1], "h1")}
@@ -86,7 +86,7 @@ function page(g, h) {
   </div>
 </section>
 
-<div class="wrap p-shot">
+${g.example ? `<div class="wrap p-shot">
   <figure class="p-frame" style="margin:0">
     <div class="p-ex" role="img" data-i18n-attr="aria-label:ex_label" aria-label="${g.exLabel[0]}">
       ${t("Exempel", "Example", "span", 'class="ex"')}
@@ -94,7 +94,7 @@ function page(g, h) {
     </div>
     ${t("Förenklad exempelbild. [X] står för det som visas från era egna processer.", "Simplified example. [X] stands for what is shown from your own processes.", "figcaption", 'class="p-cap"')}
   </figure>
-</div>
+</div>` : ""}
 
 ${g.blocks.map(b => block(b, h)).join("\n\n")}
 
@@ -130,7 +130,7 @@ ${g.blocks.map(b => block(b, h)).join("\n\n")}
 <script>
 window.GUIDE_EN = ${JSON.stringify(Object.assign({
     _title: g.title[1] + " – BC Process Studio", _desc: g.desc[1],
-    nav_label: "Site", ex_label: g.exLabel[1]
+    nav_label: "Site", ex_label: g.exLabel ? g.exLabel[1] : ""
   }, h.en), null, 0).replace(/</g, "\\u003c")};
 </script>
 <script src="guide.js"></script>

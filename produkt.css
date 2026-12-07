@@ -7,6 +7,7 @@
 
 /* Hero, centrerad */
 .p-hero{text-align:center;padding:84px 0 150px}
+.p-hero.p-hero-solo{padding-bottom:96px}
 .p-hero .eyebrow{color:var(--acc-hero)}
 .p-hero h1{font-size:clamp(2.2rem,5vw,3.4rem);max-width:17em;margin:14px auto 18px}
 .p-hero .lead{margin:0 auto;font-size:1.2rem}
