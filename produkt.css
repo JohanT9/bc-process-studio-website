@@ -1,0 +1,101 @@
+/* Produktsidorna (tester.html, felrapporter.html, go-live.html), byggda av build-products.js.
+   Läggs ovanpå guide.css. Varje sida sätter sin accentfärg med en klass på <body>. */
+.p-test{--acc:#107c41;--acc-2:#0b6534;--acc-soft:#e7f5ec;--acc-tint:#f1faf4;--acc-hero:#86e0a9}
+.p-bug{--acc:#b45309;--acc-2:#92400e;--acc-soft:#fdf0dc;--acc-tint:#fffaf1;--acc-hero:#fcd38a}
+.p-live{--acc:#6d28d9;--acc-2:#5b21b6;--acc-soft:#ede9fe;--acc-tint:#f7f5ff;--acc-hero:#c9b8fd}
+
+/* Hero, centrerad */
+.p-hero{text-align:center;padding:84px 0 150px}
+.p-hero .eyebrow{color:var(--acc-hero)}
+.p-hero h1{font-size:clamp(2.2rem,5vw,3.4rem);max-width:17em;margin:14px auto 18px}
+.p-hero .lead{margin:0 auto;font-size:1.2rem}
+.p-hero .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+
+/* Exempelbild */
+.p-shot{margin-top:-104px;position:relative;z-index:1}
+.p-frame{background:var(--acc-tint);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,48px);box-shadow:var(--shadow)}
+.p-ex{background:#fff;border-radius:16px;border:1px solid var(--line);max-width:780px;margin:0 auto;padding:clamp(20px,3.4vw,36px);box-shadow:0 18px 40px -26px rgba(6,59,64,.45)}
+.p-ex .ex{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-2);background:var(--acc-soft);border-radius:6px;padding:3px 9px;margin-bottom:14px}
+.p-ex h3{font-size:1.5rem;font-weight:700;margin-bottom:6px}
+.p-ex .sub{color:var(--ink-3);font-size:.92rem;margin-bottom:22px}
+.p-ex .ph{color:var(--ink-3);font-weight:600}
+.p-cap{text-align:center;color:var(--ink-3);font-size:.88rem;margin-top:14px}
+
+/* Exempel: testkörning */
+.ex-bar{height:8px;border-radius:99px;background:var(--line-2);overflow:hidden;margin:-8px 0 20px}
+.ex-bar i{display:block;height:100%;width:62%;background:var(--acc);border-radius:99px}
+.ex-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ex-steps li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ex-steps .n{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:.85rem;background:var(--bg);color:var(--ink-2)}
+.st{font-size:.8rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.ok{background:#e7f5ec;color:#0b6534}
+.st.no{background:#fbe9ec;color:#a4233a}
+.st.skip{background:var(--line-2);color:var(--ink-2)}
+.st.todo{background:#fff;color:var(--ink-3);border:1px dashed var(--line)}
+
+/* Exempel: felrapport */
+.ex-err{background:#fdf3f4;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:18px}
+.ex-err b{display:block;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#a4233a;margin-bottom:4px}
+.ex-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.ex-cols h4{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.ex-cols ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.ex-pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ex-pics span{aspect-ratio:4/3;border-radius:8px;background:var(--acc-soft);display:grid;place-items:center;font-size:.78rem;color:var(--ink-3);font-weight:600}
+.ex-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-2)}
+.ex-btns span{font-size:.85rem;font-weight:600;padding:7px 12px;border-radius:7px;border:1px solid var(--line);color:var(--ink-2)}
+.ex-btns span.main{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* Exempel: go-live */
+.ex-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ex-tiles div{background:var(--bg);border-radius:12px;padding:16px 18px}
+.ex-tiles span{display:block;font-size:.86rem;color:var(--ink-2)}
+.ex-tiles b{font-size:1.7rem;font-weight:700}
+
+/* Avsnitt */
+.p-sec{padding:96px 0}
+.p-sec.alt{background:#fff;border-block:1px solid var(--line)}
+.p-sec .head{text-align:center;max-width:720px;margin:0 auto 48px}
+.p-sec .head h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:650}
+.p-sec .head p{color:var(--ink-2);font-size:1.1rem;margin-top:12px}
+
+/* Tre steg eller tre villkor */
+.p-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;margin:0;padding:0}
+.p-steps .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--acc-soft);color:var(--acc-2);font-weight:700;font-size:1.05rem}
+.p-steps .n svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.p-steps h3{font-size:1.3rem;font-weight:650;margin:18px 0 8px}
+.p-steps p{color:var(--ink-2)}
+
+/* Två sätt */
+.p-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.p-two > div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:var(--radius);padding:32px}
+.p-two h3{font-size:1.4rem;font-weight:650;margin-bottom:10px}
+.p-two p{color:var(--ink-2);font-size:1.04rem}
+
+/* Funktioner */
+.p-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.p-feats > div{background:var(--bg);border-radius:var(--radius);padding:26px}
+.p-sec:not(.alt) .p-feats > div{background:#fff;border:1px solid var(--line)}
+.p-feats h3{font-size:1.12rem;font-weight:650;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.p-feats h3::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;background:var(--acc)}
+.p-feats p{color:var(--ink-2);font-size:.97rem}
+
+.p-quote{text-align:center;font-size:clamp(1.2rem,2.4vw,1.5rem);color:var(--ink);max-width:36em;margin:0 auto;padding:0 0 8px}
+
+/* Vidare */
+.p-next{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px 36px}
+.p-next > div{flex:1 1 420px}
+.p-next h2{font-size:1.6rem;font-weight:650;margin-bottom:6px}
+.p-next p{color:var(--ink-2)}
+.btn-line{background:#fff;color:var(--teal-800);border-color:var(--line)}
+.btn-line:hover{border-color:var(--teal-400)}
+
+@media (max-width:860px){
+  .p-steps,.p-feats,.p-two{grid-template-columns:1fr}
+  .ex-cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .ex-tiles{grid-template-columns:1fr}
+  .ex-steps li{grid-template-columns:24px minmax(0,1fr)}
+  .ex-steps .st{grid-column:2;justify-self:start}
+  .p-next{padding:24px}
+}

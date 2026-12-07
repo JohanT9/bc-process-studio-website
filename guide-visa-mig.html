@@ -17,9 +17,17 @@
       <span>BC Process Studio</span>
     </a>
     <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
-      <a href="index.html" data-i18n="k51">Produkten</a>
-      <a href="guider.html" aria-current="page" data-i18n="k52">Guider</a>
-      <a href="nyheter.html" data-i18n="k53">Nyheter</a>
+      <details class="menu">
+        <summary data-i18n="nav_home">Produkten</summary>
+        <div class="menu-panel">
+          <a href="index.html" data-i18n="nav_overview">Översikt</a>
+          <a href="tester.html" data-i18n="nav_tests">Tester</a>
+          <a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a>
+          <a href="go-live.html" data-i18n="nav_golive">Go-live</a>
+        </div>
+      </details>
+      <a href="guider.html" aria-current="page" data-i18n="nav_guides">Guider</a>
+      <a href="nyheter.html" data-i18n="nav_news">Nyheter</a>
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
@@ -31,21 +39,21 @@
 <main>
 <section class="hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k54">Guider</a><span aria-hidden="true">›</span><span data-i18n="k55">Dokumentera</span></nav>
-    <p class="eyebrow" data-i18n="k56">Guide · Dokumentera</p>
-    <h1 data-i18n="k57">Guidning i Business Central</h1>
-    <p class="lead" data-i18n="k58">Ett dokument kan visa vägen inne i Business Central. Fältet eller knappen för varje steg ringas in, och guiden går vidare av sig själv när steget är gjort.</p>
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k51">Guider</a><span aria-hidden="true">›</span><span data-i18n="k52">Dokumentera</span></nav>
+    <p class="eyebrow" data-i18n="k53">Guide · Dokumentera</p>
+    <h1 data-i18n="k54">Guidning i Business Central</h1>
+    <p class="lead" data-i18n="k55">Ett dokument kan visa vägen inne i Business Central. Fältet eller knappen för varje steg ringas in, och guiden går vidare av sig själv när steget är gjort.</p>
     <div class="chips">
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k59">ca 3 minuter att läsa</span></span>
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k60">För nya användare och den som lär upp dem</span></span>
-      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k61">Kräver: ett sparat dokument och Business Central öppet</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k56">ca 3 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k57">För nya användare och den som lär upp dem</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k58">Kräver: ett sparat dokument och Business Central öppet</span></span>
     </div>
   </div>
 </section>
 
 <div class="wrap g-body">
   <div class="g-layout">
-    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k62">Innehåll</p><a href="#starta" data-i18n="k29">Starta guidningen</a><a href="#folj" data-i18n="k30">Följ stegen</a><a href="#klart" data-i18n="k31">När du är klar</a><a href="#problem" data-i18n="k32">Fungerar det inte?</a></nav>
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k59">Innehåll</p><a href="#starta" data-i18n="k29">Starta guidningen</a><a href="#folj" data-i18n="k30">Följ stegen</a><a href="#klart" data-i18n="k31">När du är klar</a><a href="#problem" data-i18n="k32">Fungerar det inte?</a></nav>
     <div class="g-main">
 
 <section id="starta" class="g-sec"><h2><span class="n">1</span><span data-i18n="k26">Starta guidningen</span></h2><div class="txt"><ol class="do"><li data-i18n="k1">Öppna Business Central i en flik, på samma ställe där processen börjar.</li><li data-i18n="k2">Välj <span class="ui">Starta guidning</span> i dokumentets meny <b>⋯</b> i biblioteket, eller under <span class="ui">Fler åtgärder</span> i granskningen.</li><li data-i18n="k3">En panel öppnas bredvid Business Central med första steget.</li></ol></div></section>
@@ -67,11 +75,11 @@
 
 <section class="final">
   <div class="wrap">
-    <h2 data-i18n="k63">Fastnade du någonstans?</h2>
-    <p class="lead" data-i18n="k64">Skriv till oss, så hjälper vi dig vidare.</p>
+    <h2 data-i18n="k60">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k61">Skriv till oss, så hjälper vi dig vidare.</p>
     <div class="row">
-      <a class="btn btn-primary" data-contact href="#" data-i18n="k65">Kontakta oss</a>
-      <a class="btn btn-ghost" href="guider.html" data-i18n="k66">Till alla guider</a>
+      <a class="btn btn-primary" data-contact href="#" data-i18n="k62">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k63">Till alla guider</a>
     </div>
   </div>
 </section>
@@ -79,13 +87,13 @@
 
 <footer>
   <div class="wrap">
-    <p data-i18n="k67">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p data-i18n="k64">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
     <p>© <span id="yr"></span> BC Process Studio</p>
   </div>
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"Walkthrough in Business Central – BC Process Studio","_desc":"Guide: let a BC Process Studio document guide you or a colleague step by step inside Business Central.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open Business Central in a tab, where the process starts.","k2":"Choose \u003cspan class=\"ui\">Start walkthrough\u003c/span> in the document's \u003cb>⋯\u003c/b> menu in the library, or under \u003cspan class=\"ui\">More actions\u003c/span> in the review.","k3":"A panel opens beside Business Central with the first step.","k4":"Purchase Order","k5":"Release","k6":"Post","k7":"Vendor No.","k8":"Vendor Name","k9":"Posting Date","k10":"Open","k11":"Enter \u003cb>10000\u003c/b> in \u003cb>Vendor No.\u003c/b>","k12":"The field is outlined in Business Central. Fill it in, and the guide moves on.","k13":"Show the screenshot from the document","k14":"Previous","k15":"I've done it","k16":"Walkthrough","k17":"Step 3 of 7","k18":"The field is outlined in Business Central. The panel says what to do.","k19":"\u003cb>Field:\u003c/b> fill in the outlined field. The step counts when you leave the field, press \u003ckbd>Enter\u003c/kbd> or choose a value in the list.","k20":"\u003cb>Button:\u003c/b> click the outlined button.","k21":"\u003cb>Page:\u003c/b> the guide outlines the search. Search for the page and open it.","k22":"\u003cb>Something else:\u003c/b> do the step and choose \u003cspan class=\"ui\">I've done it\u003c/span>.","k23":"The guide never moves the cursor away from Business Central, so you can keep typing as usual. To see how it looked in the document, choose \u003cspan class=\"ui\">Show the screenshot from the document\u003c/span>.","k24":"After the last step the panel says \u003cem>Done!\u003c/em>. Choose \u003cspan class=\"ui\">Go through it again\u003c/span> to practise once more, or \u003cspan class=\"ui\">Start as a test\u003c/span> to do the same steps as a test with results.","k25":"The walkthrough uses your own Business Central and your own data. The guide fills in nothing by itself, so what you do is real. Consider practising in a test company.","k26":"Start the walkthrough","k27":"Follow the steps","k28":"When you are done","k29":"Start the walkthrough","k30":"Follow the steps","k31":"When you are done","k32":"Not working?","k33":"Not working?","k34":"The guide cannot find the field","k35":"The panel shows: “It may be on a collapsed FastTab.”","k36":"Expand the FastTab where the field is, and it is outlined. If the field is beneath a window that is open, close the window.","k37":"The guide cannot find the button","k38":"The button may be in a menu, such as More options. Open the menu, and the button is outlined.","k39":"The guide cannot reach Business Central","k40":"The panel shows: “Reload the page (F5), and the guide continues.”","k41":"Press F5 on the Business Central tab. The guide continues on the same step.","k42":"The panel does not open","k43":"Open Business Central in a tab first, and the guide opens beside it. The panel works in Microsoft Edge.","k44":"Next steps","k45":"Guide","k46":"Test a process","k47":"Do the same steps as a test with results.","k48":"Guide","k49":"Share a document","k50":"Send the document to whoever is learning.","k51":"Product","k52":"Guides","k53":"What's new","k54":"Guides","k55":"Document","k56":"Guide · Document","k57":"Walkthrough in Business Central","k58":"A document can show the way inside Business Central. The field or button of each step is outlined, and the guide moves on by itself when the step is done.","k59":"about 3 minutes to read","k60":"For new users and whoever trains them","k61":"Requires: a saved document and Business Central open","k62":"Contents","k63":"Stuck somewhere?","k64":"Write to us and we will help you on.","k65":"Contact us","k66":"To all guides","k67":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+window.GUIDE_EN = {"_title":"Walkthrough in Business Central – BC Process Studio","_desc":"Guide: let a BC Process Studio document guide you or a colleague step by step inside Business Central.","nav_label":"Site","nav_home":"Product","nav_guides":"Guides","nav_news":"What's new","cr_label":"You are here","toc_label":"Contents","k1":"Open Business Central in a tab, where the process starts.","k2":"Choose \u003cspan class=\"ui\">Start walkthrough\u003c/span> in the document's \u003cb>⋯\u003c/b> menu in the library, or under \u003cspan class=\"ui\">More actions\u003c/span> in the review.","k3":"A panel opens beside Business Central with the first step.","k4":"Purchase Order","k5":"Release","k6":"Post","k7":"Vendor No.","k8":"Vendor Name","k9":"Posting Date","k10":"Open","k11":"Enter \u003cb>10000\u003c/b> in \u003cb>Vendor No.\u003c/b>","k12":"The field is outlined in Business Central. Fill it in, and the guide moves on.","k13":"Show the screenshot from the document","k14":"Previous","k15":"I've done it","k16":"Walkthrough","k17":"Step 3 of 7","k18":"The field is outlined in Business Central. The panel says what to do.","k19":"\u003cb>Field:\u003c/b> fill in the outlined field. The step counts when you leave the field, press \u003ckbd>Enter\u003c/kbd> or choose a value in the list.","k20":"\u003cb>Button:\u003c/b> click the outlined button.","k21":"\u003cb>Page:\u003c/b> the guide outlines the search. Search for the page and open it.","k22":"\u003cb>Something else:\u003c/b> do the step and choose \u003cspan class=\"ui\">I've done it\u003c/span>.","k23":"The guide never moves the cursor away from Business Central, so you can keep typing as usual. To see how it looked in the document, choose \u003cspan class=\"ui\">Show the screenshot from the document\u003c/span>.","k24":"After the last step the panel says \u003cem>Done!\u003c/em>. Choose \u003cspan class=\"ui\">Go through it again\u003c/span> to practise once more, or \u003cspan class=\"ui\">Start as a test\u003c/span> to do the same steps as a test with results.","k25":"The walkthrough uses your own Business Central and your own data. The guide fills in nothing by itself, so what you do is real. Consider practising in a test company.","k26":"Start the walkthrough","k27":"Follow the steps","k28":"When you are done","k29":"Start the walkthrough","k30":"Follow the steps","k31":"When you are done","k32":"Not working?","k33":"Not working?","k34":"The guide cannot find the field","k35":"The panel shows: “It may be on a collapsed FastTab.”","k36":"Expand the FastTab where the field is, and it is outlined. If the field is beneath a window that is open, close the window.","k37":"The guide cannot find the button","k38":"The button may be in a menu, such as More options. Open the menu, and the button is outlined.","k39":"The guide cannot reach Business Central","k40":"The panel shows: “Reload the page (F5), and the guide continues.”","k41":"Press F5 on the Business Central tab. The guide continues on the same step.","k42":"The panel does not open","k43":"Open Business Central in a tab first, and the guide opens beside it. The panel works in Microsoft Edge.","k44":"Next steps","k45":"Guide","k46":"Test a process","k47":"Do the same steps as a test with results.","k48":"Guide","k49":"Share a document","k50":"Send the document to whoever is learning.","k51":"Guides","k52":"Document","k53":"Guide · Document","k54":"Walkthrough in Business Central","k55":"A document can show the way inside Business Central. The field or button of each step is outlined, and the guide moves on by itself when the step is done.","k56":"about 3 minutes to read","k57":"For new users and whoever trains them","k58":"Requires: a saved document and Business Central open","k59":"Contents","k60":"Stuck somewhere?","k61":"Write to us and we will help you on.","k62":"Contact us","k63":"To all guides","k64":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="guide.js"></script>
 </body>

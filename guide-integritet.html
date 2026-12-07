@@ -17,9 +17,17 @@
       <span>BC Process Studio</span>
     </a>
     <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
-      <a href="index.html" data-i18n="k40">Produkten</a>
-      <a href="guider.html" aria-current="page" data-i18n="k41">Guider</a>
-      <a href="nyheter.html" data-i18n="k42">Nyheter</a>
+      <details class="menu">
+        <summary data-i18n="nav_home">Produkten</summary>
+        <div class="menu-panel">
+          <a href="index.html" data-i18n="nav_overview">Översikt</a>
+          <a href="tester.html" data-i18n="nav_tests">Tester</a>
+          <a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a>
+          <a href="go-live.html" data-i18n="nav_golive">Go-live</a>
+        </div>
+      </details>
+      <a href="guider.html" aria-current="page" data-i18n="nav_guides">Guider</a>
+      <a href="nyheter.html" data-i18n="nav_news">Nyheter</a>
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
@@ -31,13 +39,13 @@
 <main>
 <section class="hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k43">Guider</a><span aria-hidden="true">›</span><span data-i18n="k44">Inställningar och IT</span></nav>
-    <p class="eyebrow" data-i18n="k45">Guide · Inställningar och IT</p>
-    <h1 data-i18n="k46">Integritet och maskering</h1>
-    <p class="lead" data-i18n="k47">Inspelningar och dokument stannar i din webbläsare tills du själv väljer att dela dem. Här ser du exakt vad som lämnar datorn, och hur du döljer känsliga värden.</p>
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k40">Guider</a><span aria-hidden="true">›</span><span data-i18n="k41">Inställningar och IT</span></nav>
+    <p class="eyebrow" data-i18n="k42">Guide · Inställningar och IT</p>
+    <h1 data-i18n="k43">Integritet och maskering</h1>
+    <p class="lead" data-i18n="k44">Inspelningar och dokument stannar i din webbläsare tills du själv väljer att dela dem. Här ser du exakt vad som lämnar datorn, och hur du döljer känsliga värden.</p>
     <div class="chips">
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k48">ca 4 minuter att läsa</span></span>
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k49">För alla, och för den som ansvarar för dataskydd</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k45">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k46">För alla, och för den som ansvarar för dataskydd</span></span>
       
     </div>
   </div>
@@ -45,7 +53,7 @@
 
 <div class="wrap g-body">
   <div class="g-layout">
-    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k50">Innehåll</p><a href="#lokalt" data-i18n="k27">Vad stannar på datorn?</a><a href="#lamnar" data-i18n="k28">Vad lämnar datorn?</a><a href="#fore" data-i18n="k29">Innan du spelar in</a><a href="#felrapport" data-i18n="k30">Maskera värden i felrapporter</a><a href="#dokument" data-i18n="k31">Känsliga värden i dokument</a><a href="#it" data-i18n="k32">För IT och dataskydd</a></nav>
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k47">Innehåll</p><a href="#lokalt" data-i18n="k27">Vad stannar på datorn?</a><a href="#lamnar" data-i18n="k28">Vad lämnar datorn?</a><a href="#fore" data-i18n="k29">Innan du spelar in</a><a href="#felrapport" data-i18n="k30">Maskera värden i felrapporter</a><a href="#dokument" data-i18n="k31">Känsliga värden i dokument</a><a href="#it" data-i18n="k32">För IT och dataskydd</a></nav>
     <div class="g-main">
 
 <section id="lokalt" class="g-sec"><h2><span class="n">1</span><span data-i18n="k21">Vad stannar på datorn?</span></h2><div class="txt"><p data-i18n="k1">Inspelningar, skärmbilder, inmatade värden, dokument, dokumentmallar och tester sparas i webbläsaren på din dator, tills någon själv exporterar, mejlar, delar eller synkar dem.</p></div></section>
@@ -69,11 +77,11 @@
 
 <section class="final">
   <div class="wrap">
-    <h2 data-i18n="k51">Fastnade du någonstans?</h2>
-    <p class="lead" data-i18n="k52">Skriv till oss, så hjälper vi dig vidare.</p>
+    <h2 data-i18n="k48">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k49">Skriv till oss, så hjälper vi dig vidare.</p>
     <div class="row">
-      <a class="btn btn-primary" data-contact href="#" data-i18n="k53">Kontakta oss</a>
-      <a class="btn btn-ghost" href="guider.html" data-i18n="k54">Till alla guider</a>
+      <a class="btn btn-primary" data-contact href="#" data-i18n="k50">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k51">Till alla guider</a>
     </div>
   </div>
 </section>
@@ -81,13 +89,13 @@
 
 <footer>
   <div class="wrap">
-    <p data-i18n="k55">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p data-i18n="k52">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
     <p>© <span id="yr"></span> BC Process Studio</p>
   </div>
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"Privacy and masking – BC Process Studio","_desc":"Guide: what BC Process Studio stores on the computer, what leaves it and how to hide sensitive values before you share.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Recordings, screenshots, entered values, documents, document templates and tests are stored in the browser on your computer, until someone exports, emails, shares or syncs them.","k2":"The license","k3":"Tenant ID, the extension version, a random installation ID and the signed-in user's Entra identity.","k4":"Statistics","k5":"Document type, time and a hash of the document's ID. No titles, steps or images.","k6":"When you choose it","k7":"Share link puts the Word file in your own OneDrive. Email PDF creates a draft in your own Outlook. Share in Teams posts a bug report in the channel you chose. Sync writes to the folder you chose. None of it happens unless you choose it.","k8":"The screenshots show what is on the screen. The simplest protection is to record in a test company or with test data when the process involves customers, prices or personal data.","k9":"Tick \u003cspan class=\"ui\">Mask values\u003c/span> in the bug report.","k10":"Amounts, names, email addresses and IDs are replaced in the steps. Amounts, names and contact details are covered in the screenshots.","k11":"Choose \u003cspan class=\"ui\">Adjust masking\u003c/span> to see what is covered. Drag over the image to cover more, or choose a region to show it again.","k12":"The masking applies in the report, the PDF, the email and the summary. Passwords are always masked.","k13":"Adjust masking","k14":"Done","k15":"Add region","k16":"Restore automatic regions","k17":"Covered regions are dark. You see exactly what the recipient will not see.","k18":"The error message from Business Central is not masked, because it is what the recipient needs. Read it before you send.","k19":"In a process document you choose what shows. In the review you can rewrite the steps, choose another screenshot or show only part of the image with \u003cspan class=\"ui\">Own selection\u003c/span>. See \u003ca href=\"guide-granska.html#bild\">Change and mark up images\u003c/a>.","k20":"Sign-in, permissions, network addresses and license per tenant are described in \u003ca href=\"kom-igang.html#it\">the guide for IT and Entra\u003c/a>.","k21":"What stays on the computer?","k22":"What leaves the computer?","k23":"Before you record","k24":"Mask values in bug reports","k25":"Sensitive values in documents","k26":"For IT and data protection","k27":"What stays on the computer?","k28":"What leaves the computer?","k29":"Before you record","k30":"Mask values in bug reports","k31":"Sensitive values in documents","k32":"For IT and data protection","k33":"Next steps","k34":"Guide","k35":"Create a bug report","k36":"Masking step by step in a report.","k37":"Guide","k38":"For IT and Entra","k39":"Consent, rollout and network.","k40":"Product","k41":"Guides","k42":"What's new","k43":"Guides","k44":"Settings and IT","k45":"Guide · Settings and IT","k46":"Privacy and masking","k47":"Recordings and documents stay in your browser until you choose to share them. Here you see exactly what leaves the computer, and how to hide sensitive values.","k48":"about 4 minutes to read","k49":"For everyone, and for whoever is responsible for data protection","k50":"Contents","k51":"Stuck somewhere?","k52":"Write to us and we will help you on.","k53":"Contact us","k54":"To all guides","k55":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+window.GUIDE_EN = {"_title":"Privacy and masking – BC Process Studio","_desc":"Guide: what BC Process Studio stores on the computer, what leaves it and how to hide sensitive values before you share.","nav_label":"Site","nav_home":"Product","nav_guides":"Guides","nav_news":"What's new","cr_label":"You are here","toc_label":"Contents","k1":"Recordings, screenshots, entered values, documents, document templates and tests are stored in the browser on your computer, until someone exports, emails, shares or syncs them.","k2":"The license","k3":"Tenant ID, the extension version, a random installation ID and the signed-in user's Entra identity.","k4":"Statistics","k5":"Document type, time and a hash of the document's ID. No titles, steps or images.","k6":"When you choose it","k7":"Share link puts the Word file in your own OneDrive. Email PDF creates a draft in your own Outlook. Share in Teams posts a bug report in the channel you chose. Sync writes to the folder you chose. None of it happens unless you choose it.","k8":"The screenshots show what is on the screen. The simplest protection is to record in a test company or with test data when the process involves customers, prices or personal data.","k9":"Tick \u003cspan class=\"ui\">Mask values\u003c/span> in the bug report.","k10":"Amounts, names, email addresses and IDs are replaced in the steps. Amounts, names and contact details are covered in the screenshots.","k11":"Choose \u003cspan class=\"ui\">Adjust masking\u003c/span> to see what is covered. Drag over the image to cover more, or choose a region to show it again.","k12":"The masking applies in the report, the PDF, the email and the summary. Passwords are always masked.","k13":"Adjust masking","k14":"Done","k15":"Add region","k16":"Restore automatic regions","k17":"Covered regions are dark. You see exactly what the recipient will not see.","k18":"The error message from Business Central is not masked, because it is what the recipient needs. Read it before you send.","k19":"In a process document you choose what shows. In the review you can rewrite the steps, choose another screenshot or show only part of the image with \u003cspan class=\"ui\">Own selection\u003c/span>. See \u003ca href=\"guide-granska.html#bild\">Change and mark up images\u003c/a>.","k20":"Sign-in, permissions, network addresses and license per tenant are described in \u003ca href=\"kom-igang.html#it\">the guide for IT and Entra\u003c/a>.","k21":"What stays on the computer?","k22":"What leaves the computer?","k23":"Before you record","k24":"Mask values in bug reports","k25":"Sensitive values in documents","k26":"For IT and data protection","k27":"What stays on the computer?","k28":"What leaves the computer?","k29":"Before you record","k30":"Mask values in bug reports","k31":"Sensitive values in documents","k32":"For IT and data protection","k33":"Next steps","k34":"Guide","k35":"Create a bug report","k36":"Masking step by step in a report.","k37":"Guide","k38":"For IT and Entra","k39":"Consent, rollout and network.","k40":"Guides","k41":"Settings and IT","k42":"Guide · Settings and IT","k43":"Privacy and masking","k44":"Recordings and documents stay in your browser until you choose to share them. Here you see exactly what leaves the computer, and how to hide sensitive values.","k45":"about 4 minutes to read","k46":"For everyone, and for whoever is responsible for data protection","k47":"Contents","k48":"Stuck somewhere?","k49":"Write to us and we will help you on.","k50":"Contact us","k51":"To all guides","k52":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="guide.js"></script>
 </body>

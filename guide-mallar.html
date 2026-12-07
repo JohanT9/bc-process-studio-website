@@ -17,9 +17,17 @@
       <span>BC Process Studio</span>
     </a>
     <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
-      <a href="index.html" data-i18n="k67">Produkten</a>
-      <a href="guider.html" aria-current="page" data-i18n="k68">Guider</a>
-      <a href="nyheter.html" data-i18n="k69">Nyheter</a>
+      <details class="menu">
+        <summary data-i18n="nav_home">Produkten</summary>
+        <div class="menu-panel">
+          <a href="index.html" data-i18n="nav_overview">Översikt</a>
+          <a href="tester.html" data-i18n="nav_tests">Tester</a>
+          <a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a>
+          <a href="go-live.html" data-i18n="nav_golive">Go-live</a>
+        </div>
+      </details>
+      <a href="guider.html" aria-current="page" data-i18n="nav_guides">Guider</a>
+      <a href="nyheter.html" data-i18n="nav_news">Nyheter</a>
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
@@ -31,13 +39,13 @@
 <main>
 <section class="hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k70">Guider</a><span aria-hidden="true">›</span><span data-i18n="k71">Dokumentera</span></nav>
-    <p class="eyebrow" data-i18n="k72">Guide · Dokumentera</p>
-    <h1 data-i18n="k73">Dokumentmallar</h1>
-    <p class="lead" data-i18n="k74">Mallen bestämmer hur dokumenten ser ut och vilka avsnitt de har. Gör den en gång, så får alla nya dokument ert utseende.</p>
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k67">Guider</a><span aria-hidden="true">›</span><span data-i18n="k68">Dokumentera</span></nav>
+    <p class="eyebrow" data-i18n="k69">Guide · Dokumentera</p>
+    <h1 data-i18n="k70">Dokumentmallar</h1>
+    <p class="lead" data-i18n="k71">Mallen bestämmer hur dokumenten ser ut och vilka avsnitt de har. Gör den en gång, så får alla nya dokument ert utseende.</p>
     <div class="chips">
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k75">ca 4 minuter att läsa</span></span>
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k76">För den som äger dokumentens utseende</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k72">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k73">För den som äger dokumentens utseende</span></span>
       
     </div>
   </div>
@@ -45,7 +53,7 @@
 
 <div class="wrap g-body">
   <div class="g-layout">
-    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k77">Innehåll</p><a href="#skapa" data-i18n="k46">Gör en egen mall</a><a href="#utseende" data-i18n="k47">Utseende</a><a href="#avsnitt" data-i18n="k48">Avsnitt och standardtexter</a><a href="#anvand" data-i18n="k49">Använd mallen</a><a href="#dela" data-i18n="k50">Ge mallen till kollegor</a><a href="#problem" data-i18n="k51">Fungerar det inte?</a></nav>
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k74">Innehåll</p><a href="#skapa" data-i18n="k46">Gör en egen mall</a><a href="#utseende" data-i18n="k47">Utseende</a><a href="#avsnitt" data-i18n="k48">Avsnitt och standardtexter</a><a href="#anvand" data-i18n="k49">Använd mallen</a><a href="#dela" data-i18n="k50">Ge mallen till kollegor</a><a href="#problem" data-i18n="k51">Fungerar det inte?</a></nav>
     <div class="g-main">
 
 <section id="skapa" class="g-sec"><h2><span class="n">1</span><span data-i18n="k41">Gör en egen mall</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k1">Öppna Dokumentbiblioteket och välj <b>Inställningar</b>.</li><li data-i18n="k2">Under <b>Dokumentmallar</b>: välj en inbyggd mall och sedan <span class="ui">Kopiera och redigera</span>. Inbyggda mallar kan inte ändras.</li><li data-i18n="k3">Ge mallen ett namn, till exempel ert företagsnamn.</li></ol><p data-i18n="k4">Allt sparas medan du arbetar. Förhandsvisningen visar direkt hur dokumentet börjar i Word.</p></div><figure class="shot" data-shot="mallar-redigera"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-top"><small data-i18n="k5">← Alla mallar</small><span class="sp"></span><span class="xb pin" data-pin="3" data-i18n="k6">Gör till standard</span></div>
@@ -83,11 +91,11 @@
 
 <section class="final">
   <div class="wrap">
-    <h2 data-i18n="k78">Fastnade du någonstans?</h2>
-    <p class="lead" data-i18n="k79">Skriv till oss, så hjälper vi dig vidare.</p>
+    <h2 data-i18n="k75">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k76">Skriv till oss, så hjälper vi dig vidare.</p>
     <div class="row">
-      <a class="btn btn-primary" data-contact href="#" data-i18n="k80">Kontakta oss</a>
-      <a class="btn btn-ghost" href="guider.html" data-i18n="k81">Till alla guider</a>
+      <a class="btn btn-primary" data-contact href="#" data-i18n="k77">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k78">Till alla guider</a>
     </div>
   </div>
 </section>
@@ -95,13 +103,13 @@
 
 <footer>
   <div class="wrap">
-    <p data-i18n="k82">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p data-i18n="k79">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
     <p>© <span id="yr"></span> BC Process Studio</p>
   </div>
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"Document templates – BC Process Studio","_desc":"Guide: give BC Process Studio documents your logo, colour, font, footer and sections with document templates.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open the Document Library and choose \u003cb>Settings\u003c/b>.","k2":"Under \u003cb>Document templates\u003c/b>: choose a built-in template, then \u003cspan class=\"ui\">Copy and edit\u003c/span>. Built-in templates cannot be changed.","k3":"Give the template a name, for example your company name.","k4":"Everything is saved as you work. The preview shows right away how the document starts in Word.","k5":"← All templates","k6":"Make default","k7":"Template name","k8":"Logo","k9":"Choose logo…","k10":"Colour","k11":"Footer","k12":"Create purchase order","k13":"Purpose","k14":"The colour (1) shows right away in the preview (2). Make default (3) gives new documents the template.","k15":"Logo","k16":"PNG, JPG, SVG or WebP, at most 2 MB. Shown in the header of every page and larger on the first page.","k17":"Company name","k18":"Shown in the header of every page and on the first page.","k19":"Colour and font","k20":"Choose a colour or your own. If it is too light, it is darkened in the document so the text stays readable.","k21":"Footer","k22":"Type {document}, {date} or {page} for the document's name, the date and the page number.","k23":"Under \u003cb>Sections in the document\u003c/b> you choose what the document contains: cover page, table of contents, purpose, prerequisites, expected result and revision history. The workflow is always included.","k24":"A section you remove only disappears from the document. What it contains is kept and shown again if you select the section.","k25":"\u003cb>Default text for Purpose\u003c/b> and \u003cb>Expected result\u003c/b> are used in documents that have no text of their own.","k26":"Sections in the document","k27":"Cover page","k28":"Table of contents","k29":"Purpose","k30":"Prerequisites","k31":"Workflow (always included)","k32":"Expected result","k33":"Revision history","k34":"Sections without a tick are not shown in the document.","k35":"Choose \u003cspan class=\"ui\">Make default\u003c/span>, and every new document gets the template.","k36":"Existing documents change template with \u003cb>Template\u003c/b> in the library. Select several documents and choose \u003cspan class=\"ui\">Change tags, template and author\u003c/span> to change them all at once.","k37":"If you change a template, it shows right away in every document that uses it. The documents' content does not change.","k38":"Templates come along when you export or synchronize documents. To give a template to a colleague, open the template and choose \u003cspan class=\"ui\">Save as file\u003c/span>. The colleague chooses \u003cspan class=\"ui\">Import template…\u003c/span>.","k39":"If the colleague already has the template, they choose between \u003cspan class=\"ui\">Keep both\u003c/span> and \u003cspan class=\"ui\">Replace my template\u003c/span>, and see which one was changed last.","k40":"\u003cb>Remove template\u003c/b> cannot be undone. Documents that use it get another template, but their content does not change.","k41":"Make your own template","k42":"Look","k43":"Sections and default texts","k44":"Use the template","k45":"Give the template to colleagues","k46":"Make your own template","k47":"Look","k48":"Sections and default texts","k49":"Use the template","k50":"Give the template to colleagues","k51":"Not working?","k52":"Not working?","k53":"The logo cannot be added","k54":"The template shows: “The image is larger than 2 MB.”","k55":"Choose a smaller PNG, JPG, SVG or WebP image. A logo a few hundred pixels wide is enough.","k56":"The template is not on this computer","k57":"The document comes from a colleague whose template you do not have. It is shown with another template until you import the template or sync the library.","k58":"The table of contents is empty in Word","k59":"Answer Yes when Word asks whether to update the fields, and it is filled in.","k60":"Next steps","k61":"Guide","k62":"Word documents and document language","k63":"Download the document with the new template.","k64":"Guide","k65":"The Document Library","k66":"Change the template of many documents at once.","k67":"Product","k68":"Guides","k69":"What's new","k70":"Guides","k71":"Document","k72":"Guide · Document","k73":"Document templates","k74":"The template decides how documents look and which sections they have. Make it once, and every new document gets your look.","k75":"about 4 minutes to read","k76":"For whoever owns the documents' look","k77":"Contents","k78":"Stuck somewhere?","k79":"Write to us and we will help you on.","k80":"Contact us","k81":"To all guides","k82":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+window.GUIDE_EN = {"_title":"Document templates – BC Process Studio","_desc":"Guide: give BC Process Studio documents your logo, colour, font, footer and sections with document templates.","nav_label":"Site","nav_home":"Product","nav_guides":"Guides","nav_news":"What's new","cr_label":"You are here","toc_label":"Contents","k1":"Open the Document Library and choose \u003cb>Settings\u003c/b>.","k2":"Under \u003cb>Document templates\u003c/b>: choose a built-in template, then \u003cspan class=\"ui\">Copy and edit\u003c/span>. Built-in templates cannot be changed.","k3":"Give the template a name, for example your company name.","k4":"Everything is saved as you work. The preview shows right away how the document starts in Word.","k5":"← All templates","k6":"Make default","k7":"Template name","k8":"Logo","k9":"Choose logo…","k10":"Colour","k11":"Footer","k12":"Create purchase order","k13":"Purpose","k14":"The colour (1) shows right away in the preview (2). Make default (3) gives new documents the template.","k15":"Logo","k16":"PNG, JPG, SVG or WebP, at most 2 MB. Shown in the header of every page and larger on the first page.","k17":"Company name","k18":"Shown in the header of every page and on the first page.","k19":"Colour and font","k20":"Choose a colour or your own. If it is too light, it is darkened in the document so the text stays readable.","k21":"Footer","k22":"Type {document}, {date} or {page} for the document's name, the date and the page number.","k23":"Under \u003cb>Sections in the document\u003c/b> you choose what the document contains: cover page, table of contents, purpose, prerequisites, expected result and revision history. The workflow is always included.","k24":"A section you remove only disappears from the document. What it contains is kept and shown again if you select the section.","k25":"\u003cb>Default text for Purpose\u003c/b> and \u003cb>Expected result\u003c/b> are used in documents that have no text of their own.","k26":"Sections in the document","k27":"Cover page","k28":"Table of contents","k29":"Purpose","k30":"Prerequisites","k31":"Workflow (always included)","k32":"Expected result","k33":"Revision history","k34":"Sections without a tick are not shown in the document.","k35":"Choose \u003cspan class=\"ui\">Make default\u003c/span>, and every new document gets the template.","k36":"Existing documents change template with \u003cb>Template\u003c/b> in the library. Select several documents and choose \u003cspan class=\"ui\">Change tags, template and author\u003c/span> to change them all at once.","k37":"If you change a template, it shows right away in every document that uses it. The documents' content does not change.","k38":"Templates come along when you export or synchronize documents. To give a template to a colleague, open the template and choose \u003cspan class=\"ui\">Save as file\u003c/span>. The colleague chooses \u003cspan class=\"ui\">Import template…\u003c/span>.","k39":"If the colleague already has the template, they choose between \u003cspan class=\"ui\">Keep both\u003c/span> and \u003cspan class=\"ui\">Replace my template\u003c/span>, and see which one was changed last.","k40":"\u003cb>Remove template\u003c/b> cannot be undone. Documents that use it get another template, but their content does not change.","k41":"Make your own template","k42":"Look","k43":"Sections and default texts","k44":"Use the template","k45":"Give the template to colleagues","k46":"Make your own template","k47":"Look","k48":"Sections and default texts","k49":"Use the template","k50":"Give the template to colleagues","k51":"Not working?","k52":"Not working?","k53":"The logo cannot be added","k54":"The template shows: “The image is larger than 2 MB.”","k55":"Choose a smaller PNG, JPG, SVG or WebP image. A logo a few hundred pixels wide is enough.","k56":"The template is not on this computer","k57":"The document comes from a colleague whose template you do not have. It is shown with another template until you import the template or sync the library.","k58":"The table of contents is empty in Word","k59":"Answer Yes when Word asks whether to update the fields, and it is filled in.","k60":"Next steps","k61":"Guide","k62":"Word documents and document language","k63":"Download the document with the new template.","k64":"Guide","k65":"The Document Library","k66":"Change the template of many documents at once.","k67":"Guides","k68":"Document","k69":"Guide · Document","k70":"Document templates","k71":"The template decides how documents look and which sections they have. Make it once, and every new document gets your look.","k72":"about 4 minutes to read","k73":"For whoever owns the documents' look","k74":"Contents","k75":"Stuck somewhere?","k76":"Write to us and we will help you on.","k77":"Contact us","k78":"To all guides","k79":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="guide.js"></script>
 </body>
