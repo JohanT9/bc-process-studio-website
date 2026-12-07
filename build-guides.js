@@ -99,6 +99,7 @@ function page(g, h) {
     <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       ${t("Produkten", "Product", "a", 'href="index.html"')}
       ${t("Guider", "Guides", "a", 'href="guider.html" aria-current="page"')}
+      ${t("Nyheter", "What's new", "a", 'href="nyheter.html"')}
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
