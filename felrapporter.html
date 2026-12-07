@@ -7,6 +7,7 @@
 <meta name="description" content="Felrapporter från Business Central med steg, felmeddelande, tekniska detaljer och skärmbilder. Skicka som PDF via Outlook eller dela i Teams.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="site-nav.css">
 <link rel="stylesheet" href="produkt.css">
 </head>
 <body class="p-bug">
@@ -17,18 +18,35 @@
       <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
       <span>BC Process Studio</span>
     </a>
-    <nav aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       <details class="menu">
-        <summary class="on" data-i18n="nav_home">Produkten</summary>
+        <summary class="on" data-i18n="nav_product">Produkt</summary>
         <div class="menu-panel">
-          <a href="index.html" data-i18n="nav_overview">Översikt</a>
-          <a href="tester.html" data-i18n="nav_tests">Tester</a>
-          <a href="felrapporter.html" aria-current="page" data-i18n="nav_bugs">Felrapporter</a>
-          <a href="go-live.html" data-i18n="nav_golive">Go-live</a>
+          <a href="index.html#dokument"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html" aria-current="page"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
         </div>
       </details>
-      <a href="guider.html" data-i18n="nav_guides">Guider</a>
-      <a href="nyheter.html" data-i18n="nav_news">Nyheter</a>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="index.html#konsulter"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="index.html#nyckelanvandare"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="index.html#projektledare"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="kom-igang.html"><b data-i18n="nav_start">Kom igång</b><small data-i18n="nav_start_d">Installera och gör din första inspelning.</small></a>
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
@@ -91,7 +109,7 @@
 <section class="final" style="margin-top:0">
   <div class="wrap">
     <h2 data-i18n="p43">Se det med era egna processer</h2>
-    <p class="lead" data-i18n="p44">Installera tillägget och prova i 30 dagar, eller hör av dig så visar vi.</p>
+    <p class="lead" data-i18n="p44">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
     <div class="row">
       <a class="btn btn-primary" href="kom-igang.html" data-i18n="p45">Kom igång</a>
       <a class="btn btn-ghost" data-contact href="#" data-i18n="p46">Kontakta oss</a>
@@ -108,8 +126,9 @@
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"Bug reports – BC Process Studio","_desc":"Bug reports from Business Central with steps, the error message, technical details and screenshots. Send as PDF through Outlook or share in Teams.","nav_label":"Site","nav_home":"Product","nav_guides":"Guides","nav_news":"What's new","ex_label":"Example of a bug report with the error message, steps and screenshots","p1":"[Title of the bug]","p2":"[Business Central page]","p3":"[Company]","p4":"[Date]","p5":"Error message","p6":"[The error message Business Central showed]","p7":"Steps to reproduce","p8":"[Step]","p9":"[Step]","p10":"[Step]","p11":"Screenshots","p12":"Email PDF","p13":"Share in Teams","p14":"Export PDF","p15":"Bug reports","p16":"Bug reports someone can act on right away","p17":"Show the error once in Business Central. The report gets the steps, the error message, technical details and screenshots.","p18":"Try it free","p19":"Read the guide","p20":"Example","p21":"Simplified example. [X] stands for what is shown from your own processes.","p22":"Two ways to report","p23":"Record the bug","p24":"Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message.","p25":"Report the error showing now","p26":"Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself.","p27":"Everything the developer needs in one report","p28":"Steps to reproduce","p29":"The steps are written from the recording and can be edited.","p30":"Error message and details","p31":"Business Central's error message and technical details come along as they were shown.","p32":"Screenshots","p33":"Screenshots from every step, and you can mask values before you send.","p34":"What should have happened?","p35":"The report asks for what is missing, so nothing important is forgotten.","p36":"PDF through Outlook or Teams","p37":"Send the report as PDF through Outlook, share it in Teams or export it.","p38":"Saved automatically","p39":"The draft is saved while you write, in your browser.","p40":"See the bugs in the big picture","p41":"The go-live analysis shows which processes have open bug reports.","p42":"Read about go-live →","p43":"See it with your own processes","p44":"Install the extension and try it for 30 days, or get in touch and we will show you.","p45":"Get started","p46":"Contact us","p47":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+window.GUIDE_EN = {"_title":"Bug reports – BC Process Studio","_desc":"Bug reports from Business Central with steps, the error message, technical details and screenshots. Send as PDF through Outlook or share in Teams.","nav_label":"Site","ex_label":"Example of a bug report with the error message, steps and screenshots","p1":"[Title of the bug]","p2":"[Business Central page]","p3":"[Company]","p4":"[Date]","p5":"Error message","p6":"[The error message Business Central showed]","p7":"Steps to reproduce","p8":"[Step]","p9":"[Step]","p10":"[Step]","p11":"Screenshots","p12":"Email PDF","p13":"Share in Teams","p14":"Export PDF","p15":"Bug reports","p16":"Bug reports someone can act on right away","p17":"Show the error once in Business Central. The report gets the steps, the error message, technical details and screenshots.","p18":"Try it free","p19":"Read the guide","p20":"Example","p21":"Simplified example. [X] stands for what is shown from your own processes.","p22":"Two ways to report","p23":"Record the bug","p24":"Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message.","p25":"Report the error showing now","p26":"Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself.","p27":"Everything the developer needs in one report","p28":"Steps to reproduce","p29":"The steps are written from the recording and can be edited.","p30":"Error message and details","p31":"Business Central's error message and technical details come along as they were shown.","p32":"Screenshots","p33":"Screenshots from every step, and you can mask values before you send.","p34":"What should have happened?","p35":"The report asks for what is missing, so nothing important is forgotten.","p36":"PDF through Outlook or Teams","p37":"Send the report as PDF through Outlook, share it in Teams or export it.","p38":"Saved automatically","p39":"The draft is saved while you write, in your browser.","p40":"See the bugs in the big picture","p41":"The go-live analysis shows which processes have open bug reports.","p42":"Read about go-live →","p43":"See it with your own processes","p44":"Install the extension and try it for 14 days, or get in touch and we will show you.","p45":"Get started","p46":"Contact us","p47":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="guide.js"></script>
+<script src="site-menu.js"></script>
 </body>
 </html>

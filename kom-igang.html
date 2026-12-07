@@ -153,6 +153,7 @@ footer p{max-width:70ch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
@@ -162,8 +163,36 @@ footer p{max-width:70ch}
       <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
       <span>BC Process Studio</span>
     </a>
-    <a class="back" href="index.html" data-i18n="back">← Till startsidan</a>
-    <a class="back" href="guider.html" data-i18n="guides" style="margin-left:0">Alla guider</a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="index.html#dokument"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="index.html#konsulter"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="index.html#nyckelanvandare"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="index.html#projektledare"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary class="on" data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="kom-igang.html" aria-current="page"><b data-i18n="nav_start">Kom igång</b><small data-i18n="nav_start_d">Installera och gör din första inspelning.</small></a>
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-cta" href="kom-igang.html" aria-current="page" data-i18n="nav_cta">Kom igång</a>
+    </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -439,6 +468,8 @@ footer p{max-width:70ch}
 const CONTACT_EMAIL = "kontakt@example.com";
 
 const EN = {
+  // Toppmenyn (kopia av NAV_EN i site-nav.js).
+  "nav_label": "Site", "nav_open": "Menu", "nav_product": "Product", "nav_who": "Who it's for", "nav_res": "Resources", "nav_cta": "Get started", "nav_doc": "Process documents", "nav_doc_d": "Record once, get a finished document with screenshots.", "nav_tests": "Tests", "nav_tests_d": "Turn documents into tests, test suites and test protocols.", "nav_bugs": "Bug reports", "nav_bugs_d": "Error message, technical details and screenshots in one report.", "nav_golive": "Go-live analysis", "nav_golive_d": "See which processes are reviewed, tested and ready.", "nav_who1": "Consultants and partners", "nav_who1_d": "Documentation and tests for every customer.", "nav_who2": "Key users", "nav_who2_d": "Teach colleagues your own processes step by step.", "nav_who3": "Test and project managers", "nav_who3_d": "Follow test status and see when you are ready for go-live.", "nav_start": "Get started", "nav_start_d": "Install and make your first recording.", "nav_guides": "Guides", "nav_guides_d": "Step by step for every feature.", "nav_news": "What's new", "nav_news_d": "What is new in each version.", "nav_privacy": "Privacy", "nav_privacy_d": "Where your data is stored and when it leaves your computer.",
   _title: "Get started – BC Process Studio",
   _desc: "Get started with BC Process Studio: a quick guide for users and a guide for IT and Microsoft Entra.",
   back: "← Back to home", guides: "All guides",
@@ -545,5 +576,6 @@ if ("IntersectionObserver" in window) {
   ["anvandare", "it"].forEach(id => io.observe(document.getElementById(id)));
 }
 </script>
+<script src="site-menu.js"></script>
 </body>
 </html>

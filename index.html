@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BC Process Studio – Spela in en gång, få dokumentation, tester och felrapporter</title>
-<meta name="description" content="Spela in en process i Microsoft Dynamics 365 Business Central en gång. Inspelningen blir granskad dokumentation i ert eget utseende, tester som går att köra om efter varje uppdatering, kompletta felrapporter och guider som visar vägen i Business Central.">
+<title>BC Process Studio – Spela in processen en gång. Dokumentet skriver sig självt.</title>
+<meta name="description" content="Arbeta i Microsoft Dynamics 365 Business Central som vanligt. BC Process Studio skriver stegen med skärmbilder, och samma inspelning blir dokument, test eller felrapport.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12' y1='8' x2='116' y2='120' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2300a6a6'/%3E%3Cstop offset='1' stop-color='%23006b70'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='url(%23g)'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -44,23 +44,6 @@ section{padding:92px 0}
 .top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .brand svg{width:30px;height:30px;flex:none}
-.nav{display:flex;gap:16px;margin-left:auto}
-.nav a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.93rem;white-space:nowrap}
-@media (max-width:1180px){.nav{display:none}.lang{margin-left:auto}}
-.nav a:hover{color:#fff}
-.menu{position:relative}
-.menu summary{list-style:none;cursor:pointer;color:rgba(255,255,255,.78);font-size:.93rem;white-space:nowrap;display:flex;align-items:center;gap:6px}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-.menu[open] summary::after{transform:translateY(1px) rotate(-135deg)}
-.menu summary:hover,.menu[open] summary{color:#fff}
-.menu-panel{position:absolute;top:calc(100% + 14px);left:-12px;min-width:210px;background:#fff;border-radius:12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45),0 0 0 1px rgba(6,59,64,.08);padding:6px;display:grid;z-index:60}
-.nav .menu-panel a{color:var(--ink);padding:9px 12px;border-radius:8px}
-.nav .menu-panel a:hover{background:var(--teal-50);color:var(--ink)}
-.more{font-weight:650;text-decoration:none}
-.more:hover{text-decoration:underline}
-.dark .more{color:var(--teal-200)}
-.more-row{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px}
 .lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden;flex:none}
 .lang button{font:inherit;font-size:.8rem;font-weight:650;padding:5px 10px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer}
 .lang button[aria-pressed="true"]{background:#fff;color:var(--teal-800)}
@@ -71,7 +54,7 @@ section{padding:92px 0}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
 .hero .eyebrow{color:var(--teal-200)}
-.hero h1{font-size:clamp(2.3rem,4.8vw,3.75rem);font-weight:650;margin:16px 0 20px}
+.hero h1{font-size:clamp(2.2rem,4vw,3.2rem);font-weight:650;margin:16px 0 20px}
 .hero h1 em{font-style:normal;color:var(--teal-200)}
 .hero .lead{color:rgba(255,255,255,.82)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -124,73 +107,12 @@ section{padding:92px 0}
 .rec-foot{padding:10px;border-top:1px solid rgba(255,255,255,.1)}
 .rec-foot span{display:block;text-align:center;background:var(--teal-500);border-radius:6px;padding:7px;font-weight:600}
 
-/* Cues */
-.cues{margin-top:-46px;position:relative;z-index:2;padding:0}
-.cue-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.cue{background:var(--card);border-radius:var(--radius);padding:20px 22px 18px;box-shadow:var(--shadow);border-top:4px solid var(--teal-500);display:grid;gap:4px}
-.cue:nth-child(2){border-color:var(--blue)}.cue:nth-child(3){border-color:var(--amber)}.cue:nth-child(4){border-color:var(--green)}
-.cue strong{font-size:2.5rem;font-weight:300;letter-spacing:-.03em;line-height:1;color:var(--ink)}
-.cue span{font-size:.92rem;color:var(--ink-2)}
-
-/* Outputs */
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;gap:14px;align-content:start;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.card h3{font-size:1.25rem;font-weight:650}
-.card p{color:var(--ink-2);font-size:.98rem}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.94rem;color:var(--ink-2)}
 .ticks li{padding-left:26px;position:relative}
 .ticks li::before{content:"";position:absolute;left:0;top:.28em;width:16px;height:16px;border-radius:50%;background:var(--teal-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.3 8.3l2.4 2.4 5-5.4' fill='none' stroke='%23006f75' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain}
-.art{height:168px;border-radius:10px;background:linear-gradient(160deg,var(--teal-50),#fff);border:1px solid var(--line-2);position:relative;overflow:hidden;display:grid;place-items:center}
-.sheet{width:128px;height:150px;background:#fff;border-radius:6px 6px 0 0;box-shadow:0 8px 22px -8px rgba(6,59,64,.35);padding:12px;display:grid;gap:6px;align-content:start;transform:translateY(16px)}
-.sheet u{display:block;height:5px;border-radius:3px;background:#dfe7e8;text-decoration:none}
-.sheet u.t{height:8px;width:70%;background:var(--teal-500)}
-.sheet u.s{width:55%}
-.sheet .shot{height:38px;border-radius:4px;background:linear-gradient(135deg,var(--teal-100),#c9e3f5);position:relative}
-.sheet .shot::after{content:"";position:absolute;right:14px;top:11px;width:26px;height:12px;border:2px solid var(--amber);border-radius:3px}
-.badge{position:absolute;top:12px;left:12px;font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:5px;color:#fff;background:var(--blue)}
-.art.bug{background:linear-gradient(160deg,#fdf1f3,#fff)}
-.art.bug .badge{background:var(--red)}
-.bugbox{width:82%;background:#101c26;border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:10px;line-height:1.6;color:#b9c7d3;box-shadow:0 8px 22px -8px rgba(0,0,0,.45);transform:translateY(10px)}
-.bugbox b{color:#ff8a94;font-weight:400}.bugbox em{color:#7fd6d6;font-style:normal}
-.art.test{background:linear-gradient(160deg,#eef7f1,#fff)}
-.art.test .badge{background:var(--green)}
-.checks{width:78%;display:grid;gap:7px;transform:translateY(10px)}
-.checks div{display:flex;align-items:center;gap:8px;background:#fff;border-radius:6px;padding:7px 9px;box-shadow:0 2px 8px -3px rgba(6,59,64,.25);font-size:11px;color:var(--ink-2)}
-.checks i{flex:none;width:16px;height:16px;border-radius:4px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:10px;font-weight:700;background:var(--green)}
-.checks .no i{background:var(--red)}
-.checks u{flex:1;height:5px;border-radius:3px;background:#e3eaeb;text-decoration:none}
-
-/* Lifecycle */
-.flow-sec{background:#fff;border-block:1px solid var(--line)}
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;position:relative}
-.flow::before{content:"";position:absolute;left:10%;right:10%;top:31px;height:2px;background:repeating-linear-gradient(90deg,var(--teal-200) 0 8px,transparent 8px 16px)}
-.flow li{list-style:none;text-align:center;padding:0 12px;position:relative;display:grid;gap:8px;justify-items:center}
-.flow .ico{width:64px;height:64px;border-radius:18px;background:linear-gradient(150deg,var(--teal-400),var(--teal-600));display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(0,111,117,.8);position:relative;z-index:1}
-.flow .ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.flow h3{font-size:1.08rem;font-weight:650;margin-top:8px}
-.flow p{font-size:.92rem;color:var(--ink-2)}
-ol.flow{margin:0;padding:0}
-
-/* BC native */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.split h2{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:650;margin:12px 0 16px}
-.compare{display:grid;gap:16px}
-.say{border-radius:var(--radius);padding:20px 22px;border:1px solid var(--line);background:#fff;display:grid;gap:10px}
-.say small{font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:var(--ink-3)}
-.say p{font-size:1.05rem}
-.say.dim p{color:var(--ink-3)}
-.say.good{border-color:var(--teal-500);box-shadow:var(--shadow);position:relative}
-.say.good small{color:var(--teal-600)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--teal-50);color:var(--teal-700);border:1px solid var(--teal-100);font-weight:600}
-.vs{justify-self:center;font-size:.8rem;font-weight:700;color:var(--ink-3)}
-
-/* Bug spotlight */
-.dark{background:linear-gradient(165deg,#0b1722,#0d2a33);color:#fff}
-.dark .eyebrow{color:var(--teal-200)}
-.dark .lead,.dark .ticks{color:rgba(255,255,255,.78)}
-.dark .ticks li::before{background-color:var(--teal-200)}
+.more{font-weight:650;text-decoration:none}
+.more:hover{text-decoration:underline}
+/* Felrapport-exempel */
 .report{background:#fff;color:var(--ink);border-radius:var(--radius);box-shadow:0 40px 80px -30px rgba(0,0,0,.7);overflow:hidden;font-size:.86rem}
 .report header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .report header b{font-size:1rem}
@@ -203,7 +125,6 @@ ol.flow{margin:0;padding:0}
 .report pre b{color:#7fd6d6;font-weight:400}.report pre i{color:#8a9aa8;font-style:normal}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .meta span{font-size:.75rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink-2)}
-
 /* Test suite spotlight */
 .suite{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;font-size:.88rem}
 .suite header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:14px 18px;border-bottom:1px solid var(--line)}
@@ -223,48 +144,6 @@ ol.flow{margin:0;padding:0}
 .suite .chg{font-style:normal;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--ink-3);white-space:nowrap}
 .suite .chg.bad{background:#fdecef;color:var(--red)}.suite .chg.ok{background:#e6f4ec;color:var(--green)}
 .suite small{color:var(--ink-3);font-size:.78rem}
-
-/* Trust */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:10px;align-content:start}
-.tile svg{width:34px;height:34px;stroke:var(--teal-500);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tile h3{font-size:1.06rem;font-weight:650}
-.tile p{font-size:.93rem;color:var(--ink-2)}
-
-/* Knowledge */
-.know{background:#fff;border-block:1px solid var(--line)}
-.chips{display:flex;flex-wrap:wrap;gap:9px}
-.chip{padding:8px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.92rem;font-weight:550;color:var(--ink)}
-.chip.hl{background:var(--teal-500);border-color:var(--teal-500);color:#fff}
-.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;align-items:center}
-.langs b{font-size:.9rem;margin-right:6px}
-.langs span{font:600 .78rem var(--mono);padding:5px 9px;border-radius:6px;background:var(--teal-50);color:var(--teal-700);border:1px solid var(--teal-100)}
-
-/* Table */
-.tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;box-shadow:var(--shadow)}
-table.cmp{width:100%;border-collapse:collapse;min-width:640px;font-size:.95rem}
-.cmp th,.cmp td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line-2)}
-.cmp thead th{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:#fafcfc}
-.cmp thead th:nth-child(2){color:var(--teal-600)}
-.cmp td:nth-child(2){background:var(--teal-50);font-weight:600;color:var(--teal-700)}
-.cmp td:nth-child(n+3){color:var(--ink-3)}
-.cmp tr:last-child td{border-bottom:0}
-.y::before,.n::before,.m::before{display:inline-block;width:1.3em;font-weight:700}
-.y::before{content:"✓";color:var(--green)}.n::before{content:"–";color:var(--ink-3)}.m::before{content:"~";color:var(--amber)}
-
-/* Quotes */
-.quotes{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px;align-items:stretch}
-.quote{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px 24px;display:flex;flex-direction:column;gap:20px;position:relative}
-.quote::before{content:"\201D";position:absolute;top:2px;right:20px;font:700 5.5rem/1 Georgia,serif;color:var(--teal-100)}
-.quote blockquote{margin:0;font-size:1.04rem;color:var(--ink);position:relative}
-.quote.big{background:linear-gradient(160deg,var(--teal-800),var(--teal-600));color:#fff;border:0}
-.quote.big::before{color:rgba(255,255,255,.14)}
-.quote.big blockquote{color:#fff;font-size:1.22rem;line-height:1.5}
-.quote figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:.9rem}
-.quote figcaption b{display:block;font-weight:650}
-.quote figcaption span{color:var(--ink-3)}
-.quote.big figcaption span{color:rgba(255,255,255,.7)}
-@media (max-width:980px){.quotes{grid-template-columns:1fr}}
 
 /* Roadmap + FAQ */
 .faq{display:grid;gap:0;border-top:1px solid var(--line);max-width:860px}
@@ -287,20 +166,101 @@ footer p{max-width:70ch}
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
 
+
+/* Så fungerar det: tre steg */
+.steps-sec{background:#fff;border-bottom:1px solid var(--line)}
+.sec-head.center{text-align:center;margin-inline:auto;justify-items:center}
+.sec-head.center .lead{margin-inline:auto}
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.steps3 li{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius);padding:28px 26px;display:grid;gap:10px;align-content:start}
+.steps3 .num{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,var(--teal-400),var(--teal-600));color:#fff;font-weight:700;display:grid;place-items:center;margin-bottom:6px}
+.steps3 h3{font-size:1.2rem;font-weight:650}
+.steps3 p{color:var(--ink-2)}
+
+/* Produkterna */
+.products{padding:40px 0 60px}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:64px 0;border-bottom:1px solid var(--line)}
+.prod:last-child{border-bottom:0}
+.prod.flip .prod-text{order:2}
+.prod-text{display:grid;gap:16px;align-content:start}
+.prod-text h2{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:650}
+.prod-text .lead{font-size:1.06rem}
+.prod-text .ticks{margin-top:2px}
+.prod-art{min-width:0}
+.doc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;display:grid;gap:12px;font-size:.9rem}
+.doc-head{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:3px solid var(--teal-500)}
+.doc-head b{display:block;font-size:1.02rem}
+.doc-head small{color:var(--ink-3)}
+.doc-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(150deg,var(--teal-400),var(--teal-600));flex:none}
+.doc-sec{font-weight:650;color:var(--teal-700)}
+.doc-step{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2)}
+.doc-step i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--teal-50);color:var(--teal-700);font-weight:700;font-size:.78rem;display:grid;place-items:center}
+.doc-step b{color:var(--ink);font-weight:650}
+.doc-shot{height:120px;border-radius:8px;background:linear-gradient(135deg,var(--teal-50),#dcecf6);border:1px solid var(--line-2);position:relative;margin-left:32px}
+.doc-shot .hl{position:absolute;left:28%;top:38%;width:34%;height:22%;border:2px solid #e8434f;border-radius:4px}
+.ready{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;display:grid;gap:14px}
+.ready-k{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
+.ready-big{font-size:1.08rem;color:var(--ink-2)}
+.ready-big b{font-size:2.6rem;font-weight:300;color:var(--ink);line-height:1;margin-right:4px}
+.ready-bar{height:10px;border-radius:99px;background:var(--line-2);overflow:hidden}
+.ready-bar span{display:block;height:100%;background:var(--green);border-radius:99px}
+.ready ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ready li{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border-radius:9px;padding:10px 14px;font-size:.92rem}
+.ready li b{font-weight:650}
+.ready li.bad{background:#fdf1f3}.ready li.bad b{color:var(--red)}
+
+/* För vem */
+.roles-sec{background:#fff;border-block:1px solid var(--line);scroll-margin-top:0}
+.roles{max-width:980px;margin-inline:auto}
+.role-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
+.role-tabs button{font:inherit;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.role-tabs button:hover{border-color:var(--teal-400)}
+.role-tabs button[aria-selected="true"]{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
+.role{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:center;background:var(--bg);border:1px solid var(--line-2);border-radius:18px;padding:36px 40px;scroll-margin-top:200px}
+.role[hidden]{display:none}
+.role h3{font-size:1.5rem;font-weight:650;margin-bottom:12px}
+.role p{color:var(--ink-2);margin-bottom:16px}
+
+/* Fakta */
+.facts{padding:80px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;gap:10px;align-content:start}
+.tile svg{width:34px;height:34px;stroke:var(--teal-500);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font-size:1.12rem;font-weight:650}
+.tile p{font-size:.95rem;color:var(--ink-2)}
+.faq-sec{background:#fff;border-top:1px solid var(--line)}
+
+/* Sidfot */
+.site-foot{padding:48px 0 28px}
+.site-foot .wrap{display:block}
+.foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-brand b{color:#fff;font-size:1rem}
+.foot-brand p{margin-top:8px;max-width:34ch}
+.foot-cols > div:not(.foot-brand){display:grid;gap:8px;align-content:start}
+.foot-h{color:#fff;font-weight:650;margin-bottom:4px}
+.site-foot a{color:rgba(255,255,255,.7);text-decoration:none}
+.site-foot a:hover{color:#fff;text-decoration:underline}
+.foot-legal{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;padding-top:22px}
+
 @media (max-width:980px){
-  .nav{display:none}.lang{margin-left:auto}
-  .hero .wrap,.split{grid-template-columns:1fr}
+  .prod,.role{grid-template-columns:1fr;gap:30px}
+  .prod.flip .prod-text{order:0}
+  .steps3,.grid3{grid-template-columns:1fr}
+  .foot-cols{grid-template-columns:1fr 1fr}
+  .role{padding:28px 24px}
+}
+@media (max-width:560px){
+  .prod{padding:44px 0}
+  .foot-cols{grid-template-columns:1fr}
+}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
   .bcwin{transform:none}
-  .cue-grid,.grid4{grid-template-columns:repeat(2,1fr)}
-  .cards3{grid-template-columns:1fr}
-  .flow{grid-template-columns:1fr;gap:26px}.flow::before{display:none}
   section{padding:68px 0}
 }
 @media (max-width:560px){
   .wrap{width:calc(100% - 32px)}
   .top .wrap{gap:10px}.brand span{display:none}
-  .grid4{grid-template-columns:1fr}
-  .cue strong{font-size:2rem}.cue{padding:16px}
   .fields{grid-template-columns:1fr}
   .rec{position:relative;right:auto;bottom:auto;width:100%;margin-top:14px}
   .suite li{grid-template-columns:22px minmax(0,1fr) auto}
@@ -314,6 +274,7 @@ footer p{max-width:70ch}
   html{scroll-behavior:auto}
 }
 </style>
+<link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
 
@@ -323,30 +284,40 @@ footer p{max-width:70ch}
       <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
       <span>BC Process Studio</span>
     </a>
-    <nav class="nav" aria-label="Primary">
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       <details class="menu">
-        <summary data-i18n="nav1">Produkt</summary>
+        <summary data-i18n="nav_product">Produkt</summary>
         <div class="menu-panel">
-          <a href="#resultat" data-i18n="nav_overview">Översikt</a>
-          <a href="tester.html" data-i18n="nav_tests">Tester</a>
-          <a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a>
-          <a href="go-live.html" data-i18n="nav_golive">Go-live</a>
+          <a href="#dokument"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
         </div>
       </details>
-      <a href="#flode" data-i18n="nav2">Så fungerar det</a>
-      <a href="#testning" data-i18n="nav7">Testning</a>
-      <a href="#bc" data-i18n="nav3">Varför BC-specifikt</a>
-      <a href="#trygghet" data-i18n="nav4">Trygghet</a>
-      <a href="#fragor" data-i18n="nav5">Frågor</a>
-      <a href="guider.html" data-i18n="nav8">Guider</a>
-      <a href="nyheter.html" data-i18n="nav9">Nyheter</a>
-      <a href="kom-igang.html" data-i18n="nav6">Kom igång</a>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="#konsulter"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="#nyckelanvandare"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="#projektledare"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="kom-igang.html"><b data-i18n="nav_start">Kom igång</b><small data-i18n="nav_start_d">Installera och gör din första inspelning.</small></a>
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
       <button type="button" data-lang="sv" aria-pressed="true">SV</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <a class="btn btn-primary" data-contact href="#kontakt" data-i18n="cta">Boka demo</a>
   </div>
 </header>
 
@@ -356,16 +327,16 @@ footer p{max-width:70ch}
   <div class="wrap">
     <div>
       <p class="eyebrow" data-i18n="h_eyebrow">För Microsoft Dynamics 365 Business Central</p>
-      <h1 data-i18n="h_title">Spela in en gång. Få <em>dokumentation, tester, felrapporter och guider</em>.</h1>
-      <p class="lead" data-i18n="h_lead">Gör jobbet i Business Central som vanligt. Inspelningen av det som faktiskt hände blir underlaget för allt annat: granskad dokumentation, ett test som kan köras om, en komplett felrapport och en guide som visar kollegan vägen – utan att du skriver ett enda steg för hand.</p>
+      <h1 data-i18n="h_title">Spela in processen en gång. <em>Dokumentet skriver sig självt.</em></h1>
+      <p class="lead" data-i18n="h_lead">Arbeta i Business Central som vanligt. BC Process Studio skriver stegen med skärmbilder, och samma inspelning blir dokument, test eller felrapport.</p>
       <div class="cta-row">
-        <a class="btn btn-light" data-contact href="#kontakt" data-i18n="cta">Boka demo</a>
-        <a class="btn btn-ghost" href="#flode" data-i18n="h_cta2">Se hur det fungerar</a>
+        <a class="btn btn-light" href="kom-igang.html" data-i18n="h_cta1">Kom igång</a>
+        <a class="btn btn-ghost" href="#sa-fungerar" data-i18n="h_cta2">Se hur det fungerar</a>
       </div>
       <ul class="trust">
         <li data-i18n="h_t1">Tillägg för Microsoft Edge</li>
         <li data-i18n="h_t2">Inspelningar stannar på din dator</li>
-        <li data-i18n="h_t3">30 dagars test</li>
+        <li data-i18n="h_t3">14 dagars test</li>
       </ul>
     </div>
 
@@ -412,144 +383,61 @@ footer p{max-width:70ch}
   </div>
 </section>
 
-<section class="cues" aria-label="Key facts">
-  <div class="wrap cue-grid">
-    <div class="cue reveal"><strong>1 → 4</strong><span data-i18n="q1">En inspelning blir dokument, test, felrapport och guide</span></div>
-    <div class="cue reveal"><strong>28</strong><span data-i18n="q2">kunskapspaket för Business Central</span></div>
-    <div class="cue reveal"><strong>8</strong><span data-i18n="q3">språk för gränssnitt och dokument</span></div>
-    <div class="cue reveal"><strong>0</strong><span data-i18n="q4">AI-gissningar – allt bygger på det som faktiskt hände</span></div>
-  </div>
-</section>
-
-<section id="resultat">
+<section id="sa-fungerar" class="steps-sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="o_eyebrow">Inspelningen är grunden</p>
-      <h2 data-i18n="o_title">Ett underlag – allt det andra</h2>
-      <p class="lead" data-i18n="o_lead">Allt bygger på samma inspelning av det som faktiskt hände i Business Central. Därför kan den bli dokument, felrapport och test, skrivas om på ett annat språk med Business Centrals egna namn och tolkas om när appen blir bättre – utan att du spelar in igen. Med guidningen leder samma dokument kollegan steg för steg i Business Central.</p>
-    </div>
-    <div class="cards3">
-      <article class="card reveal">
-        <div class="art"><span class="badge">WORD</span><div class="sheet"><u class="t"></u><u></u><u class="s"></u><div class="shot"></div><u></u><u class="s"></u><u></u></div></div>
-        <h3 data-i18n="o1_t">Processdokumentation</h3>
-        <p data-i18n="o1_p">Steg-för-steg-instruktioner med skärmbilder där det klickade fältet är markerat.</p>
-        <ul class="ticks">
-          <li data-i18n="o1_a">Se och ändra stegen redan medan du spelar in, och finslipa dem sedan i granskningen</li>
-          <li data-i18n="o1_b">Rita och kommentera direkt på skärmbilderna</li>
-          <li data-i18n="o1_c">Exportera till Word på valt dokumentspråk</li>
-          <li data-i18n="o1_d">Er egen dokumentmall med logotyp, färg, typsnitt och sidfot</li>
-        </ul>
-      </article>
-      <article class="card reveal">
-        <div class="art bug"><span class="badge" data-i18n="o2_badge">FELRAPPORT</span><div class="bugbox"><b>Error:</b> Qty. to Ship must…<br><em>"Sales-Post"</em>(CodeUnit 80)<br>&nbsp;.CheckAndUpdate line 12<br><em>"Sales Order"</em>(Page 42)</div></div>
-        <h3 data-i18n="o2_t">Teknisk felrapport</h3>
-        <p data-i18n="o2_p">Återskapa felet en gång. Rapporten innehåller det supporten annars måste fråga efter.</p>
-        <ul class="ticks">
-          <li data-i18n="o2_a">Exakt felmeddelande och AL-anropsstack</li>
-          <li data-i18n="o2_b">Steg för att återskapa felet, med skärmbilder</li>
-          <li data-i18n="o2_c">Skicka som PDF via Outlook eller spara lokalt</li>
-        </ul>
-        <a class="more" href="felrapporter.html" data-i18n="o2_more">Läs mer om felrapporter →</a>
-      </article>
-      <article class="card reveal">
-        <div class="art test"><span class="badge">TEST</span><div class="checks"><div><i>✓</i><u></u></div><div><i>✓</i><u></u></div><div class="no"><i>✕</i><u></u></div><div><i>✓</i><u></u></div></div></div>
-        <h3 data-i18n="o3_t">Test</h3>
-        <p data-i18n="o3_p">Gör dokumentet till ett test som kan köras om efter varje uppdatering – av en person eller med Business Central Page Scripting.</p>
-        <ul class="ticks">
-          <li data-i18n="o3_a">Stegen bockas av medan du testar bredvid Business Central</li>
-          <li data-i18n="o3_b">Samla testerna i en testsvit och se vad som ändrats sedan förra omgången</li>
-          <li data-i18n="o3_c">Testprotokoll med skärmbilder att skriva ut eller spara som PDF</li>
-          <li data-i18n="o3_d">Spara inspelningen som ett Page Scripting-test</li>
-        </ul>
-        <a class="more" href="tester.html" data-i18n="o3_more">Läs mer om tester →</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="flode" class="flow-sec">
-  <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head center reveal">
       <p class="eyebrow" data-i18n="f_eyebrow">Så fungerar det</p>
-      <h2 data-i18n="f_title">Från klick till kunskap i fem steg</h2>
+      <h2 data-i18n="f_title">Från vanligt arbete till färdigt dokument</h2>
+      <p class="lead" data-i18n="f_lead">Tre steg, och du skriver inte ett enda steg för hand.</p>
     </div>
-    <ol class="flow">
-      <li class="reveal"><div class="ico"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4.5" fill="#fff" stroke="none"/></svg></div><h3 data-i18n="f1_t">Spela in</h3><p data-i18n="f1_p">Arbeta som vanligt i Business Central. Panelen bredvid visar stegen som de blir i dokumentet.</p></li>
-      <li class="reveal"><div class="ico"><svg viewBox="0 0 32 32"><path d="M5 16s4-8 11-8 11 8 11 8-4 8-11 8S5 16 5 16z"/><circle cx="16" cy="16" r="3.2"/></svg></div><h3 data-i18n="f2_t">Granska</h3><p data-i18n="f2_p">Justera text, ordning och bilder. Originalet finns alltid kvar.</p></li>
-      <li class="reveal"><div class="ico"><svg viewBox="0 0 32 32"><path d="M9 4h10l5 5v19H9z"/><path d="M19 4v5h5M13 15h8M13 19h8M13 23h5"/></svg></div><h3 data-i18n="f3_t">Dokumentera</h3><p data-i18n="f3_p">Skapa Word-dokument i er egen mall, en felrapport eller ett test.</p></li>
-      <li class="reveal"><div class="ico"><svg viewBox="0 0 32 32"><path d="M5 8h9l2 3h11v14H5z"/><path d="M11 18h10"/></svg></div><h3 data-i18n="f4_t">Återanvänd</h3><p data-i18n="f4_p">Hitta allt i biblioteket. Dela med teamet via en gemensam mapp.</p></li>
-      <li class="reveal"><div class="ico"><svg viewBox="0 0 32 32"><path d="M5 25l7-8 5 4 9-12"/><path d="M20 9h6v6"/></svg></div><h3 data-i18n="f5_t">Testa om</h3><p data-i18n="f5_p">Kör testerna efter varje uppdatering och se direkt vad som har ändrats sedan förra gången.</p></li>
+    <ol class="steps3">
+      <li class="reveal"><span class="num">1</span><h3 data-i18n="f1_t">Spela in</h3><p data-i18n="f1_p">Starta inspelningen och arbeta som vanligt. Stegen skrivs i panelen bredvid.</p></li>
+      <li class="reveal"><span class="num">2</span><h3 data-i18n="f2_t">Granska</h3><p data-i18n="f2_p">Justera texter och markeringar och godkänn varje steg. Originalet finns alltid kvar.</p></li>
+      <li class="reveal"><span class="num">3</span><h3 data-i18n="f3_t">Dela</h3><p data-i18n="f3_p">Exportera till Word, dela som länk eller gör dokumentet till ett test.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="bc">
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="eyebrow" data-i18n="b_eyebrow">Byggd för Business Central</p>
-      <h2 data-i18n="b_title">Den vet vilken sida du står på</h2>
-      <p class="lead" data-i18n="b_lead">Generella inspelningsverktyg ser en webbsida. BC Process Studio känner igen sidor, fält och åtgärder i Business Central och kontrollerar vad som hände efter varje klick.</p>
-      <ul class="ticks" style="margin-top:22px">
-        <li data-i18n="b_a">Sidor identifieras med sitt objekt-ID, inte bara med rubriken</li>
-        <li data-i18n="b_b">Fungerar med Control Add-ins, inbäddade ramar och tilläggssidor</li>
-        <li data-i18n="b_c">Varje steg visar det observerade resultatet: dialog, navigering eller ändrat värde</li>
-        <li data-i18n="b_d">Okända sidor från tillägg går fortfarande att spela in och dokumentera</li>
-      </ul>
-    </div>
-    <div class="compare reveal">
-      <div class="say dim"><small data-i18n="b_s1">Generellt verktyg</small><p data-i18n="b_s1p">”Klicka på knappen.”</p></div>
-      <span class="vs">↓</span>
-      <div class="say good"><small>BC Process Studio</small><p data-i18n="b_s2p">Välj <strong>Bokför…</strong> på sidan <strong>Försäljningsorder</strong>. Dialogen <em>Bokför order</em> öppnas.</p>
-        <div class="tags"><span class="tag" data-i18n="b_g1">Sida 42</span><span class="tag" data-i18n="b_g2">Åtgärd: Bokför</span><span class="tag" data-i18n="b_g3">Resultat verifierat</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="products">
+  <div class="wrap">
 
-<section class="dark">
-  <div class="wrap split">
-    <div class="report reveal" aria-hidden="true">
-      <header><b data-i18n="r_h">Felrapport · Bokföring av försäljningsorder</b><span data-i18n="r_s">Blockerande</span></header>
-      <div class="body">
-        <div><h5 data-i18n="r_1">Felmeddelande</h5><div class="err" data-i18n="r_1p">Antal att leverera måste vara lika med 12 i Försäljningsrad Dokumenttyp=Order, Nr=SO-1042.</div></div>
-        <div><h5 data-i18n="r_2">Steg för att återskapa</h5><ol><li data-i18n="r_2a">Öppna Försäljningsorder SO-1042</li><li data-i18n="r_2b">Ändra Antal till 12 på rad 1000</li><li data-i18n="r_2c">Välj Bokför… och bekräfta</li></ol></div>
-        <div><h5 data-i18n="r_3">AL-anropsstack</h5><pre><b>"Sales-Post"</b>(CodeUnit 80).CheckAndUpdate <i>line 12</i>
-<b>"Sales-Post"</b>(CodeUnit 80).OnRun(Trigger) <i>line 28</i>
-<b>"Sales-Post (Yes/No)"</b>(CodeUnit 81).Code <i>line 21</i>
-<b>"Sales Order"</b>(Page 42)."Post - OnAction" <i>line 2</i></pre></div>
-        <div class="meta"><span>BC 27.1</span><span>Sandbox</span><span>sv-SE</span><span>Edge</span></div>
+    <article id="dokument" class="prod reveal">
+      <div class="prod-text">
+        <p class="eyebrow" data-i18n="d_eyebrow">Processdokument</p>
+        <h2 data-i18n="d_title">Dokumentation som håller sig aktuell</h2>
+        <p class="lead" data-i18n="d_lead">Steg-för-steg-instruktioner med skärmbilder där det klickade fältet är markerat. Exportera till Word med er egen mall eller dela dokumentet som länk.</p>
+        <ul class="ticks">
+          <li data-i18n="d_a">Se och ändra stegen redan medan du spelar in</li>
+          <li data-i18n="d_b">Er egen dokumentmall med logotyp, färg, typsnitt och sidfot</li>
+          <li data-i18n="d_c">Originalinspelningen sparas, så dokumentet kan skrivas om</li>
+        </ul>
+        <a class="more" href="guide-dokumentera.html" data-i18n="d_more">Läs guiden Dokumentera en process →</a>
       </div>
-    </div>
-    <div class="reveal">
-      <p class="eyebrow" data-i18n="r_eyebrow">Felrapportering</p>
-      <h2 data-i18n="r_title">Från ”det funkar inte” till en rapport som går att agera på</h2>
-      <p class="lead" data-i18n="r_lead">Mindre fram och tillbaka med partnern eller leverantören. Rapporten skapas ur det som faktiskt hände på skärmen.</p>
-      <ul class="ticks" style="margin-top:22px">
-        <li data-i18n="r_a">Felrutan i Business Central fångas automatiskt, med exakt text</li>
-        <li data-i18n="r_b">Anropsstacken struktureras per objekt och rad</li>
-        <li data-i18n="r_c">Känsliga värden kan maskeras i text och skärmbilder</li>
-      </ul>
-      <div class="more-row"><a class="more" href="felrapporter.html" data-i18n="r_more">Läs mer om felrapporter →</a></div>
-    </div>
-  </div>
-</section>
+      <div class="prod-art" aria-hidden="true">
+        <div class="doc">
+          <div class="doc-head"><span class="doc-logo"></span><div><b data-i18n="d_m_title">Skapa och bokföra försäljningsorder</b><small data-i18n="d_m_meta">Version 3 · Granskad</small></div></div>
+          <p class="doc-sec" data-i18n="d_m_sec">1. Skapa order</p>
+          <div class="doc-step"><i>1</i><span data-i18n="d_m_s1">Öppna sidan <b>Försäljningsorder</b> och välj <b>Ny</b>.</span></div>
+          <div class="doc-step"><i>2</i><span data-i18n="d_m_s2">Ange kunden i fältet <b>Kundnamn</b>.</span></div>
+          <div class="doc-shot"><span class="hl"></span></div>
+          <div class="doc-step"><i>3</i><span data-i18n="d_m_s3">Välj <b>Bokför…</b> och bekräfta.</span></div>
+        </div>
+      </div>
+    </article>
 
-<section id="testning" class="flow-sec">
-  <div class="wrap split">
-    <div class="reveal">
-      <p class="eyebrow" data-i18n="s_eyebrow">Testning</p>
-      <h2 data-i18n="s_title">Vet ni vad som slutade fungera efter uppdateringen?</h2>
-      <p class="lead" data-i18n="s_lead">Dokumenten ni redan har blir tester. Samla dem i en testsvit, kör en ny omgång efter varje uppdatering och se på en gång vad som är nytt fel och vad som är åtgärdat.</p>
-      <ul class="ticks" style="margin-top:22px">
-        <li data-i18n="s_a">Testa bredvid Business Central: stegen du gör bockas av, och ett fel i Business Central underkänner steget med felmeddelandet</li>
-        <li data-i18n="s_b">Spela upp testet med Page Scripting – stegen räknas och får skärmbilder</li>
-        <li data-i18n="s_c">Tilldela tester till kollegor, som får ett mejl med länk till sina tester</li>
-        <li data-i18n="s_d">Se hur varje process gick senast, i vilken miljö och version, och av vem</li>
-        <li data-i18n="s_e">Testprotokoll för hela sviten, med plats för underskrift vid godkännande</li>
-      </ul>
-      <div class="more-row"><a class="more" href="tester.html" data-i18n="s_more">Läs mer om tester →</a><a class="more" href="go-live.html" data-i18n="s_more2">Se vilka processer som är redo för go-live →</a></div>
-    </div>
-    <div class="suite reveal" aria-hidden="true">
+    <article id="tester" class="prod flip reveal">
+      <div class="prod-text">
+        <p class="eyebrow" data-i18n="s_eyebrow">Tester</p>
+        <h2 data-i18n="s_title">Från dokument till test med ett klick</h2>
+        <p class="lead" data-i18n="s_lead">Kör testet bredvid Business Central eller spela upp det med Page Scripting. Samla testerna i sviter, kör en ny omgång efter varje uppdatering och få ett testprotokoll.</p>
+        <ul class="ticks">
+          <li data-i18n="s_a2">Stegen bockas av medan du testar</li>
+          <li data-i18n="s_b2">Se vad som är nytt fel och vad som är åtgärdat sedan förra omgången</li>
+        </ul>
+        <a class="more" href="tester.html" data-i18n="s_more">Läs mer om tester →</a>
+      </div>
+      <div class="prod-art" aria-hidden="true">
+    <div class="suite">
       <header><b data-i18n="s_m_name">UAT – BC 28 · omgång 2</b><span data-i18n="s_m_env">UAT · 28.0</span></header>
       <div class="sum">
         <div class="bad"><strong>1</strong><span data-i18n="s_m_new">Nytt fel</span></div>
@@ -563,102 +451,109 @@ footer p{max-width:70ch}
         <li><span class="st w">…</span><span data-i18n="s_m_t4">Kreditnota till kund</span><em class="chg" data-i18n="s_m_ip">Pågår</em><small data-i18n="s_m_you">Du</small></li>
       </ul>
     </div>
+      </div>
+    </article>
+
+    <article id="felrapporter" class="prod reveal">
+      <div class="prod-text">
+        <p class="eyebrow" data-i18n="r_eyebrow">Felrapporter</p>
+        <h2 data-i18n="r_title2">Felrapporter som går att agera på</h2>
+        <p class="lead" data-i18n="r_lead2">Visa felet en gång. Felmeddelande, tekniska detaljer, steg och skärmbilder följer med. Skicka som PDF via Outlook eller posta i Teams.</p>
+        <ul class="ticks">
+          <li data-i18n="r_a">Felrutan i Business Central fångas automatiskt, med exakt text</li>
+          <li data-i18n="r_c">Känsliga värden kan maskeras i text och skärmbilder</li>
+        </ul>
+        <a class="more" href="felrapporter.html" data-i18n="r_more">Läs mer om felrapporter →</a>
+      </div>
+      <div class="prod-art" aria-hidden="true">
+    <div class="report">
+      <header><b data-i18n="r_h">Felrapport · Bokföring av försäljningsorder</b><span data-i18n="r_s">Blockerande</span></header>
+      <div class="body">
+        <div><h5 data-i18n="r_1">Felmeddelande</h5><div class="err" data-i18n="r_1p">Antal att leverera måste vara lika med 12 i Försäljningsrad Dokumenttyp=Order, Nr=SO-1042.</div></div>
+        <div><h5 data-i18n="r_2">Steg för att återskapa</h5><ol><li data-i18n="r_2a">Öppna Försäljningsorder SO-1042</li><li data-i18n="r_2b">Ändra Antal till 12 på rad 1000</li><li data-i18n="r_2c">Välj Bokför… och bekräfta</li></ol></div>
+        <div><h5 data-i18n="r_3">AL-anropsstack</h5><pre><b>"Sales-Post"</b>(CodeUnit 80).CheckAndUpdate <i>line 12</i>
+<b>"Sales-Post"</b>(CodeUnit 80).OnRun(Trigger) <i>line 28</i>
+<b>"Sales-Post (Yes/No)"</b>(CodeUnit 81).Code <i>line 21</i>
+<b>"Sales Order"</b>(Page 42)."Post - OnAction" <i>line 2</i></pre></div>
+        <div class="meta"><span>BC 27.1</span><span>Sandbox</span><span>sv-SE</span><span>Edge</span></div>
+      </div>
+    </div>
+      </div>
+    </article>
+
+    <article id="go-live" class="prod flip reveal">
+      <div class="prod-text">
+        <p class="eyebrow" data-i18n="g_eyebrow">Go-live-analys</p>
+        <h2 data-i18n="g_title">Vet när ni är redo</h2>
+        <p class="lead" data-i18n="g_lead">Se vilka processer som är granskade, testade och utan öppna fel, och dela en rapport med projektet.</p>
+        <a class="more" href="go-live.html" data-i18n="g_more">Läs mer om go-live →</a>
+      </div>
+      <div class="prod-art" aria-hidden="true">
+        <div class="ready">
+          <p class="ready-k" data-i18n="g_m_k">Go-live-analys</p>
+          <p class="ready-big"><b>9</b> <span data-i18n="g_m_of">av 14 processer är redo för go-live</span></p>
+          <div class="ready-bar"><span style="width:64%"></span></div>
+          <ul>
+            <li><span data-i18n="g_m_1">Granskade</span><b>12 / 14</b></li>
+            <li><span data-i18n="g_m_2">Testade och godkända</span><b>10 / 14</b></li>
+            <li class="bad"><span data-i18n="g_m_3">Öppna felrapporter</span><b>2</b></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
   </div>
 </section>
 
-<section id="trygghet">
+<section id="for-vem" class="roles-sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="t_eyebrow">Trygghet</p>
-      <h2 data-i18n="t_title">Er affärsdata lämnar inte webbläsaren</h2>
-      <p class="lead" data-i18n="t_lead">Inspelningar, skärmbilder och dokument sparas lokalt. Inget skickas vidare om du inte själv väljer det.</p>
-    </div>
-    <div class="grid4">
-      <div class="tile reveal"><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M11 26h10M16 21v5"/></svg><h3 data-i18n="t1_t">Lokal lagring</h3><p data-i18n="t1_p">Allt inspelat material ligger i tilläggets lagring på din dator.</p></div>
-      <div class="tile reveal"><svg viewBox="0 0 32 32"><path d="M4 16s4.5-8 12-8 12 8 12 8-4.5 8-12 8S4 16 4 16z"/><path d="M6 6l20 20"/></svg><h3 data-i18n="t2_t">Maskering</h3><p data-i18n="t2_p">Dölj värden i steg och skärmbilder innan något delas.</p></div>
-      <div class="tile reveal"><svg viewBox="0 0 32 32"><path d="M6 24l6-7 4 4 9-11"/><circle cx="12" cy="17" r="1.6"/><circle cx="16" cy="21" r="1.6"/><circle cx="25" cy="10" r="1.6"/></svg><h3 data-i18n="t3_t">Spårbart, inte gissat</h3><p data-i18n="t3_p">Varje steg går att följa tillbaka till en observerad händelse. Ingen AI hittar på innehåll.</p></div>
-      <div class="tile reveal"><svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 6.5-4.3 11-10 13C10.300 26 6 21.500 6 15V8z"/><path d="M11.500 16l3.200 3.200 6-6.400"/></svg><h3 data-i18n="t4_t">Microsoft-inloggning</h3><p data-i18n="t4_p">Inloggning sker med Microsoft Entra. Inga lösenord eller hemliga nycklar sparas i tillägget.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="know">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="k_eyebrow">Kunskapspaket</p>
-      <h2 data-i18n="k_title">Talar Business Central från första dagen</h2>
-      <p class="lead" data-i18n="k_lead">Kunskapspaketen innehåller sidor, åtgärder och termer per område, så att stegen beskrivs med rätt ord.</p>
-    </div>
-    <div class="chips reveal">
-      <span class="chip" data-i18n="k1">Försäljning</span><span class="chip" data-i18n="k2">Inköp</span><span class="chip" data-i18n="k3">Lager</span><span class="chip" data-i18n="k4">Lagerstyrning</span><span class="chip" data-i18n="k5">Artikelspårning</span><span class="chip" data-i18n="k6">Tillverkning</span><span class="chip" data-i18n="k7">Montering</span><span class="chip" data-i18n="k8">Kvalitetsstyrning</span><span class="chip" data-i18n="k9">Projekt</span><span class="chip" data-i18n="k10">Service</span><span class="chip" data-i18n="k11">Ekonomi</span><span class="chip" data-i18n="k12">Bankavstämning</span><span class="chip" data-i18n="k13">Likviditet</span><span class="chip" data-i18n="k14">Kostnadsredovisning</span><span class="chip" data-i18n="k15">Koncerninternt</span><span class="chip" data-i18n="k16">Godkännanden</span><span class="chip" data-i18n="k17">E-dokument</span><span class="chip" data-i18n="k18">Personal</span><span class="chip" data-i18n="k19">Prenumerationsfakturering</span><span class="chip" data-i18n="k20">Hållbarhet</span><span class="chip" data-i18n="k21">Kontakter och marknadsföring</span><span class="chip">Shopify</span><span class="chip">Microsoft 365</span>
-    </div>
-    <div class="langs reveal"><b data-i18n="k_lang">Språk:</b><span>SV</span><span>EN</span><span>DA</span><span>NB</span><span>FI</span><span>DE</span><span>FR</span><span>ES</span></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head center reveal">
       <p class="eyebrow" data-i18n="p_eyebrow">För vem</p>
-      <h2 data-i18n="p_title">Gjord för er som lever i Business Central</h2>
+      <h2 data-i18n="p_title">Byggt för alla i Business Central-projektet</h2>
     </div>
-    <div class="cards3">
-      <article class="card reveal"><h3 data-i18n="p1_t">Konsulter och partners</h3><p data-i18n="p1_p">Lämna över dokumentation vid driftstart utan kvällar i Word. Rapportera fel till leverantörer med allt underlag på plats.</p></article>
-      <article class="card reveal"><h3 data-i18n="p2_t">Superanvändare och processägare</h3><p data-i18n="p2_p">Dokumentera hur ni faktiskt arbetar, lär upp nya kollegor och testa om flödena efter varje uppdatering – med testsviter som hela teamet delar.</p></article>
-      <article class="card reveal"><h3 data-i18n="p3_t">Support och tilläggsleverantörer</h3><p data-i18n="p3_p">Ta emot felrapporter som redan innehåller felmeddelande, anropsstack och steg för att återskapa felet.</p></article>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="u_eyebrow">Känner du igen dig?</p>
-      <h2 data-i18n="u_title">Meningar man hör i varje Business Central-projekt</h2>
-    </div>
-    <div class="quotes">
-      <figure class="quote big reveal">
-        <blockquote data-i18n="u1_q">Vi har ju gått igenom allt på utbildningen, så dokumentationen kan vi ta efter driftstart när det har lugnat ner sig. Det viktigaste nu är att fakturorna går ut på måndag.</blockquote>
-        <figcaption><div><b data-i18n="u1_n">Veckan före driftstart</b><span data-i18n="u1_r">Tre månader senare frågar en nyanställd hur man gör en kreditnota. Den som visste har slutat.</span></div></figcaption>
-      </figure>
-      <figure class="quote reveal">
-        <blockquote data-i18n="u2_q">Kan du beskriva lite mer exakt vad du gjorde? Vilken sida var du på, och vad stod det i felrutan? En skärmbild hade hjälpt. Och vilken version kör ni?</blockquote>
-        <figcaption><div><b data-i18n="u2_n">Supporten, tredje mejlet</b><span data-i18n="u2_r">Felrutan är stängd sedan i tisdags, och ingen minns riktigt i vilken ordning man klickade.</span></div></figcaption>
-      </figure>
-      <figure class="quote reveal">
-        <blockquote data-i18n="u3_q">Uppdateringen kommer i helgen. Vi kör igenom de viktigaste flödena på måndag morgon, det går nog fort. Order, inleverans, fakturering. Plus det där med lagerplatserna.</blockquote>
-        <figcaption><div><b data-i18n="u3_n">Inför varje uppdatering</b><span data-i18n="u3_r">Ingen vet vilka steg som ingick förra gången, så testet blir det man hinner komma ihåg.</span></div></figcaption>
-      </figure>
-    </div>
-    <p class="lead reveal" style="margin-top:28px" data-i18n="u_end">BC Process Studio är byggt för att de här meningarna ska försvinna.</p>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="eyebrow" data-i18n="c_eyebrow">Jämförelse</p>
-      <h2 data-i18n="c_title">Tre sätt att dokumentera en process</h2>
-    </div>
-    <div class="tbl-wrap reveal">
-      <table class="cmp">
-        <thead><tr><th></th><th>BC Process Studio</th><th data-i18n="c_h2">Generella guideverktyg</th><th data-i18n="c_h3">Manuellt i Word</th></tr></thead>
-        <tbody>
-          <tr><td data-i18n="c_r1">Känner igen sidor och åtgärder i Business Central</td><td class="y" data-i18n="c_y">Ja</td><td class="n" data-i18n="c_n">Nej</td><td class="n" data-i18n="c_n">Nej</td></tr>
-          <tr><td data-i18n="c_r2">Visar det observerade resultatet av varje steg</td><td class="y" data-i18n="c_y">Ja</td><td class="n" data-i18n="c_n">Nej</td><td class="m" data-i18n="c_m1">Om du skriver det</td></tr>
-          <tr><td data-i18n="c_r3">Felrapport med AL-anropsstack</td><td class="y" data-i18n="c_y">Ja</td><td class="n" data-i18n="c_n">Nej</td><td class="m" data-i18n="c_m2">Klistras in för hand</td></tr>
-          <tr><td data-i18n="c_r4">Test från samma inspelning</td><td class="y" data-i18n="c_y">Ja</td><td class="n" data-i18n="c_n2">Sällan</td><td class="n" data-i18n="c_n">Nej</td></tr>
-          <tr><td data-i18n="c_r7">Page Scripting-test från samma inspelning</td><td class="y" data-i18n="c_y">Ja</td><td class="n" data-i18n="c_n">Nej</td><td class="n" data-i18n="c_n">Nej</td></tr>
-          <tr><td data-i18n="c_r8">Jämför testomgångar: nya fel och åtgärdade</td><td class="y" data-i18n="c_y">Ja</td><td class="n" data-i18n="c_n">Nej</td><td class="m" data-i18n="c_m4">Om du jämför för hand</td></tr>
-          <tr><td data-i18n="c_r5">Inspelningar sparas lokalt</td><td class="y" data-i18n="c_y">Ja</td><td class="m" data-i18n="c_m3">Oftast i molnet</td><td class="y" data-i18n="c_y">Ja</td></tr>
-          <tr><td data-i18n="c_r6">Tid per dokument</td><td data-i18n="c_t1">Minuter</td><td data-i18n="c_t1">Minuter</td><td data-i18n="c_t2">Timmar</td></tr>
-        </tbody>
-      </table>
+    <div class="roles reveal">
+      <div class="role-tabs" role="tablist" aria-label="Roller" data-i18n-attr="aria-label:p_tabs">
+        <button type="button" role="tab" id="tab-konsulter" aria-controls="konsulter" aria-selected="true" data-i18n="p1_l">Konsulter och partner</button>
+        <button type="button" role="tab" id="tab-nyckelanvandare" aria-controls="nyckelanvandare" aria-selected="false" tabindex="-1" data-i18n="p2_l">Nyckelanvändare</button>
+        <button type="button" role="tab" id="tab-projektledare" aria-controls="projektledare" aria-selected="false" tabindex="-1" data-i18n="p3_l">Test- och projektledare</button>
+      </div>
+      <div class="role" id="konsulter" role="tabpanel" aria-labelledby="tab-konsulter">
+        <div>
+          <h3 data-i18n="p1_t">Leverera dokumentation utan extra timmar</h3>
+          <p data-i18n="p1_p">Spela in processen när du ändå sätter upp den hos kunden. Varje kund får ett eget bibliotek, och felrapporter till leverantören har allt underlag på plats.</p>
+          <a class="more" href="guide-kunder.html" data-i18n="p1_more">Läs guiden om flera kunder →</a>
+        </div>
+        <ul class="ticks"><li data-i18n="p1_a">Ett bibliotek per kund</li><li data-i18n="p1_b">Word-mallar med kundens logotyp</li><li data-i18n="p1_c">Tester till acceptanstestet</li></ul>
+      </div>
+      <div class="role" id="nyckelanvandare" role="tabpanel" aria-labelledby="tab-nyckelanvandare" hidden>
+        <div>
+          <h3 data-i18n="p2_t">Lär kollegor era egna processer</h3>
+          <p data-i18n="p2_p">Dokumentera hur ni faktiskt arbetar och låt dokumentet leda en kollega steg för steg genom processen, direkt i Business Central.</p>
+          <a class="more" href="guide-visa-mig.html" data-i18n="p2_more">Läs guiden om guidning i Business Central →</a>
+        </div>
+        <ul class="ticks"><li data-i18n="p2_a">Guidning i Business Central</li><li data-i18n="p2_b">Dokument på åtta språk</li><li data-i18n="p2_c">Dela som länk</li></ul>
+      </div>
+      <div class="role" id="projektledare" role="tabpanel" aria-labelledby="tab-projektledare" hidden>
+        <div>
+          <h3 data-i18n="p3_t">Följ testläget fram till go-live</h3>
+          <p data-i18n="p3_p">Samla tester i sviter och omgångar, tilldela dem till kollegor och se vilka processer som är klara.</p>
+          <a class="more" href="go-live.html" data-i18n="p3_more">Läs mer om go-live-analysen →</a>
+        </div>
+        <ul class="ticks"><li data-i18n="p3_a">Testsviter och testomgångar</li><li data-i18n="p3_b">Testprotokoll</li><li data-i18n="p3_c">Go-live-rapport att dela</li></ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="fragor" class="flow-sec">
+<section class="facts">
+  <div class="wrap grid3">
+    <div class="tile reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M11 26h10M16 21v5"/></svg><h3 data-i18n="t1_t2">Dina data stannar hos dig</h3><p data-i18n="t1_p2">Inspelningar och dokument sparas i din webbläsare. De lämnar datorn bara när du själv exporterar, synkar, delar eller e-postar dem.</p><a class="more" href="guide-integritet.html" data-i18n="t1_more">Om integritet →</a></div>
+    <div class="tile reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3 3.200 4.500 7 4.500 11S19 24 16 27c-3-3-4.500-7-4.500-11S13 8.200 16 5z"/></svg><h3 data-i18n="t2_t2">Åtta språk</h3><p data-i18n="t2_p2">Gränssnitt och dokument på svenska, engelska, franska, tyska, spanska, danska, finska eller norska, med Business Centrals egna namn.</p></div>
+    <div class="tile reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="11"/><path d="M16 11v6l4 3M13 3h6"/></svg><h3 data-i18n="t3_t2">Igång på några minuter</h3><p data-i18n="t3_p2">Ett tillägg i Edge, inget att installera i Business Central. Exempeldokument att prova och en inbyggd handbok.</p><a class="more" href="kom-igang.html" data-i18n="t3_more">Kom igång →</a></div>
+  </div>
+</section>
+
+<section id="fragor" class="faq-sec">
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow" data-i18n="a_eyebrow">Frågor och svar</p>
@@ -669,7 +564,7 @@ footer p{max-width:70ch}
       <details><summary data-i18n="a2_q">Var sparas inspelningarna?</summary><p data-i18n="a2_a">Lokalt i tilläggets lagring i din webbläsare. Du väljer själv när ett dokument exporteras, skickas eller delas via en gemensam mapp.</p></details>
       <details><summary data-i18n="a3_q">Använder ni AI för att skriva stegen?</summary><p data-i18n="a3_a">Nej. Stegen härleds ur det som observerades under inspelningen, tillsammans med kunskapspaketen. Därför går varje steg att spåra tillbaka till en händelse.</p></details>
       <details><summary data-i18n="a4_q">Fungerar det med våra tillägg och anpassningar?</summary><p data-i18n="a4_a">Ja. Sidor från tillägg och egna anpassningar går att spela in och dokumentera även om det inte finns något kunskapspaket för dem. Control Add-ins och inbäddade ramar stöds.</p></details>
-      <details><summary data-i18n="a5_q">Hur fungerar licensen?</summary><p data-i18n="a5_a">Licensen gäller per Business Central-tenant, så alla användare i samma tenant delar den. Första inloggningen startar en testperiod på 30 dagar. För konsulter som arbetar i flera kunders miljöer finns personliga konsultlicenser.</p></details>
+      <details><summary data-i18n="a5_q">Hur fungerar licensen?</summary><p data-i18n="a5_a">Licensen gäller per Business Central-tenant, så alla användare i samma tenant delar den. Första inloggningen startar en testperiod på 14 dagar. För konsulter som arbetar i flera kunders miljöer finns personliga konsultlicenser.</p></details>
       <details><summary data-i18n="a6_q">Kan teamet dela ett gemensamt bibliotek?</summary><p data-i18n="a6_a">Ja. Biblioteket kan synkas via en delad mapp, till exempel i OneDrive eller i en Teams-kanals filer. Dokumentmallar och testsviter följer med, så alla ser samma sak.</p></details>
       <details><summary data-i18n="a7_q">Kan dokumenten se ut som våra egna?</summary><p data-i18n="a7_a">Ja. Kopiera en dokumentmall och ge den er logotyp, ert företagsnamn, er färg, ert typsnitt och er sidfot. Du väljer också vilka avsnitt dokumenten ska ha, till exempel försättsblad och innehållsförteckning. En ändring i mallen syns i alla dokument som använder den, och innehållet i dokumenten ändras aldrig.</p></details>
       <details><summary data-i18n="a8_q">Kan testerna köras automatiskt?</summary><p data-i18n="a8_a">Delvis. Spara inspelningen som ett Page Scripting-test och spela upp det med Business Central Page Scripting. Om testet är startat i BC Process Studio samtidigt räknas varje steg som spelas upp och får en skärmbild. Ett steg där Business Central visar ett fel underkänns med felmeddelandet.</p></details>
@@ -679,153 +574,267 @@ footer p{max-width:70ch}
 
 <section id="kontakt" class="final">
   <div class="wrap reveal">
-    <h2 data-i18n="e_title">Se er egen process bli ett dokument</h2>
-    <p class="lead" data-i18n="e_lead">Boka en demo, så spelar vi in ett av era flöden tillsammans.</p>
+    <h2 data-i18n="e_title2">Gör din första inspelning i dag</h2>
+    <p class="lead" data-i18n="e_lead2">Installera tillägget och prova i 14 dagar, eller boka en demo så spelar vi in ett av era flöden tillsammans.</p>
     <div class="cta-row">
-      <a class="btn btn-light" data-contact href="#kontakt" data-i18n="cta">Boka demo</a>
-      <a class="btn btn-ghost" data-contact data-subject="trial" href="#kontakt" data-i18n="e_cta2">Starta 30 dagars test</a>
+      <a class="btn btn-light" href="kom-igang.html" data-i18n="h_cta1">Kom igång</a>
+      <a class="btn btn-ghost" data-contact href="#kontakt" data-i18n="cta">Boka demo</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Thinknine · BC Process Studio</span>
-    <p data-i18n="foot">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365 och Business Central är varumärken som tillhör Microsoft-koncernen.</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Processdokument, tester och felrapporter för Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="#dokument" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html" data-i18n="ft_policy">Integritetspolicy</a><a data-contact href="#kontakt" data-i18n="ft_contact">Kontakt</a></div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="yr">2026</span> Thinknine · BC Process Studio</span>
+      <p data-i18n="foot">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365 och Business Central är varumärken som tillhör Microsoft-koncernen.</p>
+    </div>
   </div>
 </footer>
 
 <script>
-// Byt till er egen adress. Alla "Boka demo"-knappar öppnar ett e-postmeddelande hit.
+// Byt till er egen adress. Alla "Boka demo"- och "Kontakt"-länkar öppnar ett e-postmeddelande hit.
 const CONTACT_EMAIL = "kontakt@example.com";
 
+// Toppmenyns engelska text är en kopia av NAV_EN i site-nav.js.
 const EN = {
-  _title: "BC Process Studio – Record once, get documentation, tests and bug reports",
-  _desc: "Record a process in Microsoft Dynamics 365 Business Central once. The recording becomes reviewed documentation in your own look, tests you can run again after every update, complete bug reports and guides that show the way in Business Central.",
-  nav1: "Product", nav_overview: "Overview", nav_tests: "Tests", nav_bugs: "Bug reports", nav_golive: "Go-live", nav2: "How it works", nav3: "Why BC-specific", nav4: "Trust", nav5: "FAQ", nav6: "Get started", nav7: "Testing", nav8: "Guides", nav9: "What's new",
+  _title: "BC Process Studio – Record the process once. The document writes itself.",
+  _desc: "Work in Microsoft Dynamics 365 Business Central as usual. BC Process Studio writes the steps with screenshots, and the same recording becomes a document, a test or a bug report.",
+  nav_open: "Menu",
+  nav_label: "Site",
+  nav_product: "Product",
+  nav_doc: "Process documents",
+  nav_doc_d: "Record once, get a finished document with screenshots.",
+  nav_tests: "Tests",
+  nav_tests_d: "Turn documents into tests, test suites and test protocols.",
+  nav_bugs: "Bug reports",
+  nav_bugs_d: "Error message, technical details and screenshots in one report.",
+  nav_golive: "Go-live analysis",
+  nav_golive_d: "See which processes are reviewed, tested and ready.",
+  nav_who: "Who it's for",
+  nav_who1: "Consultants and partners",
+  nav_who1_d: "Documentation and tests for every customer.",
+  nav_who2: "Key users",
+  nav_who2_d: "Teach colleagues your own processes step by step.",
+  nav_who3: "Test and project managers",
+  nav_who3_d: "Follow test status and see when you are ready for go-live.",
+  nav_res: "Resources",
+  nav_start: "Get started",
+  nav_start_d: "Install and make your first recording.",
+  nav_guides: "Guides",
+  nav_guides_d: "Step by step for every feature.",
+  nav_news: "What's new",
+  nav_news_d: "What is new in each version.",
+  nav_privacy: "Privacy",
+  nav_privacy_d: "Where your data is stored and when it leaves your computer.",
   cta: "Book a demo",
+  nav_cta: "Get started",
   h_eyebrow: "For Microsoft Dynamics 365 Business Central",
-  h_title: "Record once. Get <em>documentation, tests, bug reports and guides</em>.",
-  h_lead: "Do your work in Business Central as usual. The recording of what actually happened is the basis for everything else: reviewed documentation, a test you can run again, a complete bug report and a guide that shows a colleague the way – without writing a single step by hand.",
+  h_title: "Record the process once. <em>The document writes itself.</em>",
+  h_lead: "Work in Business Central as usual. BC Process Studio writes the steps with screenshots, and the same recording becomes a document, a test or a bug report.",
+  h_cta1: "Get started",
   h_cta2: "See how it works",
-  h_t1: "Extension for Microsoft Edge", h_t2: "Recordings stay on your computer", h_t3: "30-day trial",
-  m_search: "Search", m_crumb: "Sales Order", m_tab1: "Home", m_tab2: "Posting", m_tab3: "Prepare", m_tab4: "Order", m_tab5: "More options",
-  m_a1: "Post…", m_a2: "Post and Send", m_a3: "Preview Posting",
-  m_f1: "General", m_l1: "Customer Name", m_l2: "Posting Date", m_l3: "External Document No.", m_v1: "Open",
-  m_f2: "Lines", m_c1: "No.", m_c2: "Description", m_c3: "Quantity", m_c4: "Line Amount",
-  m_r1: "Bicycle, standard", m_r2: "Front wheel", m_r3: "Back wheel",
-  m_rec: "Recording a process", m_sec: "Create order",
-  m_s1: "Open the Sales Order page", m_s1b: "Sales Order",
+  h_t1: "Extension for Microsoft Edge",
+  h_t2: "Recordings stay on your computer",
+  h_t3: "14-day trial",
+  m_search: "Search",
+  m_crumb: "Sales Order",
+  m_tab1: "Home",
+  m_tab2: "Posting",
+  m_tab3: "Prepare",
+  m_tab4: "Order",
+  m_tab5: "More options",
+  m_a1: "Post…",
+  m_a2: "Post and Send",
+  m_a3: "Preview Posting",
+  m_f1: "General",
+  m_l1: "Customer Name",
+  m_l2: "Posting Date",
+  m_l3: "External Document No.",
+  m_v1: "Open",
+  m_f2: "Lines",
+  m_c1: "No.",
+  m_c2: "Description",
+  m_c3: "Quantity",
+  m_c4: "Line Amount",
+  m_r1: "Bicycle, standard",
+  m_r2: "Front wheel",
+  m_r3: "Back wheel",
+  m_rec: "Recording a process",
+  m_sec: "Create order",
+  m_s1: "Open the Sales Order page",
+  m_s1b: "Sales Order",
   m_s2: "Enter Demokund AB in Customer Name",
-  m_s3: "Enter 12 in Quantity", m_s3b: "Lines · step rewritten",
-  m_s4: "Choose Post…", m_s4b: "Latest step · New section after · Leave out",
+  m_s3: "Enter 12 in Quantity",
+  m_s3b: "Lines · step rewritten",
+  m_s4: "Choose Post…",
+  m_s4b: "Latest step · New section after · Leave out",
+  foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365 and Business Central are trademarks of the Microsoft group of companies.",
   m_stop: "Finish and save",
-  q1: "One recording becomes a document, a test, a bug report and a guide",
-  q2: "knowledge packs for Business Central",
-  q3: "languages for the interface and documents",
-  q4: "AI guesses – everything is based on what actually happened",
-  o_eyebrow: "The recording is the foundation", o_title: "One source – everything else",
-  o_lead: "Everything is built on the same recording of what actually happened in Business Central. That is why it can become a document, a bug report and a test, be rewritten in another language with Business Central's own names and be interpreted again as the app improves – without recording again. With the walkthrough, the same document guides a colleague step by step in Business Central.",
-  o1_t: "Process documentation", o1_p: "Step-by-step instructions with screenshots where the clicked field is highlighted.",
-  o1_a: "See and change the steps while you record, then polish them in the review", o1_b: "Draw and comment directly on the screenshots", o1_c: "Export to Word in the document language you choose", o1_d: "Your own document template with logo, colour, font and footer",
-  o2_badge: "BUG REPORT", o2_t: "Technical bug report", o2_p: "Reproduce the error once. The report contains what support would otherwise have to ask for.",
-  o2_more: "Read more about bug reports →", o2_a: "Exact error message and AL call stack", o2_b: "Steps to reproduce, with screenshots", o2_c: "Send as PDF through Outlook or save locally",
-  o3_t: "Test", o3_p: "Turn the document into a test that can be run again after every update – by a person or with Business Central Page Scripting.",
-  o3_more: "Read more about tests →", o3_a: "Steps are checked off as you test beside Business Central", o3_b: "Gather tests in a test suite and see what changed since the last round", o3_c: "Test protocol with screenshots to print or save as PDF", o3_d: "Save the recording as a Page Scripting test",
-  f_eyebrow: "How it works", f_title: "From click to knowledge in five steps",
-  f1_t: "Record", f1_p: "Work as usual in Business Central. The panel beside it shows the steps as they will appear in the document.",
-  f2_t: "Review", f2_p: "Adjust text, order and images. The original is always kept.",
-  f3_t: "Document", f3_p: "Create a Word document in your own template, a bug report or a test.",
-  f4_t: "Reuse", f4_p: "Find everything in the library. Share with the team through a shared folder.",
-  f5_t: "Test again", f5_p: "Run the tests after every update and see at once what has changed since last time.",
-  b_eyebrow: "Built for Business Central", b_title: "It knows which page you are on",
-  b_lead: "General recording tools see a web page. BC Process Studio recognizes pages, fields and actions in Business Central and checks what happened after every click.",
-  b_a: "Pages are identified by their object ID, not just by the caption",
-  b_b: "Works with control add-ins, embedded frames and extension pages",
-  b_c: "Every step shows the observed outcome: dialog, navigation or changed value",
-  b_d: "Unknown pages from extensions can still be recorded and documented",
-  b_s1: "General tool", b_s1p: "“Click the button.”",
-  b_s2p: "Choose <strong>Post…</strong> on the <strong>Sales Order</strong> page. The <em>Post order</em> dialog opens.",
-  b_g1: "Page 42", b_g2: "Action: Post", b_g3: "Outcome verified",
-  r_h: "Bug report · Posting a sales order", r_s: "Blocking",
-  r_1: "Error message", r_1p: "Qty. to Ship must be equal to 12 in Sales Line Document Type=Order, No.=SO-1042.",
-  r_2: "Steps to reproduce", r_2a: "Open Sales Order SO-1042", r_2b: "Change Quantity to 12 on line 1000", r_2c: "Choose Post… and confirm",
-  r_3: "AL call stack",
-  r_eyebrow: "Bug reporting", r_title: "From “it doesn't work” to a report someone can act on",
-  r_lead: "Less back and forth with the partner or the vendor. The report is created from what actually happened on screen.",
+  f_eyebrow: "How it works",
+  f_title: "From everyday work to a finished document",
+  f_lead: "Three steps, and you don't write a single step by hand.",
+  f1_t: "Record",
+  f1_p: "Start the recording and work as usual. The steps are written in the panel beside Business Central.",
+  f2_t: "Review",
+  f2_p: "Adjust texts and highlights and approve each step. The original is always kept.",
+  f3_t: "Share",
+  f3_p: "Export to Word, share as a link or turn the document into a test.",
+  d_eyebrow: "Process documents",
+  d_title: "Documentation that stays up to date",
+  d_lead: "Step-by-step instructions with screenshots where the clicked field is highlighted. Export to Word with your own template or share the document as a link.",
+  d_a: "See and change the steps while you record",
+  d_b: "Your own document template with logo, colour, font and footer",
+  d_c: "The original recording is kept, so the document can be rewritten",
+  d_more: "Read the guide Document a process →",
+  d_m_title: "Create and post a sales order",
+  d_m_meta: "Version 3 · Reviewed",
+  d_m_sec: "1. Create order",
+  d_m_s1: "Open the <b>Sales Order</b> page and choose <b>New</b>.",
+  d_m_s2: "Enter the customer in the <b>Customer Name</b> field.",
+  d_m_s3: "Choose <b>Post…</b> and confirm.",
+  s_eyebrow: "Tests",
+  s_title: "From document to test in one click",
+  s_lead: "Run the test beside Business Central or play it back with Page Scripting. Gather tests in suites, run a new round after every update and get a test protocol.",
+  s_a2: "Steps are checked off as you test",
+  s_b2: "See what is a new failure and what is fixed since the last round",
+  s_more: "Read more about tests →",
+  s_m_name: "UAT – BC 28 · round 2",
+  s_m_env: "UAT · 28.0",
+  s_m_new: "New failure",
+  s_m_fixed: "Fixed",
+  s_m_same: "Unchanged",
+  s_m_t1: "Post purchase order",
+  s_m_t2: "Ship and invoice sales order",
+  s_m_fx: "Fixed",
+  s_m_t3: "Receipt to bin",
+  s_m_pp: "Passed in the previous round too",
+  s_m_t4: "Credit memo to customer",
+  s_m_ip: "In progress",
+  s_m_you: "You",
+  r_eyebrow: "Bug reports",
+  r_title2: "Bug reports someone can act on",
+  r_lead2: "Show the error once. The error message, technical details, steps and screenshots come along. Send as PDF through Outlook or post in Teams.",
   r_a: "The Business Central error dialog is captured automatically, with the exact text",
-  r_b: "The call stack is structured by object and line",
-  r_c: "Sensitive values can be masked in text and screenshots", r_more: "Read more about bug reports →",
-  s_eyebrow: "Testing", s_title: "Do you know what stopped working after the update?",
-  s_lead: "The documents you already have become tests. Gather them in a test suite, run a new round after every update and see at once what is a new failure and what is fixed.",
-  s_a: "Test beside Business Central: the steps you take are checked off, and an error in Business Central fails the step with its message",
-  s_b: "Play the test back with Page Scripting – the steps count and get screenshots",
-  s_c: "Assign tests to colleagues, who get an email with a link to their tests",
-  s_d: "See how each process went last time, in which environment and version, and by whom",
-  s_more: "Read more about tests →", s_more2: "See which processes are ready for go-live →",
-  s_e: "A test protocol for the whole suite, with room for a signature at sign-off",
-  s_m_name: "UAT – BC 28 · round 2", s_m_env: "UAT · 28.0", s_m_new: "New failure", s_m_fixed: "Fixed", s_m_same: "Unchanged",
-  s_m_t1: "Post purchase order", s_m_t2: "Ship and invoice sales order", s_m_t3: "Receipt to bin", s_m_t4: "Credit memo to customer",
-  s_m_fx: "Fixed", s_m_pp: "Passed in the previous round too", s_m_ip: "In progress", s_m_you: "You",
-  t_eyebrow: "Trust", t_title: "Your business data does not leave the browser",
-  t_lead: "Recordings, screenshots and documents are stored locally. Nothing is sent anywhere unless you choose to.",
-  t1_t: "Local storage", t1_p: "All recorded material is kept in the extension's storage on your computer.",
-  t2_t: "Masking", t2_p: "Hide values in steps and screenshots before anything is shared.",
-  t3_t: "Traceable, not guessed", t3_p: "Every step can be traced back to an observed event. No AI makes up content.",
-  t4_t: "Microsoft sign-in", t4_p: "Sign-in uses Microsoft Entra. No passwords or secret keys are stored in the extension.",
-  k_eyebrow: "Knowledge packs", k_title: "Speaks Business Central from day one",
-  k_lead: "The knowledge packs hold pages, actions and terms for each area, so the steps are described in the right words.",
-  k1: "Sales", k2: "Purchasing", k3: "Inventory", k4: "Warehouse management", k5: "Item tracking", k6: "Manufacturing", k7: "Assembly", k8: "Quality management", k9: "Projects", k10: "Service", k11: "Finance", k12: "Bank reconciliation", k13: "Cash management", k14: "Cost accounting", k15: "Intercompany", k16: "Approvals", k17: "E-documents", k18: "Human resources", k19: "Subscription billing", k20: "Sustainability", k21: "Contacts and marketing",
-  k_lang: "Languages:",
-  p_eyebrow: "Who it is for", p_title: "Made for people who live in Business Central",
-  p1_t: "Consultants and partners", p1_p: "Hand over documentation at go-live without evenings in Word. Report bugs to vendors with all the evidence in place.",
-  p2_t: "Super users and process owners", p2_p: "Document how you actually work, train new colleagues and retest your flows after every update – with test suites the whole team shares.",
-  p3_t: "Support teams and extension vendors", p3_p: "Receive bug reports that already contain the error message, the call stack and the steps to reproduce.",
-  u_eyebrow: "Sound familiar?", u_title: "Things you hear in every Business Central project",
-  u1_q: "We went through everything in the training, so we can do the documentation after go-live when things have calmed down. What matters now is that the invoices go out on Monday.",
-  u1_n: "The week before go-live", u1_r: "Three months later a new hire asks how to make a credit memo. The person who knew has left.",
-  u2_q: "Could you describe a bit more exactly what you did? Which page were you on, and what did the error say? A screenshot would help. And which version are you on?",
-  u2_n: "Support, third email", u2_r: "The error dialog was closed last Tuesday, and nobody quite remembers the order of the clicks.",
-  u3_q: "The update arrives this weekend. We'll run through the most important flows on Monday morning, it should be quick. Orders, receipts, invoicing. Plus that thing with the bins.",
-  u3_n: "Before every update", u3_r: "Nobody knows which steps were included last time, so the test becomes whatever people remember.",
-  u_end: "BC Process Studio is built to make these sentences disappear.",
-  c_eyebrow: "Comparison", c_title: "Three ways to document a process",
-  c_h2: "General guide tools", c_h3: "Manually in Word",
-  c_r1: "Recognizes pages and actions in Business Central", c_r2: "Shows the observed outcome of every step", c_r3: "Bug report with AL call stack", c_r4: "Test from the same recording", c_r7: "Page Scripting test from the same recording", c_r8: "Compare test rounds: new failures and fixes", c_r5: "Recordings are stored locally", c_r6: "Time per document",
-  c_y: "Yes", c_n: "No", c_n2: "Rarely", c_m1: "If you write it", c_m2: "Pasted in by hand", c_m3: "Usually in the cloud", c_m4: "If you compare by hand", c_t1: "Minutes", c_t2: "Hours",
-  a_eyebrow: "Questions and answers", a_title: "Frequently asked questions",
-  a1_q: "What do I need to get started?", a1_a: "Microsoft Edge and access to Business Central online. BC Process Studio is a browser extension, so nothing is installed in Business Central and no developer is needed. Follow the <a href=\"kom-igang.html\">Get started guide</a> and your first recording is done in five minutes.",
-  a2_q: "Where are the recordings stored?", a2_a: "Locally, in the extension's storage in your browser. You decide when a document is exported, sent or shared through a shared folder.",
-  a3_q: "Do you use AI to write the steps?", a3_a: "No. The steps are derived from what was observed during the recording, together with the knowledge packs. That is why every step can be traced back to an event.",
-  a4_q: "Does it work with our extensions and customizations?", a4_a: "Yes. Pages from extensions and your own customizations can be recorded and documented even when there is no knowledge pack for them. Control add-ins and embedded frames are supported.",
-  a5_q: "How does licensing work?", a5_a: "The license applies per Business Central tenant, so every user in the same tenant shares it. The first sign-in starts a 30-day trial. Consultants who work in several customers' environments can get a personal consultant license.",
-  a6_q: "Can the team share one library?", a6_a: "Yes. The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Document templates and test suites come along, so everyone sees the same thing.",
-  a7_q: "Can the documents look like our own?", a7_a: "Yes. Copy a document template and give it your logo, company name, colour, font and footer. You also choose which sections documents have, such as a cover page and a table of contents. A change to the template shows in every document that uses it, and the content of the documents is never changed.",
-  a8_q: "Can the tests run automatically?", a8_a: "Partly. Save the recording as a Page Scripting test and play it back with Business Central Page Scripting. When the test is started in BC Process Studio at the same time, every step played back counts and gets a screenshot. A step where Business Central shows an error fails with its message.",
-  e_title: "See your own process become a document", e_lead: "Book a demo and we will record one of your flows together.", e_cta2: "Start a 30-day trial",
-  foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365 and Business Central are trademarks of the Microsoft group of companies."
+  r_c: "Sensitive values can be masked in text and screenshots",
+  r_more: "Read more about bug reports →",
+  r_h: "Bug report · Posting a sales order",
+  r_s: "Blocking",
+  r_1: "Error message",
+  r_1p: "Qty. to Ship must be equal to 12 in Sales Line Document Type=Order, No.=SO-1042.",
+  r_2: "Steps to reproduce",
+  r_2a: "Open Sales Order SO-1042",
+  r_2b: "Change Quantity to 12 on line 1000",
+  r_2c: "Choose Post… and confirm",
+  r_3: "AL call stack",
+  g_eyebrow: "Go-live analysis",
+  g_title: "Know when you are ready",
+  g_lead: "See which processes are reviewed, tested and free of open bugs, and share a report with the project.",
+  g_more: "Read more about go-live →",
+  g_m_k: "Go-live analysis",
+  g_m_of: "of 14 processes are ready for go-live",
+  g_m_1: "Reviewed",
+  g_m_2: "Tested and passed",
+  g_m_3: "Open bug reports",
+  p_eyebrow: "Who it's for",
+  p_title: "Built for everyone in the Business Central project",
+  p_tabs: "Roles",
+  p1_l: "Consultants and partners",
+  p2_l: "Key users",
+  p3_l: "Test and project managers",
+  p1_t: "Deliver documentation without extra hours",
+  p1_p: "Record the process while you set it up for the customer anyway. Every customer gets its own library, and bug reports to the vendor have everything in place.",
+  p1_more: "Read the guide on several customers →",
+  p1_a: "One library per customer",
+  p1_b: "Word templates with the customer's logo",
+  p1_c: "Tests for acceptance testing",
+  p2_t: "Teach colleagues your own processes",
+  p2_p: "Document how you actually work and let the document lead a colleague step by step through the process, right in Business Central.",
+  p2_more: "Read the guide on guidance in Business Central →",
+  p2_a: "Guidance in Business Central",
+  p2_b: "Documents in eight languages",
+  p2_c: "Share as a link",
+  p3_t: "Follow test status all the way to go-live",
+  p3_p: "Gather tests in suites and rounds, assign them to colleagues and see which processes are done.",
+  p3_more: "Read more about the go-live analysis →",
+  p3_a: "Test suites and test rounds",
+  p3_b: "Test protocols",
+  p3_c: "Go-live report to share",
+  t1_t2: "Your data stays with you",
+  t1_p2: "Recordings and documents are stored in your browser. They leave your computer only when you export, sync, share or email them yourself.",
+  t1_more: "About privacy →",
+  t2_t2: "Eight languages",
+  t2_p2: "Interface and documents in Swedish, English, French, German, Spanish, Danish, Finnish or Norwegian, with Business Central's own names.",
+  t3_t2: "Up and running in minutes",
+  t3_p2: "An extension in Edge, nothing to install in Business Central. Sample documents to try and a built-in handbook.",
+  t3_more: "Get started →",
+  a_eyebrow: "Questions and answers",
+  a_title: "Frequently asked questions",
+  a1_q: "What do I need to get started?",
+  a1_a: "Microsoft Edge and access to Business Central online. BC Process Studio is a browser extension, so nothing is installed in Business Central and no developer is needed. Follow the <a href=\"kom-igang.html\">Get started guide</a> and your first recording is done in five minutes.",
+  a2_q: "Where are the recordings stored?",
+  a2_a: "Locally, in the extension's storage in your browser. You decide when a document is exported, sent or shared through a shared folder.",
+  a3_q: "Do you use AI to write the steps?",
+  a3_a: "No. The steps are derived from what was observed during the recording, together with the knowledge packs. That is why every step can be traced back to an event.",
+  a4_q: "Does it work with our extensions and customizations?",
+  a4_a: "Yes. Pages from extensions and your own customizations can be recorded and documented even when there is no knowledge pack for them. Control add-ins and embedded frames are supported.",
+  a5_q: "How does licensing work?",
+  a5_a: "The license applies per Business Central tenant, so every user in the same tenant shares it. The first sign-in starts a 14-day trial. Consultants who work in several customers' environments can get a personal consultant license.",
+  a6_q: "Can the team share one library?",
+  a6_a: "Yes. The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Document templates and test suites come along, so everyone sees the same thing.",
+  a7_q: "Can the documents look like our own?",
+  a7_a: "Yes. Copy a document template and give it your logo, company name, colour, font and footer. You also choose which sections documents have, such as a cover page and a table of contents. A change to the template shows in every document that uses it, and the content of the documents is never changed.",
+  a8_q: "Can the tests run automatically?",
+  a8_a: "Partly. Save the recording as a Page Scripting test and play it back with Business Central Page Scripting. When the test is started in BC Process Studio at the same time, every step played back counts and gets a screenshot. A step where Business Central shows an error fails with its message.",
+  e_title2: "Make your first recording today",
+  e_lead2: "Install the extension and try it for 14 days, or book a demo and we will record one of your processes together.",
+  ft_tag: "Process documents, tests and bug reports for Business Central.",
+  ft_co: "Company",
+  ft_policy: "Privacy policy",
+  ft_contact: "Contact",
 };
 
 document.documentElement.classList.add("js");
 const nodes = [...document.querySelectorAll("[data-i18n]")];
+const attrNodes = [...document.querySelectorAll("[data-i18n-attr]")];
+const pairs = el => el.dataset.i18nAttr.split(";").map(p => p.split(":"));
 const SV = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content };
 for (const el of nodes) if (!(el.dataset.i18n in SV)) SV[el.dataset.i18n] = el.innerHTML;
+for (const el of attrNodes) for (const [attr, key] of pairs(el)) if (!(key in SV)) SV[key] = el.getAttribute(attr);
 const SUBJECT = {
-  sv: { demo: "Demo av BC Process Studio", trial: "Test av BC Process Studio" },
-  en: { demo: "BC Process Studio demo", trial: "BC Process Studio trial" }
+  sv: { demo: "Demo av BC Process Studio" },
+  en: { demo: "BC Process Studio demo" }
 };
 
 function setLang(lang, remember) {
   const dict = lang === "en" ? EN : SV;
-  for (const el of nodes) { const v = dict[el.dataset.i18n]; if (v != null) el.innerHTML = v; }
+  const text = key => (dict[key] != null ? dict[key] : SV[key]);
+  for (const el of nodes) el.innerHTML = text(el.dataset.i18n);
+  for (const el of attrNodes) for (const [attr, key] of pairs(el)) el.setAttribute(attr, text(key));
   document.documentElement.lang = lang;
-  document.title = dict._title;
-  document.querySelector('meta[name="description"]').content = dict._desc;
+  document.title = text("_title");
+  document.querySelector('meta[name="description"]').content = text("_desc");
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   for (const a of document.querySelectorAll("[data-contact]"))
-    a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(SUBJECT[lang][a.dataset.subject || "demo"]);
+    a.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(SUBJECT[lang].demo);
+  // Länkar till undersidorna behåller språket.
+  for (const a of document.querySelectorAll("a[href]")) {
+    const href = a.getAttribute("href");
+    if (!/^[a-z0-9-]+\.html/i.test(href)) continue;
+    const [path, hash] = href.split("#");
+    a.setAttribute("href", path.split("?")[0] + "?lang=" + lang + (hash ? "#" + hash : ""));
+  }
   if (remember) { try { localStorage.setItem("bcps-lang", lang); } catch { /* Språkvalet gäller ändå för sidvisningen. */ } }
 }
 
@@ -837,11 +846,37 @@ if (start !== "sv" && start !== "en") start = (navigator.language || "sv").toLow
 setLang(start, false);
 for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang, true));
 
-for (const menu of document.querySelectorAll("details.menu")) {
-  document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
-  menu.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
-  for (const a of menu.querySelectorAll("a")) a.addEventListener("click", () => { menu.open = false; });
+// För vem: flikar per roll. Menyns länkar (#konsulter och så vidare) väljer fliken.
+const tabs = [...document.querySelectorAll('.role-tabs [role="tab"]')];
+function selectRole(id, focus) {
+  for (const t of tabs) {
+    const on = t.getAttribute("aria-controls") === id;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    if (on && focus) t.focus();
+  }
 }
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => selectRole(t.getAttribute("aria-controls")));
+  t.addEventListener("keydown", e => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    selectRole(tabs[(i + step + tabs.length) % tabs.length].getAttribute("aria-controls"), true);
+  });
+});
+function roleFromHash() {
+  const id = location.hash.slice(1);
+  if (tabs.some(t => t.getAttribute("aria-controls") === id)) {
+    selectRole(id);
+    const sec = document.getElementById("for-vem");
+    const go = () => window.scrollTo({ top: sec.getBoundingClientRect().top + scrollY - 20, behavior: "instant" });
+    if (document.readyState === "complete") go(); else window.addEventListener("load", () => setTimeout(go, 0), { once: true });
+  }
+}
+window.addEventListener("hashchange", roleFromHash);
+roleFromHash();
 
 document.getElementById("yr").textContent = new Date().getFullYear();
 
@@ -853,5 +888,6 @@ if ("IntersectionObserver" in window) {
   reveals.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el); });
 } else reveals.forEach(el => el.classList.add("in"));
 </script>
+<script src="site-menu.js"></script>
 </body>
 </html>

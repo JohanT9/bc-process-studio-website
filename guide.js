@@ -3,8 +3,9 @@
 (function () {
   const CONTACT_EMAIL = "kontakt@example.com";
   const SUBJECT = { sv: "Fråga om BC Process Studio", en: "Question about BC Process Studio" };
-  // Produktmenyn finns på alla sidor, så dess engelska text står här.
-  const EN = Object.assign({ nav_overview: "Overview", nav_tests: "Tests", nav_bugs: "Bug reports", nav_golive: "Go-live" }, window.GUIDE_EN || {});
+  // Toppmenyn finns på alla sidor, så dess engelska text står här (kopia av NAV_EN i site-nav.js).
+  const NAV_EN = {"nav_label": "Site", "nav_open": "Menu", "nav_product": "Product", "nav_who": "Who it's for", "nav_res": "Resources", "nav_cta": "Get started", "nav_doc": "Process documents", "nav_doc_d": "Record once, get a finished document with screenshots.", "nav_tests": "Tests", "nav_tests_d": "Turn documents into tests, test suites and test protocols.", "nav_bugs": "Bug reports", "nav_bugs_d": "Error message, technical details and screenshots in one report.", "nav_golive": "Go-live analysis", "nav_golive_d": "See which processes are reviewed, tested and ready.", "nav_who1": "Consultants and partners", "nav_who1_d": "Documentation and tests for every customer.", "nav_who2": "Key users", "nav_who2_d": "Teach colleagues your own processes step by step.", "nav_who3": "Test and project managers", "nav_who3_d": "Follow test status and see when you are ready for go-live.", "nav_start": "Get started", "nav_start_d": "Install and make your first recording.", "nav_guides": "Guides", "nav_guides_d": "Step by step for every feature.", "nav_news": "What's new", "nav_news_d": "What is new in each version.", "nav_privacy": "Privacy", "nav_privacy_d": "Where your data is stored and when it leaves your computer."};
+  const EN = Object.assign({}, window.GUIDE_EN || {}, NAV_EN);
   const nodes = [...document.querySelectorAll("[data-i18n]")];
   const attrNodes = [...document.querySelectorAll("[data-i18n-attr]")];
   const desc = document.querySelector('meta[name="description"]');
@@ -43,11 +44,6 @@
   if (start !== "sv" && start !== "en") start = (navigator.language || "sv").toLowerCase().startsWith("sv") ? "sv" : "en";
   setLang(start, false);
   for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang, true));
-  // Produktmenyn stängs vid klick utanför och med Esc.
-  for (const menu of document.querySelectorAll("details.menu")) {
-    document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
-    menu.addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
-  }
   const yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 
