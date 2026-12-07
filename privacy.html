@@ -77,6 +77,7 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
   <ul>
     <li><strong>License check.</strong> When the license is checked, for example when you start a recording: a random installation ID created by the extension, the Business Central tenant ID from the address of your Business Central page, the extension version, and the name of the Business Central environment you work in together with its type (production or sandbox) as the page shows it. We use the environment to see which environments a license is used in.</li>
     <li><strong>Signing in with your Microsoft work account.</strong> Microsoft gives the extension an access token, which is sent to our license service. From the verified token we store your name, email address, Microsoft user ID (object ID) and your organization's Microsoft tenant ID, together with the installation ID and when you last signed in. We use this to give you and your organization the right license.</li>
+    <li><strong>Consultant license and partner program.</strong> When a consultant signs in with a consultant license, the license check also tells us the Business Central tenant the consultant works in. We store which Business Central tenants each consulting company has used its license in, with when that was first and last seen. We use this to link customers to the consulting company that helps them in our partner program; we confirm each link ourselves.</li>
     <li><strong>Trial.</strong> When you choose Start 14-day trial: the tenant ID, the installation ID, the time of the request, your email address when you are signed in, and a one-way hash of that email address, so that each organization gets one trial.</li>
     <li><strong>Document count.</strong> After a document or bug report is first saved: its type, the time it was created and a one-way hash (SHA-256) of its technical ID. No titles, steps, images or other content. If the network is unavailable, the extension tries again every five minutes.</li>
   </ul>
@@ -102,6 +103,7 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
   <h2>How long we keep it</h2>
   <ul>
     <li>License, sign-in and trial information: For the duration of the licence and 12 months after it ends.</li>
+    <li>Where a consultant license was used: 12 months after it was last used in that tenant.</li>
     <li>Document counts: 3 years.</li>
     <li>Administration log entries: 12 months.</li>
   </ul>
@@ -109,7 +111,7 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
 
   <h2>Your rights</h2>
   <p>You can ask us for access to the personal data we hold about you, and ask us to correct or delete it, restrict or object to its processing, or receive it in a portable format. Write to <a href="mailto:info@bc-process-studio.com">info@bc-process-studio.com</a>. You can also complain to your data protection authority; in Sweden that is the Swedish Authority for Privacy Protection (IMY).</p>
-  <p>The legal basis for the license information is the performance of the license agreement with you or your organization, and our legitimate interest in preventing misuse of trials and counting usage per license.</p>
+  <p>The legal basis for the license information is the performance of the license agreement with you or your organization, and our legitimate interest in preventing misuse of trials, counting usage per license and running our partner program.</p>
 
   <h2>Changes</h2>
   <p>If we change what the extensions send, we update this policy before the new version is published and change the date at the top.</p>
@@ -130,6 +132,7 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
   <ul>
     <li><strong>Licenskontroll.</strong> När licensen kontrolleras, till exempel när du startar en inspelning: ett slumpat installations-ID som tillägget skapar, Business Central-tenantens ID från adressen till din Business Central-sida, tilläggets version, samt namnet på Business Central-miljön du arbetar i och dess typ (produktion eller sandlåda) så som sidan visar den. Vi använder miljön för att se i vilka miljöer en licens används.</li>
     <li><strong>Inloggning med ditt Microsoft-arbetskonto.</strong> Microsoft ger tillägget en åtkomsttoken som skickas till vår licenstjänst. Från den verifierade token sparar vi ditt namn, din e-postadress, ditt Microsoft-användar-ID (objekt-ID) och din organisations Microsoft-tenant-ID, tillsammans med installations-ID:t och när du senast loggade in. Vi använder det för att ge dig och din organisation rätt licens.</li>
+    <li><strong>Konsultlicens och partnerprogram.</strong> När en konsult loggar in med konsultlicens får vi vid licenskontrollen också veta vilken Business Central-tenant konsulten arbetar i. Vi sparar i vilka Business Central-tenanter varje konsultföretag har använt sin licens, och när det sågs första och senaste gången. Vi använder det för att koppla kunder till det konsultföretag som hjälper dem i vårt partnerprogram; varje koppling bekräftar vi själva.</li>
     <li><strong>Provperiod.</strong> När du väljer Starta 14 dagars provperiod: tenant-ID, installations-ID, tidpunkten, din e-postadress om du är inloggad, och en envägshash av den, så att varje organisation får en provperiod.</li>
     <li><strong>Dokumenträkning.</strong> När ett dokument eller en felrapport sparas första gången: typ, när det skapades och en envägshash (SHA-256) av dess tekniska ID. Inga titlar, steg, bilder eller annat innehåll. Saknas nätverk försöker tillägget igen var femte minut.</li>
   </ul>
@@ -155,6 +158,7 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
   <h2>Hur länge vi sparar dem</h2>
   <ul>
     <li>Licens-, inloggnings- och provperiodsuppgifter: Under licenstiden och i 12 månader efter att den upphört.</li>
+    <li>Var en konsultlicens har använts: 12 månader efter att den senast användes i den tenanten.</li>
     <li>Dokumenträkningar: 3 år.</li>
     <li>Administrationslogg: 12 månader.</li>
   </ul>
@@ -162,7 +166,7 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
 
   <h2>Dina rättigheter</h2>
   <p>Du kan begära tillgång till de personuppgifter vi har om dig, och be oss rätta eller radera dem, begränsa eller invända mot behandlingen, eller få ut dem i ett flyttbart format. Skriv till <a href="mailto:info@bc-process-studio.com">info@bc-process-studio.com</a>. Du kan också klaga hos Integritetsskyddsmyndigheten (IMY).</p>
-  <p>Den rättsliga grunden för licensuppgifterna är att fullgöra licensavtalet med dig eller din organisation, och vårt berättigade intresse av att förhindra missbruk av provperioder och räkna användning per licens.</p>
+  <p>Den rättsliga grunden för licensuppgifterna är att fullgöra licensavtalet med dig eller din organisation, och vårt berättigade intresse av att förhindra missbruk av provperioder, räkna användning per licens och driva vårt partnerprogram.</p>
 
   <h2>Ändringar</h2>
   <p>Om vi ändrar vad tilläggen skickar uppdaterar vi policyn innan den nya versionen publiceras och ändrar datumet överst.</p>

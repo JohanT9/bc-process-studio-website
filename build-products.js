@@ -64,6 +64,52 @@ function contactForm(h) {
   </div>`;
 }
 
+// Anmälan till partnerprogrammet på partner.html. Skickas till partner.php av partner.js.
+function partnerForm(h) {
+  const { t } = h;
+  const field = (name, sv, en, input, extra = "") =>
+    `<div class="c-field${extra}">${t(sv, en, "label", `for="pa-${name}"`)}${input}</div>`;
+  return `<div class="c-wrap">
+    <form class="c-form" id="partner-form" action="partner.php" method="post" novalidate>
+      <div class="c-row">
+        ${field("company", "Företag", "Company", '<input id="pa-company" name="company" type="text" autocomplete="organization" required maxlength="160">')}
+        ${field("orgnr", "Organisationsnummer", "Company registration number", '<input id="pa-orgnr" name="orgnr" type="text" required maxlength="40">')}
+      </div>
+      <div class="c-row">
+        ${field("country", "Land", "Country", '<input id="pa-country" name="country" type="text" autocomplete="country-name" required maxlength="80">')}
+        ${field("consultants", "Antal Business Central-konsulter (valfritt)", "Number of Business Central consultants (optional)", '<input id="pa-consultants" name="consultants" type="number" min="1" max="100000" inputmode="numeric">')}
+      </div>
+      <div class="c-row">
+        ${field("name", "Kontaktperson", "Contact person", '<input id="pa-name" name="name" type="text" autocomplete="name" required maxlength="120">')}
+        ${field("phone", "Telefon (valfritt)", "Phone (optional)", '<input id="pa-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">')}
+      </div>
+      ${field("email", "E-post på företagets domän", "Email on your company's domain", '<input id="pa-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="pa-email-hint">')}
+      ${t("Samma domän som era Microsoft-arbetskonton, så att vi kan känna igen er organisation.", "The same domain as your Microsoft work accounts, so that we can recognise your organization.", "p", 'id="pa-email-hint" class="c-hint"')}
+      ${field("message", "Berätta gärna om era kunder (valfritt)", "Tell us about your customers (optional)", '<textarea id="pa-message" name="message" rows="4" maxlength="5000"></textarea>')}
+      <label class="c-check"><input id="pa-terms" name="terms" type="checkbox" value="yes" required>${t("Jag har läst villkoren i korthet ovan och anmäler företaget till partnerprogrammet.", "I have read the terms in brief above and sign up the company for the partner program.")}</label>
+      <div class="c-hp" aria-hidden="true"><label for="pa-website">Webbplats</label><input id="pa-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="elapsed" value="0">
+      <input type="hidden" name="lang" value="sv">
+      <div class="c-send">
+        ${t("Skicka anmälan", "Send application", "button", 'type="submit" class="btn btn-primary"')}
+        <p class="c-status" role="status" aria-live="polite"></p>
+      </div>
+      ${t("Fyll i företag, organisationsnummer, land, kontaktperson, en giltig e-postadress och godkänn villkoren.", "Fill in the company, registration number, country, contact person and a valid email address, and accept the terms.", "span", 'hidden data-msg="invalid"')}
+      ${t("Skickar …", "Sending …", "span", 'hidden data-msg="sending"')}
+      ${t("Tack! Vi har fått er anmälan. Installera gärna tillägget och logga in med konsultlicens under tiden.", "Thank you! We have received your application. Feel free to install the extension and sign in with a consultant license in the meantime.", "span", 'hidden data-msg="ok"')}
+      ${t("Anmälan kunde inte skickas. Mejla oss på info@bc-process-studio.com i stället.", "The application could not be sent. Email us at info@bc-process-studio.com instead.", "span", 'hidden data-msg="error"')}
+    </form>
+    <aside class="c-aside">
+      ${t("Frågor om programmet?", "Questions about the program?", "h3")}
+      <p><a href="mailto:info@bc-process-studio.com">info@bc-process-studio.com</a></p>
+      ${t("Skriv på svenska eller engelska.", "Write in Swedish or English.", "p")}
+      ${t("Har ni inte provat än?", "Haven't tried it yet?", "h3")}
+      ${t("Installera tillägget och prova i 14 dagar.", "Install the extension and try it for 14 days.", "p")}
+      ${t("Kom igång →", "Get started →", "a", 'class="more" href="kom-igang.html"')}
+    </aside>
+  </div>`;
+}
+
 function block(b, h) {
   const { t } = h;
   const head = b.title ? `<div class="head">${t(b.title[0], b.title[1], "h2")}${b.lead ? t(b.lead[0], b.lead[1], "p") : ""}</div>` : "";
@@ -77,6 +123,11 @@ function block(b, h) {
     inner = `<div class="p-feats">${b.items.map(([tSv, tEn, pSv, pEn]) => `<div>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</div>`).join("")}</div>`;
   } else if (b.type === "form") {
     inner = contactForm(h);
+  } else if (b.type === "partnerForm") {
+    inner = partnerForm(h);
+  } else if (b.type === "levels") {
+    inner = `<div class="p-levels">${b.items.map(([nSv, nEn, cSv, cEn, rate]) =>
+      `<div>${t(nSv, nEn, "h3")}<p class="rate">${rate}</p>${t(cSv, cEn, "p")}</div>`).join("")}</div>`;
   } else if (b.type === "quote") {
     inner = t(b.text[0], b.text[1], "p", 'class="p-quote"');
   }
