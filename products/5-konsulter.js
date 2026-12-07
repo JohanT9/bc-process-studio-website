@@ -29,11 +29,11 @@ module.exports = () => ({
         "Rewrite the document in another language, with the names Business Central itself uses."],
       ["Nya versioner", "New versions", "När processen ändras ger du ut en ny version, med versionsnummer och versionshistorik i Word-filen.",
         "When the process changes you publish a new version, with a version number and version history in the Word file."],
-      ["Konsultlicens", "Consultant license", "Arbetar du i flera kunders miljöer finns personliga konsultlicenser.",
-        "If you work in several customers' environments, personal consultant licenses are available."]
+      ["Konsultlicens", "Consultant license", "Arbetar du i flera kunders miljöer finns konsultlicenser. Säljer ni BC Process Studio till era kunder är den gratis i partnerprogrammet.",
+        "If you work in several customers' environments, consultant licenses are available. If you sell BC Process Studio to your customers, it is free in the partner program."]
     ] }
   ],
-  next: { title: ["Inför go-live", "Before go-live"],
-    text: ["Go-live-analysen visar kunden vilka processer som är granskade, testade och klara.", "The go-live analysis shows the customer which processes are reviewed, tested and ready."],
-    href: "go-live.html", label: ["Läs om go-live →", "Read about go-live →"] }
+  next: { title: ["Bli partner", "Become a partner"],
+    text: ["Gratis konsultlicens för hela företaget och provision på kundernas licenser.", "A free consultant license for the whole company and commission on your customers' licenses."],
+    href: "partner.html", label: ["Läs om partnerprogrammet →", "Read about the partner program →"] }
 });
