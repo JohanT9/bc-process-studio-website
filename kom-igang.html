@@ -242,7 +242,7 @@ footer p{max-width:70ch}
         <li class="step">
           <h3 data-i18n="u1_t">Installera tillägget</h3>
           <p data-i18n="u1_p">Öppna tilläggets sida i Microsoft Edge Add-ons och välj <strong>Hämta</strong>. Godkänn behörigheterna som Edge visar.</p>
-          <p data-i18n="u1_link"><mark class="todo">Länk till Edge Add-ons läggs in här</mark></p>
+          <p data-i18n="u1_link">Tillägget finns snart i Edge Add-ons, och länken kommer här när det är publicerat. Vill du börja redan nu? <a href="kontakt.html">Hör av dig</a>, så hjälper vi dig.</p>
         </li>
         <li class="step">
           <h3 data-i18n="u2_t">Fäst ikonen i verktygsfältet</h3>
@@ -255,7 +255,7 @@ footer p{max-width:70ch}
         </li>
         <li class="step">
           <h3 data-i18n="u4_t">Starta en inspelning</h3>
-          <p data-i18n="u4_p">Välj <strong>Dokumentera en process</strong> för en instruktion, eller <strong>Rapportera ett problem</strong> och sedan <strong>Nej, spela in stegen</strong> för att återskapa ett problem. Inspelningspanelen öppnas bredvid Business Central och inspelningen startar. Arbeta sedan som vanligt.</p>
+          <p data-i18n="u4_p">Klicka på BC Process Studio-knappen. För en instruktion väljer du <strong>Dokumentera en process</strong>. För att visa hur ett fel uppstår väljer du <strong>Rapportera ett problem</strong> och sedan <strong>Nej, spela in stegen</strong>. Inspelningspanelen öppnas bredvid Business Central och inspelningen startar. Arbeta sedan som vanligt.</p>
         </li>
         <li class="step">
           <h3 data-i18n="u5x_t">Se dokumentet växa fram</h3>
@@ -367,7 +367,7 @@ footer p{max-width:70ch}
           <h3 data-i18n="i3_t">Rulla ut tillägget</h3>
           <p data-i18n="i3_p">Antingen installerar varje användare själv från Edge Add-ons, eller så tvingar ni fram installationen med Edge-policyn <code>ExtensionSettings</code> via Intune eller grupprincip. Edge sköter uppdateringarna i båda fallen.</p>
 <pre>{
-  "<b><mark class="todo">tilläggets-id</mark></b>": {
+  "<b>gleepkenpegagbbmabbffgncpclomape</b>": {
     "installation_mode": "force_installed",
     "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx"
   }
@@ -389,7 +389,7 @@ footer p{max-width:70ch}
         <li class="step">
           <h3 data-i18n="i6_t">Styr inställningar centralt <span class="req opt" data-i18n="opt">Valfri</span></h3>
           <p data-i18n="i6_p">Tekniska diagnostikverktyg kan slås på eller av för alla med policyn <code>technicalDiagnosticsEnabled</code>. Teams-kanalen för felrapporter kan sättas för alla med <code>teamsChannelLink</code> (länken från Hämta länk till kanal i Teams), <code>teamsTeamName</code> och <code>teamsChannelLocked</code>, som låser kanalen. Policyerna sätts via Edge-policy för tillägget, med Intune eller grupprincip.</p>
-<pre>HKLM\Software\Policies\Microsoft\Edge\3rdparty\extensions\<b><mark class="todo">tilläggets-id</mark></b>\policy
+<pre>HKLM\Software\Policies\Microsoft\Edge\3rdparty\extensions\<b>gleepkenpegagbbmabbffgncpclomape</b>\policy
   technicalDiagnosticsEnabled  (REG_DWORD)  0 eller 1
   teamsChannelLink             (REG_SZ)     https://teams.microsoft.com/l/channel/…
   teamsTeamName                (REG_SZ)     Support
@@ -478,11 +478,11 @@ const EN = {
   u_eyebrow: "Guide for users", u_title: "Your first recording in five minutes",
   u_lead: "You need Microsoft Edge, access to Business Central online and a work Microsoft account.",
   u1_t: "Install the extension", u1_p: "Open the extension's page in Microsoft Edge Add-ons and choose <strong>Get</strong>. Approve the permissions that Edge shows.",
-  u1_link: "<mark class=\"todo\">Edge Add-ons link goes here</mark>",
+  u1_link: "The extension will soon be available in Edge Add-ons, and the link will appear here once it is published. Want to start now? <a href=\"kontakt.html\">Get in touch</a> and we will help you.",
   u2_t: "Pin the icon to the toolbar", u2_p: "Click the puzzle piece at the top right in Edge and choose the eye next to BC Process Studio. The icon is then always within reach.",
   u3_t: "Open Business Central and sign in", u3_p: "Go to the environment and company you want to document, and click the icon. The first time, you accept the registration notice and sign in with your Microsoft account.",
   u3_p2: "If your tenant has no license, you can try BC Process Studio: choose <strong>Start 14-day trial</strong> in the BC Process Studio button's menu. To look around first, choose <strong>Load example documents</strong> in the Document Library.",
-  u4_t: "Start a recording", u4_p: "Choose <strong>Document a process</strong> for an instruction, or <strong>Report a problem</strong> and then <strong>No, record the steps</strong> to reproduce a problem. The recording panel opens beside Business Central and recording starts. Then work as usual.",
+  u4_t: "Start a recording", u4_p: "Click the BC Process Studio button. For an instruction, choose <strong>Document a process</strong>. To show how an error happens, choose <strong>Report a problem</strong> and then <strong>No, record the steps</strong>. The recording panel opens beside Business Central and recording starts. Then work as usual.",
   u5x_t: "Watch the document take shape", u5x_p: "The panel shows each step in the words it will have in the document, with its page and screenshot. You can change it right away: choose <strong>New section after</strong> and type a name such as <em>Create order</em>, choose <strong>Leave out</strong> for a step that should not be included, or click a thumbnail to choose another screenshot. <strong>Undo</strong> takes back the latest change, and the recording itself is never changed.",
   u5_t: "Finish and save", u5_p: "Choose <strong>Finish and save</strong> in the panel. Give the document a name and confirm the document language. The panel then shows a summary of the document and takes you on to the review. Recording continues until you save.",
   u6_t: "Review", u6_p: "In the review view you can rewrite instructions, merge, split and move steps, change screenshots and draw on the images. The original recording is always kept.",
@@ -550,7 +550,16 @@ function setLang(lang, remember) {
   document.title = dict._title;
   document.querySelector('meta[name="description"]').content = dict._desc;
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-  for (const a of document.querySelectorAll('a[href="index.html"]')) a.href = "index.html?lang=" + lang;
+  // Interna länkar behåller språket, som i guide.js.
+  for (const a of document.querySelectorAll("a[href]")) {
+    const href = a.getAttribute("href");
+    if (!/^[a-z0-9-]+\.html/i.test(href)) continue;
+    const [path, hash] = href.split("#");
+    const [file, query] = path.split("?");
+    const params = new URLSearchParams(query || "");
+    params.set("lang", lang);
+    a.setAttribute("href", file + "?" + params + (hash ? "#" + hash : ""));
+  }
   if (remember) { try { localStorage.setItem("bcps-lang", lang); } catch { /* Språkvalet gäller ändå för sidvisningen. */ } }
 }
 
