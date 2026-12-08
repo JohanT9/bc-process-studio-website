@@ -1,4 +1,4 @@
-// Toppmenyn för alla sidor: Produkt, För vem och Resurser, plus knappen Kom igång.
+// Toppmenyn för alla sidor: Produkt, För vem och Resurser, plus Kontakt och knapparna Bli partner och Kom igång.
 // Används av build-guides.js, build-news.js och build-products.js. index.html, guider.html,
 // guide-spela-in.html och kom-igang.html är handskrivna och har en kopia: kör
 // node site-nav.js > /tmp/nav.html för att få markeringen att klistra in.
@@ -37,7 +37,7 @@ const NAV_EN = {
   nav_guides: "Guides", nav_guides_d: "Step by step for every feature.",
   nav_news: "What's new", nav_news_d: "What is new in each version.",
   nav_privacy: "Privacy", nav_privacy_d: "Where your data is stored and when it leaves your computer.",
-  nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question."
+  nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question.", nav_partner: "Become a partner"
 };
 
 function nav(current) {
@@ -57,6 +57,7 @@ function nav(current) {
     <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       ${menus}
       <a class="nav-link" href="kontakt.html"${current === "contact" ? ' aria-current="page"' : ""} data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-partner" href="partner.html"${current === "partner" ? ' aria-current="page"' : ""} data-i18n="nav_partner">Bli partner</a>
       <a class="nav-cta" href="kom-igang.html"${current === "start" ? ' aria-current="page"' : ""} data-i18n="nav_cta">Kom igång</a>
     </nav>`;
 }
