@@ -46,6 +46,6 @@ module.exports = () => ({
         "You receive the full terms in the partner agreement once we approve the application."]
     ] },
     { type: "partnerForm", id: "anmalan", title: ["Anmäl ert företag", "Sign up your company"],
-      lead: ["Vi svarar inom ett par arbetsdagar.", "We reply within a couple of working days."] }
+      lead: ["Vi svarar omgående.", "We reply promptly."] }
   ]
 });
