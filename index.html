@@ -229,6 +229,17 @@ footer p{max-width:70ch}
 .tile h3{font-size:1.12rem;font-weight:650}
 .tile p{font-size:.95rem;color:var(--ink-2)}
 .faq-sec{background:#fff;border-top:1px solid var(--line)}
+/* Partnerprogram */
+.partner-sec{background:radial-gradient(800px 360px at 85% 10%,rgba(0,166,166,.3),transparent 65%),linear-gradient(160deg,var(--teal-900),var(--teal-800));color:#fff}
+.partner-sec .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.partner-sec .eyebrow{color:var(--teal-200)}
+.partner-sec h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:650;margin:12px 0 16px}
+.partner-sec .lead{color:rgba(255,255,255,.82)}
+.partner-perks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.partner-perks li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:18px 20px}
+.partner-perks b{display:block;font-size:1.02rem;margin-bottom:4px}
+.partner-perks span{color:rgba(255,255,255,.75);font-size:.94rem}
+@media (max-width:980px){.partner-sec .wrap{grid-template-columns:1fr;gap:32px}}
 
 /* Sidfot */
 .site-foot{padding:48px 0 28px}
@@ -274,7 +285,7 @@ footer p{max-width:70ch}
   html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="site-nav.css?v=774ef796">
+<link rel="stylesheet" href="site-nav.css?v=61951788">
 </head>
 <body>
 
@@ -312,6 +323,7 @@ footer p{max-width:70ch}
         </div>
       </details>
       <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-partner" href="partner.html" data-i18n="nav_partner">Bli partner</a>
       <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
@@ -545,6 +557,26 @@ footer p{max-width:70ch}
   </div>
 </section>
 
+<section id="partner" class="partner-sec">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" data-i18n="pp_eyebrow">Partnerprogram</p>
+      <h2 data-i18n="pp_title">Sälj BC Process Studio till era kunder</h2>
+      <p class="lead" data-i18n="pp_lead">Arbetar ni med Business Central hos kunder? Som partner använder hela ert konsultföretag BC Process Studio gratis, och ni får provision på licenserna era kunder köper.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="partner.html#anmalan" data-i18n="pp_cta">Bli partner</a>
+        <a class="btn btn-ghost" href="partner.html" data-i18n="pp_more">Läs om partnerprogrammet</a>
+      </div>
+    </div>
+    <ul class="partner-perks reveal">
+      <li><b data-i18n="pp1_t">Gratis konsultlicens</b><span data-i18n="pp1_p">Alla konsulter i företaget arbetar med BC Process Studio hos alla era kunder.</span></li>
+      <li><b data-i18n="pp2_t">Provision på kundernas licenser</b><span data-i18n="pp2_p">Ni får provision på licensavgiften för varje kund som är kopplad till er, så länge kunden betalar.</span></li>
+      <li><b data-i18n="pp3_t">Högre nivå med fler kunder</b><span data-i18n="pp3_p">Ju fler betalande kunder ni har, desto högre partnernivå och provision.</span></li>
+      <li><b data-i18n="pp4_t">Inget för kunden att fylla i</b><span data-i18n="pp4_p">Kunden kopplas till er när era konsulter arbetar hos kunden med BC Process Studio.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="facts">
   <div class="wrap grid3">
     <div class="tile reveal"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M11 26h10M16 21v5"/></svg><h3 data-i18n="t1_t2">Dina data stannar hos dig</h3><p data-i18n="t1_p2">Inspelningar och dokument sparas i din webbläsare. De lämnar datorn bara när du själv exporterar, synkar, delar eller e-postar dem.</p><a class="more" href="guide-integritet.html" data-i18n="t1_more">Om integritet →</a></div>
@@ -594,7 +626,7 @@ footer p{max-width:70ch}
       </div>
       <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a></div>
       <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
-      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html" data-i18n="ft_policy">Integritetspolicy</a><a href="kontakt.html" data-i18n="ft_contact">Kontakt</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html" data-i18n="ft_policy">Integritetspolicy</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="kontakt.html" data-i18n="ft_contact">Kontakt</a></div>
     </div>
     <div class="foot-legal">
       <span>© <span id="yr">2026</span> Thinknine · BC Process Studio</span>
@@ -636,6 +668,7 @@ const EN = {
   nav_privacy: "Privacy",
   nav_privacy_d: "Where your data is stored and when it leaves your computer.",
   nav_contact: "Contact",
+  nav_partner: "Become a partner",
   nav_contact_d: "Book a demo or ask a question.",
   cta: "Book a demo",
   nav_cta: "Get started",
@@ -767,6 +800,19 @@ const EN = {
   p3_t: "Follow test status all the way to go-live",
   p3_p: "Gather tests in suites and rounds, assign them to colleagues and see which processes are done.",
   p3_more: "More for test and project managers →",
+  pp_eyebrow: "Partner program",
+  pp_title: "Sell BC Process Studio to your customers",
+  pp_lead: "Do you work with Business Central at customers? As a partner, your whole consulting company uses BC Process Studio free of charge, and you earn commission on the licenses your customers buy.",
+  pp_cta: "Become a partner",
+  pp_more: "Read about the partner program",
+  pp1_t: "Free consultant license",
+  pp1_p: "Every consultant in your company works with BC Process Studio at all your customers.",
+  pp2_t: "Commission on your customers' licenses",
+  pp2_p: "You earn commission on the license fee of every customer linked to you, for as long as the customer pays.",
+  pp3_t: "A higher level with more customers",
+  pp3_p: "The more paying customers you have, the higher your partner level and commission.",
+  pp4_t: "Nothing for the customer to fill in",
+  pp4_p: "The customer is linked to you when your consultants work at the customer with BC Process Studio.",
   p3_a: "Test suites and test rounds",
   p3_b: "Test protocols",
   p3_c: "Go-live report to share",
