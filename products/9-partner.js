@@ -4,24 +4,24 @@
 module.exports = () => ({
   file: "partner.html", cls: "p-doc", current: "partner", noFinal: true, script: "partner.js",
   title: ["Partnerprogram", "Partner program"],
-  desc: ["Partnerprogrammet för Business Central-konsulter som säljer BC Process Studio: gratis konsultlicens och provision på kundernas licenser.",
-    "The partner program for Business Central consultants who sell BC Process Studio: a free consultant license and commission on your customers' licenses."],
+  desc: ["Partnerprogrammet för Business Central-konsulter som säljer BC Process Studio vidare: gratis konsultlicens och partnerrabatt på kundernas licenser.",
+    "The partner program for Business Central consultants who resell BC Process Studio: a free consultant license and a partner discount on your customers' licenses."],
   eyebrow: ["Partnerprogram", "Partner program"],
   h1: ["Sälj BC Process Studio till dina kunder", "Sell BC Process Studio to your customers"],
-  lead: ["Som partner använder hela ert konsultföretag BC Process Studio gratis hos alla kunder, och ni får provision på licenserna era kunder köper.",
-    "As a partner, your whole consulting company uses BC Process Studio free of charge at every customer, and you earn commission on the licenses your customers buy."],
+  lead: ["Som partner använder hela ert konsultföretag BC Process Studio gratis hos alla kunder, och ni köper era kunders licenser med partnerrabatt och fakturerar dem själva till ert eget pris.",
+    "As a partner, your whole consulting company uses BC Process Studio free of charge at every customer, and you buy your customers' licenses at a partner discount and invoice them yourselves at your own price."],
   blocks: [
     { type: "feats", title: ["Det här får ni", "What you get"], items: [
       ["Gratis konsultlicens", "Free consultant license", "Alla konsulter i ert företag får konsultlicensen gratis de första 6 månaderna, och sedan så länge ni har minst en betalande kund.",
         "Every consultant in your company gets the consultant license free for the first 6 months, and after that for as long as you have at least one paying customer."],
-      ["Provision på kundernas licenser", "Commission on your customers' licenses", "Ni får provision på licensavgiften för varje kund som är kopplad till er, så länge kunden betalar.",
-        "You earn commission on the license fee of every customer linked to you, for as long as the customer pays."],
+      ["Partnerrabatt på kundernas licenser", "Partner discount on your customers' licenses", "Vi fakturerar er listpriset minus er rabatt, och ni fakturerar kunden till det pris ni själva bestämmer.",
+        "We invoice you the list price minus your discount, and you invoice the customer at the price you decide."],
       ["Ingen kod för kunden", "Nothing for the customer to enter", "Kunden kopplas till er när era konsulter arbetar hos kunden med BC Process Studio. Vi bekräftar kopplingen när kundens licens aktiveras.",
         "The customer is linked to you when your consultants work at the customer with BC Process Studio. We confirm the link when the customer's license is activated."]
     ] },
     { type: "levels", alt: true, title: ["Nivåer", "Levels"],
-      lead: ["Nivån beror på hur många betalande kunder ni har. En ny nivå gäller befintliga kunder från deras nästa förnyelse och nya kunder direkt.",
-        "The level depends on how many paying customers you have. A new level applies to existing customers from their next renewal and to new customers straight away."],
+      lead: ["Nivån och rabatten beror på hur många betalande kunder ni har. En ny rabatt gäller befintliga kunder från deras nästa förnyelse och nya kunder direkt.",
+        "The level and discount depend on how many paying customers you have. A new discount applies to existing customers from their next renewal and to new customers straight away."],
       items: [
         ["Partner", "Partner", "1–5 betalande kunder", "1–5 paying customers", "10 %"],
         ["Premiumpartner", "Premium partner", "6–10 betalande kunder", "6–10 paying customers", "20 %"],
@@ -38,8 +38,8 @@ module.exports = () => ({
     { type: "two", alt: true, title: ["Villkor i korthet", "Terms in brief"], items: [
       ["Betalande kund", "Paying customer", "En kund med en aktiv ordinarie licens, inte en testlicens. Ert eget företag räknas inte, och varje kund hör till en partner.",
         "A customer with an active standard license, not a trial. Your own company does not count, and each customer belongs to one partner."],
-      ["Provision", "Commission", "Räknas på det kunden betalat i licensavgift, utan moms, och betalas ut kvartalsvis mot faktura från er.",
-        "Calculated on what the customer has paid in license fees, excluding VAT, and paid quarterly against your invoice."],
+      ["Fakturering", "Invoicing", "Vi fakturerar er vid varje förnyelse av en kunds licens: listpriset utan moms, inklusive extra produktionsmiljöer, minus er rabatt. Ni fakturerar kunden själva.",
+        "We invoice you at each renewal of a customer's license: the list price excluding VAT, including extra production environments, minus your discount. You invoice the customer yourselves."],
       ["Utan betalande kund", "Without a paying customer", "Har ni ingen betalande kund efter startperioden har ni 60 dagar på er. Därefter blir konsultlicensen betald. Den stängs inte av utan att vi hör av oss.",
         "If you have no paying customer after the start period you have 60 days. After that the consultant license becomes paid. It is not switched off without us contacting you."],
       ["Partneravtal", "Partner agreement", "De fullständiga villkoren får ni i partneravtalet när vi godkänt anmälan.",
