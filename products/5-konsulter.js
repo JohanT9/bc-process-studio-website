@@ -34,6 +34,6 @@ module.exports = () => ({
     ] }
   ],
   next: { title: ["Bli partner", "Become a partner"],
-    text: ["Gratis konsultlicens för hela företaget och provision på kundernas licenser.", "A free consultant license for the whole company and commission on your customers' licenses."],
+    text: ["Gratis konsultlicens för hela företaget och partnerrabatt på kundernas licenser.", "A free consultant license for the whole company and a partner discount on your customers' licenses."],
     href: "partner.html", label: ["Läs om partnerprogrammet →", "Read about the partner program →"] }
 });
