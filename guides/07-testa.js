@@ -95,7 +95,7 @@ module.exports = h => {
     ],
     next: [
       ["guide-testsviter.html", "Testsviter efter en uppdatering", "Test suites after an update", "Testa många processer och se vad som ändrats.", "Test many processes and see what changed."],
-      ["guide-page-scripting.html", "Page Scripting-test", "Page Scripting test", "Låt Business Central spela upp testet själv.", "Let Business Central replay the test by itself."],
+      ["guide-page-scripting.html", "Page Scripting-test", "Page Scripting test", "Alternativ till Player: Business Central spelar upp testet själv.", "Alternative to Player: Business Central replays the test by itself."],
       ["guide-felrapport.html", "Skapa en felrapport", "Create a bug report", "Gör ett underkänt steg till en felrapport.", "Turn a failed step into a bug report."]
     ]
   };

@@ -442,8 +442,9 @@ footer p{max-width:70ch}
       <div class="prod-text">
         <p class="eyebrow" data-i18n="s_eyebrow">Tester</p>
         <h2 data-i18n="s_title">Från dokument till test med ett klick</h2>
-        <p class="lead" data-i18n="s_lead">Kör testet bredvid Business Central eller spela upp det med Page Scripting. Samla testerna i sviter, kör en ny omgång efter varje uppdatering och få ett testprotokoll.</p>
+        <p class="lead" data-i18n="s_lead">Låt BC Process Studio Player spela upp testet åt dig i Business Central, steg för steg med en skärmbild av varje steg. Samla testerna i sviter, kör en ny omgång efter varje uppdatering och få ett testprotokoll.</p>
         <ul class="ticks">
+          <li data-i18n="s_p2">Player fyller i fält, klickar och väntar in Business Central</li>
           <li data-i18n="s_a2">Stegen bockas av medan du testar</li>
           <li data-i18n="s_b2">Se vad som är nytt fel och vad som är åtgärdat sedan förra omgången</li>
         </ul>
@@ -600,7 +601,7 @@ footer p{max-width:70ch}
       <details><summary data-i18n="a5_q">Hur fungerar licensen?</summary><p data-i18n="a5_a">Licensen gäller per Business Central-tenant, så alla användare i samma tenant delar den. En testperiod på 14 dagar startar du med Starta 14-dagars trial i BC Process Studio-knappens meny, en gång per tenant. För konsulter som arbetar i flera kunders miljöer finns personliga konsultlicenser. Licensen kostar från 1 500 kr per månad exkl. moms med alla användare, se <a href="priser.html">priser</a>.</p></details>
       <details><summary data-i18n="a6_q">Kan teamet dela ett gemensamt bibliotek?</summary><p data-i18n="a6_a">Ja. Biblioteket kan synkas via en delad mapp, till exempel i OneDrive eller i en Teams-kanals filer. Dokumentmallar och testsviter följer med, så alla ser samma sak.</p></details>
       <details><summary data-i18n="a7_q">Kan dokumenten se ut som våra egna?</summary><p data-i18n="a7_a">Ja. Kopiera en dokumentmall och ge den er logotyp, ert företagsnamn, er färg, ert typsnitt och er sidfot. Du väljer också vilka avsnitt dokumenten ska ha, till exempel försättsblad och innehållsförteckning. En ändring i mallen syns i alla dokument som använder den, och innehållet i dokumenten ändras aldrig.</p></details>
-      <details><summary data-i18n="a8_q">Kan testerna köras automatiskt?</summary><p data-i18n="a8_a">Delvis. Spara inspelningen som ett Page Scripting-test och spela upp det med Business Central Page Scripting. Om testet är startat i BC Process Studio samtidigt räknas varje steg som spelas upp och får en skärmbild. Ett steg där Business Central visar ett fel underkänns med felmeddelandet.</p></details>
+      <details><summary data-i18n="a8_q">Kan testerna köras automatiskt?</summary><p data-i18n="a8_a">Ja. Med tillägget BC Process Studio Player spelar BC Process Studio upp testet åt dig i Business Central, ett steg i taget eller alla i följd. Player fyller i fält, klickar på knappar och väntar tills Business Central är klart innan nästa steg. Varje steg får ett resultat och en skärmbild, och ett steg där Business Central visar ett fel underkänns med felmeddelandet. Före bokföring, släpp och borttagning stannar uppspelningen om du vill, och steg den inte kan göra lämnar den till dig. Som alternativ kan du spara testet som ett Page Scripting-test och spela upp det med Business Central Page Scripting, till exempel där Player inte kan installeras.</p></details>
     </div>
   </div>
 </section>
@@ -740,7 +741,8 @@ const EN = {
   d_m_s3: "Choose <b>Post…</b> and confirm.",
   s_eyebrow: "Tests",
   s_title: "From document to test in one click",
-  s_lead: "Run the test beside Business Central or play it back with Page Scripting. Gather tests in suites, run a new round after every update and get a test protocol.",
+  s_lead: "Let BC Process Studio Player play the test for you in Business Central, step by step with a screenshot of every step. Gather tests in suites, run a new round after every update and get a test protocol.",
+  s_p2: "Player fills in fields, clicks and waits for Business Central",
   s_a2: "Steps are checked off as you test",
   s_b2: "See what is a new failure and what is fixed since the last round",
   s_more: "Read more about tests →",
@@ -843,7 +845,7 @@ const EN = {
   a7_q: "Can the documents look like our own?",
   a7_a: "Yes. Copy a document template and give it your logo, company name, colour, font and footer. You also choose which sections documents have, such as a cover page and a table of contents. A change to the template shows in every document that uses it, and the content of the documents is never changed.",
   a8_q: "Can the tests run automatically?",
-  a8_a: "Partly. Save the recording as a Page Scripting test and play it back with Business Central Page Scripting. When the test is started in BC Process Studio at the same time, every step played back counts and gets a screenshot. A step where Business Central shows an error fails with its message.",
+  a8_a: "Yes. With the BC Process Studio Player extension, BC Process Studio plays the test for you in Business Central, one step at a time or all in a row. Player fills in fields, clicks buttons and waits until Business Central is ready before the next step. Every step gets a result and a screenshot, and a step where Business Central shows an error fails with its message. Playback can stop before posting, releasing and deleting, and leaves steps it cannot do to you. As an alternative you can save the test as a Page Scripting test and play it back with Business Central Page Scripting, for example where Player cannot be installed.",
   e_title2: "Make your first recording today",
   e_lead2: "Install the extension and try it for 14 days, or book a demo and we will record one of your processes together.",
   ft_tag: "Process documents, tests and bug reports for Business Central.",
