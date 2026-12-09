@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css?v=442eba5f">
 <link rel="stylesheet" href="site-nav.css?v=61951788">
-<link rel="stylesheet" href="produkt.css?v=2c6e9ae4">
+<link rel="stylesheet" href="produkt.css?v=95a2b542">
 </head>
 <body class="p-live">
 <!-- Byggd av build-products.js från products/3-go-live.js. Ändra där och kör node build-products.js. -->
@@ -60,12 +60,12 @@
 <main>
 <section class="hero p-hero">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="p11">Go-live-analys</p>
-    <h1 data-i18n="p12">Se vilka processer som är redo för go-live</h1>
-    <p class="lead" data-i18n="p13">Granskning, tester och felrapporter samlade i ett svar. Du ser vad som återstår och vad du gör härnäst.</p>
+    <p class="eyebrow" data-i18n="p21">Go-live-analys</p>
+    <h1 data-i18n="p22">Se vilka processer som är redo för go-live</h1>
+    <p class="lead" data-i18n="p23">Granskning, tester och felrapporter samlade i ett svar. Du ser vad som återstår och vad du gör härnäst.</p>
     <div class="row">
-      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p14">Prova gratis</a>
-      <a class="btn btn-ghost" href="guide-go-live.html" data-i18n="p15">Läs guiden</a>
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p24">Prova gratis</a>
+      <a class="btn btn-ghost" href="guide-go-live.html" data-i18n="p25">Läs guiden</a>
     </div>
   </div>
 </section>
@@ -73,53 +73,61 @@
 <div class="wrap p-shot">
   <figure class="p-frame" style="margin:0">
     <div class="p-ex" role="img" data-i18n-attr="aria-label:ex_label" aria-label="Exempel på go-live-analysen med svaret och tre rutor">
-      <span class="ex" data-i18n="p16">Exempel</span>
-      <h3><span class="ph" data-i18n="p1">[X]</span> <span data-i18n="p2">av</span> <span class="ph" data-i18n="p3">[X]</span> <span data-i18n="p4">processer är redo för go-live</span></h3>
-      <p class="sub"><span data-i18n="p5">Bedöms mot</span> <span class="ph" data-i18n="p6">[Testsvit]</span> · <span class="ph" data-i18n="p7">[Datum]</span></p>
+      <span class="ex" data-i18n="p26">Exempel</span>
+      <h3><span data-i18n="p1">11 av 14 processer är klara för go-live</span></h3>
+      <p class="sub"><span data-i18n="p2">Bedöm mot</span>: UAT · Business Central 28.0 · <span data-i18n="p3">testsviter: 2</span></p>
       <div class="ex-tiles">
-        <div><span data-i18n="p8">Granskade</span><b>[X]</b></div>
-        <div><span data-i18n="p9">Testade och godkända</span><b>[X]</b></div>
-        <div><span data-i18n="p10">Öppna felrapporter</span><b>[X]</b></div>
+        <div class=""><span data-i18n="p4">Granskade</span><b>13</b><small data-i18n="p5">av 14</small></div>
+        <div class=""><span data-i18n="p6">Testade och godkända</span><b>12</b><small data-i18n="p7">av 14</small></div>
+        <div class="bad"><span data-i18n="p8">Öppna felrapporter</span><b>1</b></div>
+      </div>
+      <div class="ex-groups">
+        <h4 data-i18n="p9">Rätta fel</h4>
+        <ul><li><span><b data-i18n="p10">Skapa och bokföra försäljningsorder</b><small data-i18n="p11">Öppen felrapport: Bokföring av försäljningsorder 1043 stoppas</small></span><span class="ex-act" data-i18n="p12">Öppna testet</span></li></ul>
+        <h4 data-i18n="p13">Testa</h4>
+        <ul><li><span><b data-i18n="p14">Kreditnota till kund</b><small data-i18n="p15">Inte testad i UAT</small></span><span class="ex-act" data-i18n="p16">Kör test</span></li></ul>
+        <h4 data-i18n="p17">Slutför granskningen</h4>
+        <ul><li><span><b data-i18n="p18">Inleverans till lagerplats</b><small data-i18n="p19">Granskningen är inte slutförd: 5 av 7 steg godkända</small></span><span class="ex-act" data-i18n="p20">Öppna dokumentet</span></li></ul>
       </div>
     </div>
-    <figcaption class="p-cap" data-i18n="p17">Förenklad exempelbild. [X] står för det som visas från era egna processer.</figcaption>
+    <figcaption class="p-cap" data-i18n="p27">Förenklad exempelbild med påhittade exempeldata.</figcaption>
   </figure>
 </div>
 
 <section class="p-sec">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="p18">En process är redo när tre saker stämmer</h2><p data-i18n="p19">Samma definition för alla processer, så att svaret går att lita på.</p></div><ol class="p-steps"><li><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3 data-i18n="p20">Granskad</h3><p data-i18n="p21">Granskningen av dokumentet är klar.</p></li><li><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3 data-i18n="p22">Testad och godkänd</h3><p data-i18n="p23">Det senaste testet i den version ni bedömer gick igenom.</p></li><li><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3 data-i18n="p24">Inga öppna felrapporter</h3><p data-i18n="p25">Inga felrapporter från processens tester är fortfarande öppna.</p></li></ol>
+    <div class="head"><h2 data-i18n="p28">En process är redo när tre saker stämmer</h2><p data-i18n="p29">Samma definition för alla processer, så att svaret går att lita på.</p></div><ol class="p-steps"><li><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3 data-i18n="p30">Granskad</h3><p data-i18n="p31">Granskningen av dokumentet är klar.</p></li><li><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3 data-i18n="p32">Testad och godkänd</h3><p data-i18n="p33">Det senaste testet i den version ni bedömer gick igenom.</p></li><li><span class="n" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3 data-i18n="p34">Inga öppna felrapporter</h3><p data-i18n="p35">Inga felrapporter från processens tester är fortfarande öppna.</p></li></ol>
   </div>
 </section>
 
 <section class="p-sec alt">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="p26">Från läge till nästa steg</h2></div><div class="p-feats"><div><h3 data-i18n="p27">Vad återstår</h3><p data-i18n="p28">Processerna grupperas efter vad som ska göras, med knappar för nästa steg.</p></div><div><h3 data-i18n="p29">Per område</h3><p data-i18n="p30">Se hur många som är redo inom försäljning, inköp, lager och andra områden.</p></div><div><h3 data-i18n="p31">Kritiska processer först</h3><p data-i18n="p32">Markera processer som kritiska eller som inte behövs för go-live.</p></div><div><h3 data-i18n="p33">Luckor i testningen</h3><p data-i18n="p34">Processer som ingen testsvit täcker visas, och kan läggas till med ett klick.</p></div><div><h3 data-i18n="p35">Rapport att dela</h3><p data-i18n="p36">Skriv ut eller spara go-live-rapporten som PDF och dela den med projektet.</p></div><div><h3 data-i18n="p37">Ett ärligt svar</h3><p data-i18n="p38">Arkiverade processer räknas inte bort i tysthet, och ett gammalt test räknas inte som klart.</p></div></div>
+    <div class="head"><h2 data-i18n="p36">Från läge till nästa steg</h2></div><div class="p-feats"><div><h3 data-i18n="p37">Vad återstår</h3><p data-i18n="p38">Processerna grupperas efter vad som ska göras, med knappar för nästa steg.</p></div><div><h3 data-i18n="p39">Per område</h3><p data-i18n="p40">Se hur många som är redo inom försäljning, inköp, lager och andra områden.</p></div><div><h3 data-i18n="p41">Kritiska processer först</h3><p data-i18n="p42">Markera processer som kritiska eller som inte behövs för go-live.</p></div><div><h3 data-i18n="p43">Luckor i testningen</h3><p data-i18n="p44">Processer som ingen testsvit täcker visas, och kan läggas till med ett klick.</p></div><div><h3 data-i18n="p45">Rapport att dela</h3><p data-i18n="p46">Skriv ut eller spara go-live-rapporten som PDF och dela den med projektet.</p></div><div><h3 data-i18n="p47">Ett ärligt svar</h3><p data-i18n="p48">Arkiverade processer räknas inte bort i tysthet, och ett gammalt test räknas inte som klart.</p></div></div>
   </div>
 </section>
 
 <section class="p-sec">
   <div class="wrap">
-    <p class="p-quote" data-i18n="p39">Analysen visar läget. Beslutet att gå live fattar ni.</p>
+    <p class="p-quote" data-i18n="p49">Analysen visar läget. Beslutet att gå live fattar ni.</p>
   </div>
 </section>
 
 <section class="p-sec" style="padding-top:0">
   <div class="wrap">
     <div class="p-next">
-      <div><h2 data-i18n="p40">Börja med testerna</h2><p data-i18n="p41">Go-live-analysen bygger på testerna ni kör i BC Process Studio.</p></div>
-      <a class="btn btn-line" href="tester.html" data-i18n="p42">Läs om tester →</a>
+      <div><h2 data-i18n="p50">Börja med testerna</h2><p data-i18n="p51">Go-live-analysen bygger på testerna ni kör i BC Process Studio.</p></div>
+      <a class="btn btn-line" href="tester.html" data-i18n="p52">Läs om tester →</a>
     </div>
   </div>
 </section>
 
 <section class="final" style="margin-top:0">
   <div class="wrap">
-    <h2 data-i18n="p43">Se det med era egna processer</h2>
-    <p class="lead" data-i18n="p44">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
+    <h2 data-i18n="p53">Se det med era egna processer</h2>
+    <p class="lead" data-i18n="p54">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
     <div class="row">
-      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p45">Kom igång</a>
-      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p46">Kontakta oss</a>
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p55">Kom igång</a>
+      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p56">Kontakta oss</a>
     </div>
   </div>
 </section>
@@ -127,13 +135,13 @@
 
 <footer>
   <div class="wrap">
-    <p data-i18n="p47">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p data-i18n="p57">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
     <p>© <span id="yr"></span> BC Process Studio</p>
   </div>
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"Go-live – BC Process Studio","_desc":"The go-live analysis in BC Process Studio shows which Business Central processes are reviewed, tested and free of open bug reports.","nav_label":"Site","ex_label":"Example of the go-live analysis with the answer and three tiles","p1":"[X]","p2":"of","p3":"[X]","p4":"processes are ready for go-live","p5":"Assessed against","p6":"[Test suite]","p7":"[Date]","p8":"Reviewed","p9":"Tested and passed","p10":"Open bug reports","p11":"Go-live analysis","p12":"See which processes are ready for go-live","p13":"Reviews, tests and bug reports gathered in one answer. You see what is left and what to do next.","p14":"Try it free","p15":"Read the guide","p16":"Example","p17":"Simplified example. [X] stands for what is shown from your own processes.","p18":"A process is ready when three things are true","p19":"The same definition for every process, so you can trust the answer.","p20":"Reviewed","p21":"The review of the document is complete.","p22":"Tested and passed","p23":"The latest test in the version you are assessing passed.","p24":"No open bug reports","p25":"No bug reports from the process's tests are still open.","p26":"From status to next step","p27":"What is left","p28":"The processes are grouped by what needs doing, with buttons for the next step.","p29":"By area","p30":"See how many are ready in sales, purchasing, inventory and other areas.","p31":"Critical processes first","p32":"Mark processes as critical or as not needed for go-live.","p33":"Gaps in the testing","p34":"Processes no test suite covers are shown, and can be added with one click.","p35":"A report to share","p36":"Print or save the go-live report as PDF and share it with the project.","p37":"An honest answer","p38":"Archived processes are not quietly left out, and an old test does not count as done.","p39":"The analysis shows where you stand. The decision to go live is yours.","p40":"Start with the tests","p41":"The go-live analysis builds on the tests you run in BC Process Studio.","p42":"Read about tests →","p43":"See it with your own processes","p44":"Install the extension and try it for 14 days, or get in touch and we will show you.","p45":"Get started","p46":"Contact us","p47":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+window.GUIDE_EN = {"_title":"Go-live – BC Process Studio","_desc":"The go-live analysis in BC Process Studio shows which Business Central processes are reviewed, tested and free of open bug reports.","nav_label":"Site","ex_label":"Example of the go-live analysis with the answer and three tiles","p1":"11 of 14 processes are ready for go-live","p2":"Assess against","p3":"test suites: 2","p4":"Reviewed","p5":"of 14","p6":"Tested and passed","p7":"of 14","p8":"Open bug reports","p9":"Fix failures","p10":"Create and post a sales order","p11":"Open bug report: Posting sales order 1043 stops","p12":"Open the test","p13":"Test","p14":"Credit memo to customer","p15":"Not tested in UAT","p16":"Run test","p17":"Complete the review","p18":"Receipt to bin","p19":"Review not completed: 5 of 7 steps approved","p20":"Open the document","p21":"Go-live analysis","p22":"See which processes are ready for go-live","p23":"Reviews, tests and bug reports gathered in one answer. You see what is left and what to do next.","p24":"Try it free","p25":"Read the guide","p26":"Example","p27":"Simplified example with made-up sample data.","p28":"A process is ready when three things are true","p29":"The same definition for every process, so you can trust the answer.","p30":"Reviewed","p31":"The review of the document is complete.","p32":"Tested and passed","p33":"The latest test in the version you are assessing passed.","p34":"No open bug reports","p35":"No bug reports from the process's tests are still open.","p36":"From status to next step","p37":"What is left","p38":"The processes are grouped by what needs doing, with buttons for the next step.","p39":"By area","p40":"See how many are ready in sales, purchasing, inventory and other areas.","p41":"Critical processes first","p42":"Mark processes as critical or as not needed for go-live.","p43":"Gaps in the testing","p44":"Processes no test suite covers are shown, and can be added with one click.","p45":"A report to share","p46":"Print or save the go-live report as PDF and share it with the project.","p47":"An honest answer","p48":"Archived processes are not quietly left out, and an old test does not count as done.","p49":"The analysis shows where you stand. The decision to go live is yours.","p50":"Start with the tests","p51":"The go-live analysis builds on the tests you run in BC Process Studio.","p52":"Read about tests →","p53":"See it with your own processes","p54":"Install the extension and try it for 14 days, or get in touch and we will show you.","p55":"Get started","p56":"Contact us","p57":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="guide.js?v=0ac131e6"></script>
 <script src="site-menu.js?v=a1637243"></script>

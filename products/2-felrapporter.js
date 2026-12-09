@@ -10,14 +10,17 @@ module.exports = ({ t, ph }) => ({
     "Show the error once in Business Central. The report gets the steps, the error message, technical details and screenshots."],
   guide: ["guide-felrapport.html", "Läs guiden", "Read the guide"],
   exLabel: ["Exempel på en felrapport med felmeddelande, steg och skärmbilder", "Example of a bug report with the error message, steps and screenshots"],
-  example: `<h3>${ph("[Rubrik på felet]", "[Title of the bug]")}</h3>
-      <p class="sub">${ph("[Sida i Business Central]", "[Business Central page]")} · ${ph("[Företag]", "[Company]")} · ${ph("[Datum]", "[Date]")}</p>
-      <div class="ex-err">${t("Felmeddelande", "Error message", "b")}${ph("[Felmeddelandet som Business Central visade]", "[The error message Business Central showed]")}</div>
+  example: `<h3>${t("Bokföring av försäljningsorder 1043 stoppas", "Posting sales order 1043 stops")}</h3>
+      <p class="sub">${t("Försäljningsorder", "Sales Order")} · Testbolaget AB · UAT · Business Central 28.0 · 2026-12-09</p>
+      <div class="ex-err">${t("Felmeddelande", "Error message", "b")}${t("Lokationskod måste ha ett värde i Försäljningsrad: Dokumenttyp=Order, Dokumentnr=1043, Radnr=10000. Det får inte vara noll eller tomt.", "Location Code must have a value in Sales Line: Document Type=Order, Document No.=1043, Line No.=10000. It cannot be zero or empty.")}</div>
       <div class="ex-cols">
-        <div>${t("Steg för att återskapa", "Steps to reproduce", "h4")}<ol><li>${ph("[Steg]", "[Step]")}</li><li>${ph("[Steg]", "[Step]")}</li><li>${ph("[Steg]", "[Step]")}</li></ol></div>
-        <div>${t("Skärmbilder", "Screenshots", "h4")}<div class="ex-pics" aria-hidden="true"><div class="bf"><div class="bf-bar"></div><div class="bf-body"><span class="bf-sk" style="width:60%;height:9px"></span><div class="bf-f hit"><span class="bf-sk"></span><i></i></div><div class="bf-f"><span class="bf-sk"></span><i></i></div></div></div><div class="bf"><div class="bf-bar"></div><div class="bf-body"><span class="bf-sk" style="width:60%;height:9px"></span><div class="bf-err">${t("Fel", "Error")}</div><div class="bf-f"><span class="bf-sk"></span><i></i></div></div></div></div></div>
-      </div>
-      <div class="ex-btns">${t("E-posta PDF", "Email PDF", "span", 'class="main"')}${t("Dela i Teams", "Share in Teams")}${t("Exportera PDF", "Export PDF")}</div>`,
+        <div>${t("Steg för att återskapa", "Steps to reproduce", "h4")}<ol><li>${t("Öppna försäljningsorder 1043.", "Open sales order 1043.")}</li><li>${t("Välj <b>Bokför…</b> i åtgärdsfältet.", "Choose <b>Post…</b> in the action bar.")}</li><li>${t("Välj <b>Leverera och fakturera</b> och <b>OK</b>.", "Choose <b>Ship and Invoice</b> and <b>OK</b>.")}</li></ol>
+          ${t("Tekniska detaljer", "Technical details", "h4", 'class="ex-h4b"')}<p class="ex-tech">${t("Sida 42 Försäljningsorder · Användare TESTARE1 · 10:42", "Page 42 Sales Order · User TESTER1 · 10:42")}</p></div>
+        <div>${t("Skärmbilder", "Screenshots", "h4")}<div class="ex-pics" aria-hidden="true">
+          <div class="bf"><div class="bf-bar">${t("Försäljningsorder", "Sales Order")}</div><div class="bf-body"><p class="bf-title">1043 · Demokund AB</p><div class="bf-acts"><span class="bf-hitbtn">${t("Bokför…", "Post…")}</span><span>${t("Släpp", "Release")}</span></div><div class="bf-f"><span>${t("Kundnamn", "Customer Name")}</span><i>Demokund AB</i></div><div class="bf-f"><span>Status</span><i>${t("Släppt", "Released")}</i></div></div></div>
+          <div class="bf"><div class="bf-bar">${t("Försäljningsorder", "Sales Order")}</div><div class="bf-body"><p class="bf-title">1043 · Demokund AB</p><div class="bf-dlg"><div class="bf-err">${t("Lokationskod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line.")}</div><span class="bf-ok">OK</span></div></div></div>
+        </div></div>
+      </div>`,
   blocks: [
     { type: "two", title: ["Två sätt att rapportera", "Two ways to report"], items: [
       ["Spela in felet", "Record the bug", "Välj Rapportera ett problem och gör om det som gick fel. Inspelningen startar direkt och rapporten öppnas när du stoppar. Det fungerar även när Business Central inte visar något felmeddelande.",

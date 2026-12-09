@@ -13,26 +13,32 @@ module.exports = ({ t, ph }) => {
       "Record a process in Business Central. You get steps, screenshots and highlights, ready to review and share."],
     guide: ["guide-dokumentera.html", "Läs guiden", "Read the guide"],
     exLabel: ["Exempel på ett processdokument med steg och skärmbild", "Example of a process document with steps and a screenshot"],
-    example: `<h3>${ph("[Processnamn]", "[Process name]")}</h3>
-      <p class="sub">${ph("[Företag]", "[Company]")} · ${ph("[Version]", "[Version]")} · ${ph("[Datum]", "[Date]")}</p>
+    example: `<div class="ex-dhead"><span class="ex-logo"></span><div><h3>${t("Skapa och bokföra försäljningsorder", "Create and post a sales order")}</h3>
+      <p class="sub">Testbolaget AB · ${t("Version 3", "Version 3")} · ${t("Granskad 2026-12-02", "Reviewed 2026-12-02")}</p></div></div>
       <div class="ex-doc">
-        <ol class="ex-dsteps">
-          ${step(1, "Öppna sidan [Sida] i Business Central.", "Open the [Page] page in Business Central.")}
-          ${step(2, "Ange [värde] i fältet [Fält].", "Enter [value] in the [Field] field.")}
-          ${step(3, "Välj [Åtgärd].", "Choose [Action].")}
-        </ol>
+        <div>
+          <p class="ex-dsec">${t("1. Skapa order", "1. Create the order")}</p>
+          <ol class="ex-dsteps">
+            ${step(1, "Öppna sidan <b>Försäljningsorder</b> och välj <b>Ny</b>.", "Open the <b>Sales Orders</b> page and choose <b>New</b>.")}
+            ${step(2, "Ange kunden i fältet <b>Kundnamn</b>.", "Enter the customer in the <b>Customer Name</b> field.")}
+            ${step(3, "Ange <b>Artikelnr</b> och <b>Antal</b> på raden.", "Enter the <b>Item No.</b> and <b>Quantity</b> on the line.")}
+            ${step(4, "Välj <b>Bokför…</b> och sedan <b>Leverera och fakturera</b>.", "Choose <b>Post…</b> and then <b>Ship and Invoice</b>.")}
+          </ol>
+        </div>
         <div class="ex-shot bf" aria-hidden="true">
           <div class="bf-bar">Dynamics 365 Business Central</div>
           <div class="bf-body">
-            <p class="bf-title">${t("[Sida]", "[Page]")}</p>
-            <div class="bf-acts"><span class="bf-sk" style="width:34px"></span><span class="bf-sk" style="width:28px"></span><span class="bf-sk" style="width:40px"></span></div>
+            <p class="bf-title">${t("Försäljningsorder · Ny", "Sales Order · New")}</p>
+            <div class="bf-acts"><span>${t("Bokför", "Post")}</span><span>${t("Släpp", "Release")}</span><span>${t("Fler alternativ", "More options")}</span></div>
             <p class="bf-sec">${t("Allmänt", "General")}</p>
             <div class="bf-grid">
-              <div class="bf-f"><span class="bf-sk"></span><i></i></div>
-              <div class="bf-f hit"><span>${t("[Fält]", "[Field]")}</span><i>${t("[värde]", "[value]")}</i></div>
-              <div class="bf-f"><span class="bf-sk"></span><i></i></div>
-              <div class="bf-f"><span class="bf-sk"></span><i></i></div>
+              <div class="bf-f"><span>${t("Kundnr", "Customer No.")}</span><i>10000</i></div>
+              <div class="bf-f hit"><span>${t("Kundnamn", "Customer Name")}</span><i>Demokund AB</i></div>
+              <div class="bf-f"><span>${t("Orderdatum", "Order Date")}</span><i>2026-12-09</i></div>
+              <div class="bf-f"><span>Status</span><i>${t("Öppen", "Open")}</i></div>
             </div>
+            <p class="bf-sec">${t("Rader", "Lines")}</p>
+            <div class="bf-lines"><span>${t("Nr", "No.")}</span><span>${t("Beskrivning", "Description")}</span><span>${t("Antal", "Quantity")}</span><span>1000</span><span>${t("Cykel, standard", "Bicycle, standard")}</span><span>5</span></div>
           </div>
         </div>
       </div>`,
