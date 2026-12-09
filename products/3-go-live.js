@@ -1,6 +1,8 @@
 // Produktsidan Go-live. Begrepp som i tillägget (goLive.* i src/ui/i18n.js, se guides/14-go-live.js).
 module.exports = ({ t, ph }) => {
-  const tile = (sv, en) => `<div>${t(sv, en)}<b>[X]</b></div>`;
+  const tile = (sv, en, n, of, cls = "") => `<div class="${cls}">${t(sv, en)}<b>${n}</b>${of ? t(`av ${of}`, `of ${of}`, "small") : ""}</div>`;
+  const row = (title, ten, chk, cen, act, aen) =>
+    `<li><span>${t(title, ten, "b")}${t(chk, cen, "small")}</span>${t(act, aen, "span", 'class="ex-act"')}</li>`;
   return {
     file: "go-live.html", cls: "p-live", current: "golive",
     title: ["Go-live", "Go-live"],
@@ -12,12 +14,20 @@ module.exports = ({ t, ph }) => {
       "Reviews, tests and bug reports gathered in one answer. You see what is left and what to do next."],
     guide: ["guide-go-live.html", "Läs guiden", "Read the guide"],
     exLabel: ["Exempel på go-live-analysen med svaret och tre rutor", "Example of the go-live analysis with the answer and three tiles"],
-    example: `<h3>${ph()} ${t("av", "of")} ${ph()} ${t("processer är redo för go-live", "processes are ready for go-live")}</h3>
-      <p class="sub">${t("Bedöms mot", "Assessed against")} ${ph("[Testsvit]", "[Test suite]")} · ${ph("[Datum]", "[Date]")}</p>
+    example: `<h3>${t("11 av 14 processer är klara för go-live", "11 of 14 processes are ready for go-live")}</h3>
+      <p class="sub">${t("Bedöm mot", "Assess against")}: UAT · Business Central 28.0 · ${t("testsviter: 2", "test suites: 2")}</p>
       <div class="ex-tiles">
-        ${tile("Granskade", "Reviewed")}
-        ${tile("Testade och godkända", "Tested and passed")}
-        ${tile("Öppna felrapporter", "Open bug reports")}
+        ${tile("Granskade", "Reviewed", 13, 14)}
+        ${tile("Testade och godkända", "Tested and passed", 12, 14)}
+        ${tile("Öppna felrapporter", "Open bug reports", 1, 0, "bad")}
+      </div>
+      <div class="ex-groups">
+        ${t("Rätta fel", "Fix failures", "h4")}
+        <ul>${row("Skapa och bokföra försäljningsorder", "Create and post a sales order", "Öppen felrapport: Bokföring av försäljningsorder 1043 stoppas", "Open bug report: Posting sales order 1043 stops", "Öppna testet", "Open the test")}</ul>
+        ${t("Testa", "Test", "h4")}
+        <ul>${row("Kreditnota till kund", "Credit memo to customer", "Inte testad i UAT", "Not tested in UAT", "Kör test", "Run test")}</ul>
+        ${t("Slutför granskningen", "Complete the review", "h4")}
+        <ul>${row("Inleverans till lagerplats", "Receipt to bin", "Granskningen är inte slutförd: 5 av 7 steg godkända", "Review not completed: 5 of 7 steps approved", "Öppna dokumentet", "Open the document")}</ul>
       </div>`,
     blocks: [
       { type: "steps", check: true, title: ["En process är redo när tre saker stämmer", "A process is ready when three things are true"],

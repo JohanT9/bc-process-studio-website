@@ -1,7 +1,8 @@
 // Produktsidan Tester. Knappnamn och statusar som i tillägget (test.* i src/ui/i18n.js).
 module.exports = ({ t, ph }) => {
-  const step = (n, cls, sv, en) =>
-    `<li><span class="n">${n}</span>${ph("[Steg från dokumentet]", "[Step from the document]")}${t(sv, en, "span", `class="st ${cls}"`)}</li>`;
+  const step = (n, cls, sv, en, ssv, sen, how = "", note = "") =>
+    `<li><span class="n">${n}</span><span class="ex-stxt">${t(ssv, sen)}${how}${note}</span>${t(sv, en, "span", `class="st ${cls}"`)}</li>`;
+  const play = t("Vid uppspelningen", "In playback", "small", 'class="ex-how"');
   return {
     file: "tester.html", cls: "p-test", current: "tests",
     title: ["Tester", "Tests"],
@@ -13,15 +14,15 @@ module.exports = ({ t, ph }) => {
       "Turn a process document into a test with one click and let BC Process Studio Player play it for you in Business Central. Run it again after every upgrade and get a test protocol."],
     guide: ["guide-testa.html", "Läs guiden", "Read the guide"],
     exLabel: ["Exempel på en testkörning med stegen och deras resultat", "Example of a test run with the steps and their results"],
-    example: `<h3>${t("Test:", "Test:")} ${ph("[Processnamn]", "[Process name]")}</h3>
-      <p class="sub">${ph("[Miljö]", "[Environment]")} · ${ph("[Version]", "[Version]")} · ${t("Testade steg:", "Steps tested:")} ${ph()} ${t("av", "of")} ${ph()}</p>
+    example: `<h3>${t("Test: Skapa och bokföra försäljningsorder", "Test: Create and post a sales order")}</h3>
+      <p class="sub">UAT · Business Central 28.0 · ${t("Testade steg: 4 av 5", "Steps tested: 4 of 5")}</p>
       <div class="ex-bar"><i></i></div>
       <ol class="ex-steps">
-        ${step(1, "ok", "Godkänt", "Passed")}
-        ${step(2, "ok", "Godkänt", "Passed")}
-        ${step(3, "no", "Underkänt", "Failed")}
-        ${step(4, "skip", "Överhoppat", "Skipped")}
-        ${step(5, "todo", "Ej testat", "Not run")}
+        ${step(1, "ok", "Godkänt", "Passed", "Öppna sidan <b>Försäljningsorder</b> och välj <b>Ny</b>.", "Open the <b>Sales Orders</b> page and choose <b>New</b>.", play)}
+        ${step(2, "ok", "Godkänt", "Passed", "Ange kunden i fältet <b>Kundnamn</b>.", "Enter the customer in the <b>Customer Name</b> field.", play)}
+        ${step(3, "ok", "Godkänt", "Passed", "Ange <b>Artikelnr</b> och <b>Antal</b> på raden.", "Enter the <b>Item No.</b> and <b>Quantity</b> on the line.", play)}
+        ${step(4, "no", "Underkänt", "Failed", "Välj <b>Bokför…</b> och sedan <b>Leverera och fakturera</b>.", "Choose <b>Post…</b> and then <b>Ship and Invoice</b>.", play, t("Business Central: Lokationskod måste ha ett värde i Försäljningsrad.", "Business Central: Location Code must have a value in Sales Line.", "small", 'class="ex-note"'))}
+        ${step(5, "todo", "Ej testat", "Not run", "Öppna den bokförda fakturan och kontrollera beloppet.", "Open the posted invoice and check the amount.")}
       </ol>`,
     blocks: [
       { type: "steps", title: ["Från dokument till testprotokoll", "From document to test protocol"], items: [
