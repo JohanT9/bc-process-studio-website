@@ -37,7 +37,7 @@ const NAV_EN = {
   nav_guides: "Guides", nav_guides_d: "Step by step for every feature.",
   nav_news: "What's new", nav_news_d: "What is new in each version.",
   nav_privacy: "Privacy", nav_privacy_d: "Where your data is stored and when it leaves your computer.",
-  nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question.", nav_partner: "Become a partner"
+  nav_pricing: "Pricing", nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question.", nav_partner: "Become a partner"
 };
 
 function nav(current) {
@@ -56,6 +56,7 @@ function nav(current) {
   return `<button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
     <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       ${menus}
+      <a class="nav-link" href="priser.html"${current === "pricing" ? ' aria-current="page"' : ""} data-i18n="nav_pricing">Priser</a>
       <a class="nav-link" href="kontakt.html"${current === "contact" ? ' aria-current="page"' : ""} data-i18n="nav_contact">Kontakt</a>
       <a class="nav-partner" href="partner.html"${current === "partner" ? ' aria-current="page"' : ""} data-i18n="nav_partner">Bli partner</a>
       <a class="nav-cta" href="kom-igang.html"${current === "start" ? ' aria-current="page"' : ""} data-i18n="nav_cta">Kom igång</a>

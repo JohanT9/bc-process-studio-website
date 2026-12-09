@@ -38,8 +38,8 @@ module.exports = () => ({
     { type: "two", alt: true, title: ["Villkor i korthet", "Terms in brief"], items: [
       ["Betalande kund", "Paying customer", "En kund med en aktiv ordinarie licens, inte en testlicens. Ert eget företag räknas inte, och varje kund hör till en partner.",
         "A customer with an active standard license, not a trial. Your own company does not count, and each customer belongs to one partner."],
-      ["Fakturering", "Invoicing", "Vi fakturerar er vid varje förnyelse av en kunds licens: listpriset utan moms, inklusive extra produktionsmiljöer, minus er rabatt. Ni fakturerar kunden själva.",
-        "We invoice you at each renewal of a customer's license: the list price excluding VAT, including extra production environments, minus your discount. You invoice the customer yourselves."],
+      ["Fakturering", "Invoicing", "Kundlicenser via partner gäller 12 månader. Vi fakturerar er vid varje förnyelse: <a href=\"priser.html\">listpriset</a> för årsabonnemang utan moms, inklusive extra produktionsmiljöer, minus er rabatt. Ni fakturerar kunden själva.",
+        "Customer licenses through a partner run for 12 months. We invoice you at each renewal: the yearly <a href=\"priser.html\">list price</a> excluding VAT, including extra production environments, minus your discount. You invoice the customer yourselves."],
       ["Utan betalande kund", "Without a paying customer", "Har ni ingen betalande kund efter startperioden har ni 60 dagar på er. Därefter blir konsultlicensen betald. Den stängs inte av utan att vi hör av oss.",
         "If you have no paying customer after the start period you have 60 days. After that the consultant license becomes paid. It is not switched off without us contacting you."],
       ["Partneravtal", "Partner agreement", "De fullständiga villkoren får ni i partneravtalet när vi godkänt anmälan.",
