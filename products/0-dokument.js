@@ -21,7 +21,20 @@ module.exports = ({ t, ph }) => {
           ${step(2, "Ange [värde] i fältet [Fält].", "Enter [value] in the [Field] field.")}
           ${step(3, "Välj [Åtgärd].", "Choose [Action].")}
         </ol>
-        <div class="ex-shot" aria-hidden="true"><span class="hl"></span></div>
+        <div class="ex-shot bf" aria-hidden="true">
+          <div class="bf-bar">Dynamics 365 Business Central</div>
+          <div class="bf-body">
+            <p class="bf-title">${t("[Sida]", "[Page]")}</p>
+            <div class="bf-acts"><span class="bf-sk" style="width:34px"></span><span class="bf-sk" style="width:28px"></span><span class="bf-sk" style="width:40px"></span></div>
+            <p class="bf-sec">${t("Allmänt", "General")}</p>
+            <div class="bf-grid">
+              <div class="bf-f"><span class="bf-sk"></span><i></i></div>
+              <div class="bf-f hit"><span>${t("[Fält]", "[Field]")}</span><i>${t("[värde]", "[value]")}</i></div>
+              <div class="bf-f"><span class="bf-sk"></span><i></i></div>
+              <div class="bf-f"><span class="bf-sk"></span><i></i></div>
+            </div>
+          </div>
+        </div>
       </div>`,
     blocks: [
       { type: "steps", title: ["Från inspelning till färdigt dokument", "From recording to finished document"], items: [

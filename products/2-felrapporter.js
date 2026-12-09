@@ -15,7 +15,7 @@ module.exports = ({ t, ph }) => ({
       <div class="ex-err">${t("Felmeddelande", "Error message", "b")}${ph("[Felmeddelandet som Business Central visade]", "[The error message Business Central showed]")}</div>
       <div class="ex-cols">
         <div>${t("Steg för att återskapa", "Steps to reproduce", "h4")}<ol><li>${ph("[Steg]", "[Step]")}</li><li>${ph("[Steg]", "[Step]")}</li><li>${ph("[Steg]", "[Step]")}</li></ol></div>
-        <div>${t("Skärmbilder", "Screenshots", "h4")}<div class="ex-pics"><span>[X]</span><span>[X]</span></div></div>
+        <div>${t("Skärmbilder", "Screenshots", "h4")}<div class="ex-pics" aria-hidden="true"><div class="bf"><div class="bf-bar"></div><div class="bf-body"><span class="bf-sk" style="width:60%;height:9px"></span><div class="bf-f hit"><span class="bf-sk"></span><i></i></div><div class="bf-f"><span class="bf-sk"></span><i></i></div></div></div><div class="bf"><div class="bf-bar"></div><div class="bf-body"><span class="bf-sk" style="width:60%;height:9px"></span><div class="bf-err">${t("Fel", "Error")}</div><div class="bf-f"><span class="bf-sk"></span><i></i></div></div></div></div></div>
       </div>
       <div class="ex-btns">${t("E-posta PDF", "Email PDF", "span", 'class="main"')}${t("Dela i Teams", "Share in Teams")}${t("Exportera PDF", "Export PDF")}</div>`,
   blocks: [
