@@ -18,3 +18,6 @@ for (const file of fs.readdirSync(root).filter(f => f.endsWith(".html"))) {
   if (after !== before) { fs.writeFileSync(full, after, "utf8"); changed++; }
 }
 console.log(`Stämplade ${changed} sidor: ` + assets.map(a => `${a}?v=${hash[a]}`).join(", "));
+
+// Canonical, Open Graph-taggar och sitemap.xml.
+require("./seo-tags");

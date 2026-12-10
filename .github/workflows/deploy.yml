@@ -43,3 +43,5 @@ jobs:
             site-nav.js
             serve.js
             stamp-assets.js
+            seo-tags.js
+            og-image.js

@@ -147,7 +147,7 @@ function page(g, h) {
   return `<!doctype html>
 <html lang="sv">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8">${g.base ? `\n<base href="${g.base}">` : ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${g.title[0]} – BC Process Studio</title>
 <meta name="description" content="${g.desc[0]}">
@@ -179,7 +179,8 @@ function page(g, h) {
     ${t(g.h1[0], g.h1[1], "h1")}
     ${t(g.lead[0], g.lead[1], "p", 'class="lead"')}
     ${g.guide ? `<div class="row">
-      ${t("Prova gratis", "Try it free", "a", 'class="btn btn-primary" href="kom-igang.html"')}
+      ${g.primary ? t(g.primary[1], g.primary[2], "a", `class="btn btn-primary" href="${g.primary[0]}"`)
+        : t("Prova gratis", "Try it free", "a", 'class="btn btn-primary" href="kom-igang.html"')}
       ${t(g.guide[1], g.guide[2], "a", `class="btn btn-ghost" href="${g.guide[0]}"`)}
     </div>` : ""}
   </div>
