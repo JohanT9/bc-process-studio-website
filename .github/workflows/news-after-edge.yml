@@ -1,5 +1,5 @@
 # Publicerar en versions nyheter på webbplatsen först när Edge Add-ons har certifierat versionen.
-# Varannan timme: läser butikens version (update-news-gate.js), hämtar de godkända release notes
+# En gång i timmen (kl. hh:25 UTC, efter Claudes certifieringskontroll kl. hh:19): läser butikens version (update-news-gate.js), hämtar de godkända release notes
 # från tilläggets repo, bygger om nyheter.html (build-news.js) och, om sidan ändrades, sparar den
 # på main och startar "Publish website". Annars händer ingenting.
 # Kräver repository secret NEWS_SOURCE_TOKEN: en fine-grained token med bara
@@ -8,7 +8,7 @@ name: Publish news after Edge certification
 
 on:
   schedule:
-    - cron: "17 */2 * * *"
+    - cron: "25 * * * *"
   workflow_dispatch:
 
 permissions:
