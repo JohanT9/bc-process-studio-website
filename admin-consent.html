@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve BC Process Studio for your organization – BC Process Studio</title>
+<meta name="description" content="How a Microsoft Entra administrator approves BC Process Studio once for the whole organization, so users can sign in and record.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12' y1='8' x2='116' y2='120' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2300a6a6'/%3E%3Cstop offset='1' stop-color='%23006b70'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='url(%23g)'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+
+<style>
+:root{--teal-900:#04282b;--teal-800:#063b40;--teal-600:#006f75;--teal-500:#00838a;--teal-200:#8dd6d6;--teal-50:#eef8f8;
+  --ink:#0e2326;--ink-2:#3d5357;--line:#dbe4e5;--bg:#f6f8f8;--amber:#f2a900;
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-600)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{width:min(820px,100% - 40px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:5;background:rgba(4,40,43,.95);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px;width:min(1080px,100% - 40px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;color:#fff;text-decoration:none;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.back{margin-left:auto;color:rgba(255,255,255,.78);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.back:hover{color:#fff}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden;flex:none}
+.lang button{font:inherit;font-size:.8rem;font-weight:650;padding:5px 10px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal-800)}
+.hero{background:linear-gradient(170deg,var(--teal-900),var(--teal-800));color:#fff;padding:48px 0 40px}
+.hero h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:650;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:rgba(255,255,255,.82);font-size:1.08rem;max-width:62ch}
+main{padding:36px 0 56px}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 32px 28px}
+h2{font-size:1.25rem;margin:30px 0 8px;letter-spacing:-.01em}
+p,li{color:var(--ink-2)}
+ul{padding-left:1.2em}
+li{margin:6px 0}
+.updated{font-size:.9rem;color:var(--ink-2);margin-top:22px}
+mark.todo{background:#fff4d6;color:#7a5b00;border:1px dashed #e0b84d;border-radius:5px;padding:0 5px;font-weight:600}
+.cta{display:inline-block;margin:6px 0 4px;padding:12px 20px;border-radius:9px;background:var(--teal-600);color:#fff;font-weight:650;text-decoration:none}
+.cta:hover{background:var(--teal-500)}
+code{background:var(--teal-50);border-radius:5px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:26px 0}
+@media (max-width:560px){.wrap,.top .wrap{width:calc(100% - 32px)}.brand span{display:none}article{padding:4px 18px 22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="g" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#g)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg><span>BC Process Studio</span></a>
+    <a class="back" href="index.html" data-en="Back to the home page" data-sv="Tillbaka till startsidan">Back to the home page</a>
+    <div class="lang" role="group" aria-label="Language / Språk">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="sv" aria-pressed="false">SV</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-en="Approve BC Process Studio for your organization" data-sv="Godkänn BC Process Studio för er organisation">Approve BC Process Studio for your organization</h1>
+    <p data-en="For IT administrators. Done once, it lets everyone in your organization sign in to BC Process Studio and start recording."
+       data-sv="För IT-administratörer. Det görs en gång och låter alla i er organisation logga in i BC Process Studio och börja spela in.">For IT administrators. Done once, it lets everyone in your organization sign in to BC Process Studio and start recording.</p>
+  </div>
+</section>
+
+<main class="wrap">
+<article lang="en" id="en">
+  <h2>Why this is needed</h2>
+  <p>BC Process Studio asks users to sign in with their Microsoft work account the first time they record. Many organizations do not let users approve apps themselves. Then the sign-in stops, and BC Process Studio says that your organization must approve it, often with a Microsoft error code such as AADSTS65001 or AADSTS90094. A Microsoft Entra administrator approves it once for the whole organization.</p>
+
+  <h2>Approve with one link</h2>
+  <ol>
+    <li>Open the link below and sign in with an account that can grant admin consent (for example Cloud Application Administrator or Global Administrator).</li>
+    <li>Check the permissions and choose <strong>Accept</strong>.</li>
+    <li>Microsoft then shows a page on bc-process-studio.com that confirms the approval.</li>
+    <li>Ask your users to start the recording again.</li>
+  </ol>
+  <p><a class="cta" href="https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=62602b18-789f-4755-9791-7f13eaf02503&amp;scope=openid%20profile%20offline_access%20api%3A%2F%2Ffbd99c18-0d11-43d8-8dba-d445cbddb8b1%2FLicense.Check&amp;redirect_uri=https%3A%2F%2Fbc-process-studio.com%2Fadmin-consent-done.html&amp;state=en" rel="noopener">Approve BC Process Studio</a></p>
+
+  <h2>What you approve</h2>
+  <ul>
+    <li><strong>Sign in and read your profile</strong> (openid, profile): the user's name, email address and Microsoft IDs.</li>
+    <li><strong>Stay signed in</strong> (offline_access), so users are not asked to sign in at every recording.</li>
+    <li><strong>Check the BC Process Studio license</strong> (License.Check): lets the extension check your organization's license with the BC Process Studio license service.</li>
+  </ul>
+  <p>BC Process Studio Edge Client and BC Process Studio License API are added to your tenant as enterprise applications. <a href="kom-igang.html#it">The IT guide</a> describes all permissions, rollout and network.</p>
+  <p>Outlook email, Share link and Share in Teams are not included. Those functions ask for their own Microsoft Graph permissions only when someone uses them, and your organization approves them the same way. What the license service stores is described in the <a href="privacy.html">privacy policy</a>.</p>
+
+  <h2>Another way: the Microsoft Entra admin center</h2>
+  <p>After a user has tried to sign in, <strong>BC Process Studio Edge Client</strong> is listed under <strong>Enterprise applications</strong> in the Microsoft Entra admin center. Open it, choose <strong>Permissions</strong> and then <strong>Grant admin consent</strong>.</p>
+
+  <h2>Questions</h2>
+  <p>Write to <a href="mailto:info@bc-process-studio.com">info@bc-process-studio.com</a> and include the Microsoft error code (AADSTS…) if you have one.</p>
+</article>
+
+<article lang="sv" id="sv" hidden>
+  <h2>Därför behövs det</h2>
+  <p>BC Process Studio ber användaren logga in med sitt Microsoft-arbetskonto första gången hen spelar in. Många organisationer låter inte användare godkänna appar själva. Då stoppas inloggningen, och BC Process Studio säger att er organisation måste godkänna appen, ofta med en felkod från Microsoft som AADSTS65001 eller AADSTS90094. En administratör i Microsoft Entra godkänner den en gång för hela organisationen.</p>
+
+  <h2>Godkänn med en länk</h2>
+  <ol>
+    <li>Öppna länken nedan och logga in med ett konto som får ge administratörsgodkännande (till exempel Cloud Application Administrator eller Global Administrator).</li>
+    <li>Granska behörigheterna och välj <strong>Accept</strong> (Godkänn).</li>
+    <li>Microsoft visar sedan en sida på bc-process-studio.com som bekräftar godkännandet.</li>
+    <li>Be användarna starta inspelningen igen.</li>
+  </ol>
+  <p><a class="cta" href="https://login.microsoftonline.com/organizations/v2.0/adminconsent?client_id=62602b18-789f-4755-9791-7f13eaf02503&amp;scope=openid%20profile%20offline_access%20api%3A%2F%2Ffbd99c18-0d11-43d8-8dba-d445cbddb8b1%2FLicense.Check&amp;redirect_uri=https%3A%2F%2Fbc-process-studio.com%2Fadmin-consent-done.html&amp;state=sv" rel="noopener">Godkänn BC Process Studio</a></p>
+
+  <h2>Det här godkänner du</h2>
+  <ul>
+    <li><strong>Logga in och läsa profilen</strong> (openid, profile): användarens namn, e-postadress och Microsoft-ID:n.</li>
+    <li><strong>Förbli inloggad</strong> (offline_access), så att användaren inte behöver logga in vid varje inspelning.</li>
+    <li><strong>Kontrollera BC Process Studio-licensen</strong> (License.Check): låter tillägget kontrollera er organisations licens hos BC Process Studios licenstjänst.</li>
+  </ul>
+  <p>BC Process Studio Edge Client och BC Process Studio License API läggs till i er tenant som företagsprogram. <a href="kom-igang.html?lang=sv#it">Guiden för IT</a> beskriver alla behörigheter, utrullning och nätverk.</p>
+  <p>E-post med Outlook, Dela länk och Dela i Teams ingår inte. De funktionerna ber om sina egna behörigheter i Microsoft Graph först när någon använder dem, och er organisation godkänner dem på samma sätt. Vad licenstjänsten sparar står i <a href="privacy.html?lang=sv">integritetspolicyn</a>.</p>
+
+  <h2>Ett annat sätt: Microsoft Entra administrationscenter</h2>
+  <p>När en användare har försökt logga in finns <strong>BC Process Studio Edge Client</strong> under <strong>Företagsprogram</strong> (Enterprise applications) i Microsoft Entra administrationscenter. Öppna den, välj <strong>Permissions</strong> och sedan <strong>Grant admin consent</strong>.</p>
+
+  <h2>Frågor</h2>
+  <p>Skriv till <a href="mailto:info@bc-process-studio.com">info@bc-process-studio.com</a> och ta med Microsofts felkod (AADSTS…) om du har en.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap" data-en="BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."
+       data-sv="BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.">BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies.</div>
+</footer>
+
+<script>
+// English first: Edge Add-ons reviewers read it. ?lang=sv or the language buttons switch.
+function setLang(lang) {
+  if (lang !== "sv") lang = "en";
+  document.documentElement.lang = lang;
+  document.getElementById("en").hidden = lang !== "en";
+  document.getElementById("sv").hidden = lang !== "sv";
+  document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[lang]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.title = lang === "sv" ? "Godkänn BC Process Studio för er organisation – BC Process Studio" : "Approve BC Process Studio for your organization – BC Process Studio";
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(new URLSearchParams(location.search).get("lang"));
+</script>
+</body>
+</html>

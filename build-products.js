@@ -192,7 +192,7 @@ ${g.example ? `<div class="wrap p-shot">
       ${t("Exempel", "Example", "span", 'class="ex"')}
       ${g.example}
     </div>
-    ${t("Förenklad exempelbild. [X] står för det som visas från era egna processer.", "Simplified example. [X] stands for what is shown from your own processes.", "figcaption", 'class="p-cap"')}
+    ${/class="ph"/.test(g.example) ? t("Förenklad exempelbild. [X] står för det som visas från era egna processer.", "Simplified example. [X] stands for what is shown from your own processes.", "figcaption", 'class="p-cap"') : t("Förenklad exempelbild med påhittade exempeldata.", "Simplified example with made-up sample data.", "figcaption", 'class="p-cap"')}
   </figure>
 </div>` : ""}
 

@@ -77,7 +77,7 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
 
 <main class="wrap">
 <article lang="en" id="en">
-  <p class="updated">Last updated: <time datetime="2026-12-07">7 December 2026</time></p>
+  <p class="updated">Last updated: <time datetime="2026-12-10">10 December 2026</time></p>
   <p>This policy explains what the Microsoft Edge extensions <strong>BC Process Studio</strong> and <strong>BC Process Studio Player</strong> do with information about you. What you record stays in your browser. We receive only what is needed to check your license, and a count of documents without their content.</p>
 
   <h2>Who is responsible</h2>
@@ -89,11 +89,11 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
 
   <h2>What we receive</h2>
   <ul>
-    <li><strong>License check.</strong> When the license is checked, for example when you start a recording: a random installation ID created by the extension, the Business Central tenant ID from the address of your Business Central page, the extension version, and the name of the Business Central environment you work in together with its type (production or sandbox) as the page shows it. We use the environment to see which environments a license is used in.</li>
+    <li><strong>License check.</strong> When the license is checked, for example when you start a recording: a random installation ID created by the extension, the Business Central tenant ID from the address of your Business Central page, the extension version, and the name of the Business Central environment you work in together with its type (production or sandbox) as the page shows it, and the name, type and country (for example SE) of every Business Central environment in the tenant, as Business Central itself fetches them from Microsoft when it starts. Nothing else from that list is sent. We use the environments to see which environments a license is used in and how many production environments it covers.</li>
     <li><strong>Signing in with your Microsoft work account.</strong> Microsoft gives the extension an access token, which is sent to our license service. From the verified token we store your name, email address, Microsoft user ID (object ID) and your organization's Microsoft tenant ID, together with the installation ID and when you last signed in. We use this to give you and your organization the right license.</li>
     <li><strong>Consultant license and partner program.</strong> When a consultant signs in with a consultant license, the license check also tells us the Business Central tenant the consultant works in. We store which Business Central tenants each consulting company has used its license in, with when that was first and last seen. We use this to link customers to the consulting company that helps them in our partner program; we confirm each link ourselves.</li>
     <li><strong>Trial.</strong> When you choose Start 14-day trial: the tenant ID, the installation ID, the time of the request, your email address when you are signed in, and a one-way hash of that email address, so that each organization gets one trial.</li>
-    <li><strong>Document count.</strong> After a document or bug report is first saved: its type, the time it was created and a one-way hash (SHA-256) of its technical ID. No titles, steps, images or other content. If the network is unavailable, the extension tries again every five minutes.</li>
+    <li><strong>Document and test count.</strong> After a document or bug report is first saved: its type, the time it was created and a one-way hash (SHA-256) of its technical ID. Also counted, the same way, is a test run when its first step gets a result. With each count the extension also sends the Business Central tenant ID and the name of the environment it was made in, so that we can see how much each environment is used. No titles, steps, images or other content. If the network is unavailable, the extension tries again every five minutes.</li>
   </ul>
   <p>We use this information only to provide and administer licenses, to prevent misuse of trials and to understand how much the product is used per license. We do not sell it, do not use it for advertising and do not use it to assess creditworthiness. When a new trial or consultant registration is created, we are notified by email with the name, email address and tenant ID.</p>
   <p>There is no analytics, no telemetry service, no advertising and no AI service in the extensions.</p>
@@ -132,7 +132,7 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
 </article>
 
 <article lang="sv" id="sv" hidden>
-  <p class="updated">Senast uppdaterad: <time datetime="2026-12-07">7 december 2026</time></p>
+  <p class="updated">Senast uppdaterad: <time datetime="2026-12-10">10 december 2026</time></p>
   <p>Den här policyn förklarar vad Microsoft Edge-tilläggen <strong>BC Process Studio</strong> och <strong>BC Process Studio Player</strong> gör med uppgifter om dig. Det du spelar in stannar i din webbläsare. Vi får bara det som behövs för att kontrollera din licens, och en räkning av dokument utan deras innehåll.</p>
 
   <h2>Vem som ansvarar</h2>
@@ -144,11 +144,11 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
 
   <h2>Det vi tar emot</h2>
   <ul>
-    <li><strong>Licenskontroll.</strong> När licensen kontrolleras, till exempel när du startar en inspelning: ett slumpat installations-ID som tillägget skapar, Business Central-tenantens ID från adressen till din Business Central-sida, tilläggets version, samt namnet på Business Central-miljön du arbetar i och dess typ (produktion eller sandlåda) så som sidan visar den. Vi använder miljön för att se i vilka miljöer en licens används.</li>
+    <li><strong>Licenskontroll.</strong> När licensen kontrolleras, till exempel när du startar en inspelning: ett slumpat installations-ID som tillägget skapar, Business Central-tenantens ID från adressen till din Business Central-sida, tilläggets version, samt namnet på Business Central-miljön du arbetar i och dess typ (produktion eller sandlåda) så som sidan visar den, samt namn, typ och land (till exempel SE) för tenantens alla Business Central-miljöer, så som Business Central själv hämtar dem från Microsoft när den startar. Inget annat ur den listan skickas. Vi använder miljöerna för att se i vilka miljöer en licens används och hur många produktionsmiljöer den omfattar.</li>
     <li><strong>Inloggning med ditt Microsoft-arbetskonto.</strong> Microsoft ger tillägget en åtkomsttoken som skickas till vår licenstjänst. Från den verifierade token sparar vi ditt namn, din e-postadress, ditt Microsoft-användar-ID (objekt-ID) och din organisations Microsoft-tenant-ID, tillsammans med installations-ID:t och när du senast loggade in. Vi använder det för att ge dig och din organisation rätt licens.</li>
     <li><strong>Konsultlicens och partnerprogram.</strong> När en konsult loggar in med konsultlicens får vi vid licenskontrollen också veta vilken Business Central-tenant konsulten arbetar i. Vi sparar i vilka Business Central-tenanter varje konsultföretag har använt sin licens, och när det sågs första och senaste gången. Vi använder det för att koppla kunder till det konsultföretag som hjälper dem i vårt partnerprogram; varje koppling bekräftar vi själva.</li>
     <li><strong>Provperiod.</strong> När du väljer Starta 14 dagars provperiod: tenant-ID, installations-ID, tidpunkten, din e-postadress om du är inloggad, och en envägshash av den, så att varje organisation får en provperiod.</li>
-    <li><strong>Dokumenträkning.</strong> När ett dokument eller en felrapport sparas första gången: typ, när det skapades och en envägshash (SHA-256) av dess tekniska ID. Inga titlar, steg, bilder eller annat innehåll. Saknas nätverk försöker tillägget igen var femte minut.</li>
+    <li><strong>Dokument- och testräkning.</strong> När ett dokument eller en felrapport sparas första gången: typ, när det skapades och en envägshash (SHA-256) av dess tekniska ID. På samma sätt räknas en testkörning när dess första steg får ett resultat. Med varje räkning skickar tillägget också Business Central-tenantens ID och namnet på miljön där det gjordes, så att vi kan se hur mycket varje miljö används. Inga titlar, steg, bilder eller annat innehåll. Saknas nätverk försöker tillägget igen var femte minut.</li>
   </ul>
   <p>Vi använder uppgifterna bara för att tillhandahålla och administrera licenser, förhindra missbruk av provperioder och förstå hur mycket produkten används per licens. Vi säljer dem inte, använder dem inte för reklam och inte för kreditbedömning. När en ny provperiod eller konsultregistrering skapas får vi ett e-postmeddelande med namn, e-postadress och tenant-ID.</p>
   <p>Tilläggen innehåller ingen analys, ingen telemetritjänst, ingen reklam och ingen AI-tjänst.</p>

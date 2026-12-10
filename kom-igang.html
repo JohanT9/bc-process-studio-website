@@ -258,11 +258,11 @@ footer p{max-width:70ch}
         <li class="step">
           <h3 data-i18n="u1_t">Installera tillägget</h3>
           <p data-i18n="u1_p">Öppna tilläggets sida i Microsoft Edge Add-ons och välj <strong>Hämta</strong>. Godkänn behörigheterna som Edge visar.</p>
-          <p data-i18n="u1_link">Tillägget finns snart i Edge Add-ons, och länken kommer här när det är publicerat. Vill du börja redan nu? <a href="kontakt.html">Hör av dig</a>, så hjälper vi dig.</p>
+          <p><a class="btn btn-primary" href="https://microsoftedge.microsoft.com/addons/detail/bc-process-studio/gleepkenpegagbbmabbffgncpclomape" target="_blank" rel="noopener" data-i18n="u1_link">Hämta i Edge Add-ons</a></p>
         </li>
         <li class="step">
           <h3 data-i18n="u2_t">Fäst ikonen i verktygsfältet</h3>
-          <p data-i18n="u2_p">Klicka på pusselbiten uppe till höger i Edge och välj ögat bredvid BC Process Studio. Då har du ikonen nära till hands.</p>
+          <p data-i18n="u2_p">Klicka på pusselbiten uppe till höger i Edge och välj nålen bredvid BC Process Studio. Då har du ikonen nära till hands.</p>
         </li>
         <li class="step">
           <h3 data-i18n="u3_t">Öppna Business Central och logga in</h3>
@@ -344,7 +344,7 @@ footer p{max-width:70ch}
     <div class="guide-head">
       <p class="eyebrow" style="color:var(--blue)" data-i18n="i_eyebrow">Guide för IT</p>
       <h2 data-i18n="i_title">Godkänn, rulla ut och kontrollera</h2>
-      <p class="lead" data-i18n="i_lead">BC Process Studio är bara ett tillägg för Microsoft Edge. Inget installeras i Windows, ingen tjänst körs på datorn och ingenting installeras i Business Central.</p>
+      <p class="lead" data-i18n="i_lead">BC Process Studio är ett tillägg för Microsoft Edge, med BC Process Studio Player som tillval för uppspelning av tester. Inget installeras i Windows, ingen tjänst körs på datorn och ingenting installeras i Business Central.</p>
     </div>
     <div class="layout">
       <ol class="steps">
@@ -377,17 +377,24 @@ footer p{max-width:70ch}
             <li data-i18n="i2_b">Logga in i tillägget med ett konto som har rollen Global administratör, Cloud Application Administrator eller Application Administrator.</li>
             <li data-i18n="i2_c">Markera <strong>Godkänn för organisationens räkning</strong> i godkännandedialogen och välj <strong>Godkänn</strong>.</li>
           </ul>
+          <p data-i18n="i2_p4">Utan att installera tillägget: öppna <a href="admin-consent.html?lang=sv">sidan för administratörsgodkännande</a> och välj <strong>Godkänn BC Process Studio</strong>. Det fungerar också när en användare redan har fått meddelandet att organisationen måste godkänna BC Process Studio.</p>
           <p data-i18n="i2_p3">Efteråt finns <strong>BC Process Studio Edge Client</strong> under <strong>Företagsprogram</strong> i Entra administrationscenter. Där kan ni begränsa vilka användare som får logga in.</p>
         </li>
         <li class="step">
           <h3 data-i18n="i3_t">Rulla ut tillägget</h3>
           <p data-i18n="i3_p">Antingen installerar varje användare själv från Edge Add-ons, eller så tvingar ni fram installationen med Edge-policyn <code>ExtensionSettings</code> via Intune eller grupprincip. Edge sköter uppdateringarna i båda fallen.</p>
+<p data-i18n="i3_p2">Vill ni att tester ska kunna spelas upp åt användarna installerar ni också <strong>BC Process Studio Player</strong>, ett eget tillägg som bara behövs för det. Player använder Edges behörighet <code>debugger</code> för att klicka och skriva i Business Central-fliken medan ett test spelas upp, och Edge visar en list om det under tiden. Den agerar bara på Business Central-sidor och bara åt BC Process Studio, som användaren godkänner i Player första gången. Spärrar ni <code>debugger</code> med <code>blocked_permissions</code> behöver Player ett undantag.</p>
 <pre>{
   "<b>gleepkenpegagbbmabbffgncpclomape</b>": {
     "installation_mode": "force_installed",
     "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx"
+  },
+  "<b>jepofijdcidjgjkljellbpkgcnonbjji</b>": {
+    "installation_mode": "force_installed",
+    "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx"
   }
 }</pre>
+<p data-i18n="i3_p3">Det första id:t är BC Process Studio och det andra BC Process Studio Player.</p>
         </li>
         <li class="step">
           <h3 data-i18n="i4_t">Öppna nätverket</h3>
@@ -395,10 +402,10 @@ footer p{max-width:70ch}
           <div class="tbl"><table>
             <thead><tr><th data-i18n="th_addr">Adress</th><th data-i18n="th_use">Används till</th></tr></thead>
             <tbody>
-              <tr><td><code>businesscentral.dynamics.com</code></td><td data-i18n="n1">Business Central, där inspelningen sker</td></tr>
+              <tr><td><code>businesscentral.dynamics.com</code> <span data-i18n="n1s">och underdomäner</span></td><td data-i18n="n1">Business Central, där inspelningen sker</td></tr>
               <tr><td><code>login.microsoftonline.com</code></td><td data-i18n="n2">Inloggning med Microsoft Entra</td></tr>
               <tr><td><code>thinknine-bc-license-…azurewebsites.net</code></td><td data-i18n="n3">Licenskontroll (Azure, Sverige)</td></tr>
-              <tr><td><code>graph.microsoft.com</code></td><td data-i18n="n4">Outlook-utkast och e-post, om det används</td></tr>
+              <tr><td><code>graph.microsoft.com</code></td><td data-i18n="n4">E-post via Outlook, inlägg i Teams och delning via OneDrive, om det används</td></tr>
             </tbody>
           </table></div>
         </li>
@@ -430,6 +437,8 @@ footer p{max-width:70ch}
           <ul>
             <li data-i18n="d_a">Till licenstjänsten: tenant-ID, tilläggets version, Business Central-miljöns namn och typ (produktion eller sandlåda), ett slumpat installations-ID och den inloggade användarens Entra-identitet.</li>
             <li data-i18n="d_b">Statistik: dokumenttyp, tidpunkt och ett hashvärde av dokumentets ID. Inga titlar, steg eller bilder.</li>
+            <li data-i18n="d_g">Bara när användaren väljer det, via Microsoft Graph: e-post med felrapporter och testuppdrag, inlägg i en Teams-kanal och dokument som delas från användarens egen OneDrive.</li>
+            <li data-i18n="d_p">BC Process Studio Player skickar ingenting. Den sparar bara vilka tillägg som får spela upp tester.</li>
           </ul>
           <h3 style="margin-top:6px" data-i18n="d_title2">Vad stannar lokalt?</h3>
           <ul>
@@ -453,6 +462,7 @@ footer p{max-width:70ch}
         <tr><td data-i18n="f2_s">Inloggningsfönstret stängs utan resultat</td><td data-i18n="f2_f">Kontrollera att popup-fönster inte blockeras och att <code>login.microsoftonline.com</code> går att nå.</td></tr>
         <tr><td data-i18n="f3_s">”Licensen kunde inte kontrolleras”</td><td data-i18n="f3_f">Kontrollera att licenstjänsten går att nå genom brandväggen. Befintliga dokument fungerar under tiden.</td></tr>
         <tr><td data-i18n="f4_s">Outlook-knappen fungerar inte</td><td data-i18n="f4_f">Graph-behörigheten kan vara nekad av en policy. Spara rapporten som fil i stället, eller godkänn <code>Mail.ReadWrite</code>.</td></tr>
+        <tr><td data-i18n="f6_s">”Uppspelningen görs av tillägget BC Process Studio Player, som inte är installerat”</td><td data-i18n="f6_f">Installera BC Process Studio Player från Edge Add-ons eller med policyn i steg 3. Är <code>debugger</code> spärrad måste Player undantas. Användaren kan alltid göra stegen själv.</td></tr>
         <tr><td data-i18n="f5_s">Tillägget har fel version</td><td data-i18n="f5_f">Avsluta pågående inspelning, stäng alla Edge-fönster och öppna Edge igen.</td></tr>
       </tbody>
     </table></div>
@@ -494,8 +504,8 @@ const EN = {
   u_eyebrow: "Guide for users", u_title: "Your first recording in five minutes",
   u_lead: "You need Microsoft Edge, access to Business Central online and a work Microsoft account.",
   u1_t: "Install the extension", u1_p: "Open the extension's page in Microsoft Edge Add-ons and choose <strong>Get</strong>. Approve the permissions that Edge shows.",
-  u1_link: "The extension will soon be available in Edge Add-ons, and the link will appear here once it is published. Want to start now? <a href=\"kontakt.html\">Get in touch</a> and we will help you.",
-  u2_t: "Pin the icon to the toolbar", u2_p: "Click the puzzle piece at the top right in Edge and choose the eye next to BC Process Studio. The icon is then always within reach.",
+  u1_link: "Get it in Edge Add-ons",
+  u2_t: "Pin the icon to the toolbar", u2_p: "Click the puzzle piece at the top right in Edge and choose the pin next to BC Process Studio. The icon is then always within reach.",
   u3_t: "Open Business Central and sign in", u3_p: "Go to the environment and company you want to document, and click the icon. The first time, you accept the registration notice and sign in with your Microsoft account.",
   u3_p2: "If your tenant has no license, you can try BC Process Studio: choose <strong>Start 14-day trial</strong> in the BC Process Studio button's menu. To look around first, choose <strong>Load example documents</strong> in the Document Library.",
   u4_t: "Start a recording", u4_p: "Click the BC Process Studio button. For an instruction, choose <strong>Document a process</strong>. To show how an error happens, choose <strong>Report a problem</strong> and then <strong>No, record the steps</strong>. The recording panel opens beside Business Central and recording starts. Then work as usual.",
@@ -517,7 +527,7 @@ const EN = {
   w_title: "Sign-in not working?", w_p: "If you see a message that administrator approval is required, send <a href=\"#it\">the IT guide</a> to your IT department.",
   v_title: "Which version do I have?", v_p: "Type <code>edge://extensions</code> in the address bar and find BC Process Studio. Edge updates the extension automatically.",
   i_eyebrow: "Guide for IT", i_title: "Approve, roll out and verify",
-  i_lead: "BC Process Studio is only an extension for Microsoft Edge. Nothing is installed in Windows, no service runs on the computer and nothing is installed in Business Central.",
+  i_lead: "BC Process Studio is an extension for Microsoft Edge, with BC Process Studio Player as an option for playing tests. Nothing is installed in Windows, no service runs on the computer and nothing is installed in Business Central.",
   i1_t: "Understand the sign-in", i1_p: "The extension signs the user in with Microsoft Entra as a public client, using authorization code and PKCE. No passwords, client secrets or refresh tokens are stored in the extension.",
   i1_p2: "The app belongs to the publisher (Thinknine) and is registered in your tenant as an enterprise application at the first consent. It is called <strong>BC Process Studio Edge Client</strong>. <strong>BC Process Studio License API</strong>, which provides the license permission, is added at the same time.",
   th_perm: "Permission", th_use: "Used for", th_when: "When",
@@ -531,10 +541,13 @@ const EN = {
   i2_a: "Install the extension in Edge and open Business Central.",
   i2_b: "Sign in to the extension with an account that has the Global Administrator, Cloud Application Administrator or Application Administrator role.",
   i2_c: "Select <strong>Consent on behalf of your organization</strong> in the consent dialog and choose <strong>Accept</strong>.",
+  i2_p4: "Without installing the extension: open the <a href=\"admin-consent.html\">admin consent page</a> and choose <strong>Approve BC Process Studio</strong>. It also works when a user has already been told that the organization must approve BC Process Studio.",
   i2_p3: "Afterwards <strong>BC Process Studio Edge Client</strong> is listed under <strong>Enterprise applications</strong> in the Entra admin center. There you can restrict which users are allowed to sign in.",
   i3_t: "Roll out the extension", i3_p: "Either each user installs it from Edge Add-ons, or you force the installation with the Edge policy <code>ExtensionSettings</code> through Intune or Group Policy. Edge handles updates in both cases.",
+  i3_p2: "If tests should be played for users, also install <strong>BC Process Studio Player</strong>, a separate extension needed only for that. Player uses Edge's <code>debugger</code> permission to click and type in the Business Central tab while a test plays, and Edge shows a bar about it meanwhile. It acts only on Business Central pages and only for BC Process Studio, which the user approves in Player the first time. If you block <code>debugger</code> with <code>blocked_permissions</code>, Player needs an exception.",
+  i3_p3: "The first ID is BC Process Studio and the second BC Process Studio Player.",
   i4_t: "Open the network", i4_p: "The extension needs to reach the following addresses over HTTPS:", th_addr: "Address",
-  n1: "Business Central, where recording happens", n2: "Sign-in with Microsoft Entra", n3: "License check (Azure, Sweden)", n4: "Outlook drafts and email, if used",
+  n1: "Business Central, where recording happens", n1s: "and subdomains", n2: "Sign-in with Microsoft Entra", n3: "License check (Azure, Sweden)", n4: "Email through Outlook, posts in Teams and sharing through OneDrive, if used",
   i6_t: "Manage settings centrally <span class=\"req opt\">Optional</span>",
   i6_p: "Technical diagnostic tools can be turned on or off for everyone with the policy <code>technicalDiagnosticsEnabled</code>. The Teams channel for bug reports can be set for everyone with <code>teamsChannelLink</code> (the link from Get link to channel in Teams), <code>teamsTeamName</code> and <code>teamsChannelLocked</code>, which locks the channel. The policies are set through Edge policy for the extension, with Intune or Group Policy.",
   c_title: "Permissions requested", c_a: "Sign you in and read your profile", c_b: "Maintain access to data you have given it access to", c_c: "Check the license for BC Process Studio",
@@ -542,6 +555,8 @@ const EN = {
   d_title: "What leaves the computer?",
   d_a: "To the license service: tenant ID, the extension version, the Business Central environment's name and type (production or sandbox), a random installation ID and the signed-in user's Entra identity.",
   d_b: "Statistics: document type, time and a hash of the document's ID. No titles, steps or images.",
+  d_g: "Only when the user chooses it, through Microsoft Graph: email with bug reports and test assignments, posts in a Teams channel and documents shared from the user's own OneDrive.",
+  d_p: "BC Process Studio Player sends nothing. It only stores which extensions may play tests.",
   d_title2: "What stays local?", d_c: "Recordings, screenshots, entered values, documents, document templates and tests – until someone exports, emails or synchronizes them.",
   l_title: "License per tenant", l_p: "The license applies to the whole Business Central tenant. The license response is stored for at most one hour, and new recordings require that the license service can be reached. Existing documents can always be opened.",
   f_title: "Troubleshooting", th_sym: "What happens", th_fix: "What to do",
@@ -550,6 +565,7 @@ const EN = {
   f3_s: "“The license could not be checked”", f3_f: "Check that the license service can be reached through the firewall. Existing documents keep working meanwhile.",
   f4_s: "The Outlook button does not work", f4_f: "The Graph permission may be denied by a policy. Save the report as a file instead, or approve <code>Mail.ReadWrite</code>.",
   f5_s: "The extension has the wrong version", f5_f: "Finish any ongoing recording, close all Edge windows and open Edge again.",
+  f6_s: "“Playback is done by the extension BC Process Studio Player, which is not installed”", f6_f: "Install BC Process Studio Player from Edge Add-ons or with the policy in step 3. If <code>debugger</code> is blocked, Player must be exempted. The user can always do the steps themselves.",
   e_title: "Stuck somewhere?", e_lead: "Get in touch and we will help you get started.", e_cta: "Contact us", e_guides: "See all guides", e_back: "Read more about the product",
   foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."
 };
