@@ -15,9 +15,8 @@ function tags(file, html) {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "BC Process Studio";
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   const lang = (html.match(/<html lang="([a-z]+)"/) || [])[1] || "sv";
-  const lines = NOINDEX.has(file)
-    ? ['<meta name="robots" content="noindex">']
-    : [`<link rel="canonical" href="${url(file)}">`];
+  const lines = !NOINDEX.has(file) ? [`<link rel="canonical" href="${url(file)}">`]
+    : /<meta name="robots"/.test(html) ? [] : ['<meta name="robots" content="noindex">'];
   lines.push(
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="BC Process Studio">',
