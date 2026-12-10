@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BC Process Studio – admin consent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12' y1='8' x2='116' y2='120' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2300a6a6'/%3E%3Cstop offset='1' stop-color='%23006b70'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='url(%23g)'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+
+<style>
+:root{--teal-900:#04282b;--teal-800:#063b40;--teal-600:#006f75;--teal-500:#00838a;--teal-200:#8dd6d6;--teal-50:#eef8f8;
+  --ink:#0e2326;--ink-2:#3d5357;--line:#dbe4e5;--bg:#f6f8f8;--amber:#f2a900;
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-600)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{width:min(820px,100% - 40px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:5;background:rgba(4,40,43,.95);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px;width:min(1080px,100% - 40px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;color:#fff;text-decoration:none;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.back{margin-left:auto;color:rgba(255,255,255,.78);text-decoration:none;font-size:.93rem;white-space:nowrap}
+.back:hover{color:#fff}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden;flex:none}
+.lang button{font:inherit;font-size:.8rem;font-weight:650;padding:5px 10px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--teal-800)}
+.hero{background:linear-gradient(170deg,var(--teal-900),var(--teal-800));color:#fff;padding:48px 0 40px}
+.hero h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:650;margin:0 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:rgba(255,255,255,.82);font-size:1.08rem;max-width:62ch}
+main{padding:36px 0 56px}
+article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 32px 28px}
+h2{font-size:1.25rem;margin:30px 0 8px;letter-spacing:-.01em}
+p,li{color:var(--ink-2)}
+ul{padding-left:1.2em}
+li{margin:6px 0}
+.updated{font-size:.9rem;color:var(--ink-2);margin-top:22px}
+mark.todo{background:#fff4d6;color:#7a5b00;border:1px dashed #e0b84d;border-radius:5px;padding:0 5px;font-weight:600}
+.cta{display:inline-block;margin:6px 0 4px;padding:12px 20px;border-radius:9px;background:var(--teal-600);color:#fff;font-weight:650;text-decoration:none}
+.cta:hover{background:var(--teal-500)}
+code{background:var(--teal-50);border-radius:5px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.status{display:flex;gap:18px;align-items:flex-start;padding:24px 0 6px}
+.status svg{width:46px;height:46px;flex:none;margin-top:4px}
+.status h2{margin:0 0 6px;font-size:1.45rem}
+.status p{margin:0}
+.err{background:#fdf1f0;border:1px solid #f0c9c4;border-radius:9px;padding:10px 14px;font-size:.92rem;color:#6b2a22;overflow-wrap:anywhere;margin:14px 0 0}
+footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:26px 0}
+@media (max-width:560px){.wrap,.top .wrap{width:calc(100% - 32px)}.brand span{display:none}article{padding:4px 18px 22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="g" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#g)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg><span>BC Process Studio</span></a>
+    <a class="back" href="index.html" data-en="Back to the home page" data-sv="Tillbaka till startsidan">Back to the home page</a>
+    <div class="lang" role="group" aria-label="Language / Språk">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="sv" aria-pressed="false">SV</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-en="Approval for your organization" data-sv="Godkännande för er organisation">Approval for your organization</h1>
+    <p data-en="Microsoft Entra admin consent for BC Process Studio." data-sv="Administratörsgodkännande i Microsoft Entra för BC Process Studio.">Microsoft Entra admin consent for BC Process Studio.</p>
+  </div>
+</section>
+
+<main class="wrap">
+<!-- Microsoft sends the IT administrator here after the admin consent link on admin-consent.html.
+     Success: ?admin_consent=True&tenant=…  Failure: ?error=…&error_description=…  state carries the page language. -->
+<article id="ok" hidden>
+  <div class="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#00838a"/><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h2 data-en="Done! BC Process Studio is approved" data-sv="Klart! BC Process Studio är godkänt">Done! BC Process Studio is approved</h2>
+      <p data-en="Everyone in your organization can now sign in to BC Process Studio with their Microsoft work account." data-sv="Alla i er organisation kan nu logga in i BC Process Studio med sitt Microsoft-arbetskonto.">Everyone in your organization can now sign in to BC Process Studio with their Microsoft work account.</p>
+    </div>
+  </div>
+  <h2 data-en="What happens now" data-sv="Så här går ni vidare">What happens now</h2>
+  <ul>
+    <li data-en="Ask your users to start the recording again. If a sign-in window is still open, they can close it and try again." data-sv="Be användarna starta inspelningen igen. Om ett inloggningsfönster fortfarande är öppet kan de stänga det och försöka igen.">Ask your users to start the recording again. If a sign-in window is still open, they can close it and try again.</li>
+    <li data-en="It can take a few minutes before the approval reaches all Microsoft services." data-sv="Det kan ta några minuter innan godkännandet når alla Microsofts tjänster.">It can take a few minutes before the approval reaches all Microsoft services.</li>
+    <li data-en="You can close this page." data-sv="Du kan stänga den här sidan.">You can close this page.</li>
+  </ul>
+  <p data-html-en='BC Process Studio Edge Client and BC Process Studio License API now appear under &lt;strong&gt;Enterprise applications&lt;/strong&gt; in the Microsoft Entra admin center. &lt;a href="kom-igang.html#it"&gt;The IT guide&lt;/a&gt; describes permissions, rollout and network.'
+     data-html-sv='BC Process Studio Edge Client och BC Process Studio License API finns nu under &lt;strong&gt;Företagsprogram&lt;/strong&gt; (Enterprise applications) i Microsoft Entra administrationscenter. &lt;a href="kom-igang.html?lang=sv#it"&gt;Guiden för IT&lt;/a&gt; beskriver behörigheter, utrullning och nätverk.'></p>
+</article>
+
+<article id="fail" hidden>
+  <div class="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c0392b"/><path d="M24 13v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="34" r="2.6" fill="#fff"/></svg>
+    <div>
+      <h2 id="fail-title"></h2>
+      <p id="fail-text"></p>
+    </div>
+  </div>
+  <p class="err" id="fail-detail" hidden></p>
+  <h2 data-en="Try again" data-sv="Försök igen">Try again</h2>
+  <ul>
+    <li data-en="Sign in with an account that can grant admin consent, for example Cloud Application Administrator or Global Administrator." data-sv="Logga in med ett konto som får ge administratörsgodkännande, till exempel Cloud Application Administrator eller Global Administrator.">Sign in with an account that can grant admin consent, for example Cloud Application Administrator or Global Administrator.</li>
+    <li data-en="Choose Accept on Microsoft's permissions page." data-sv="Välj Accept (Godkänn) på Microsofts sida med behörigheter.">Choose Accept on Microsoft's permissions page.</li>
+  </ul>
+  <p><a class="cta" id="retry" href="admin-consent.html" data-en="Back to the approval page" data-sv="Tillbaka till sidan för godkännande">Back to the approval page</a></p>
+  <p data-html-en='Still stuck? Write to &lt;a href="mailto:info@bc-process-studio.com"&gt;info@bc-process-studio.com&lt;/a&gt; and include the error code above.'
+     data-html-sv='Fastnar det ändå? Skriv till &lt;a href="mailto:info@bc-process-studio.com"&gt;info@bc-process-studio.com&lt;/a&gt; och ta med felkoden ovan.'></p>
+</article>
+
+<article id="none" hidden>
+  <div class="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#006f75"/><path d="M24 22v13" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="14.5" r="2.6" fill="#fff"/></svg>
+    <div>
+      <h2 data-en="Nothing to show here yet" data-sv="Inget att visa här ännu">Nothing to show here yet</h2>
+      <p data-en="Microsoft shows this page after an IT administrator has approved BC Process Studio for the organization." data-sv="Microsoft visar den här sidan när en IT-administratör har godkänt BC Process Studio för organisationen.">Microsoft shows this page after an IT administrator has approved BC Process Studio for the organization.</p>
+    </div>
+  </div>
+  <p><a class="cta" id="start" href="admin-consent.html" data-en="Go to the approval page" data-sv="Gå till sidan för godkännande">Go to the approval page</a></p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap" data-en="BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."
+       data-sv="BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.">BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies.</div>
+</footer>
+
+<script>
+// Microsoft returns: admin_consent=True&tenant=…&state=…  or  error=…&error_description=…&state=…
+// state is the page language set by the link on admin-consent.html ("en" or "sv").
+const q = new URLSearchParams(location.search);
+const error = q.get("error");
+const desc = q.get("error_description") || "";
+const view = error ? "fail" : (q.get("admin_consent") || "").toLowerCase() === "true" ? "ok" : "none";
+const aadsts = (desc.match(/AADSTS\d+/) || [])[0] || "";
+const FAIL = {
+  cancelled: {
+    en: ["The approval was not completed", "The permissions were not accepted, so nothing was changed in your organization."],
+    sv: ["Godkännandet slutfördes inte", "Behörigheterna godkändes inte, så inget ändrades i er organisation."] },
+  other: {
+    en: ["The approval did not go through", "Microsoft returned an error, so BC Process Studio is not approved yet."],
+    sv: ["Godkännandet gick inte igenom", "Microsoft returnerade ett fel, så BC Process Studio är inte godkänt ännu."] }
+};
+const failKind = error === "access_denied" || aadsts === "AADSTS65004" ? "cancelled" : "other";
+
+function setLang(lang) {
+  if (lang !== "sv") lang = "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[lang]; });
+  document.querySelectorAll("[data-html-en]").forEach(el => { el.innerHTML = el.dataset["html" + lang[0].toUpperCase() + lang.slice(1)]; });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  const t = FAIL[failKind][lang];
+  document.getElementById("fail-title").textContent = t[0];
+  document.getElementById("fail-text").textContent = t[1];
+  const back = lang === "sv" ? "admin-consent.html?lang=sv" : "admin-consent.html";
+  document.getElementById("retry").href = back;
+  document.getElementById("start").href = back;
+  document.getElementById("ok").lang = document.getElementById("fail").lang = document.getElementById("none").lang = lang;
+  document.title = view === "ok"
+    ? (lang === "sv" ? "Klart! BC Process Studio är godkänt" : "Done! BC Process Studio is approved")
+    : view === "fail"
+      ? (lang === "sv" ? "Godkännandet gick inte igenom – BC Process Studio" : "Approval did not go through – BC Process Studio")
+      : "BC Process Studio";
+}
+
+document.getElementById(view).hidden = false;
+if (error) {
+  const detail = document.getElementById("fail-detail");
+  // Shown as text only: the values come from the address bar.
+  detail.textContent = (aadsts ? aadsts + ": " : "") + (desc.replace(/^AADSTS\d+:\s*/, "").split(/\r?\n/)[0] || error).slice(0, 400);
+  detail.hidden = false;
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+const stateLang = (q.get("state") || q.get("lang") || "").toLowerCase();
+setLang(stateLang === "sv" || stateLang === "en" ? stateLang : (navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
+</script>
+</body>
+</html>
