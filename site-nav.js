@@ -1,4 +1,4 @@
-// Toppmenyn för alla sidor: Produkt, För vem och Resurser, plus Kontakt och knapparna Bli partner och Kom igång.
+// Toppmenyn för alla sidor: Produkt, För vem och Resurser, plus Guider, Priser, Kontakt och knapparna Bli partner och Kom igång.
 // Används av build-guides.js, build-news.js och build-products.js. index.html, guider.html,
 // guide-spela-in.html och kom-igang.html är handskrivna och har en kopia: kör
 // node site-nav.js > /tmp/nav.html för att få markeringen att klistra in.
@@ -17,7 +17,6 @@ const MENUS = [
     ["who3", "projektledare.html", "nav_who3", "Test- och projektledare", "nav_who3_d", "Följ testläget och se när ni är redo för go-live."]
   ]],
   ["nav_res", "Resurser", [
-    ["guides", "guider.html", "nav_guides", "Guider", "nav_guides_d", "Steg för steg för varje funktion."],
     ["news", "nyheter.html", "nav_news", "Nyheter", "nav_news_d", "Vad som är nytt i varje version."],
     ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."]
   ]]
@@ -56,6 +55,7 @@ function nav(current) {
   return `<button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
     <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       ${menus}
+      <a class="nav-link" href="guider.html"${current === "guides" ? ' aria-current="page"' : ""} data-i18n="nav_guides">Guider</a>
       <a class="nav-link" href="priser.html"${current === "pricing" ? ' aria-current="page"' : ""} data-i18n="nav_pricing">Priser</a>
       <a class="nav-link" href="kontakt.html"${current === "contact" ? ' aria-current="page"' : ""} data-i18n="nav_contact">Kontakt</a>
       <a class="nav-partner" href="partner.html"${current === "partner" ? ' aria-current="page"' : ""} data-i18n="nav_partner">Bli partner</a>

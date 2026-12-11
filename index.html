@@ -238,6 +238,19 @@ footer p{max-width:70ch}
 .role p{color:var(--ink-2);margin-bottom:16px}
 
 /* Fakta */
+.guides-sec{padding:72px 0;background:var(--teal-50);border-bottom:1px solid var(--line)}
+.guides-sec .sec-head{margin-bottom:32px}
+.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.gcard:hover{transform:translateY(-2px);border-color:var(--teal-200);box-shadow:0 10px 24px -14px rgba(4,40,43,.35)}
+.gcard svg{width:30px;height:30px;stroke:var(--teal-500);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gcard h3{font-size:1.06rem;font-weight:650}
+.gcard p{font-size:.92rem;color:var(--ink-2);margin:0}
+.gcard .gmeta{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--ink-3);margin-top:auto;padding-top:4px}
+.gcard .gmeta b{color:var(--teal-600);font-weight:650}
+.guides-all{margin-top:26px;text-align:center}
+@media (max-width:980px){.guide-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.guide-grid{grid-template-columns:1fr}.guides-sec{padding:56px 0}}
 .facts{padding:80px 0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;gap:10px;align-content:start}
@@ -333,11 +346,11 @@ footer p{max-width:70ch}
       <details class="menu">
         <summary data-i18n="nav_res">Resurser</summary>
         <div class="menu-panel">
-          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
           <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
           <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
         </div>
       </details>
+      <a class="nav-link" href="guider.html" data-i18n="nav_guides">Guider</a>
       <a class="nav-link" href="priser.html" data-i18n="nav_pricing">Priser</a>
       <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
       <a class="nav-partner" href="partner.html" data-i18n="nav_partner">Bli partner</a>
@@ -424,6 +437,23 @@ footer p{max-width:70ch}
       <li class="reveal"><span class="num">2</span><h3 data-i18n="f2_t">Granska</h3><p data-i18n="f2_p">Justera texter och markeringar och godkänn varje steg. Originalet finns alltid kvar.</p></li>
       <li class="reveal"><span class="num">3</span><h3 data-i18n="f3_t">Dela</h3><p data-i18n="f3_p">Exportera till Word, dela som länk eller gör dokumentet till ett test.</p></li>
     </ol>
+  </div>
+</section>
+
+<section id="guider" class="guides-sec">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow" data-i18n="gd_eyebrow">Guider</p>
+      <h2 data-i18n="gd_title">Lär dig steg för steg</h2>
+      <p class="lead" data-i18n="gd_lead">Korta guider med skärmbilder för varje del av BC Process Studio. Börja med de här.</p>
+    </div>
+    <div class="guide-grid">
+      <a class="gcard reveal" href="kom-igang.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24l6-16 4 9 3-4 4 11z"/></svg><h3 data-i18n="gd1_t">Kom igång</h3><p data-i18n="gd1_p">Installera tillägget, logga in och gör din första inspelning.</p><span class="gmeta"><span data-i18n="gd1_m">ca 5 min</span><b data-i18n="gd_read">Läs guiden →</b></span></a>
+      <a class="gcard reveal" href="guide-dokumentera.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h10l6 6v18H9z"/><path d="M19 4v6h6"/><path d="M13 19l2.5 2.5L20 16"/></svg><h3 data-i18n="gd2_t">Dokumentera en process</h3><p data-i18n="gd2_p">Spela in, granska och hämta ett färdigt Word-dokument.</p><span class="gmeta"><span data-i18n="gd2_m">ca 15 min</span><b data-i18n="gd_read">Läs guiden →</b></span></a>
+      <a class="gcard reveal" href="guide-testa.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h16v22H8z"/><path d="M12 12l2 2 4-4M12 20l2 2 4-4"/></svg><h3 data-i18n="gd3_t">Testa en process</h3><p data-i18n="gd3_p">Gör om stegen eller låt dem spelas upp, och få ett testprotokoll.</p><span class="gmeta"><span data-i18n="gd3_m">ca 5 min</span><b data-i18n="gd_read">Läs guiden →</b></span></a>
+      <a class="gcard reveal" href="kom-igang.html#it"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 4v7c0 6.500-4.300 11-10 13-5.700-2-10-6.500-10-13V8z"/><path d="M11.500 16l3 3 6-6"/></svg><h3 data-i18n="gd4_t">Godkännande för IT</h3><p data-i18n="gd4_p">Godkänn appen i Entra för hela organisationen och rulla ut tillägget.</p><span class="gmeta"><span data-i18n="gd4_m">ca 5 min</span><b data-i18n="gd_read">Läs guiden →</b></span></a>
+    </div>
+    <p class="guides-all reveal"><a class="btn btn-primary" href="guider.html" data-i18n="gd_all">Se alla guider</a></p>
   </div>
 </section>
 
@@ -756,6 +786,15 @@ const EN = {
   f2_p: "Adjust texts and highlights and approve each step. The original is always kept.",
   f3_t: "Share",
   f3_p: "Export to Word, share as a link or turn the document into a test.",
+  gd_eyebrow: "Guides",
+  gd_title: "Learn step by step",
+  gd_lead: "Short guides with screenshots for every part of BC Process Studio. Start with these.",
+  gd_read: "Read the guide →",
+  gd_all: "See all guides",
+  gd1_t: "Get started", gd1_p: "Install the extension, sign in and make your first recording.", gd1_m: "about 5 min",
+  gd2_t: "Document a process", gd2_p: "Record, review and download a finished Word document.", gd2_m: "about 15 min",
+  gd3_t: "Test a process", gd3_p: "Do the steps again or let them play back, and get a test protocol.", gd3_m: "about 5 min",
+  gd4_t: "Approval for IT", gd4_p: "Approve the app in Entra for the whole organization and roll out the extension.", gd4_m: "about 5 min",
   d_eyebrow: "Process documents",
   d_title: "Documentation that stays up to date",
   d_lead: "Step-by-step instructions with screenshots where the clicked field is highlighted. Export to Word with your own template or share the document as a link.",
