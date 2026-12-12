@@ -12,8 +12,8 @@ module.exports = () => ({
     "As a partner, your whole consulting company uses BC Process Studio free of charge at every customer, and you buy your customers' licenses at a partner discount and invoice them yourselves at your own price."],
   blocks: [
     { type: "feats", title: ["Det här får ni", "What you get"], items: [
-      ["Gratis konsultlicens", "Free consultant license", "Alla konsulter i ert företag får konsultlicensen gratis de första 6 månaderna, och sedan så länge ni har minst en betalande kund.",
-        "Every consultant in your company gets the consultant license free for the first 6 months, and after that for as long as you have at least one paying customer."],
+      ["Gratis konsultlicens", "Free consultant license", "Alla konsulter i ert företag får konsultlicensen gratis de första 6 månaderna, och sedan så länge ni har minst en betalande kund. Med den dokumenterar ni hos alla kunder och kör tester i er egen tenant; tester hos kunden kör ni med kundens licens, som ni säljer med partnerrabatt.",
+        "Every consultant in your company gets the consultant license free for the first 6 months, and after that for as long as you have at least one paying customer. With it you document at every customer and run tests in your own tenant; tests at the customer run on the customer's license, which you sell with a partner discount."],
       ["Partnerrabatt på kundernas licenser", "Partner discount on your customers' licenses", "Vi fakturerar er listpriset minus er rabatt, och ni fakturerar kunden till det pris ni själva bestämmer.",
         "We invoice you the list price minus your discount, and you invoice the customer at the price you decide."],
       ["Ingen kod för kunden", "Nothing for the customer to enter", "Kunden kopplas till er när era konsulter arbetar hos kunden med BC Process Studio. Vi bekräftar kopplingen när kundens licens aktiveras.",
