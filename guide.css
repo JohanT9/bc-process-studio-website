@@ -382,6 +382,7 @@ footer p{max-width:70ch}
   .featured{grid-template-columns:1fr}
 }
 @media (max-width:620px){
+  .ui{white-space:normal}
   .wrap{width:calc(100% - 32px)}
   .brand span{display:none}
   .top .wrap{gap:10px}
