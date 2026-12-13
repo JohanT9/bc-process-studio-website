@@ -1,4 +1,4 @@
-// Lägger in canonical-länk, Open Graph- och Twitter-taggar i <head> på alla sidor och skriver sitemap.xml.
+// Lägger in hreflang-länkar, canonical, Open Graph- och Twitter-taggar i <head> på alla sidor och skriver sitemap.xml.
 // Taggarna tas från sidans <title> och <meta name="description">, och står mellan <!-- seo --> och <!-- /seo -->.
 // Körs automatiskt av stamp-assets.js (och därmed av alla build-skript). Kan också köras själv: node seo-tags.js
 const fs = require("fs");
@@ -9,13 +9,26 @@ const SITE = "https://bc-process-studio.com/";
 const NOINDEX = new Set(["404.html", "admin-consent-done.html"]);
 
 const url = file => SITE + (file === "index.html" ? "" : file);
+// Varje sida finns på svenska och engelska på samma adress: ?lang=sv och ?lang=en väljer språket,
+// utan parameter väljs det efter webbläsarens språk. hreflang talar om för sökmotorerna att båda
+// språken finns, så att den engelska och den svenska versionen indexeras var för sig.
+const langUrl = (file, lang) => url(file) + "?lang=" + lang;
 const attr = s => s.replace(/"/g, "&quot;");
 
 function tags(file, html) {
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "BC Process Studio";
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   const lang = (html.match(/<html lang="([a-z]+)"/) || [])[1] || "sv";
-  const lines = !NOINDEX.has(file) ? [`<link rel="canonical" href="${url(file)}">`]
+  // Canonical följer språket i adressen och sätts därför i webbläsaren; en fast canonical utan
+  // ?lang skulle säga att den andra språkversionen är en kopia.
+  const canonical = `<script>(function(){var l=new URLSearchParams(location.search).get("lang");` +
+    `var c=document.createElement("link");c.rel="canonical";c.href=${JSON.stringify(url(file))}` +
+    `+(l==="sv"||l==="en"?"?lang="+l:"");document.head.appendChild(c);})();</script>`;
+  const lines = !NOINDEX.has(file) ? [
+    `<link rel="alternate" hreflang="sv" href="${langUrl(file, "sv")}">`,
+    `<link rel="alternate" hreflang="en" href="${langUrl(file, "en")}">`,
+    `<link rel="alternate" hreflang="x-default" href="${url(file)}">`,
+    canonical]
     : /<meta name="robots"/.test(html) ? [] : ['<meta name="robots" content="noindex">'];
   lines.push(
     '<meta property="og:type" content="website">',
@@ -46,8 +59,14 @@ for (const file of pages) {
 
 // Startsidan först, sedan övriga sidor i bokstavsordning.
 const indexed = pages.filter(f => !NOINDEX.has(f)).sort((a, b) => (b === "index.html") - (a === "index.html"));
-const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  + indexed.map(f => `  <url><loc>${url(f)}</loc></url>`).join("\n") + "\n</urlset>\n";
+// Båda språkversionerna av varje sida, med hreflang-länkar till varandra.
+const alternates = f => ["sv", "en"].map(l =>
+  `<xhtml:link rel="alternate" hreflang="${l}" href="${langUrl(f, l)}"/>`).join("") +
+  `<xhtml:link rel="alternate" hreflang="x-default" href="${url(f)}"/>`;
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+  + indexed.flatMap(f => ["sv", "en"].map(l => `  <url><loc>${langUrl(f, l)}</loc>${alternates(f)}</url>`)).join("\n")
+  + "\n</urlset>\n";
 const smPath = path.join(root, "sitemap.xml");
 if (!fs.existsSync(smPath) || fs.readFileSync(smPath, "utf8") !== sitemap) fs.writeFileSync(smPath, sitemap, "utf8");
-console.log(`SEO-taggar: uppdaterade ${changed} sidor, sitemap.xml med ${indexed.length} adresser`);
+console.log(`SEO-taggar: uppdaterade ${changed} sidor, sitemap.xml med ${indexed.length * 2} adresser`);
