@@ -43,7 +43,7 @@ module.exports = h => {
           fig("dokumentera-starta", `<div class="pop-stage">${h.chrome(undefined, h.extIcon(1))}
             <div class="pop"><div class="ph"><small>Record once. Document, test and go live.</small><b>BC Process Studio</b></div>
             <div class="pb">${t("Inte aktiv", "Not active", "div", 'class="st"')}
-              <div class="opt hot pin" data-pin="2">${t("Dokumentera en process", "Document a process", "b")}${t("Spela in och skapa steg-för-steg-dokumentation.", "Record and create step-by-step documentation.")}</div>
+              <div class="opt hot pin" data-pin="2">${t("Dokumentera en process", "Document a process", "b")}${t("Spela in och skapa steg-för-steg-dokumentation.", "Record a workflow as step-by-step documentation.")}</div>
               <div class="opt bug">${t("Rapportera ett problem", "Report a problem", "b")}${t("Syns problemet i Business Central nu?", "Is the problem showing in Business Central now?")}</div>
               ${t("Öppna Dokumentbibliotek", "Open Document Library", "div", 'class="lib"')}</div></div></div>`,
             "Knappen i verktygsfältet (1) öppnar menyn. Välj Dokumentera en process (2).", "The toolbar button (1) opens the menu. Choose Document a process (2)."))

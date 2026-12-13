@@ -29,8 +29,8 @@ module.exports = () => ({
         "Rewrite the document in another language, with the names Business Central itself uses."],
       ["Nya versioner", "New versions", "När processen ändras ger du ut en ny version, med versionsnummer och versionshistorik i Word-filen.",
         "When the process changes you publish a new version, with a version number and version history in the Word file."],
-      ["Konsultlicens", "Consultant license", "Arbetar du i flera kunders miljöer finns konsultlicenser för 480 kr per konsult och månad, se <a href=\"priser.html\">priser</a>. Säljer ni BC Process Studio till era kunder är den gratis i partnerprogrammet.",
-        "If you work in several customers' environments, consultant licenses are available for €48 per consultant and month, see <a href=\"priser.html\">pricing</a>. If you sell BC Process Studio to your customers, it is free in the partner program."]
+      ["Konsultlicens", "Consultant license", "Arbetar du i flera kunders miljöer finns konsultlicenser för 480 kr per konsult och månad, se <a href=\"priser.html\">priser</a>. Med den spelar du in och dokumenterar hos alla kunder. Tester kör du med den i ert eget företags tenant; för att köra tester hos en kund behöver kunden en egen licens, eller sin kostnadsfria provperiod på 14 dagar. Säljer ni BC Process Studio till era kunder är den gratis i partnerprogrammet.",
+        "If you work in several customers' environments, consultant licenses are available for €48 per consultant and month, see <a href=\"priser.html\">pricing</a>. With it you record and document at every customer. You run tests with it in your own company's tenant; to run tests at a customer, the customer needs its own license, or its free 14-day trial. If you sell BC Process Studio to your customers, it is free in the partner program."]
     ] }
   ],
   next: { title: ["Bli partner", "Become a partner"],

@@ -24,8 +24,8 @@ module.exports = () => ({
         "For example a company in another country with its own production environment in the same tenant. Sandboxes and test environments are free."],
       ["Konsultlicens", "Consultant license", "480 kr", "€48", "per konsult och månad med kort", "per consultant and month by card",
         "Gratis för konsulter hos våra partner", "Free for consultants at our partners",
-        "För konsulter som arbetar i flera kunders Business Central. Partner får den gratis, se <a href=\"partner.html\">partnerprogrammet</a>.",
-        "For consultants who work in several customers' Business Central. Partners get it free, see <a href=\"partner.html\">the partner program</a>."]
+        "För konsulter som arbetar i flera kunders Business Central: spela in och dokumentera hos alla kunder. Tester körs med konsultlicensen i ert eget företags tenant; hos en kund krävs kundens egen licens eller provperiod. Partner får den gratis, se <a href=\"partner.html\">partnerprogrammet</a>.",
+        "For consultants who work in several customers' Business Central: record and document at every customer. Tests run with the consultant license in your own company's tenant; at a customer, the customer's own license or trial is needed. Partners get it free, see <a href=\"partner.html\">the partner program</a>."]
     ] },
     { type: "feats", alt: true, title: ["Det här ingår alltid", "Always included"], items: [
       ["Alla användare", "Every user", "Ingen kostnad per användare. Alla i tenanten kan spela in, granska och testa.",
