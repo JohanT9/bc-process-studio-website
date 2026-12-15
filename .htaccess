@@ -1,0 +1,2 @@
+# Visa vår egen sida när en adress inte finns.
+ErrorDocument 404 /404.html
