@@ -25,7 +25,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css?v=109e046a">
 <link rel="stylesheet" href="site-nav.css?v=61951788">
-<link rel="stylesheet" href="produkt.css?v=95a2b542">
+<link rel="stylesheet" href="produkt.css?v=e0b80403">
 </head>
 <body class="p-test">
 <!-- Byggd av build-products.js från products/1-tester.js. Ändra där och kör node build-products.js. -->
@@ -77,12 +77,12 @@
 <main>
 <section class="hero p-hero">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="p15">Tester</p>
-    <h1 data-i18n="p16">Testa processerna ni redan har dokumenterat</h1>
-    <p class="lead" data-i18n="p17">Gör ett processdokument till ett test med ett klick och låt BC Process Studio Player spela upp det åt dig i Business Central. Kör det igen efter varje uppgradering och få ett testprotokoll.</p>
+    <p class="eyebrow" data-i18n="p35">Tester</p>
+    <h1 data-i18n="p36">Testa processerna ni redan har dokumenterat</h1>
+    <p class="lead" data-i18n="p37">Gör ett processdokument till ett test med ett klick och låt BC Process Studio Player spela upp det åt dig i Business Central. Kör det igen efter varje uppgradering och få ett testprotokoll.</p>
     <div class="row">
-      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p18">Prova gratis</a>
-      <a class="btn btn-ghost" href="guide-testa.html" data-i18n="p19">Läs guiden</a>
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p38">Prova gratis</a>
+      <a class="btn btn-ghost" href="guide-testa.html" data-i18n="p39">Läs guiden</a>
     </div>
   </div>
 </section>
@@ -90,7 +90,7 @@
 <div class="wrap p-shot">
   <figure class="p-frame" style="margin:0">
     <div class="p-ex" role="img" data-i18n-attr="aria-label:ex_label" aria-label="Exempel på en testkörning med stegen och deras resultat">
-      <span class="ex" data-i18n="p20">Exempel</span>
+      <span class="ex" data-i18n="p40">Exempel</span>
       <h3><span data-i18n="p2">Test: Skapa och bokföra försäljningsorder</span></h3>
       <p class="sub">UAT · Business Central 28.0 · <span data-i18n="p3">Testade steg: 4 av 5</span></p>
       <div class="ex-bar"><i></i></div>
@@ -102,38 +102,52 @@
         <li><span class="n">5</span><span class="ex-stxt"><span data-i18n="p13">Öppna den bokförda fakturan och kontrollera beloppet.</span></span><span class="st todo" data-i18n="p14">Ej testat</span></li>
       </ol>
     </div>
-    <figcaption class="p-cap" data-i18n="p21">Förenklad exempelbild med påhittade exempeldata.</figcaption>
+    <figcaption class="p-cap" data-i18n="p41">Förenklad exempelbild med påhittade exempeldata.</figcaption>
   </figure>
 </div>
 
 <section class="p-sec">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="p22">Från dokument till testprotokoll</h2></div><ol class="p-steps"><li><span class="n" aria-hidden="true">1</span><h3 data-i18n="p23">Skapa testet</h3><p data-i18n="p24">Välj Kör test på ett dokument. Stegen och förväntat resultat följer med.</p></li><li><span class="n" aria-hidden="true">2</span><h3 data-i18n="p25">Spela upp testet</h3><p data-i18n="p26">Player gör stegen i Business Central och ger varje steg ett resultat och en skärmbild. Steg du gör själv markerar du som godkända, underkända eller överhoppade.</p></li><li><span class="n" aria-hidden="true">3</span><h3 data-i18n="p27">Få protokollet</h3><p data-i18n="p28">Testprotokollet visar resultatet. Skriv ut det, spara som PDF eller exportera till Excel eller Markdown.</p></li></ol>
+    <div class="head"><h2 data-i18n="p42">Från dokument till testprotokoll</h2></div><ol class="p-steps"><li><span class="n" aria-hidden="true">1</span><h3 data-i18n="p43">Skapa testet</h3><p data-i18n="p44">Välj Kör test på ett dokument. Stegen och förväntat resultat följer med.</p></li><li><span class="n" aria-hidden="true">2</span><h3 data-i18n="p45">Spela upp testet</h3><p data-i18n="p46">Player gör stegen i Business Central och ger varje steg ett resultat och en skärmbild. Steg du gör själv markerar du som godkända, underkända eller överhoppade.</p></li><li><span class="n" aria-hidden="true">3</span><h3 data-i18n="p47">Få protokollet</h3><p data-i18n="p48">Protokollet börjar med svaret: hur det gick, vad som inte fungerade och plats för underskrift. Skriv ut det, spara som PDF eller exportera till Excel eller Markdown.</p></li></ol>
+  </div>
+</section>
+
+<section class="p-sec" id="fler-varden">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="p49">Samma test, med flera värden</h2><p data-i18n="p50">Fungerar processen för alla era leverantörer, kunder och artiklar? Skriv värdena direkt i steget, så körs testet en gång per värde och allt hamnar i ett protokoll.</p></div><div class="p-ex ex-vals" role="group">
+          <span class="ex" data-i18n="p15">Exempel</span>
+          <h3><span data-i18n="p16">2 av 3 godkända. 30000 föll på steg 4.</span></h3>
+          <p class="sub"><span data-i18n="p17">Testprotokoll · Skapa och släppa inköpsorder</span></p>
+          <div class="ex-vt"><table>
+            <thead><tr><th data-i18n="p18">Steg</th><th>10000</th><th>20000</th><th>30000</th></tr></thead>
+            <tbody><tr><td>1. <span data-i18n="p19">Öppna sidan <b>Inköpsorder</b> och välj <b>Ny</b>.</span></td><td><span class="st ok" data-i18n="p20">✓ Godkänd</span></td><td><span class="st ok" data-i18n="p21">✓ Godkänd</span></td><td><span class="st ok" data-i18n="p22">✓ Godkänd</span></td></tr><tr><td>2. <span data-i18n="p23">Ange leverantören i <b>Leverantörsnr</b>.</span></td><td><span class="st ok" data-i18n="p24">✓ Godkänd</span></td><td><span class="st ok" data-i18n="p25">✓ Godkänd</span></td><td><span class="st ok" data-i18n="p26">✓ Godkänd</span></td></tr><tr><td>3. <span data-i18n="p27">Ange <b>5</b> i <b>Antal</b>.</span></td><td><span class="st ok" data-i18n="p28">✓ Godkänd</span></td><td><span class="st ok" data-i18n="p29">✓ Godkänd</span></td><td><span class="st ok" data-i18n="p30">✓ Godkänd</span></td></tr><tr><td>4. <span data-i18n="p31">Välj <b>Släpp</b>.</span></td><td><span class="st ok" data-i18n="p32">✓ Godkänd</span></td><td><span class="st ok" data-i18n="p33">✓ Godkänd</span></td><td><span class="st no" data-i18n="p34">✕ Underkänd</span></td></tr></tbody>
+          </table></div>
+        </div>
   </div>
 </section>
 
 <section class="p-sec alt">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="p29">Allt för acceptanstest och regressionstest</h2></div><div class="p-feats"><div><h3 data-i18n="p30">Uppspelning med BC Process Studio Player</h3><p data-i18n="p31">Player fyller i fält, klickar och svarar på frågor, ett steg i taget eller alla i följd, och väntar tills Business Central är klart. Den stannar före bokföring om du vill.</p></div><div><h3 data-i18n="p32">Kör bredvid Business Central</h3><p data-i18n="p33">Testet visas i en panel bredvid, steg för steg, och steg som Player inte kan göra gör du själv där.</p></div><div><h3 data-i18n="p34">Testsviter och testomgångar</h3><p data-i18n="p35">Samla tester i sviter och kör en ny omgång efter varje uppgradering.</p></div><div><h3 data-i18n="p36">Förutsättningar och testdata</h3><p data-i18n="p37">Ange vad som måste finnas på plats och vilka kunder eller artiklar testet använder.</p></div><div><h3 data-i18n="p38">Page Scripting som alternativ</h3><p data-i18n="p39">Spara testet som ett Page Scripting-test och spela upp det i Business Central, till exempel där Player inte kan installeras.</p></div><div><h3 data-i18n="p40">Vidare till go-live</h3><p data-i18n="p41">Testresultaten visas i go-live-analysen tillsammans med granskning och felrapporter.</p></div></div>
+    <div class="head"><h2 data-i18n="p51">Allt för acceptanstest och regressionstest</h2></div><div class="p-feats"><div><h3 data-i18n="p52">Uppspelning med BC Process Studio Player</h3><p data-i18n="p53">Player fyller i fält, klickar och svarar på frågor, ett steg i taget eller alla i följd, och väntar tills Business Central är klart. Den stannar före bokföring om du vill.</p></div><div><h3 data-i18n="p54">Kör bredvid Business Central</h3><p data-i18n="p55">Testet visas i en panel bredvid, steg för steg, och steg som Player inte kan göra gör du själv där.</p></div><div><h3 data-i18n="p56">Testsviter och testomgångar</h3><p data-i18n="p57">Samla tester i sviter och kör en ny omgång efter varje uppgradering.</p></div><div><h3 data-i18n="p58">Förutsättningar och testdata</h3><p data-i18n="p59">Ange vad som måste finnas på plats, och testa med fler kunder, leverantörer eller artiklar direkt i steget.</p></div><div><h3 data-i18n="p60">Page Scripting som alternativ</h3><p data-i18n="p61">Spara testet som ett Page Scripting-test och spela upp det i Business Central, till exempel där Player inte kan installeras.</p></div><div><h3 data-i18n="p62">Vidare till go-live</h3><p data-i18n="p63">Testresultaten visas i go-live-analysen tillsammans med granskning och felrapporter.</p></div></div>
   </div>
 </section>
 
 <section class="p-sec" style="padding-top:0">
   <div class="wrap">
     <div class="p-next">
-      <div><h2 data-i18n="p42">Hittade testet ett fel?</h2><p data-i18n="p43">Skapa en felrapport med felmeddelande, tekniska detaljer och skärmbilder.</p></div>
-      <a class="btn btn-line" href="felrapporter.html" data-i18n="p44">Läs om felrapporter →</a>
+      <div><h2 data-i18n="p64">Hittade testet ett fel?</h2><p data-i18n="p65">Skapa en felrapport med felmeddelande, tekniska detaljer och skärmbilder.</p></div>
+      <a class="btn btn-line" href="felrapporter.html" data-i18n="p66">Läs om felrapporter →</a>
     </div>
   </div>
 </section>
 
 <section class="final" style="margin-top:0">
   <div class="wrap">
-    <h2 data-i18n="p45">Se det med era egna processer</h2>
-    <p class="lead" data-i18n="p46">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
+    <h2 data-i18n="p67">Se det med era egna processer</h2>
+    <p class="lead" data-i18n="p68">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
     <div class="row">
-      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p47">Kom igång</a>
-      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p48">Kontakta oss</a>
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p69">Kom igång</a>
+      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p70">Kontakta oss</a>
     </div>
   </div>
 </section>
@@ -141,13 +155,13 @@
 
 <footer>
   <div class="wrap">
-    <p data-i18n="p49">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p data-i18n="p71">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
     <p>© <span id="yr"></span> BC Process Studio</p>
   </div>
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"Tests – BC Process Studio","_desc":"Turn your Business Central process documents into tests. Run them beside Business Central after every upgrade and get a test protocol.","nav_label":"Site","ex_label":"Example of a test run with the steps and their results","p1":"In playback","p2":"Test: Create and post a sales order","p3":"Steps tested: 4 of 5","p4":"Open the \u003cb>Sales Orders\u003c/b> page and choose \u003cb>New\u003c/b>.","p5":"Passed","p6":"Enter the customer in the \u003cb>Customer Name\u003c/b> field.","p7":"Passed","p8":"Enter the \u003cb>Item No.\u003c/b> and \u003cb>Quantity\u003c/b> on the line.","p9":"Passed","p10":"Business Central: Location Code must have a value in Sales Line.","p11":"Choose \u003cb>Post…\u003c/b> and then \u003cb>Ship and Invoice\u003c/b>.","p12":"Failed","p13":"Open the posted invoice and check the amount.","p14":"Not run","p15":"Tests","p16":"Test the processes you have already documented","p17":"Turn a process document into a test with one click and let BC Process Studio Player play it for you in Business Central. Run it again after every upgrade and get a test protocol.","p18":"Try it free","p19":"Read the guide","p20":"Example","p21":"Simplified example with made-up sample data.","p22":"From document to test protocol","p23":"Create the test","p24":"Choose Run test on a document. The steps and the expected result come along.","p25":"Play the test","p26":"Player does the steps in Business Central and gives each step a result and a screenshot. Steps you do yourself you mark as passed, failed or skipped.","p27":"Get the protocol","p28":"The test protocol shows the result. Print it, save it as PDF or export it to Excel or Markdown.","p29":"Everything for acceptance and regression testing","p30":"Playback with BC Process Studio Player","p31":"Player fills in fields, clicks and answers questions, one step at a time or all in a row, and waits until Business Central is ready. It stops before posting if you want.","p32":"Run beside Business Central","p33":"The test is shown in a panel beside it, step by step, and steps Player cannot do you do yourself there.","p34":"Test suites and test rounds","p35":"Gather tests in suites and run a new round after every upgrade.","p36":"Prerequisites and test data","p37":"State what must be in place and which customers or items the test uses.","p38":"Page Scripting as an alternative","p39":"Save the test as a Page Scripting test and play it back in Business Central, for example where Player cannot be installed.","p40":"On to go-live","p41":"The test results show in the go-live analysis together with reviews and bug reports.","p42":"Did the test find a bug?","p43":"Create a bug report with the error message, technical details and screenshots.","p44":"Read about bug reports →","p45":"See it with your own processes","p46":"Install the extension and try it for 14 days, or get in touch and we will show you.","p47":"Get started","p48":"Contact us","p49":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+window.GUIDE_EN = {"_title":"Tests – BC Process Studio","_desc":"Turn your Business Central process documents into tests. Run them beside Business Central after every upgrade and get a test protocol.","nav_label":"Site","ex_label":"Example of a test run with the steps and their results","p1":"In playback","p2":"Test: Create and post a sales order","p3":"Steps tested: 4 of 5","p4":"Open the \u003cb>Sales Orders\u003c/b> page and choose \u003cb>New\u003c/b>.","p5":"Passed","p6":"Enter the customer in the \u003cb>Customer Name\u003c/b> field.","p7":"Passed","p8":"Enter the \u003cb>Item No.\u003c/b> and \u003cb>Quantity\u003c/b> on the line.","p9":"Passed","p10":"Business Central: Location Code must have a value in Sales Line.","p11":"Choose \u003cb>Post…\u003c/b> and then \u003cb>Ship and Invoice\u003c/b>.","p12":"Failed","p13":"Open the posted invoice and check the amount.","p14":"Not run","p15":"Example","p16":"2 of 3 passed. 30000 failed at step 4.","p17":"Test protocol · Create and release a purchase order","p18":"Step","p19":"Open the \u003cb>Purchase Orders\u003c/b> page and choose \u003cb>New\u003c/b>.","p20":"✓ Passed","p21":"✓ Passed","p22":"✓ Passed","p23":"Enter the vendor in \u003cb>Vendor No.\u003c/b>","p24":"✓ Passed","p25":"✓ Passed","p26":"✓ Passed","p27":"Enter \u003cb>5\u003c/b> in \u003cb>Quantity\u003c/b>.","p28":"✓ Passed","p29":"✓ Passed","p30":"✓ Passed","p31":"Choose \u003cb>Release\u003c/b>.","p32":"✓ Passed","p33":"✓ Passed","p34":"✕ Failed","p35":"Tests","p36":"Test the processes you have already documented","p37":"Turn a process document into a test with one click and let BC Process Studio Player play it for you in Business Central. Run it again after every upgrade and get a test protocol.","p38":"Try it free","p39":"Read the guide","p40":"Example","p41":"Simplified example with made-up sample data.","p42":"From document to test protocol","p43":"Create the test","p44":"Choose Run test on a document. The steps and the expected result come along.","p45":"Play the test","p46":"Player does the steps in Business Central and gives each step a result and a screenshot. Steps you do yourself you mark as passed, failed or skipped.","p47":"Get the protocol","p48":"The protocol starts with the answer: how it went, what did not work and room for signatures. Print it, save it as PDF or export it to Excel or Markdown.","p49":"The same test, with several values","p50":"Does the process work for all your vendors, customers and items? Type the values right in the step, and the test runs once per value, with everything in one protocol.","p51":"Everything for acceptance and regression testing","p52":"Playback with BC Process Studio Player","p53":"Player fills in fields, clicks and answers questions, one step at a time or all in a row, and waits until Business Central is ready. It stops before posting if you want.","p54":"Run beside Business Central","p55":"The test is shown in a panel beside it, step by step, and steps Player cannot do you do yourself there.","p56":"Test suites and test rounds","p57":"Gather tests in suites and run a new round after every upgrade.","p58":"Prerequisites and test data","p59":"State what must be in place, and test with more customers, vendors or items right in the step.","p60":"Page Scripting as an alternative","p61":"Save the test as a Page Scripting test and play it back in Business Central, for example where Player cannot be installed.","p62":"On to go-live","p63":"The test results show in the go-live analysis together with reviews and bug reports.","p64":"Did the test find a bug?","p65":"Create a bug report with the error message, technical details and screenshots.","p66":"Read about bug reports →","p67":"See it with your own processes","p68":"Install the extension and try it for 14 days, or get in touch and we will show you.","p69":"Get started","p70":"Contact us","p71":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="guide.js?v=0ac131e6"></script>
 <script src="site-menu.js?v=a1637243"></script>

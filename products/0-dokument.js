@@ -52,8 +52,8 @@ module.exports = ({ t, ph }) => {
           "Export to Word or PDF with your template, share it as a link or let the document guide a colleague in Business Central."]
       ] },
       { type: "feats", alt: true, title: ["Allt du behöver för dokumentationen", "Everything you need for documentation"], items: [
-        ["Word och PDF med er mall", "Word and PDF with your template", "Steg, skärmbilder och markeringar med er logotyp, färg, typsnitt och sidfot. PDF-filen har bokmärken för rubriker och steg.",
-          "Steps, screenshots and highlights with your logo, colour, font and footer. The PDF has bookmarks for headings and steps."],
+        ["Word och PDF med er mall", "Word and PDF with your template", "Titel och steg redan på första sidan, med text och skärmbild bredvid varandra. Er logotyp, färg, typsnitt och sidfot. PDF-filen har bokmärken för rubriker och steg.",
+          "Title and steps already on the first page, with text and screenshot side by side. Your logo, colour, font and footer. The PDF has bookmarks for headings and steps."],
         ["Dela som länk", "Share as a link", "Dokumentet läggs i din OneDrive, och kollegor läser det i webbläsaren utan att installera något.",
           "The document goes to your OneDrive, and colleagues read it in the browser without installing anything."],
         ["Dokumentbibliotek", "Document library", "Hitta, ordna i mappar, arkivera och synka dokumenten med kollegor.",

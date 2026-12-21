@@ -26,7 +26,8 @@ module.exports = h => {
             <div class="ximg big" style="height:96px"><span class="box" style="left:50%;top:22px;width:34%;height:16px"></span></div>
             <div class="st"><b>3</b>${t("Ange <strong>10000</strong> i <strong>Leverantörsnr</strong>.", "Enter <strong>10000</strong> in <strong>Vendor No.</strong>")}</div>
             <div class="ft">${t("Skapad med BC Process Studio", "Made with BC Process Studio")}<span>2</span></div></div>`,
-            "Word-filen har stegen, skärmbilderna och markeringarna från granskningen.", "The Word file has the steps, screenshots and highlights from the review."))
+            "Word-filen har stegen, skärmbilderna och markeringarna från granskningen.", "The Word file has the steps, screenshots and highlights from the review.")) +
+        note("Dokumentet öppnar med titel, syfte och uppgifter, och stegen börjar på första sidan. Text och skärmbild står bredvid varandra; en bild av hela fönstret ligger under texten i full bredd. Ett dokument du exporterat tidigare får den här layouten nästa gång du exporterar det. Mallarna Minimal och Corporate har kvar försättsbladet.", "The document opens with its title, purpose and details, and the steps start on the first page. Text and screenshot are side by side; a picture of the whole window goes below the text at full width. A document you exported earlier gets this layout the next time you export it. The Minimal and Corporate templates keep their cover page.")
       },
       { id: "pdf", title: ["Exportera som PDF", "Export as PDF"], body:
         txt(p("Välj <span class=\"ui\">Exportera PDF</span> när dokumentet ska läsas eller skrivas ut snarare än redigeras. Knappen finns bredvid <span class=\"ui\">Exportera Word</span> i granskningen, i dokumentvyn och i dokumentets meny <b>⋯</b> i biblioteket, även när du har markerat flera dokument.",

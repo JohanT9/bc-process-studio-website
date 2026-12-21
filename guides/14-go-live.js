@@ -72,8 +72,8 @@ module.exports = h => {
           "If the processes are arranged in folders in the library, for example Purchasing and Warehouse, <span class=\"ui\">By area</span> shows how far each area has come. Choose an area to see only that one.")
       },
       { id: "rapport", title: ["Visa läget för projektet", "Show the status to the project"], body:
-        txt(p("Välj <span class=\"ui\">Skapa go-live-analys</span>. Rapporten öppnas i en ny flik med sammanfattningen, vad den är bedömd mot, klara processer och det som återstår. Välj Skriv ut, eller Spara som PDF i utskriftsdialogen, och skicka den till styrgruppen.",
-          "Choose <span class=\"ui\">Create go-live analysis</span>. The report opens in a new tab with the summary, what it is assessed against, ready processes and what is left. Choose Print, or Save as PDF in the print dialog, and send it to the steering group."),
+        txt(p("Välj <span class=\"ui\">Skapa go-live-analys</span>. Rapporten öppnas i en ny flik och börjar med svaret: hur många processer som är klara och hur många som återstår att rätta, testa eller granska. En tabell säger under <b>Att göra</b> vad som ska göras för varje process som inte är klar, och sist står vad svaret bygger på. Välj Skriv ut, eller Spara som PDF i utskriftsdialogen, och skicka den till styrgruppen.",
+          "Choose <span class=\"ui\">Create go-live analysis</span>. The report opens in a new tab and starts with the answer: how many processes are ready and how many are left to fix, test or review. A table says under <b>What to do</b> what each process that is not ready needs, and last comes what the answer rests on. Choose Print, or Save as PDF in the print dialog, and send it to the steering group."),
           p("Skapa en ny analys inför varje avstämning. Den räknas fram från testerna och felrapporterna som de ser ut just då.",
             "Create a new analysis before each check-in. It is counted from the tests and bug reports as they are at that moment."))
       }

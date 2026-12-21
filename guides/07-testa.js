@@ -39,6 +39,18 @@ module.exports = h => {
         note("Uppspelningen skapar och ändrar riktiga poster, och bokför om du tillåter det. Använd en testmiljö. Ser miljön ut att vara en produktionsmiljö frågar BC Process Studio först, varje gång.",
           "Playback creates and changes real records, and posts if you allow it. Use a test environment. If the environment looks like production, BC Process Studio asks first, every time.", true)
       },
+      { id: "fler-varden", title: ["Testa med fler värden", "Test with more values"], body:
+        duo(txt(p("Vill du testa samma process med flera leverantörer, kunder eller artiklar behöver du inte göra flera tester.", "To test the same process with several vendors, customers or items, you do not need several tests."),
+          steps([
+            ["Välj <span class=\"ui\">Testa med fler värden</span> vid ett steg med ett värde, till exempel där leverantören anges.", "Choose <span class=\"ui\">Test with more values</span> at a step with a value, for example where the vendor is entered."],
+            ["Skriv de andra värdena. <span class=\"ui\">Lägg till värde</span> lägger till fler. Lämnar du ett värde tomt väljer du det när du testar.", "Type the other values. <span class=\"ui\">Add value</span> adds more. If you leave a value empty, you choose it when you test."],
+            ["Välj <span class=\"ui\">Kör bredvid Business Central</span>. Panelen börjar med det första värdet som inte är klart och går sedan vidare till nästa av sig själv. Spelas testet upp spelas nästa värde också upp.", "Choose <span class=\"ui\">Run beside Business Central</span>. The panel starts with the first value not done and then moves on to the next by itself. If the test is played, the next value is played too."]
+          ]),
+          p("Underkänns ett steg stannar panelen, så att du kan beskriva felet först. Testet räknas som godkänt när alla värden är godkända.", "If a step fails, the panel stays, so you can describe the error first. The test counts as passed when every value has passed.")),
+          fig("testa-fler-varden", `<div class="rp"><div class="rp-h"><div class="rp-s"><i></i>${t("Testet spelas in", "The test is being recorded")}<em>${t("2 av 7", "2 of 7")}</em></div></div>
+            <div class="rp-b">${st(3, "Ange <b>20000</b> i <b>Leverantörsnr</b>.", "Enter <b>20000</b> in <b>Vendor No.</b>", t("Nu: 20000 (2 av 3)", "Now: 20000 (2 of 3)", "span", 'class="xt info"'), true)}</div></div>`,
+            "Panelen visar vilket värde som testas nu.", "The panel shows which value is being tested now."))
+      },
       { id: "gor", title: ["Gör stegen i Business Central", "Do the steps in Business Central"], body:
         duo(txt(p("Arbeta som vanligt. Panelen visar stegen, och varje steg du utför godkänns enligt inspelningen medan du arbetar. Visar Business Central ett fel underkänns steget.",
             "Work as usual. The panel shows the steps, and each step you do is passed according to the recording while you work. If Business Central shows an error, the step is failed."),
@@ -65,8 +77,9 @@ module.exports = h => {
             "Then choose <span class=\"ui\">Create bug report from this step</span>. The bug report gets the steps, the error and your description, and opens in a new tab. When the error is fixed and the step passes in a later test, you can mark the bug report as resolved."))
       },
       { id: "protokoll", title: ["Testprotokoll", "Test protocol"], body:
-        duo(txt(p("Välj <span class=\"ui\">Testprotokoll</span> för att få ett protokoll med alla steg och resultat, miljön som testades och plats för underskrifter: <b>Testat av</b> och <b>Godkänt av</b>.",
-            "Choose <span class=\"ui\">Test protocol</span> to get a protocol with every step and result, the environment tested and room for signatures: <b>Tested by</b> and <b>Approved by</b>."),
+        duo(txt(p("Välj <span class=\"ui\">Testprotokoll</span> för att få ett protokoll. Första sidan svarar på hur det gick och visar <b>Det som inte fungerade</b> med förväntat resultat, vad som hände och skärmbilden, och har plats för underskrifter: <b>Testat av</b> och <b>Godkänt av</b>. Sedan följer <b>Alla steg</b> och övriga skärmbilder.",
+            "Choose <span class=\"ui\">Test protocol</span> to get a protocol. The first page says how it went and shows <b>What did not work</b> with the expected result, what happened and the screenshot, and has room for signatures: <b>Tested by</b> and <b>Approved by</b>. Then come <b>All steps</b> and the other screenshots."),
+          p("Har du testat med flera värden står de bredvid varandra i en och samma tabell. Med fler än fem värden visar varje steg hur många som är godkända och vilka som föll; välj <span class=\"ui\">Skärmbilder för alla värden</span> för att ta med alla bilder.", "If you tested with several values, they are side by side in one table. With more than five values, each step shows how many passed and which failed; choose <span class=\"ui\">Screenshots of every value</span> to include every picture."),
           p("Välj <span class=\"ui\">Skriv ut eller spara som PDF</span> och sedan Spara som PDF i utskriftsdialogen. Resultaten kan också exporteras till Excel (CSV) eller Markdown.",
             "Choose <span class=\"ui\">Print or save as PDF</span>, then Save as PDF in the print dialog. The results can also be exported to Excel (CSV) or Markdown.")),
           fig("testa-protokoll", `<div class="doc">${t("Testprotokoll", "Test protocol", "h5")}<p>${t("Skapa och släppa inköpsorder · BC 28 Sandbox", "Create and release a purchase order · BC 28 Sandbox")}</p>

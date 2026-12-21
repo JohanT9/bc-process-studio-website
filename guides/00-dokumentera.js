@@ -16,7 +16,7 @@ module.exports = h => {
     need: ["Kräver: tillägget i Microsoft Edge och Business Central", "Requires: the extension in Microsoft Edge and Business Central"],
     learn: [["Spela in", "Record", "Gör processen som vanligt. Stegen skrivs åt dig.", "Do the process as usual. The steps are written for you."],
       ["Granska", "Review", "Läs igenom, rätta och godkänn stegen.", "Read through, correct and approve the steps."],
-      ["Hämta", "Download", "Få ett Word-dokument eller en PDF med försättsblad och skärmbilder.", "Get a Word document or PDF with a cover page and screenshots."]],
+      ["Hämta", "Download", "Få ett Word-dokument eller en PDF med titel, steg och skärmbilder.", "Get a Word document or PDF with title, steps and screenshots."]],
     sections: [
       { id: "behover", plain: true, title: ["Det här behöver du", "What you need"], body:
         txt(`<ul>${[
@@ -100,8 +100,8 @@ module.exports = h => {
           "Approving a step means the text and image are right. It does not prove that the process itself succeeded in Business Central.")
       },
       { id: "word", title: ["Hämta Word-filen eller en PDF", "Download the Word file or a PDF"], body:
-        txt(p("Öppna fliken <span class=\"ui\">Dela</span> i dokumentet. Där ser du dokumentet som det blir i Word, med försättsblad, rubriker och skärmbilder. Välj <span class=\"ui\">Exportera Word</span> eller <span class=\"ui\">Exportera PDF</span>. Under provperioden får du PDF med vattenstämpel; Word ingår i licensen. <a href=\"guide-word.html#provperiod\">Läs mer</a>.",
-            "Open the <span class=\"ui\">Share</span> tab of the document. It shows the document as it will look in Word, with the cover page, headings and screenshots. Choose <span class=\"ui\">Export Word</span> or <span class=\"ui\">Export PDF</span>. During the trial you get a PDF with a watermark; Word is included in the license. <a href=\"guide-word.html#provperiod\">Read more</a>."),
+        txt(p("Öppna fliken <span class=\"ui\">Dela</span> i dokumentet. Där ser du dokumentet som det blir i Word, med titeln först och varje stegs text och skärmbild bredvid varandra. Välj <span class=\"ui\">Exportera Word</span> eller <span class=\"ui\">Exportera PDF</span>. Under provperioden får du PDF med vattenstämpel; Word ingår i licensen. <a href=\"guide-word.html#provperiod\">Läs mer</a>.",
+            "Open the <span class=\"ui\">Share</span> tab of the document. It shows the document as it will look in Word, with the title first and each step's text and screenshot side by side. Choose <span class=\"ui\">Export Word</span> or <span class=\"ui\">Export PDF</span>. During the trial you get a PDF with a watermark; Word is included in the license. <a href=\"guide-word.html#provperiod\">Read more</a>."),
           p("Filen hamnar bland webbläsarens nedladdningar. BC Process Studio säger att filen är sparad först när nedladdningen är klar.",
             "The file goes to the browser's downloads. BC Process Studio says the file is saved only once the download has finished.")) +
         note("<b>Bråttom?</b> Direkt efter att du har sparat kan du välja <span class=\"ui\">Hämta Word-fil</span> i panelen och hoppa över granskningen. Du kan granska och hämta en ny fil när som helst efteråt.",

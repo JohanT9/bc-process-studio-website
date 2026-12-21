@@ -16,7 +16,7 @@ module.exports = h => {
             ["Öppna Dokumentbiblioteket och välj <b>Inställningar</b>.", "Open the Document Library and choose <b>Settings</b>."],
             ["Under <b>Dokumentmallar</b>: välj en inbyggd mall och sedan <span class=\"ui\">Kopiera och redigera</span>. Inbyggda mallar kan inte ändras.", "Under <b>Document templates</b>: choose a built-in template, then <span class=\"ui\">Copy and edit</span>. Built-in templates cannot be changed."],
             ["Ge mallen ett namn, till exempel ert företagsnamn.", "Give the template a name, for example your company name."]
-          ]), p("Allt sparas medan du arbetar. Förhandsvisningen visar direkt hur dokumentet börjar i Word.", "Everything is saved as you work. The preview shows right away how the document starts in Word.")),
+          ]), p("Mallen BC Process Studio, och mallar som bygger på den, börjar med titeln och visar text och skärmbild bredvid varandra. Minimal och Corporate har försättsblad och skärmbilder i full bredd.", "The BC Process Studio template, and templates made from it, start with the title and show text and screenshot side by side. Minimal and Corporate have a cover page and screenshots at full width."), p("Allt sparas medan du arbetar. Förhandsvisningen visar direkt hur dokumentet börjar i Word.", "Everything is saved as you work. The preview shows right away how the document starts in Word.")),
           fig("mallar-redigera", `<div class="xp"><div class="xp-top">${t("← Alla mallar", "← All templates", "small")}<span class="sp"></span>${t("Gör till standard", "Make default", "span", 'class="xb pin" data-pin="3"')}</div>
             <div class="xp-body" style="grid-template-columns:1fr 1fr">
               <div style="display:grid;gap:8px;align-content:start">
@@ -39,14 +39,14 @@ module.exports = h => {
       },
       { id: "avsnitt", title: ["Avsnitt och standardtexter", "Sections and default texts"], body:
         duo(txt(
-          p("Under <b>Avsnitt i dokumentet</b> väljer du vad dokumentet innehåller: försättsblad, innehållsförteckning, syfte, förutsättningar, förväntat resultat och versionshistorik. Arbetsgången är alltid med.",
-            "Under <b>Sections in the document</b> you choose what the document contains: cover page, table of contents, purpose, prerequisites, expected result and revision history. The workflow is always included."),
+          p("Under <b>Avsnitt i dokumentet</b> väljer du vad dokumentet innehåller: titel eller försättsblad, innehållsförteckning, syfte, förutsättningar, förväntat resultat och versionshistorik. Arbetsgången är alltid med.",
+            "Under <b>Sections in the document</b> you choose what the document contains: title or cover page, table of contents, purpose, prerequisites, expected result and revision history. The workflow is always included."),
           p("Ett avsnitt du tar bort försvinner bara ur dokumentet. Det som står i det finns kvar och visas igen om du markerar avsnittet.",
             "A section you remove only disappears from the document. What it contains is kept and shown again if you select the section."),
           p("<b>Standardtext för Syfte</b> och <b>Förväntat resultat</b> används i dokument som saknar egen text.",
             "<b>Default text for Purpose</b> and <b>Expected result</b> are used in documents that have no text of their own.")),
           fig("mallar-avsnitt", `<div class="xp"><div class="xp-body">${t("Avsnitt i dokumentet", "Sections in the document", "b")}
-            <span class="xc"><i class="y">✓</i>${t("Försättsblad", "Cover page")}</span>
+            <span class="xc"><i class="y">✓</i>${t("Titel eller försättsblad", "Title or cover page")}</span>
             <span class="xc"><i class="y">✓</i>${t("Innehållsförteckning", "Table of contents")}</span>
             <span class="xc"><i class="y">✓</i>${t("Syfte", "Purpose")}</span>
             <span class="xc"><i></i>${t("Förutsättningar", "Prerequisites")}</span>

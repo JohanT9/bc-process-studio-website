@@ -522,6 +522,7 @@ footer p{max-width:70ch}
         <ul class="ticks">
           <li data-i18n="s_p2">Player fyller i fält, klickar och väntar in Business Central</li>
           <li data-i18n="s_a2">Stegen bockas av medan du testar</li>
+          <li data-i18n="s_v">Kör samma test med flera kunder, leverantörer eller artiklar</li>
           <li data-i18n="s_b2">Se vad som är nytt fel och vad som är åtgärdat sedan förra omgången</li>
         </ul>
         <a class="more" href="tester.html" data-i18n="s_more">Läs mer om tester →</a>
@@ -575,7 +576,7 @@ footer p{max-width:70ch}
       <div class="prod-text">
         <p class="eyebrow" data-i18n="g_eyebrow">Go-live-analys</p>
         <h2 data-i18n="g_title">Vet när ni är redo</h2>
-        <p class="lead" data-i18n="g_lead">Se vilka processer som är granskade, testade och utan öppna fel, och dela en rapport med projektet.</p>
+        <p class="lead" data-i18n="g_lead">Se vilka processer som är granskade, testade och utan öppna fel, och dela en rapport som börjar med svaret.</p>
         <a class="more" href="go-live.html" data-i18n="g_more">Läs mer om go-live →</a>
       </div>
       <div class="prod-art" aria-hidden="true">
@@ -677,7 +678,7 @@ footer p{max-width:70ch}
       <details><summary data-i18n="a5_q">Hur fungerar licensen?</summary><p data-i18n="a5_a">Licensen gäller per Business Central-tenant, så alla användare i samma tenant delar den. En testperiod på 14 dagar startar du med Starta 14-dagars trial i BC Process Studio-knappens meny, en gång per tenant. Under testperioden exporteras era dokument som PDF med vattenstämpel; Word och PDF utan vattenstämpel ingår i licensen. För konsulter som arbetar i flera kunders miljöer finns konsultlicenser: de dokumenterar hos alla kunder, men tester hos en kund kräver kundens egen licens eller provperiod. Licensen kostar 1 800 kr per månad exkl. moms med alla användare, eller 1 500 kr per månad med 12 månaders licens via er partner, se <a href="priser.html">priser</a>.</p></details>
       <details><summary data-i18n="a9_q">Inloggningen stoppas och säger att organisationen måste godkänna appen. Vad gör jag?</summary><p data-i18n="a9_a">Er organisation låter inte användare godkänna appar själva. Be er IT-administratör att godkänna BC Process Studio en gång för hela organisationen på <a href="admin-consent.html?lang=sv">sidan för administratörsgodkännande</a>. Starta sedan inspelningen igen.</p></details>
       <details><summary data-i18n="a6_q">Kan teamet dela ett gemensamt bibliotek?</summary><p data-i18n="a6_a">Ja. Biblioteket kan synkas via en delad mapp, till exempel i OneDrive eller i en Teams-kanals filer. Dokumentmallar och testsviter följer med, så alla ser samma sak.</p></details>
-      <details><summary data-i18n="a7_q">Kan dokumenten se ut som våra egna?</summary><p data-i18n="a7_a">Ja. Kopiera en dokumentmall och ge den er logotyp, ert företagsnamn, er färg, ert typsnitt och er sidfot. Du väljer också vilka avsnitt dokumenten ska ha, till exempel försättsblad och innehållsförteckning. En ändring i mallen syns i alla dokument som använder den, och innehållet i dokumenten ändras aldrig.</p></details>
+      <details><summary data-i18n="a7_q">Kan dokumenten se ut som våra egna?</summary><p data-i18n="a7_a">Ja. Kopiera en dokumentmall och ge den er logotyp, ert företagsnamn, er färg, ert typsnitt och er sidfot. Du väljer också vilka avsnitt dokumenten ska ha, till exempel syfte och innehållsförteckning. En ändring i mallen syns i alla dokument som använder den, och innehållet i dokumenten ändras aldrig.</p></details>
       <details><summary data-i18n="a8_q">Kan testerna köras automatiskt?</summary><p data-i18n="a8_a">Ja. Med tillägget BC Process Studio Player spelar BC Process Studio upp testet åt dig i Business Central, ett steg i taget eller alla i följd. Player fyller i fält, klickar på knappar och väntar tills Business Central är klart innan nästa steg. Varje steg får ett resultat och en skärmbild, och ett steg där Business Central visar ett fel underkänns med felmeddelandet. Före bokföring, släpp och borttagning stannar uppspelningen om du vill, och steg den inte kan göra lämnar den till dig. Som alternativ kan du spara testet som ett Page Scripting-test och spela upp det med Business Central Page Scripting, till exempel där Player inte kan installeras.</p></details>
     </div>
   </div>
@@ -841,6 +842,7 @@ const EN = {
   s_lead: "Let BC Process Studio Player play the test for you in Business Central, step by step with a screenshot of every step. Gather tests in suites, run a new round after every update and get a test protocol.",
   s_p2: "Player fills in fields, clicks and waits for Business Central",
   s_a2: "Steps are checked off as you test",
+  s_v: "Run the same test with several customers, vendors or items",
   s_b2: "See what is a new failure and what is fixed since the last round",
   s_more: "Read more about tests →",
   s_m_name: "UAT – BC 28 · round 2",
@@ -873,7 +875,7 @@ const EN = {
   r_3: "AL call stack",
   g_eyebrow: "Go-live analysis",
   g_title: "Know when you are ready",
-  g_lead: "See which processes are reviewed, tested and free of open bugs, and share a report with the project.",
+  g_lead: "See which processes are reviewed, tested and free of open bugs, and share a report that starts with the answer.",
   g_more: "Read more about go-live →",
   g_m_k: "Go-live analysis",
   g_m_of: "of 14 processes are ready for go-live",
@@ -942,7 +944,7 @@ const EN = {
   a6_q: "Can the team share one library?",
   a6_a: "Yes. The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Document templates and test suites come along, so everyone sees the same thing.",
   a7_q: "Can the documents look like our own?",
-  a7_a: "Yes. Copy a document template and give it your logo, company name, colour, font and footer. You also choose which sections documents have, such as a cover page and a table of contents. A change to the template shows in every document that uses it, and the content of the documents is never changed.",
+  a7_a: "Yes. Copy a document template and give it your logo, company name, colour, font and footer. You also choose which sections documents have, such as purpose and a table of contents. A change to the template shows in every document that uses it, and the content of the documents is never changed.",
   a8_q: "Can the tests run automatically?",
   a8_a: "Yes. With the BC Process Studio Player extension, BC Process Studio plays the test for you in Business Central, one step at a time or all in a row. Player fills in fields, clicks buttons and waits until Business Central is ready before the next step. Every step gets a result and a screenshot, and a step where Business Central shows an error fails with its message. Playback can stop before posting, releasing and deleting, and leaves steps it cannot do to you. As an alternative you can save the test as a Page Scripting test and play it back with Business Central Page Scripting, for example where Player cannot be installed.",
   e_title2: "Make your first recording today",
