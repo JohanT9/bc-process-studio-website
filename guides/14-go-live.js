@@ -30,11 +30,11 @@ module.exports = h => {
         duo(txt(steps([
             ["Öppna <b>Dokumentbiblioteket</b> från BC Process Studio-knappen och välj <span class=\"ui\">Tester</span> högst upp.", "Open the <b>Document Library</b> from the BC Process Studio button and choose <span class=\"ui\">Tests</span> at the top."],
             ["Fliken <span class=\"ui\">Go-live-analys</span> öppnas först.", "The <span class=\"ui\">Go-live analysis</span> tab opens first."],
-            ["Under <span class=\"ui\">Bedöm mot</span> väljer du vilka tester som räknas: en testmapp, testsviterna för en miljö och version, eller <span class=\"ui\">Senaste testet, oavsett version</span>.", "Under <span class=\"ui\">Assess against</span> you choose which tests count: a test folder, the test suites for an environment and version, or <span class=\"ui\">Latest test, any version</span>."],
+            ["Under <span class=\"ui\">Bedöm mot</span> väljer du vilka tester som räknas: ett projekt, testsviterna för en miljö och version, eller <span class=\"ui\">Senaste testet, oavsett version</span>.", "Under <span class=\"ui\">Assess against</span> you choose which tests count: a project, the test suites for an environment and version, or <span class=\"ui\">Latest test, any version</span>."],
             ["Under <span class=\"ui\">Omfattning</span> väljer du vilka processer som bedöms: <span class=\"ui\">Hela biblioteket</span>, <span class=\"ui\">Processerna i testsviterna</span> eller ett område, alltså en av bibliotekets mappar.", "Under <span class=\"ui\">Scope</span> you choose which processes are assessed: <span class=\"ui\">The whole library</span>, <span class=\"ui\">The processes in the test suites</span> or an area, that is, one of the library's folders."]
           ])),
           fig("golive-svar", `<div class="xp"><div class="xp-body">
-            <span class="xf">${t("Bedöm mot", "Assess against")}<i>${t("Testmappen Go-live Kund AB", "Test folder Go-live Contoso")} ▾</i></span>
+            <span class="xf">${t("Bedöm mot", "Assess against")}<i>${t("Projektet Go-live Kund AB", "Project Go-live Contoso")} ▾</i></span>
             <div class="xs warn"><b>${t("14 av 20 processer är klara för go-live", "14 of 20 processes are ready for go-live")}</b></div>
             <div style="display:flex;gap:6px">${tile("18 av 20", "Granskade", "Reviewed")}${tile("15 av 20", "Testade och godkända", "Tested and passed")}${tile("2", "Öppna felrapporter", "Open bug reports")}</div>
             </div></div>`,
@@ -79,7 +79,7 @@ module.exports = h => {
       }
     ],
     tips: [
-      ["En testmapp per projekt", "One test folder per project", "Lägg testsviterna i en testmapp, till exempel Go-live Kund AB, när du skapar dem. Då kan analysen bedömas mot just det projektet, med alla omgångar.", "Put the test suites in a test folder, for example Go-live Contoso, when you create them. Then the analysis can be assessed against just that project, with every round."],
+      ["Ett projektnamn per projekt", "One project name per project", "Ge testsviterna samma projektnamn, till exempel Go-live Kund AB, när du skapar dem. Då kan analysen bedömas mot just det projektet, med alla omgångar.", "Give the test suites the same project name, for example Go-live Contoso, when you create them. Then the analysis can be assessed against just that project, with every round."],
       ["Markera kritiskt tidigt", "Mark critical early", "Bestäm prioriteterna med verksamheten innan testerna börjar. Då vet alla vad som måste vara klart.", "Agree the priorities with the business before testing starts. Then everyone knows what must be ready."],
       ["Stäng lösta fel", "Close fixed bugs", "En felrapport räknas tills dess status är Löst. Glöm inte att ändra den när felet är åtgärdat.", "A bug report counts until its status is Resolved. Remember to change it when the problem is fixed."]
     ],

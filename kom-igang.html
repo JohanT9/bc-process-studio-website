@@ -135,6 +135,7 @@ aside.side{position:sticky;top:132px;display:grid;gap:16px}
 .consent .btns span:last-child{background:var(--blue);border-color:var(--blue);color:#fff}
 
 /* Tables */
+.tbl.pol table{table-layout:fixed;min-width:0;width:100%}.tbl.pol td,.tbl.pol td code{white-space:normal;overflow-wrap:anywhere}
 .tbl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;margin-top:6px}
 table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
 th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-2);vertical-align:top}
@@ -291,7 +292,7 @@ footer p{max-width:70ch}
         <li class="step">
           <h3 data-i18n="u7_t">Skapa ditt resultat</h3>
           <ul>
-            <li data-i18n="u7_a"><strong>Processdokument:</strong> exportera till Word.</li>
+            <li data-i18n="u7_a"><strong>Processdokument:</strong> exportera till Word eller PDF. Under provperioden får du PDF med vattenstämpel, se <a href="guide-word.html#provperiod">Word och PDF</a>.</li>
             <li data-i18n="u7_b"><strong>Felrapport:</strong> komplettera med förväntat resultat och skicka som PDF via Outlook, dela i Teams, eller spara lokalt.</li>
             <li data-i18n="u7_c"><strong>Test:</strong> välj <em>Kör test</em> på dokumentet i biblioteket och sedan <em>Starta testet</em> under BC Process Studio-knappen på Business Central-fliken. Testet öppnas bredvid Business Central, och stegen du gör bockas av. Du kan också låta BC Process Studio spela upp stegen åt dig, se <a href="guide-testa.html#spela-upp">Testa en process</a>.</li>
           </ul>
@@ -408,6 +409,7 @@ footer p{max-width:70ch}
               <tr><td><code>businesscentral.dynamics.com</code> <span data-i18n="n1s">och underdomäner</span></td><td data-i18n="n1">Business Central, där inspelningen sker</td></tr>
               <tr><td><code>login.microsoftonline.com</code></td><td data-i18n="n2">Inloggning med Microsoft Entra</td></tr>
               <tr><td><code>thinknine-bc-license-…azurewebsites.net</code></td><td data-i18n="n3">Licenskontroll (Azure, Sverige)</td></tr>
+              <tr><td><code>license.bc-process-studio.com</code></td><td data-i18n="n3b">Licenskontroll, kommande adress. Öppna den redan nu, så påverkas ni inte när tjänsten flyttar dit</td></tr>
               <tr><td><code>graph.microsoft.com</code></td><td data-i18n="n4">E-post via Outlook, inlägg i Teams och delning via OneDrive, om det används</td></tr>
             </tbody>
           </table></div>
@@ -420,6 +422,21 @@ footer p{max-width:70ch}
   teamsChannelLink             (REG_SZ)     https://teams.microsoft.com/l/channel/…
   teamsTeamName                (REG_SZ)     Support
   teamsChannelLocked           (REG_DWORD)  0 eller 1</pre>
+          <p data-i18n="i6_p2">Från version 5.0.4 kan ni också låsa vanliga inställningar för alla användare, på samma ställe. En låst inställning visas nedtonad med texten ”Inställd av din organisation.” Inställningar ni utelämnar bestämmer varje användare själv.</p>
+          <div class="tbl pol"><table>
+            <thead><tr><th data-i18n="th_pol">Policy</th><th data-i18n="th_pdo">Bestämmer</th></tr></thead>
+            <tbody>
+              <tr><td><code>documentLanguage</code><br><small>REG_SZ</small></td><td data-i18n="pl1">Språk för nya dokument: sv-SE, en-US, fr-FR, de-DE, es-ES, da-DK, fi-FI eller nb-NO</td></tr>
+              <tr><td><code>exportFileNamePattern</code><br><small>REG_SZ</small></td><td data-i18n="pl2">Filnamn på exporterade dokument, till exempel {process} - {environment} - {date}</td></tr>
+              <tr><td><code>defaultExpectedResult</code><br><small>REG_SZ</small></td><td data-i18n="pl3">Förväntat resultat i dokument som saknar eget</td></tr>
+              <tr><td><code>screenshotMode</code><br><small>REG_SZ</small></td><td data-i18n="pl4">Skärmbilder: important (viktiga steg), all eller none</td></tr>
+              <tr><td><code>showClickHighlights</code>, <code>highlightClickTargets</code>, <code>focusScreenshots</code><br><small>REG_DWORD</small></td><td data-i18n="pl5">Klickmarkering vid inspelning, inringad knapp i skärmbilden och zoom, 0 eller 1</td></tr>
+              <tr><td><code>maxEvents</code><br><small>REG_DWORD</small></td><td data-i18n="pl6">Högsta antal händelser i en inspelning, 100 till 50000</td></tr>
+              <tr><td><code>supportEmail</code>, <code>supportEmailCc</code>, <code>supportEmailBcc</code><br><small>REG_SZ</small></td><td data-i18n="pl7">Mottagare, kopia och hemlig kopia för felrapporter. Flera kopior skiljs med semikolon</td></tr>
+              <tr><td><code>maskCompanyName</code>, <code>maskTenantAndUrl</code>, <code>maskCustomerNo</code>, <code>maskVendorNo</code>, <code>maskItemNo</code>, <code>maskLocationCode</code>, <code>maskLotBatchNo</code>, <code>maskSalesOrderNo</code>, <code>maskPurchaseOrderNo</code>, <code>maskInvoiceNo</code>, <code>maskReceiptNo</code>, <code>maskShipmentNo</code>, <code>maskProductionOrderNo</code>, <code>maskPostedDocumentNo</code><br><small>REG_DWORD</small></td><td data-i18n="pl8">Dataskydd: om värdet maskeras i dokument och felrapporter, 0 eller 1</td></tr>
+            </tbody>
+          </table></div>
+          <p data-i18n="i6_p3">Kontrollera resultatet på <code>edge://policy</code> (välj Läs in principer igen). Ändringen gäller direkt, utan omstart, och inget skickas till BC Process Studio.</p>
         </li>
       </ol>
 
@@ -438,8 +455,8 @@ footer p{max-width:70ch}
         <div class="box">
           <h3 data-i18n="d_title">Vad lämnar datorn?</h3>
           <ul>
-            <li data-i18n="d_a">Till licenstjänsten: tenant-ID, tilläggets version, Business Central-miljöns namn och typ (produktion eller sandlåda), ett slumpat installations-ID och den inloggade användarens Entra-identitet.</li>
-            <li data-i18n="d_b">Statistik: dokumenttyp, tidpunkt och ett hashvärde av dokumentets ID. Inga titlar, steg eller bilder.</li>
+            <li data-i18n="d_a">Till licenstjänsten: tenant-ID, tilläggets version, namn, typ (produktion eller sandlåda) och land för tenantens Business Central-miljöer, ett slumpat installations-ID och den inloggade användarens Entra-identitet.</li>
+            <li data-i18n="d_b">Statistik: dokumenttyp, tidpunkt, ett hashvärde av dokumentets ID och miljön det spelades in i, och att ett test har körts. Inga titlar, steg eller bilder.</li>
             <li data-i18n="d_g">Bara när användaren väljer det, via Microsoft Graph: e-post med felrapporter och testuppdrag, inlägg i en Teams-kanal och dokument som delas från användarens egen OneDrive.</li>
             <li data-i18n="d_p">BC Process Studio Player skickar ingenting. Den sparar bara vilka tillägg som får spela upp tester.</li>
           </ul>
@@ -516,7 +533,7 @@ const EN = {
   u5_t: "Finish and save", u5_p: "Choose <strong>Finish and save</strong> in the panel. Give the document a name and confirm the document language. The panel then shows a summary of the document and takes you on to the review. Recording continues until you save.",
   u6_t: "Review", u6_p: "In the review view you can rewrite instructions, merge, split and move steps, change screenshots and draw on the images. The original recording is always kept.",
   u7_t: "Create your result",
-  u7_a: "<strong>Process document:</strong> export to Word.",
+  u7_a: "<strong>Process document:</strong> export to Word or PDF. During the trial you get a PDF with a watermark, see <a href=\"guide-word.html#provperiod\">Word and PDF</a>.",
   u7_b: "<strong>Bug report:</strong> add the expected result and send it as a PDF through Outlook, share it in Teams, or save it locally.",
   u7_c: "<strong>Test:</strong> choose <em>Run test</em> on the document in the library, then <em>Start the test</em> under the BC Process Studio button on the Business Central tab. The test opens beside Business Central, and the steps you take are checked off. You can also let BC Process Studio play the steps for you, see <a href=\"guide-testa.html#spela-upp\">Test a process</a>.",
   u9_t: "Give the documents your look <span class=\"req opt\">Optional</span>", u9_p: "Under <strong>Settings → Document → Document templates</strong>, copy a template and give it your logo, colour, font and footer. Choose <strong>Make default</strong> and new documents get the template.",
@@ -550,14 +567,17 @@ const EN = {
   i3_p2: "If tests should be played for users, also install <strong>BC Process Studio Player</strong>, a separate extension needed only for that. Player uses Edge's <code>debugger</code> permission to click and type in the Business Central tab while a test plays, and Edge shows a bar about it meanwhile. It acts only on Business Central pages and only for BC Process Studio, which the user approves in Player the first time. If you block <code>debugger</code> with <code>blocked_permissions</code>, Player needs an exception.",
   i3_p3: "The first ID is BC Process Studio and the second BC Process Studio Player.",
   i4_t: "Open the network", i4_p: "The extension needs to reach the following addresses over HTTPS:", th_addr: "Address",
-  n1: "Business Central, where recording happens", n1s: "and subdomains", n2: "Sign-in with Microsoft Entra", n3: "License check (Azure, Sweden)", n4: "Email through Outlook, posts in Teams and sharing through OneDrive, if used",
+  n1: "Business Central, where recording happens", n1s: "and subdomains", n2: "Sign-in with Microsoft Entra", n3: "License check (Azure, Sweden)", n3b: "License check, future address. Allow it now, and nothing changes for you when the service moves there", n4: "Email through Outlook, posts in Teams and sharing through OneDrive, if used",
   i6_t: "Manage settings centrally <span class=\"req opt\">Optional</span>",
   i6_p: "Technical diagnostic tools can be turned on or off for everyone with the policy <code>technicalDiagnosticsEnabled</code>. The Teams channel for bug reports can be set for everyone with <code>teamsChannelLink</code> (the link from Get link to channel in Teams), <code>teamsTeamName</code> and <code>teamsChannelLocked</code>, which locks the channel. The policies are set through Edge policy for the extension, with Intune or Group Policy.",
+  i6_p2: "From version 5.0.4 you can also lock ordinary settings for every user, in the same place. A locked setting is greyed out with the text “Set by your organization.” What you leave out, each user decides.",
+  i6_p3: "Check the result on <code>edge://policy</code> (choose Reload policies). The change applies at once, without a restart, and nothing is sent to BC Process Studio.",
+  th_pol: "Policy", th_pdo: "Decides", pl1: "Language of new documents: sv-SE, en-US, fr-FR, de-DE, es-ES, da-DK, fi-FI or nb-NO", pl2: "File name of exported documents, for example {process} - {environment} - {date}", pl3: "Expected result in documents that have none of their own", pl4: "Screenshots: important (important steps), all or none", pl5: "Click highlight while recording, outlined control in the screenshot and zoom, 0 or 1", pl6: "Maximum number of events in a recording, 100 to 50000", pl7: "Recipient, copy and blind copy for bug reports. Separate several copies with semicolons", pl8: "Data protection: whether the value is masked in documents and bug reports, 0 or 1",
   c_title: "Permissions requested", c_a: "Sign you in and read your profile", c_b: "Maintain access to data you have given it access to", c_c: "Check the license for BC Process Studio",
   c_chk: "Consent on behalf of your organization", c_no: "Cancel", c_yes: "Accept",
   d_title: "What leaves the computer?",
-  d_a: "To the license service: tenant ID, the extension version, the Business Central environment's name and type (production or sandbox), a random installation ID and the signed-in user's Entra identity.",
-  d_b: "Statistics: document type, time and a hash of the document's ID. No titles, steps or images.",
+  d_a: "To the license service: tenant ID, the extension version, the name, type (production or sandbox) and country of the tenant's Business Central environments, a random installation ID and the signed-in user's Entra identity.",
+  d_b: "Statistics: document type, time, a hash of the document's ID and the environment it was recorded in, and that a test was run. No titles, steps or images.",
   d_g: "Only when the user chooses it, through Microsoft Graph: email with bug reports and test assignments, posts in a Teams channel and documents shared from the user's own OneDrive.",
   d_p: "BC Process Studio Player sends nothing. It only stores which extensions may play tests.",
   d_title2: "What stays local?", d_c: "Recordings, screenshots, entered values, documents, document templates and tests – until someone exports, emails or synchronizes them.",

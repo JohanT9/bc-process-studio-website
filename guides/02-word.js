@@ -1,13 +1,13 @@
-// Word-dokument och dokumentspråk. Etiketter från granskningen, biblioteket och languageSwitch.* i src/ui/i18n.js.
+// Word, PDF och dokumentspråk. Etiketter från granskningen, biblioteket, pdf.* och languageSwitch.* i src/ui/i18n.js.
 module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-word.html", cat: "doc",
-    title: ["Word-dokument och dokumentspråk", "Word documents and document language"],
-    desc: ["Guide: hämta ett dokument från BC Process Studio som Word-fil och byt dokumentets språk med Business Centrals egna namn.",
-      "Guide: download a BC Process Studio document as a Word file and change the document's language with Business Central's own names."],
-    lead: ["Ett dokument blir en Word-fil med försättsblad, steg, skärmbilder och markeringar. Samma dokument kan skrivas om på ett annat språk, med de namn Business Central själv använder på det språket.",
-      "A document becomes a Word file with a cover page, steps, screenshots and highlights. The same document can be rewritten in another language, with the names Business Central itself uses in that language."],
+    title: ["Word, PDF och dokumentspråk", "Word, PDF and document language"],
+    desc: ["Guide: hämta ett dokument från BC Process Studio som Word-fil eller PDF och byt dokumentets språk med Business Centrals egna namn.",
+      "Guide: download a BC Process Studio document as a Word file or PDF and change the document's language with Business Central's own names."],
+    lead: ["Ett dokument blir en Word-fil eller en PDF med steg, skärmbilder och markeringar, i er egen mall. Samma dokument kan skrivas om på ett annat språk, med de namn Business Central själv använder på det språket.",
+      "A document becomes a Word file or a PDF with steps, screenshots and highlights, in your own template. The same document can be rewritten in another language, with the names Business Central itself uses in that language."],
     time: ["ca 4 minuter att läsa", "about 4 minutes to read"],
     who: ["För alla som delar dokument", "For everyone who shares documents"],
     need: ["Kräver: ett sparat dokument", "Requires: a saved document"],
@@ -27,6 +27,20 @@ module.exports = h => {
             <div class="st"><b>3</b>${t("Ange <strong>10000</strong> i <strong>Leverantörsnr</strong>.", "Enter <strong>10000</strong> in <strong>Vendor No.</strong>")}</div>
             <div class="ft">${t("Skapad med BC Process Studio", "Made with BC Process Studio")}<span>2</span></div></div>`,
             "Word-filen har stegen, skärmbilderna och markeringarna från granskningen.", "The Word file has the steps, screenshots and highlights from the review."))
+      },
+      { id: "pdf", title: ["Exportera som PDF", "Export as PDF"], body:
+        txt(p("Välj <span class=\"ui\">Exportera PDF</span> när dokumentet ska läsas eller skrivas ut snarare än redigeras. Knappen finns bredvid <span class=\"ui\">Exportera Word</span> i granskningen, i dokumentvyn och i dokumentets meny <b>⋯</b> i biblioteket, även när du har markerat flera dokument.",
+          "Choose <span class=\"ui\">Export PDF</span> when the document is to be read or printed rather than edited. The button is next to <span class=\"ui\">Export Word</span> in the review, in the document view and in the document's <b>⋯</b> menu in the library, also when you have selected several documents."),
+          p("PDF-filen är samma dokument som Word-filen, med er mall. Rubriker och steg blir bokmärken i PDF-läsaren, och en innehållsförteckning länkar till sina sidor. Filen skapas i webbläsaren och skickas ingenstans.",
+          "The PDF is the same document as the Word file, with your template. Headings and steps become bookmarks in the PDF reader, and a table of contents links to its pages. The file is made in the browser and is not sent anywhere."))
+      },
+      { id: "provperiod", title: ["Under provperioden", "During the trial"], body:
+        `<div class="tips">
+          <div>${t("Under provperioden", "During the trial", "h3")}${p("Dina dokument exporteras som PDF med vattenstämpel på varje sida och skärmbild.", "Your documents are exported as PDF with a watermark on every page and screenshot.")}</div>
+          <div>${t("Med en licens", "With a license", "h3")}${p("Du får Word-filen, Dela länk och PDF utan vattenstämpel. Det gäller även med en konsultlicens, hos alla kunder.", "You get the Word file, Share link and PDF without a watermark. The same goes for a consultant license, at every customer.")}</div>
+          <div>${t("Se Word-filen redan nu", "See the Word file now", "h3")}${p("Exempeldokumenten kan alltid exporteras till Word, så du ser hur filen blir innan du köper.", "The example documents can always be exported to Word, so you see what the file looks like before you buy.")}</div>
+        </div>` +
+        note("Det är licensen för den Business Central-tenant där dokumentet spelades in som räknas. När provperioden är slut kan du fortfarande exportera dokumenten som PDF med vattenstämpel.", "The license that counts is the one for the Business Central tenant the document was recorded in. When the trial is over you can still export the documents as PDF with a watermark.")
       },
       { id: "nedladdning", title: ["Var hamnar filen?", "Where does the file go?"], body:
         txt(p("Filen lämnas till webbläsarens nedladdningar. Panelen visar först <em>Skapar Word-filen…</em>, sedan att filen hämtas, och till sist namnet på filen när den är sparad. Välj <span class=\"ui\">Visa i mappen</span> för att öppna den.",
@@ -63,6 +77,8 @@ module.exports = h => {
       }
     ],
     faq: [
+      { q: ["Exportera Word visar ett lås", "Export Word shows a lock"], says: ["BC Process Studio visar: ”Word ingår i licensen”", "BC Process Studio shows: “Word is included in the license”"],
+        a: ["Tenanten där dokumentet spelades in har provperiod eller saknar licens, eller så är du inte inloggad. Har ni en licens väljer du Logga in med Microsoft i rutan, så skapas Word-filen direkt. Annars väljer du Exportera PDF.", "The tenant the document was recorded in is on a trial or has no license, or you are not signed in. If you have a license, choose Sign in with Microsoft in the box and the Word file is made right away. Otherwise choose Export PDF."] },
       { q: ["Några namn stannade på det gamla språket", "Some names stayed in the old language"], says: ["Granskningen visar: ”I 2 steg visas Business Central-namnen som de spelades in.”", "The review shows: “In 2 steps the Business Central names are shown as they were recorded.”"],
         a: ["BC Process Studio hittade inte Business Centrals namn på det nya språket för de stegen. Om dokumentet skapades med en äldre version kan Regenerera från inspelning under Fler åtgärder hjälpa. Annars kan du skriva om stegen själv.", "BC Process Studio did not find Business Central's name in the new language for those steps. If the document was made with an older version, Regenerate from recording under More actions can help. Otherwise you can rewrite the steps yourself."] },
       { q: ["Word-filen skapades inte", "The Word file was not created"], says: ["Panelen visar: ”Word-filen kunde inte skapas: …”", "The panel shows: “The Word file could not be created: …”"],

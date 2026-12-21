@@ -5,8 +5,8 @@ module.exports = ({ t, ph }) => {
   return {
     file: "processdokument.html", cls: "p-doc", current: "doc",
     title: ["Processdokument", "Process documents"],
-    desc: ["Spela in en process i Business Central och få ett färdigt dokument med steg, skärmbilder och markeringar. Granska, exportera till Word eller dela som länk.",
-      "Record a process in Business Central and get a finished document with steps, screenshots and highlights. Review it, export it to Word or share it as a link."],
+    desc: ["Spela in en process i Business Central och få ett färdigt dokument med steg, skärmbilder och markeringar. Granska, exportera till Word eller PDF, eller dela som länk.",
+      "Record a process in Business Central and get a finished document with steps, screenshots and highlights. Review it, export it to Word or PDF, or share it as a link."],
     eyebrow: ["Processdokument", "Process documents"],
     h1: ["Färdiga processdokument medan du arbetar", "Finished process documents while you work"],
     lead: ["Spela in en process i Business Central. Du får steg, skärmbilder och markeringar, redo att granska och dela.",
@@ -48,12 +48,12 @@ module.exports = ({ t, ph }) => {
           "Choose Document a process and work as usual. The steps show in the panel beside it while you record."],
         ["Granska", "Review", "Skriv om, slå ihop och flytta steg, byt skärmbild och rita på bilderna. Godkänn varje steg.",
           "Rewrite, merge and move steps, change screenshots and draw on the images. Approve each step."],
-        ["Dela", "Share", "Exportera till Word med er mall, dela som länk eller låt dokumentet guida en kollega i Business Central.",
-          "Export to Word with your template, share it as a link or let the document guide a colleague in Business Central."]
+        ["Dela", "Share", "Exportera till Word eller PDF med er mall, dela som länk eller låt dokumentet guida en kollega i Business Central.",
+          "Export to Word or PDF with your template, share it as a link or let the document guide a colleague in Business Central."]
       ] },
       { type: "feats", alt: true, title: ["Allt du behöver för dokumentationen", "Everything you need for documentation"], items: [
-        ["Word med er mall", "Word with your template", "Försättsblad, steg, skärmbilder och markeringar, med er logotyp, färg, typsnitt och sidfot.",
-          "Cover page, steps, screenshots and highlights, with your logo, colour, font and footer."],
+        ["Word och PDF med er mall", "Word and PDF with your template", "Steg, skärmbilder och markeringar med er logotyp, färg, typsnitt och sidfot. PDF-filen har bokmärken för rubriker och steg.",
+          "Steps, screenshots and highlights with your logo, colour, font and footer. The PDF has bookmarks for headings and steps."],
         ["Dela som länk", "Share as a link", "Dokumentet läggs i din OneDrive, och kollegor läser det i webbläsaren utan att installera något.",
           "The document goes to your OneDrive, and colleagues read it in the browser without installing anything."],
         ["Dokumentbibliotek", "Document library", "Hitta, ordna i mappar, arkivera och synka dokumenten med kollegor.",

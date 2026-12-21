@@ -79,7 +79,7 @@ module.exports = h => {
         a: ["Svara Ja när Word frågar om fälten ska uppdateras, så fylls den i.", "Answer Yes when Word asks whether to update the fields, and it is filled in."] }
     ],
     next: [
-      ["guide-word.html", "Word-dokument och dokumentspråk", "Word documents and document language", "Hämta dokumentet med den nya mallen.", "Download the document with the new template."],
+      ["guide-word.html", "Word, PDF och dokumentspråk", "Word, PDF and document language", "Hämta dokumentet med den nya mallen.", "Download the document with the new template."],
       ["guide-bibliotek.html", "Dokumentbiblioteket", "The Document Library", "Byt mall på många dokument på en gång.", "Change the template of many documents at once."]
     ]
   };

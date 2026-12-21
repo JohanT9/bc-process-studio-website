@@ -88,7 +88,7 @@ module.exports = h => {
       { id: "klart", title: ["När dokumentet är klart", "When the document is done"], body:
         txt(p("Från granskningens verktygsfält går du direkt vidare:", "From the review toolbar you go straight on:"),
           steps([
-            ["<span class=\"ui\">Exportera Word</span> skapar Word-filen. Se <a href=\"guide-word.html\">Word-dokument och dokumentspråk</a>.", "<span class=\"ui\">Export Word</span> creates the Word file. See <a href=\"guide-word.html\">Word documents and document language</a>."],
+            ["<span class=\"ui\">Exportera Word</span> skapar Word-filen och <span class=\"ui\">Exportera PDF</span> samma dokument som PDF. Se <a href=\"guide-word.html\">Word, PDF och dokumentspråk</a>.", "<span class=\"ui\">Export Word</span> creates the Word file and <span class=\"ui\">Export PDF</span> the same document as a PDF. See <a href=\"guide-word.html\">Word, PDF and document language</a>."],
             ["<span class=\"ui\">Dela länk</span> lägger dokumentet i din OneDrive. Se <a href=\"guide-dela.html\">Dela ett dokument</a>.", "<span class=\"ui\">Share link</span> puts the document in your OneDrive. See <a href=\"guide-dela.html\">Share a document</a>."],
             ["<span class=\"ui\">Starta guidning</span> under <span class=\"ui\">Fler åtgärder</span> guidar en kollega genom processen i Business Central. Se <a href=\"guide-visa-mig.html\">Guidning i Business Central</a>.", "<span class=\"ui\">Start walkthrough</span> under <span class=\"ui\">More actions</span> guides a colleague through the process in Business Central. See <a href=\"guide-visa-mig.html\">Walkthrough in Business Central</a>."]
           ]))
@@ -110,7 +110,7 @@ module.exports = h => {
         a: ["Ångra tar tillbaka ändringar en i taget. Originalinspelningen ändras aldrig, så Återställ struktur kan alltid ge dig stegen som de skrevs från början.", "Undo takes changes back one at a time. The original recording never changes, so Reset structure can always give you the steps as they were first written."] }
     ],
     next: [
-      ["guide-word.html", "Word-dokument och dokumentspråk", "Word documents and document language", "Hämta dokumentet som Word-fil på det språk du väljer.", "Download the document as a Word file in the language you choose."],
+      ["guide-word.html", "Word, PDF och dokumentspråk", "Word, PDF and document language", "Hämta dokumentet som Word-fil eller PDF på det språk du väljer.", "Download the document as a Word file or PDF in the language you choose."],
       ["guide-mallar.html", "Dokumentmallar", "Document templates", "Ge dokumenten er logotyp, färg och sidfot.", "Give the documents your logo, colour and footer."],
       ["guide-visa-mig.html", "Guidning i Business Central", "Walkthrough in Business Central", "Låt dokumentet guida en kollega i Business Central.", "Let the document guide a colleague in Business Central."]
     ]
