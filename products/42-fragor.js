@@ -1,12 +1,12 @@
-// Vanliga frågor. Startsidan visar fyra av dem (vad som behövs, var data sparas, anpassningar och licensen):
+// FAQ. Startsidan visar fyra av dem (vad som behövs, var data sparas, anpassningar och licensen):
 // ändras ett sådant svar här ska det ändras i index.html också.
 module.exports = () => ({
   file: "vanliga-fragor.html", cls: "p-doc", current: "faq",
-  title: ["Vanliga frågor", "Frequently asked questions"],
+  title: ["FAQ", "FAQ"],
   desc: ["Svar på vanliga frågor om BC Process Studio: licens, inloggning, var data sparas, dokumentmallar, gemensamt bibliotek och tester.",
     "Answers to common questions about BC Process Studio: licensing, sign-in, where data is stored, document templates, shared library and tests."],
   eyebrow: ["Frågor och svar", "Questions and answers"],
-  h1: ["Vanliga frågor", "Frequently asked questions"],
+  h1: ["FAQ", "FAQ"],
   lead: ["Hittar du inte svaret här? <a href=\"kontakt.html?amne=question\">Skriv till oss</a>, så hjälper vi dig.",
     "Can't find the answer here? <a href=\"kontakt.html?amne=question\">Write to us</a> and we will help you."],
   blocks: [
