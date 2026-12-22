@@ -13,8 +13,8 @@ module.exports = () => ({
     { type: "steps", title: ["Så passar det i uppdraget", "How it fits the assignment"], items: [
       ["Sätt upp och spela in", "Set up and record", "Arbeta i kundens Business Central som vanligt. Inspelningen blir ett dokument med steg och skärmbilder.",
         "Work in the customer's Business Central as usual. The recording becomes a document with steps and screenshots."],
-      ["Leverera dokumentationen", "Deliver the documentation", "Exportera till Word med en dokumentmall med logotyp, färg och sidfot, eller dela dokumentet som länk.",
-        "Export to Word with a document template with logo, colour and footer, or share the document as a link."],
+      ["Leverera dokumentationen", "Deliver the documentation", "Exportera till Word eller PDF med en dokumentmall med logotyp, färg och sidfot, eller dela dokumentet som länk.",
+        "Export to Word or PDF with a document template with logo, colour and footer, or share the document as a link."],
       ["Testa inför go-live", "Test before go-live", "Gör dokumenten till tester, samla dem i en testsvit och lämna över testprotokollet.",
         "Turn the documents into tests, gather them in a test suite and hand over the test protocol."]
     ] },
@@ -29,8 +29,8 @@ module.exports = () => ({
         "Rewrite the document in another language, with the names Business Central itself uses."],
       ["Nya versioner", "New versions", "När processen ändras ger du ut en ny version, med versionsnummer och versionshistorik i Word-filen.",
         "When the process changes you publish a new version, with a version number and version history in the Word file."],
-      ["Konsultlicens", "Consultant license", "Arbetar du i flera kunders miljöer finns konsultlicenser för 480 kr per konsult och månad, se <a href=\"priser.html\">priser</a>. Med den spelar du in och dokumenterar hos alla kunder. Tester kör du med den i ert eget företags tenant; för att köra tester hos en kund behöver kunden en egen licens, eller sin kostnadsfria provperiod på 14 dagar. Säljer ni BC Process Studio till era kunder är den gratis i partnerprogrammet.",
-        "If you work in several customers' environments, consultant licenses are available for €48 per consultant and month, see <a href=\"priser.html\">pricing</a>. With it you record and document at every customer. You run tests with it in your own company's tenant; to run tests at a customer, the customer needs its own license, or its free 14-day trial. If you sell BC Process Studio to your customers, it is free in the partner program."]
+      ["Konsultlicens", "Consultant license", "Arbetar du i flera kunders miljöer finns konsultlicenser för 480 kr per konsult och månad, se <a href=\"priser.html\">priser</a>. Med den spelar du in och dokumenterar hos alla kunder, med Word och PDF utan vattenstämpel. Tester kör du med den i ert eget företags tenant; för att köra tester hos en kund behöver kunden en egen licens, eller sin kostnadsfria provperiod på 14 dagar. Säljer ni BC Process Studio till era kunder är den gratis i partnerprogrammet.",
+        "If you work in several customers' environments, consultant licenses are available for €48 per consultant and month, see <a href=\"priser.html\">pricing</a>. With it you record and document at every customer, with Word and PDF without a watermark. You run tests with it in your own company's tenant; to run tests at a customer, the customer needs its own license, or its free 14-day trial. If you sell BC Process Studio to your customers, it is free in the partner program."]
     ] }
   ],
   next: { title: ["Bli partner", "Become a partner"],

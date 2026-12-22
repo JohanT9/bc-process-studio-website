@@ -10,11 +10,11 @@ module.exports = h => {
       "Send a link instead of a file. The document is put as a Word file in your OneDrive, and colleagues in your organization read it in the browser, without BC Process Studio."],
     time: ["ca 3 minuter att läsa", "about 3 minutes to read"],
     who: ["För alla som vill sprida ett dokument", "For everyone who wants to spread a document"],
-    need: ["Kräver: OneDrive i ditt Microsoft 365", "Requires: OneDrive in your Microsoft 365"],
+    need: ["Kräver: en licens och OneDrive i ditt Microsoft 365", "Requires: a license and OneDrive in your Microsoft 365"],
     sections: [
       { id: "dela", title: ["Dela dokumentet", "Share the document"], body:
         duo(txt(steps([
-            ["Välj <span class=\"ui\">Dela länk</span>. Den finns i inspelningspanelen när du har sparat, i granskningens verktygsfält och i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Share link</span>. It is in the recording panel after you save, in the review toolbar and in the document's <b>⋯</b> menu in the library."],
+            ["Välj <span class=\"ui\">Dela länk</span>. Den finns i inspelningspanelen när du har sparat, under pilen bredvid exportknappen i granskningen och dokumentvyn, och i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Share link</span>. It is in the recording panel after you save, under the arrow beside the export button in the review and the document view, and in the document's <b>⋯</b> menu in the library."],
             ["Läs var filen hamnar och vem som kan läsa den, och välj <span class=\"ui\">Dela</span>.", "Read where the file goes and who can read it, and choose <span class=\"ui\">Share</span>."],
             ["Första gången frågar Microsoft om BC Process Studio får spara filer i din OneDrive. Godkänn det.", "The first time, Microsoft asks whether BC Process Studio may save files in your OneDrive. Approve it."],
             ["Länken kopieras. Klistra in den i ett mejl, i Teams eller i ett ärende.", "The link is copied. Paste it into an email, Teams or a ticket."]
@@ -39,6 +39,8 @@ module.exports = h => {
       }
     ],
     faq: [
+      { q: ["Dela länk går inte under provperioden", "Share link does not work during the trial"],
+        a: ["Dela länk lägger Word-filen i din OneDrive och ingår därför i licensen. Under provperioden väljer du Exportera PDF och skickar filen i stället. <a href=\"guide-word.html#provperiod\">Läs mer</a>.", "Share link puts the Word file in your OneDrive, so it is included in the license. During the trial, choose Export PDF and send the file instead. <a href=\"guide-word.html#provperiod\">Read more</a>."] },
       { q: ["Microsoft-inloggningen avbröts eller godkändes inte", "The Microsoft sign-in was cancelled or not approved"],
         a: ["Försök igen. Om ditt företag kräver att en administratör godkänner nya behörigheter, be administratören godkänna att BC Process Studio får spara filer i OneDrive.", "Try again. If your company requires an administrator to approve new permissions, ask the administrator to approve that BC Process Studio may save files in OneDrive."] },
       { q: ["Företaget tillåter inte länkar för hela organisationen", "The company does not allow links for the whole organization"],
@@ -49,7 +51,7 @@ module.exports = h => {
         a: ["Frigör utrymme i din OneDrive och försök igen.", "Free up space in your OneDrive and try again."] }
     ],
     next: [
-      ["guide-word.html", "Word-dokument och dokumentspråk", "Word documents and document language", "Hämta filen i stället för att dela den.", "Download the file instead of sharing it."],
+      ["guide-word.html", "Word, PDF och dokumentspråk", "Word, PDF and document language", "Hämta filen i stället för att dela den.", "Download the file instead of sharing it."],
       ["guide-visa-mig.html", "Guidning i Business Central", "Walkthrough in Business Central", "Låt dokumentet guida en kollega i Business Central.", "Let the document guide a colleague in Business Central."]
     ]
   };

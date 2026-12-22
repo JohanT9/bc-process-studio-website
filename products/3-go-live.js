@@ -41,7 +41,7 @@ module.exports = ({ t, ph }) => {
         ["Per område", "By area", "Se hur många som är redo inom försäljning, inköp, lager och andra områden.", "See how many are ready in sales, purchasing, inventory and other areas."],
         ["Kritiska processer först", "Critical processes first", "Markera processer som kritiska eller som inte behövs för go-live.", "Mark processes as critical or as not needed for go-live."],
         ["Luckor i testningen", "Gaps in the testing", "Processer som ingen testsvit täcker visas, och kan läggas till med ett klick.", "Processes no test suite covers are shown, and can be added with one click."],
-        ["Rapport att dela", "A report to share", "Skriv ut eller spara go-live-rapporten som PDF och dela den med projektet.", "Print or save the go-live report as PDF and share it with the project."],
+        ["Rapport att dela", "A report to share", "Rapporten börjar med svaret och säger vad som ska göras för varje process som inte är klar. Skriv ut eller spara som PDF.", "The report starts with the answer and says what to do for each process that is not ready. Print it or save it as PDF."],
         ["Ett ärligt svar", "An honest answer", "Arkiverade processer räknas inte bort i tysthet, och ett gammalt test räknas inte som klart.", "Archived processes are not quietly left out, and an old test does not count as done."]
       ] },
       { type: "quote", text: ["Analysen visar läget. Beslutet att gå live fattar ni.", "The analysis shows where you stand. The decision to go live is yours."] }

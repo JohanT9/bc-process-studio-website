@@ -18,7 +18,7 @@ module.exports = ({ t, ph }) => ({
           ${t("Tekniska detaljer", "Technical details", "h4", 'class="ex-h4b"')}<p class="ex-tech">${t("Sida 42 Försäljningsorder · Användare TESTARE1 · 10:42", "Page 42 Sales Order · User TESTER1 · 10:42")}</p></div>
         <div>${t("Skärmbilder", "Screenshots", "h4")}<div class="ex-pics" aria-hidden="true">
           <div class="bf"><div class="bf-bar">${t("Försäljningsorder", "Sales Order")}</div><div class="bf-body"><p class="bf-title">1043 · Demokund AB</p><div class="bf-acts"><span class="bf-hitbtn">${t("Bokför…", "Post…")}</span><span>${t("Släpp", "Release")}</span></div><div class="bf-f"><span>${t("Kundnamn", "Customer Name")}</span><i>Demokund AB</i></div><div class="bf-f"><span>Status</span><i>${t("Släppt", "Released")}</i></div></div></div>
-          <div class="bf"><div class="bf-bar">${t("Försäljningsorder", "Sales Order")}</div><div class="bf-body"><p class="bf-title">1043 · Demokund AB</p><div class="bf-dlg"><div class="bf-err">${t("Lokationskod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line.")}</div><span class="bf-ok">OK</span></div></div></div>
+          <div class="bf"><div class="bf-bar">${t("Försäljningsorder", "Sales Order")}</div><div class="bf-body"><p class="bf-title">1043 · Demokund AB</p><div class="bf-dlg"><div class="bf-err bf-hitbtn">${t("Lokationskod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line.")}</div><span class="bf-ok">OK</span></div></div></div>
         </div></div>
       </div>`,
   blocks: [
@@ -32,10 +32,10 @@ module.exports = ({ t, ph }) => ({
       ["Steg för att återskapa", "Steps to reproduce", "Stegen skrivs från inspelningen och går att redigera.", "The steps are written from the recording and can be edited."],
       ["Felmeddelande och detaljer", "Error message and details", "Business Centrals felmeddelande och tekniska detaljer följer med som de visades.",
         "Business Central's error message and technical details come along as they were shown."],
-      ["Skärmbilder", "Screenshots", "Skärmbilder från varje steg, och du kan maskera värden innan du skickar.", "Screenshots from every step, and you can mask values before you send."],
+      ["Skärmbilder", "Screenshots", "Skärmbilder från varje steg, med felmeddelandet inramat i rött. Du kan maskera värden innan du skickar.", "Screenshots from every step, with the error message outlined in red. You can mask values before you send."],
       ["Vad borde ha hänt?", "What should have happened?", "Rapporten ber om det som saknas, så att inget viktigt glöms bort.", "The report asks for what is missing, so nothing important is forgotten."],
-      ["PDF via Outlook eller Teams", "PDF through Outlook or Teams", "Skicka rapporten som PDF via Outlook, dela den i Teams eller exportera den.",
-        "Send the report as PDF through Outlook, share it in Teams or export it."],
+      ["PDF via Outlook eller Teams", "PDF through Outlook or Teams", "PDF:en börjar med vad som gick fel och skärmbilden på det. Skicka den via Outlook, dela i Teams eller exportera.",
+        "The PDF starts with what went wrong and the screenshot of it. Send it through Outlook, share it in Teams or export it."],
       ["Sparas automatiskt", "Saved automatically", "Utkastet sparas medan du skriver, i din webbläsare.", "The draft is saved while you write, in your browser."]
     ] }
   ],

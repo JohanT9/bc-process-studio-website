@@ -55,6 +55,7 @@ module.exports = h => {
         a: ["Öppna Business Central i en flik först, så öppnas guiden bredvid. Panelen fungerar i Microsoft Edge.", "Open Business Central in a tab first, and the guide opens beside it. The panel works in Microsoft Edge."] }
     ],
     next: [
+      ["guide-interaktiv.html", "Interaktiv guide och lathund", "Interactive guide and quick card", "En guide som kollegan kan öppna utan BC Process Studio.", "A guide a colleague can open without BC Process Studio."],
       ["guide-testa.html", "Testa en process", "Test a process", "Gör samma steg som ett test med resultat.", "Do the same steps as a test with results."],
       ["guide-dela.html", "Dela ett dokument", "Share a document", "Skicka dokumentet till den som ska lära sig.", "Send the document to whoever is learning."]
     ]

@@ -30,9 +30,26 @@ module.exports = ({ t, ph }) => {
           "Choose Run test on a document. The steps and the expected result come along."],
         ["Spela upp testet", "Play the test", "Player gör stegen i Business Central och ger varje steg ett resultat och en skärmbild. Steg du gör själv markerar du som godkända, underkända eller överhoppade.",
           "Player does the steps in Business Central and gives each step a result and a screenshot. Steps you do yourself you mark as passed, failed or skipped."],
-        ["Få protokollet", "Get the protocol", "Testprotokollet visar resultatet. Skriv ut det, spara som PDF eller exportera till Excel eller Markdown.",
-          "The test protocol shows the result. Print it, save it as PDF or export it to Excel or Markdown."]
+        ["Få protokollet", "Get the protocol", "Protokollet börjar med svaret: hur det gick, vad som inte fungerade och plats för underskrift. Skriv ut det, spara som PDF eller exportera till Excel eller Markdown.",
+          "The protocol starts with the answer: how it went, what did not work and room for signatures. Print it, save it as PDF or export it to Excel or Markdown."]
       ] },
+      { type: "html", id: "fler-varden", title: ["Samma test, med flera värden", "The same test, with several values"],
+        lead: ["Fungerar processen för alla era leverantörer, kunder och artiklar? Skriv värdena direkt i steget, så körs testet en gång per värde och allt hamnar i ett protokoll.",
+          "Does the process work for all your vendors, customers and items? Type the values right in the step, and the test runs once per value, with everything in one protocol."],
+        html: `<div class="p-ex ex-vals" role="group">
+          ${t("Exempel", "Example", "span", 'class="ex"')}
+          <h3>${t("2 av 3 godkända. 30000 föll på steg 4.", "2 of 3 passed. 30000 failed at step 4.")}</h3>
+          <p class="sub">${t("Testprotokoll · Skapa och släppa inköpsorder", "Test protocol · Create and release a purchase order")}</p>
+          <div class="ex-vt"><table>
+            <thead><tr>${t("Steg", "Step", "th")}<th>10000</th><th>20000</th><th>30000</th></tr></thead>
+            <tbody>${[
+              ["Öppna sidan <b>Inköpsorder</b> och välj <b>Ny</b>.", "Open the <b>Purchase Orders</b> page and choose <b>New</b>.", 1],
+              ["Ange leverantören i <b>Leverantörsnr</b>.", "Enter the vendor in <b>Vendor No.</b>", 1],
+              ["Ange <b>5</b> i <b>Antal</b>.", "Enter <b>5</b> in <b>Quantity</b>.", 1],
+              ["Välj <b>Släpp</b>.", "Choose <b>Release</b>.", 0]
+            ].map(([sv, en, ok], i) => `<tr><td>${i + 1}. ${t(sv, en)}</td>${[1, 1, ok].map(r => `<td>${r ? t("✓ Godkänd", "✓ Passed", "span", 'class="st ok"') : t("✕ Underkänd", "✕ Failed", "span", 'class="st no"')}</td>`).join("")}</tr>`).join("")}</tbody>
+          </table></div>
+        </div>` },
       { type: "feats", alt: true, title: ["Allt för acceptanstest och regressionstest", "Everything for acceptance and regression testing"], items: [
         ["Uppspelning med BC Process Studio Player", "Playback with BC Process Studio Player", "Player fyller i fält, klickar och svarar på frågor, ett steg i taget eller alla i följd, och väntar tills Business Central är klart. Den stannar före bokföring om du vill.",
           "Player fills in fields, clicks and answers questions, one step at a time or all in a row, and waits until Business Central is ready. It stops before posting if you want."],
@@ -40,8 +57,8 @@ module.exports = ({ t, ph }) => {
           "The test is shown in a panel beside it, step by step, and steps Player cannot do you do yourself there."],
         ["Testsviter och testomgångar", "Test suites and test rounds", "Samla tester i sviter och kör en ny omgång efter varje uppgradering.",
           "Gather tests in suites and run a new round after every upgrade."],
-        ["Förutsättningar och testdata", "Prerequisites and test data", "Ange vad som måste finnas på plats och vilka kunder eller artiklar testet använder.",
-          "State what must be in place and which customers or items the test uses."],
+        ["Förutsättningar och testdata", "Prerequisites and test data", "Ange vad som måste finnas på plats, och testa med fler kunder, leverantörer eller artiklar direkt i steget.",
+          "State what must be in place, and test with more customers, vendors or items right in the step."],
         ["Page Scripting som alternativ", "Page Scripting as an alternative", "Spara testet som ett Page Scripting-test och spela upp det i Business Central, till exempel där Player inte kan installeras.",
           "Save the test as a Page Scripting test and play it back in Business Central, for example where Player cannot be installed."],
         ["Vidare till go-live", "On to go-live", "Testresultaten visas i go-live-analysen tillsammans med granskning och felrapporter.",
