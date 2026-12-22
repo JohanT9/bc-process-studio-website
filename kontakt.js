@@ -1,4 +1,4 @@
-// Kontaktformuläret på kontakt.html: väljer ärende från ?amne=, kontrollerar fälten och skickar till contact.php.
+// Kontaktformuläret på kontakt.html och frågeformuläret på vanliga-fragor.html: väljer ärende från ?amne=, kontrollerar fälten och skickar till contact.php.
 (function () {
   const form = document.getElementById("contact-form");
   if (!form) return;

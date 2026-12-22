@@ -25,7 +25,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css?v=109e046a">
 <link rel="stylesheet" href="site-nav.css?v=61951788">
-<link rel="stylesheet" href="produkt.css?v=138690c4">
+<link rel="stylesheet" href="produkt.css?v=2413f6d8">
 </head>
 <body class="p-doc">
 <!-- Byggd av build-products.js från products/42-fragor.js. Ändra där och kör node build-products.js. -->
@@ -80,7 +80,7 @@
   <div class="wrap">
     <p class="eyebrow" data-i18n="p1">Frågor och svar</p>
     <h1 data-i18n="p2">FAQ</h1>
-    <p class="lead" data-i18n="p3">Hittar du inte svaret här? <a href="kontakt.html?amne=question">Skriv till oss</a>, så hjälper vi dig.</p>
+    <p class="lead" data-i18n="p3">Hittar du inte svaret här? <a href="#fraga">Skriv till oss</a>, så hjälper vi dig.</p>
     
   </div>
 </section>
@@ -105,31 +105,47 @@
   </div>
 </section>
 
-
-
-<section class="final" style="margin-top:0">
+<section class="p-sec alt" id="fraga">
   <div class="wrap">
-    <h2 data-i18n="p25">Se det med era egna processer</h2>
-    <p class="lead" data-i18n="p26">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
-    <div class="row">
-      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p27">Kom igång</a>
-      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p28">Kontakta oss</a>
-    </div>
+    <div class="head"><h2 data-i18n="p25">Finns inte din fråga här?</h2><p data-i18n="p26">Skriv den här, så svarar vi via e-post.</p></div><form class="c-form c-short" id="contact-form" action="contact.php" method="post" novalidate>
+      <div class="c-field"><label for="c-message" data-i18n="p27">Din fråga</label><textarea id="c-message" name="message" rows="4" required maxlength="5000"></textarea></div>
+      <div class="c-row">
+        <div class="c-field"><label for="c-name" data-i18n="p28">Namn</label><input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+        <div class="c-field"><label for="c-email" data-i18n="p29">E-post</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+      </div>
+      <div class="c-hp" aria-hidden="true"><label for="c-website">Webbplats</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="topic" value="faq">
+      <input type="hidden" name="elapsed" value="0">
+      <input type="hidden" name="lang" value="sv">
+      <div class="c-send">
+        <button type="submit" class="btn btn-primary" data-i18n="p30">Skicka frågan</button>
+        <p class="c-status" role="status" aria-live="polite"></p>
+      </div>
+      <span hidden data-msg="invalid" data-i18n="p31">Fyll i din fråga, ditt namn och en giltig e-postadress.</span>
+      <span hidden data-msg="sending" data-i18n="p32">Skickar …</span>
+      <span hidden data-msg="ok" data-i18n="p33">Tack! Vi har fått din fråga och svarar så snart vi kan.</span>
+      <span hidden data-msg="error" data-i18n="p34">Frågan kunde inte skickas. Mejla oss på info@bc-process-studio.com i stället.</span>
+    </form>
   </div>
 </section>
+
+
+
+
 </main>
 
 <footer>
   <div class="wrap">
-    <p data-i18n="p29">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p data-i18n="p35">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
     <p>© <span id="yr"></span> BC Process Studio</p>
   </div>
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"FAQ – BC Process Studio","_desc":"Answers to common questions about BC Process Studio: licensing, sign-in, where data is stored, document templates, shared library and tests.","nav_label":"Site","ex_label":"","p1":"Questions and answers","p2":"FAQ","p3":"Can't find the answer here? \u003ca href=\"kontakt.html?amne=question\">Write to us\u003c/a> and we will help you.","p4":"Getting started and licensing","p5":"What do I need to get started?","p6":"Microsoft Edge and access to Business Central online. BC Process Studio is a browser extension, so nothing is installed in Business Central and no developer is needed. Follow the \u003ca href=\"kom-igang.html\">Get started guide\u003c/a> and your first recording is done in five minutes.","p7":"Sign-in stops and says my organization must approve the app. What do I do?","p8":"Your organization does not let users approve apps themselves. Ask your IT administrator to approve BC Process Studio once for the whole organization on the \u003ca href=\"admin-consent.html\">admin consent page\u003c/a>. Then start the recording again.","p9":"How does licensing work?","p10":"The license applies per Business Central tenant, so every user in the same tenant shares it. You start a 14-day trial with Start 14-day trial in the BC Process Studio button's menu, once per tenant. During the trial your documents are exported as PDF with a watermark; Word and PDF without a watermark are included in the license. Consultants who work in several customers' environments can get a consultant license: it documents at every customer, but tests at a customer need the customer's own license or trial. The license costs €180 per month excluding VAT with every user included, or €150 per month with a 12-month license through your partner, see \u003ca href=\"priser.html\">pricing\u003c/a>.","p11":"Recording and data","p12":"Where are the recordings stored?","p13":"Locally, in the extension's storage in your browser. You decide when a document is exported, sent or shared through a shared folder.","p14":"Do you use AI to write the steps?","p15":"No. The steps are derived from what was observed during the recording, together with the knowledge packs. That is why every step can be traced back to an event.","p16":"Does it work with our extensions and customizations?","p17":"Yes. Pages from extensions and your own customizations can be recorded and documented even when there is no knowledge pack for them. Control add-ins and embedded frames are supported.","p18":"Documents, teams and tests","p19":"Can the documents look like our own?","p20":"Yes. Copy a document template and give it your logo, company name, colour, font and footer. You also choose which sections documents have, such as purpose and a table of contents. A change to the template shows in every document that uses it, and the content of the documents is never changed.","p21":"Can the team share one library?","p22":"Yes. The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Document templates and test suites come along, so everyone sees the same thing.","p23":"Can the tests run automatically?","p24":"Yes. With the BC Process Studio Player extension, BC Process Studio plays the test for you in Business Central, one step at a time or all in a row. Player fills in fields, clicks buttons and waits until Business Central is ready before the next step. Every step gets a result and a screenshot, and a step where Business Central shows an error fails with its message. Playback can stop before posting, releasing and deleting, and leaves steps it cannot do to you. As an alternative you can save the test as a Page Scripting test and play it back with Business Central Page Scripting, for example where Player cannot be installed.","p25":"See it with your own processes","p26":"Install the extension and try it for 14 days, or get in touch and we will show you.","p27":"Get started","p28":"Contact us","p29":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+window.GUIDE_EN = {"_title":"FAQ – BC Process Studio","_desc":"Answers to common questions about BC Process Studio: licensing, sign-in, where data is stored, document templates, shared library and tests.","nav_label":"Site","ex_label":"","p1":"Questions and answers","p2":"FAQ","p3":"Can't find the answer here? \u003ca href=\"#fraga\">Write to us\u003c/a> and we will help you.","p4":"Getting started and licensing","p5":"What do I need to get started?","p6":"Microsoft Edge and access to Business Central online. BC Process Studio is a browser extension, so nothing is installed in Business Central and no developer is needed. Follow the \u003ca href=\"kom-igang.html\">Get started guide\u003c/a> and your first recording is done in five minutes.","p7":"Sign-in stops and says my organization must approve the app. What do I do?","p8":"Your organization does not let users approve apps themselves. Ask your IT administrator to approve BC Process Studio once for the whole organization on the \u003ca href=\"admin-consent.html\">admin consent page\u003c/a>. Then start the recording again.","p9":"How does licensing work?","p10":"The license applies per Business Central tenant, so every user in the same tenant shares it. You start a 14-day trial with Start 14-day trial in the BC Process Studio button's menu, once per tenant. During the trial your documents are exported as PDF with a watermark; Word and PDF without a watermark are included in the license. Consultants who work in several customers' environments can get a consultant license: it documents at every customer, but tests at a customer need the customer's own license or trial. The license costs €180 per month excluding VAT with every user included, or €150 per month with a 12-month license through your partner, see \u003ca href=\"priser.html\">pricing\u003c/a>.","p11":"Recording and data","p12":"Where are the recordings stored?","p13":"Locally, in the extension's storage in your browser. You decide when a document is exported, sent or shared through a shared folder.","p14":"Do you use AI to write the steps?","p15":"No. The steps are derived from what was observed during the recording, together with the knowledge packs. That is why every step can be traced back to an event.","p16":"Does it work with our extensions and customizations?","p17":"Yes. Pages from extensions and your own customizations can be recorded and documented even when there is no knowledge pack for them. Control add-ins and embedded frames are supported.","p18":"Documents, teams and tests","p19":"Can the documents look like our own?","p20":"Yes. Copy a document template and give it your logo, company name, colour, font and footer. You also choose which sections documents have, such as purpose and a table of contents. A change to the template shows in every document that uses it, and the content of the documents is never changed.","p21":"Can the team share one library?","p22":"Yes. The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Document templates and test suites come along, so everyone sees the same thing.","p23":"Can the tests run automatically?","p24":"Yes. With the BC Process Studio Player extension, BC Process Studio plays the test for you in Business Central, one step at a time or all in a row. Player fills in fields, clicks buttons and waits until Business Central is ready before the next step. Every step gets a result and a screenshot, and a step where Business Central shows an error fails with its message. Playback can stop before posting, releasing and deleting, and leaves steps it cannot do to you. As an alternative you can save the test as a Page Scripting test and play it back with Business Central Page Scripting, for example where Player cannot be installed.","p25":"Is your question not here?","p26":"Write it here and we will reply by email.","p27":"Your question","p28":"Name","p29":"Email","p30":"Send question","p31":"Fill in your question, your name and a valid email address.","p32":"Sending …","p33":"Thank you! We have received your question and will reply as soon as we can.","p34":"The question could not be sent. Email us at info@bc-process-studio.com instead.","p35":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="guide.js?v=55e0ccc9"></script>
 <script src="site-menu.js?v=a1637243"></script>
+<script src="kontakt.js?v=b2de10a9"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
 <?php
-// Tar emot kontaktformuläret på kontakt.html och skickar det som mejl till TO.
+// Tar emot kontaktformuläret på kontakt.html och frågeformuläret på vanliga-fragor.html, och skickar det som mejl till TO.
 // Körs av PHP hos webbhotellet (Inleed). Svarar med JSON: {"ok":true} eller {"ok":false,"error":"..."}.
 const TO = "info@bc-process-studio.com";
 const FROM = "webbplats@bc-process-studio.com";
-const TOPICS = ["demo" => "Demo", "question" => "Fråga", "license" => "Licens"];
+const TOPICS = ["demo" => "Demo", "question" => "Fråga", "license" => "Licens", "faq" => "Fråga från FAQ"];
 
 header("Content-Type: application/json; charset=utf-8");
 header("Cache-Control: no-store");
