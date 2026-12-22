@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interaktiv guide och lathund – BC Process Studio</title>
+<meta name="description" content="Guide: gör ett dokument från BC Process Studio till en interaktiv guide att klicka och öva i, eller en lathund på en A4-sida.">
+<!-- seo -->
+<link rel="alternate" hreflang="sv" href="https://bc-process-studio.com/guide-interaktiv.html?lang=sv">
+<link rel="alternate" hreflang="en" href="https://bc-process-studio.com/guide-interaktiv.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bc-process-studio.com/guide-interaktiv.html">
+<script>(function(){var l=new URLSearchParams(location.search).get("lang");var c=document.createElement("link");c.rel="canonical";c.href="https://bc-process-studio.com/guide-interaktiv.html"+(l==="sv"||l==="en"?"?lang="+l:"");document.head.appendChild(c);})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BC Process Studio">
+<meta property="og:title" content="Interaktiv guide och lathund – BC Process Studio">
+<meta property="og:description" content="Guide: gör ett dokument från BC Process Studio till en interaktiv guide att klicka och öva i, eller en lathund på en A4-sida.">
+<meta property="og:url" content="https://bc-process-studio.com/guide-interaktiv.html">
+<meta property="og:image" content="https://bc-process-studio.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=109e046a">
+<link rel="stylesheet" href="site-nav.css?v=61951788">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/17-interaktiv-guide.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="guider.html" aria-current="page" data-i18n="nav_guides">Guider</a>
+      <a class="nav-link" href="priser.html" data-i18n="nav_pricing">Priser</a>
+      <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
+      <a class="nav-partner" href="partner.html" data-i18n="nav_partner">Bli partner</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k63">Guider</a><span aria-hidden="true">›</span><span data-i18n="k64">Dokumentera</span></nav>
+    <p class="eyebrow" data-i18n="k65">Guide · Dokumentera</p>
+    <h1 data-i18n="k66">Interaktiv guide och lathund</h1>
+    <p class="lead" data-i18n="k67">Samma dokument kan bli två saker till: en guide som kollegan klickar sig igenom och övar i, och en lathund att skriva ut och ha bredvid skärmen.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k68">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k69">För den som lär upp kollegor</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k70">Kräver: ett sparat dokument</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k71">Innehåll</p><a href="#exportera" data-i18n="k40">Välj vad du vill skapa</a><a href="#guiden" data-i18n="k41">Klicka sig igenom guiden</a><a href="#ova" data-i18n="k42">Öva själv</a><a href="#lathund" data-i18n="k43">Lathund på en sida</a><a href="#utseende" data-i18n="k44">Utseende och licens</a><a href="#problem" data-i18n="k45">Fungerar det inte?</a></nav>
+    <div class="g-main">
+
+<section id="exportera" class="g-sec"><h2><span class="n">1</span><span data-i18n="k35">Välj vad du vill skapa</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k1">Öppna dokumentet i granskningen eller dokumentvyn. Välj pilen bredvid exportknappen.</li><li data-i18n="k2">Välj <span class="ui">Interaktiv guide</span> eller <span class="ui">Lathund</span>.</li><li data-i18n="k3">Filen hamnar bland webbläsarens nedladdningar.</li></ol><p data-i18n="k4">I Dokumentbiblioteket finns <span class="ui">Exportera guide</span> och <span class="ui">Exportera lathund</span> i dokumentets meny <b>⋯</b>. Du kan också markera flera dokument och exportera alla på en gång.</p></div><figure class="shot" data-shot="interaktiv-meny"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-top"><span class="sp"></span><span class="xb pri" data-i18n="k5">Exportera Word</span><span class="xb pri">▾</span></div>
+            <div class="xp-body"><div class="xm" style="width:250px"><span>Word</span><span>PDF</span><span class="on" data-i18n="k6">Interaktiv guide</span><span data-i18n="k7">Lathund</span><span data-i18n="k8">Dela länk</span></div></div></div></div><figcaption data-i18n="k9">Pilen visar alla sätt att exportera. Knappen minns det du valde senast.</figcaption></figure></div></section>
+<section id="guiden" class="g-sec"><h2><span class="n">2</span><span data-i18n="k36">Klicka sig igenom guiden</span></h2><div class="duo"><div class="txt"><p data-i18n="k10">Guiden är en enda fil som öppnas i vilken webbläsare som helst. Läsaren behöver varken BC Process Studio, licens eller internet.</p><ol class="do"><li data-i18n="k11"><span class="ui">Nästa</span> visar steg för steg, och skärmbilden zoomar in på rätt ställe.</li><li data-i18n="k12"><span class="ui">Spela upp</span> visar stegen som en film.</li><li data-i18n="k13"><span class="ui">Kopiera</span> tar med värdet som ska skrivas till Business Central.</li><li data-i18n="k14"><span class="ui">Språk</span> byter mellan de åtta dokumentspråken. Guiden öppnas på läsarens eget språk. Text du har skrivit själv översätts inte.</li></ol></div><figure class="shot" data-shot="interaktiv-steg"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:stretch">
+            <div style="display:grid;gap:9px;align-content:start"><small data-i18n="k15">Steg 3 av 7</small><b style="font-size:13px"><span data-i18n="k16">Ange 10000 i Leverantörsnr.</span></b><span class="xb" style="justify-self:start" data-i18n="k17">Kopiera</span><div class="xbtns" style="justify-content:flex-start"><span class="xb" data-i18n="k18">Bakåt</span><span class="xb pri" data-i18n="k19">Nästa</span></div><span class="xb" style="justify-self:start" data-i18n="k20">Öva själv</span></div>
+            <div class="ximg big"><span class="box" style="left:22%;top:62px;width:52%;height:28px"></span></div></div></div></div><figcaption data-i18n="k21">Stegets text till vänster, skärmbilden med rätt fält inramat till höger.</figcaption></figure></div></section>
+<section id="ova" class="g-sec"><h2><span class="n">3</span><span data-i18n="k37">Öva själv</span></h2><div class="txt"><p data-i18n="k22">Under <span class="ui">Öva själv</span> gör läsaren stegen i bilderna: klickar på rätt ställe och skriver värdet. Efter två missar visar guiden var det är. I slutet står hur många steg som gick utan hjälp, och vilka som är värda att titta på igen.</p></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k23">Övningen sker i skärmbilderna. Inget ändras i Business Central, så nya kollegor kan öva hur många gånger de vill.</p></div></section>
+<section id="lathund" class="g-sec"><h2><span class="n">4</span><span data-i18n="k38">Lathund på en sida</span></h2><div class="duo"><div class="txt"><p data-i18n="k24">Lathunden är en PDF att skriva ut. Stegen är numrerade rutor, var och en med den del av skärmbilden som visar rätt fält eller knapp.</p><p data-i18n="k25">Upp till tolv steg får plats på en A4-sida. Längre processer fortsätter på nästa sida. Har du skrivit ett förväntat resultat står det sist, under <b>Klart när</b>. Anteckningar tas inte med.</p></div><figure class="shot" data-shot="interaktiv-lathund"><div class="mock" aria-hidden="true"><div class="doc"><div class="hd"><span class="logo"></span><span data-i18n="k26">Lathund för Business Central</span></div><h5 data-i18n="k27">Skapa och släppa inköpsorder</h5>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div style="border:1px solid #dbe3ea;border-radius:7px;padding:7px;display:grid;gap:6px;align-content:start;font-size:10.5px"><span><b style="color:#008489">1</b> <span data-i18n="k28">Välj <b>Ny</b>.</span></span><span class="ximg" style="height:44px"><span class="box" style="left:21%;top:16px;width:34%;height:14px"></span></span></div><div style="border:1px solid #dbe3ea;border-radius:7px;padding:7px;display:grid;gap:6px;align-content:start;font-size:10.5px"><span><b style="color:#008489">2</b> <span data-i18n="k29">Ange <b>10000</b> i <b>Leverantörsnr</b>.</span></span><span class="ximg" style="height:44px"><span class="box" style="left:30%;top:16px;width:34%;height:14px"></span></span></div><div style="border:1px solid #dbe3ea;border-radius:7px;padding:7px;display:grid;gap:6px;align-content:start;font-size:10.5px"><span><b style="color:#008489">3</b> <span data-i18n="k30">Ange <b>5</b> i <b>Antal</b>.</span></span><span class="ximg" style="height:44px"><span class="box" style="left:39%;top:16px;width:34%;height:14px"></span></span></div><div style="border:1px solid #dbe3ea;border-radius:7px;padding:7px;display:grid;gap:6px;align-content:start;font-size:10.5px"><span><b style="color:#008489">4</b> <span data-i18n="k31">Välj <b>Släpp</b>.</span></span><span class="ximg" style="height:44px"><span class="box" style="left:48%;top:16px;width:34%;height:14px"></span></span></div></div></div></div><figcaption data-i18n="k32">Upp till sex steg i två kolumner, upp till tolv i tre.</figcaption></figure></div></section>
+<section id="utseende" class="g-sec"><h2><span class="n">5</span><span data-i18n="k39">Utseende och licens</span></h2><div class="txt"><p data-i18n="k33">Guiden och lathunden får färgen och logotypen från er dokumentmall. Det du har ritat på skärmbilderna följer med, och har du valt en del av en bild finns bara den delen i filen.</p></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k34">Under provperioden får guiden och lathunden vattenstämpel, precis som PDF-filen. <a href="guide-word.html#provperiod">Läs mer</a>.</p></div></section>
+
+<section id="problem" class="g-sec"><h2><span data-i18n="k46">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k47">Guiden kom inte fram i mejlet</summary><div><p data-i18n="k48">En del e-postsystem stoppar HTML-filer. Lägg filen i Teams eller OneDrive och be läsaren ladda ned den och öppna den i webbläsaren.</p></div></details><details><summary data-i18n="k49">Ett språk saknas i guiden</summary><div><p data-i18n="k50">Har du skrivit om mer än hälften av stegen själv kan de inte skrivas på andra språk, och de språken utelämnas.</p></div></details><details><summary data-i18n="k51">Är det samma sak som guidningen i Business Central?</summary><div><p data-i18n="k52">Nej. <a href="guide-visa-mig.html">Guidningen</a> visar vägen inne i Business Central och kräver BC Process Studio. Den interaktiva guiden är en fristående fil med skärmbilder som vem som helst kan öppna.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k53">Nästa steg</span></h2><div class="next"><a href="guide-visa-mig.html"><small data-i18n="k54">Guide</small><b data-i18n="k55">Guidning i Business Central</b><span data-i18n="k56">Låt dokumentet visa vägen inne i Business Central.</span></a><a href="guide-word.html"><small data-i18n="k57">Guide</small><b data-i18n="k58">Word, PDF och dokumentspråk</b><span data-i18n="k59">Dokumentet att redigera, läsa och skriva ut.</span></a><a href="guide-mallar.html"><small data-i18n="k60">Guide</small><b data-i18n="k61">Dokumentmallar</b><span data-i18n="k62">Ge guiden och lathunden ert utseende.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k72">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k73">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kontakt.html?amne=question" data-i18n="k74">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k75">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k76">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Interactive guide and quick card – BC Process Studio","_desc":"Guide: turn a BC Process Studio document into an interactive guide to click through and practise in, or a quick card on one A4 page.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open the document in the review or the document view. Choose the arrow beside the export button.","k2":"Choose \u003cspan class=\"ui\">Interactive guide\u003c/span> or \u003cspan class=\"ui\">Quick card\u003c/span>.","k3":"The file goes to the browser's downloads.","k4":"In the Document Library, \u003cspan class=\"ui\">Export guide\u003c/span> and \u003cspan class=\"ui\">Export quick card\u003c/span> are in the document's \u003cb>⋯\u003c/b> menu. You can also select several documents and export them all at once.","k5":"Export Word","k6":"Interactive guide","k7":"Quick card","k8":"Share link","k9":"The arrow shows every way to export. The button remembers what you chose last.","k10":"The guide is a single file that opens in any browser. The reader needs no BC Process Studio, license or internet connection.","k11":"\u003cspan class=\"ui\">Next\u003c/span> shows it step by step, and the screenshot zooms in on the right place.","k12":"\u003cspan class=\"ui\">Play\u003c/span> shows the steps like a film.","k13":"\u003cspan class=\"ui\">Copy\u003c/span> takes the value to type along to Business Central.","k14":"\u003cspan class=\"ui\">Language\u003c/span> switches between the eight document languages. The guide opens in the reader's own language. Text you wrote yourself is not translated.","k15":"Step 3 of 7","k16":"Enter 10000 in Vendor No.","k17":"Copy","k18":"Back","k19":"Next","k20":"Practice","k21":"The step's text on the left, the screenshot with the right field outlined on the right.","k22":"Under \u003cspan class=\"ui\">Practice\u003c/span> the reader does the steps in the pictures: clicks the right place and types the value. After two misses the guide shows where it is. At the end it says how many steps went without help, and which are worth another look.","k23":"The practice happens in the screenshots. Nothing changes in Business Central, so new colleagues can practise as often as they like.","k24":"The quick card is a PDF to print. The steps are numbered tiles, each with the part of the screenshot that shows the right field or button.","k25":"Up to twelve steps fit on one A4 page. Longer processes go on to the next page. If you wrote an expected result, it comes last, under \u003cb>Done when\u003c/b>. Notes are left out.","k26":"Quick card for Business Central","k27":"Create and release a purchase order","k28":"Choose \u003cb>New\u003c/b>.","k29":"Enter \u003cb>10000\u003c/b> in \u003cb>Vendor No.\u003c/b>","k30":"Enter \u003cb>5\u003c/b> in \u003cb>Quantity\u003c/b>.","k31":"Choose \u003cb>Release\u003c/b>.","k32":"Up to six steps in two columns, up to twelve in three.","k33":"The guide and the quick card get the colour and logo from your document template. What you drew on the screenshots comes along, and if you chose a part of a picture, only that part is in the file.","k34":"During the trial the guide and the quick card have a watermark, as the PDF does. \u003ca href=\"guide-word.html#provperiod\">Read more\u003c/a>.","k35":"Choose what to make","k36":"Click through the guide","k37":"Practice","k38":"Quick card on one page","k39":"Look and license","k40":"Choose what to make","k41":"Click through the guide","k42":"Practice","k43":"Quick card on one page","k44":"Look and license","k45":"Not working?","k46":"Not working?","k47":"The guide did not arrive by email","k48":"Some email systems stop HTML files. Put the file in Teams or OneDrive and ask the reader to download it and open it in the browser.","k49":"A language is missing in the guide","k50":"If you rewrote more than half of the steps yourself, they cannot be written in other languages, and those languages are left out.","k51":"Is it the same as the walkthrough in Business Central?","k52":"No. The \u003ca href=\"guide-visa-mig.html\">walkthrough\u003c/a> shows the way inside Business Central and needs BC Process Studio. The interactive guide is a separate file with screenshots that anyone can open.","k53":"Next steps","k54":"Guide","k55":"Walkthrough in Business Central","k56":"Let the document show the way inside Business Central.","k57":"Guide","k58":"Word, PDF and document language","k59":"The document to edit, read and print.","k60":"Guide","k61":"Document templates","k62":"Give the guide and quick card your look.","k63":"Guides","k64":"Document","k65":"Guide · Document","k66":"Interactive guide and quick card","k67":"The same document can become two more things: a guide a colleague clicks through and practises in, and a quick card to print and keep beside the screen.","k68":"about 4 minutes to read","k69":"For whoever trains colleagues","k70":"Requires: a saved document","k71":"Contents","k72":"Stuck somewhere?","k73":"Write to us and we will help you on.","k74":"Contact us","k75":"To all guides","k76":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=0ac131e6"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>

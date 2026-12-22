@@ -84,6 +84,13 @@
 .ex-vt td b{color:var(--ink);font-weight:650}
 @media (max-width:620px){.ex-vt th,.ex-vt td{padding:8px 4px}.ex-vt .st{font-size:.7rem;padding:2px 6px}.ex-vt table{font-size:.82rem}}
 
+/* Exempel: interaktiv guide */
+.ex-guide{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.ex-gside{display:grid;gap:10px;justify-items:start}
+.ex-gside h3,.ex-gside p{margin:0}
+.ex-more{text-align:center;margin:24px 0 0}
+@media (max-width:620px){.ex-guide{grid-template-columns:1fr}}
+
 /* Exempel: felrapport */
 .ex-err{background:#fdf3f4;border-left:4px solid var(--red);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:18px}
 .ex-err b{display:block;font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#a4233a;margin-bottom:4px}

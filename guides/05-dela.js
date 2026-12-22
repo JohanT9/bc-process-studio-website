@@ -14,7 +14,7 @@ module.exports = h => {
     sections: [
       { id: "dela", title: ["Dela dokumentet", "Share the document"], body:
         duo(txt(steps([
-            ["Välj <span class=\"ui\">Dela länk</span>. Den finns i inspelningspanelen när du har sparat, i granskningens verktygsfält och i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Share link</span>. It is in the recording panel after you save, in the review toolbar and in the document's <b>⋯</b> menu in the library."],
+            ["Välj <span class=\"ui\">Dela länk</span>. Den finns i inspelningspanelen när du har sparat, under pilen bredvid exportknappen i granskningen och dokumentvyn, och i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Share link</span>. It is in the recording panel after you save, under the arrow beside the export button in the review and the document view, and in the document's <b>⋯</b> menu in the library."],
             ["Läs var filen hamnar och vem som kan läsa den, och välj <span class=\"ui\">Dela</span>.", "Read where the file goes and who can read it, and choose <span class=\"ui\">Share</span>."],
             ["Första gången frågar Microsoft om BC Process Studio får spara filer i din OneDrive. Godkänn det.", "The first time, Microsoft asks whether BC Process Studio may save files in your OneDrive. Approve it."],
             ["Länken kopieras. Klistra in den i ett mejl, i Teams eller i ett ärende.", "The link is copied. Paste it into an email, Teams or a ticket."]

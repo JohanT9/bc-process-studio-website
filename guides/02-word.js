@@ -16,7 +16,7 @@ module.exports = h => {
         duo(txt(p("Word-filen kan hämtas från tre ställen. Alla ger samma fil:", "The Word file can be downloaded from three places. All give the same file:"),
           steps([
             ["I inspelningspanelen direkt efter inspelningen: <span class=\"ui\">Hämta Word-fil</span>.", "In the recording panel right after recording: <span class=\"ui\">Download Word file</span>."],
-            ["I granskningen: <span class=\"ui\">Exportera Word</span> i verktygsfältet.", "In the review: <span class=\"ui\">Export Word</span> in the toolbar."],
+            ["I granskningen och dokumentvyn: exportknappen. Den skapar det format du valde senast; pilen bredvid visar alla, bland annat Word.", "In the review and the document view: the export button. It makes the format you chose last; the arrow beside it shows them all, Word among them."],
             ["I Dokumentbiblioteket: dokumentets meny <b>⋯</b> och <span class=\"ui\">Exportera Word</span>. Markerar du flera dokument blir det en Word-fil per dokument.", "In the Document Library: the document's <b>⋯</b> menu and <span class=\"ui\">Export Word</span>. If you select several documents, you get one Word file per document."]
           ])),
           fig("word-dokument", `<div class="doc"><div class="hd"><span class="logo"></span>${t("Skapa och släppa inköpsorder · Sida 2", "Create and release a purchase order · Page 2")}</div>
@@ -30,14 +30,14 @@ module.exports = h => {
         note("Dokumentet öppnar med titel, syfte och uppgifter, och stegen börjar på första sidan. Text och skärmbild står bredvid varandra; en bild av hela fönstret ligger under texten i full bredd. Ett dokument du exporterat tidigare får den här layouten nästa gång du exporterar det. Mallarna Minimal och Corporate har kvar försättsbladet.", "The document opens with its title, purpose and details, and the steps start on the first page. Text and screenshot are side by side; a picture of the whole window goes below the text at full width. A document you exported earlier gets this layout the next time you export it. The Minimal and Corporate templates keep their cover page.")
       },
       { id: "pdf", title: ["Exportera som PDF", "Export as PDF"], body:
-        txt(p("Välj <span class=\"ui\">Exportera PDF</span> när dokumentet ska läsas eller skrivas ut snarare än redigeras. Knappen finns bredvid <span class=\"ui\">Exportera Word</span> i granskningen, i dokumentvyn och i dokumentets meny <b>⋯</b> i biblioteket, även när du har markerat flera dokument.",
-          "Choose <span class=\"ui\">Export PDF</span> when the document is to be read or printed rather than edited. The button is next to <span class=\"ui\">Export Word</span> in the review, in the document view and in the document's <b>⋯</b> menu in the library, also when you have selected several documents."),
+        txt(p("Välj <span class=\"ui\">Exportera PDF</span> när dokumentet ska läsas eller skrivas ut snarare än redigeras. Valet finns under pilen bredvid exportknappen i granskningen och dokumentvyn, i dokumentets meny <b>⋯</b> i biblioteket och när du har markerat flera dokument.",
+          "Choose <span class=\"ui\">Export PDF</span> when the document is to be read or printed rather than edited. It is under the arrow beside the export button in the review and the document view, in the document's <b>⋯</b> menu in the library, and when you have selected several documents."),
           p("PDF-filen är samma dokument som Word-filen, med er mall. Rubriker och steg blir bokmärken i PDF-läsaren, och en innehållsförteckning länkar till sina sidor. Filen skapas i webbläsaren och skickas ingenstans.",
           "The PDF is the same document as the Word file, with your template. Headings and steps become bookmarks in the PDF reader, and a table of contents links to its pages. The file is made in the browser and is not sent anywhere."))
       },
       { id: "provperiod", title: ["Under provperioden", "During the trial"], body:
         `<div class="tips">
-          <div>${t("Under provperioden", "During the trial", "h3")}${p("Dina dokument exporteras som PDF med vattenstämpel på varje sida och skärmbild.", "Your documents are exported as PDF with a watermark on every page and screenshot.")}</div>
+          <div>${t("Under provperioden", "During the trial", "h3")}${p("Dina dokument exporteras som PDF, interaktiv guide eller lathund med vattenstämpel.", "Your documents are exported as PDF, interactive guide or quick card with a watermark.")}</div>
           <div>${t("Med en licens", "With a license", "h3")}${p("Du får Word-filen, Dela länk och PDF utan vattenstämpel. Det gäller även med en konsultlicens, hos alla kunder.", "You get the Word file, Share link and PDF without a watermark. The same goes for a consultant license, at every customer.")}</div>
           <div>${t("Se Word-filen redan nu", "See the Word file now", "h3")}${p("Exempeldokumenten kan alltid exporteras till Word, så du ser hur filen blir innan du köper.", "The example documents can always be exported to Word, so you see what the file looks like before you buy.")}</div>
         </div>` +
@@ -88,6 +88,7 @@ module.exports = h => {
         a: ["Webbläsaren sparade ingen fil. Välj Hämta igen. Kontrollera att webbläsaren får spara filer i mappen för nedladdningar.", "The browser saved no file. Choose Download again. Check that the browser is allowed to save files in the downloads folder."] }
     ],
     next: [
+      ["guide-interaktiv.html", "Interaktiv guide och lathund", "Interactive guide and quick card", "Gör dokumentet till en guide att öva i eller en sida att skriva ut.", "Turn the document into a guide to practise in or a page to print."],
       ["guide-mallar.html", "Dokumentmallar", "Document templates", "Bestäm hur Word-filen ser ut.", "Decide how the Word file looks."],
       ["guide-dela.html", "Dela ett dokument", "Share a document", "Skicka en länk i stället för en fil.", "Send a link instead of a file."],
       ["guide-sprak.html", "Språk och inställningar", "Language and settings", "Tilläggets språk och dokumentens språk.", "The extension's language and the documents' language."]

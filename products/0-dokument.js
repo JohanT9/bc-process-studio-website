@@ -5,8 +5,8 @@ module.exports = ({ t, ph }) => {
   return {
     file: "processdokument.html", cls: "p-doc", current: "doc",
     title: ["Processdokument", "Process documents"],
-    desc: ["Spela in en process i Business Central och få ett färdigt dokument med steg, skärmbilder och markeringar. Granska, exportera till Word eller PDF, eller dela som länk.",
-      "Record a process in Business Central and get a finished document with steps, screenshots and highlights. Review it, export it to Word or PDF, or share it as a link."],
+    desc: ["Spela in en process i Business Central och få ett färdigt dokument med steg, skärmbilder och markeringar. Granska, exportera till Word, PDF, interaktiv guide eller lathund, eller dela som länk.",
+      "Record a process in Business Central and get a finished document with steps, screenshots and highlights. Review it, export it to Word, PDF, an interactive guide or a quick card, or share it as a link."],
     eyebrow: ["Processdokument", "Process documents"],
     h1: ["Färdiga processdokument medan du arbetar", "Finished process documents while you work"],
     lead: ["Spela in en process i Business Central. Du får steg, skärmbilder och markeringar, redo att granska och dela.",
@@ -51,9 +51,36 @@ module.exports = ({ t, ph }) => {
         ["Dela", "Share", "Exportera till Word eller PDF med er mall, dela som länk eller låt dokumentet guida en kollega i Business Central.",
           "Export to Word or PDF with your template, share it as a link or let the document guide a colleague in Business Central."]
       ] },
+      { type: "html", id: "interaktiv-guide", title: ["Samma dokument blir en guide att öva i", "The same document becomes a guide to practise in"],
+        lead: ["Exportera en interaktiv guide som kollegan öppnar i sin webbläsare, utan BC Process Studio, licens eller internet. Klicka sig igenom, spela upp eller öva själv.",
+          "Export an interactive guide that a colleague opens in the browser, without BC Process Studio, a license or an internet connection. Click through it, play it or practise."],
+        html: `<div class="p-ex ex-guide" role="group">
+          <div class="ex-gside">
+            ${t("Exempel", "Example", "span", 'class="ex"')}
+            ${t("Övning, steg 2 av 4", "Practice, step 2 of 4", "p", 'class="sub"')}
+            <h3>${t("Ange kunden i fältet Kundnamn.", "Enter the customer in the Customer Name field.")}</h3>
+            ${t("Klicka i bilden där du skulle göra det.", "Click the picture where you would do it.", "p")}
+            ${t("✓ Rätt!", "✓ Right!", "span", 'class="st ok"')}
+          </div>
+          <div class="bf" aria-hidden="true">
+            <div class="bf-bar">Dynamics 365 Business Central</div>
+            <div class="bf-body">
+              <p class="bf-title">${t("Försäljningsorder · Ny", "Sales Order · New")}</p>
+              <div class="bf-acts"><span>${t("Bokför", "Post")}</span><span>${t("Släpp", "Release")}</span></div>
+              <div class="bf-f"><span>${t("Kundnr", "Customer No.")}</span><i>10000</i></div>
+              <div class="bf-f hit"><span>${t("Kundnamn", "Customer Name")}</span><i>Demokund AB</i></div>
+              <div class="bf-f"><span>${t("Orderdatum", "Order Date")}</span><i>2026-12-09</i></div>
+            </div>
+          </div>
+        </div>
+        <p class="ex-more">${t("Läs mer om interaktiv guide och lathund →", "Read more about the interactive guide and quick card →", "a", 'class="more" href="guide-interaktiv.html"')}</p>` },
       { type: "feats", alt: true, title: ["Allt du behöver för dokumentationen", "Everything you need for documentation"], items: [
         ["Word och PDF med er mall", "Word and PDF with your template", "Titel och steg redan på första sidan, med text och skärmbild bredvid varandra. Er logotyp, färg, typsnitt och sidfot. PDF-filen har bokmärken för rubriker och steg.",
           "Title and steps already on the first page, with text and screenshot side by side. Your logo, colour, font and footer. The PDF has bookmarks for headings and steps."],
+        ["Interaktiv guide", "Interactive guide", "En fil att klicka sig igenom, spela upp och öva i, på läsarens eget språk.",
+          "One file to click through, play and practise in, in the reader's own language."],
+        ["Lathund på en A4-sida", "Quick card on one A4 page", "Upp till tolv steg som numrerade rutor med bild, att skriva ut och ha bredvid skärmen.",
+          "Up to twelve steps as numbered tiles with pictures, to print and keep beside the screen."],
         ["Dela som länk", "Share as a link", "Dokumentet läggs i din OneDrive, och kollegor läser det i webbläsaren utan att installera något.",
           "The document goes to your OneDrive, and colleagues read it in the browser without installing anything."],
         ["Dokumentbibliotek", "Document library", "Hitta, ordna i mappar, arkivera och synka dokumenten med kollegor.",
