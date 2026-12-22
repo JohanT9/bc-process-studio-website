@@ -1,5 +1,5 @@
 // Toppmenyn för alla sidor: Produkt, För vem och Resurser, plus Priser och knapparna Bli partner och Kom igång.
-// Guider, Vanliga frågor och Kontakt ligger under Resurser, så att menyraden håller sig till sex val.
+// Guider, FAQ och Kontakt ligger under Resurser, så att menyraden håller sig till sex val.
 // Används av build-guides.js, build-news.js och build-products.js. index.html, guider.html,
 // guide-spela-in.html och kom-igang.html är handskrivna och har en kopia: kör
 // node site-nav.js > /tmp/nav.html för att få markeringen att klistra in.
@@ -19,7 +19,7 @@ const MENUS = [
   ]],
   ["nav_res", "Resurser", [
     ["guides", "guider.html", "nav_guides", "Guider", "nav_guides_d", "Steg för steg för varje funktion."],
-    ["faq", "vanliga-fragor.html", "nav_faq", "Vanliga frågor", "nav_faq_d", "Svar om licens, data, dokument och tester."],
+    ["faq", "vanliga-fragor.html", "nav_faq", "FAQ", "nav_faq_d", "Svar om licens, data, dokument och tester."],
     ["news", "nyheter.html", "nav_news", "Nyheter", "nav_news_d", "Vad som är nytt i varje version."],
     ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."],
     ["contact", "kontakt.html", "nav_contact", "Kontakt", "nav_contact_d", "Boka en demo eller ställ en fråga."]
@@ -38,7 +38,7 @@ const NAV_EN = {
   nav_who3: "Test and project managers", nav_who3_d: "Follow test status and see when you are ready for go-live.",
   nav_start: "Get started", nav_start_d: "Install and make your first recording.",
   nav_guides: "Guides", nav_guides_d: "Step by step for every feature.",
-  nav_faq: "Frequently asked questions", nav_faq_d: "Answers about licensing, data, documents and tests.",
+  nav_faq: "FAQ", nav_faq_d: "Answers about licensing, data, documents and tests.",
   nav_news: "What's new", nav_news_d: "What is new in each version.",
   nav_privacy: "Privacy", nav_privacy_d: "Where your data is stored and when it leaves your computer.",
   nav_pricing: "Pricing", nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question.", nav_partner: "Become a partner"
