@@ -255,19 +255,7 @@ footer p{max-width:70ch}
 .role p{color:var(--ink-2);margin-bottom:16px}
 
 /* Fakta */
-.guides-sec{padding:72px 0;background:var(--teal-50);border-bottom:1px solid var(--line)}
-.guides-sec .sec-head{margin-bottom:32px}
-.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.gcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
-.gcard:hover{transform:translateY(-2px);border-color:var(--teal-200);box-shadow:0 10px 24px -14px rgba(4,40,43,.35)}
-.gcard svg{width:30px;height:30px;stroke:var(--teal-500);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.gcard h3{font-size:1.06rem;font-weight:650}
-.gcard p{font-size:.92rem;color:var(--ink-2);margin:0}
-.gcard .gmeta{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:var(--ink-3);margin-top:auto;padding-top:4px}
-.gcard .gmeta b{color:var(--teal-600);font-weight:650}
-.guides-all{margin-top:26px;text-align:center}
-@media (max-width:980px){.guide-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.guide-grid{grid-template-columns:1fr}.guides-sec{padding:56px 0}}
+.sec-more{margin-top:28px}.sec-more.center{text-align:center}
 .facts{padding:80px 0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;gap:10px;align-content:start}
@@ -276,16 +264,11 @@ footer p{max-width:70ch}
 .tile p{font-size:.95rem;color:var(--ink-2)}
 .faq-sec{background:#fff;border-top:1px solid var(--line)}
 /* Partnerprogram */
-.partner-sec{background:radial-gradient(800px 360px at 85% 10%,rgba(0,166,166,.3),transparent 65%),linear-gradient(160deg,var(--teal-900),var(--teal-800));color:#fff}
-.partner-sec .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-.partner-sec .eyebrow{color:var(--teal-200)}
-.partner-sec h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:650;margin:12px 0 16px}
-.partner-sec .lead{color:rgba(255,255,255,.82)}
-.partner-perks{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.partner-perks li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:18px 20px}
-.partner-perks b{display:block;font-size:1.02rem;margin-bottom:4px}
-.partner-perks span{color:rgba(255,255,255,.75);font-size:.94rem}
-@media (max-width:980px){.partner-sec .wrap{grid-template-columns:1fr;gap:32px}}
+.partner-sec{padding:28px 0;background:var(--teal-900);color:rgba(255,255,255,.82)}
+.partner-sec .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.partner-sec p{flex:1 1 420px}
+.partner-sec b{color:#fff;font-weight:650}
+@media (max-width:560px){.partner-sec p{flex-basis:100%}}
 
 /* Sidfot */
 .site-foot{padding:48px 0 28px}
@@ -363,13 +346,14 @@ footer p{max-width:70ch}
       <details class="menu">
         <summary data-i18n="nav_res">Resurser</summary>
         <div class="menu-panel">
+          <a href="guider.html"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="vanliga-fragor.html"><b data-i18n="nav_faq">Vanliga frågor</b><small data-i18n="nav_faq_d">Svar om licens, data, dokument och tester.</small></a>
           <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
           <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+          <a href="kontakt.html"><b data-i18n="nav_contact">Kontakt</b><small data-i18n="nav_contact_d">Boka en demo eller ställ en fråga.</small></a>
         </div>
       </details>
-      <a class="nav-link" href="guider.html" data-i18n="nav_guides">Guider</a>
       <a class="nav-link" href="priser.html" data-i18n="nav_pricing">Priser</a>
-      <a class="nav-link" href="kontakt.html" data-i18n="nav_contact">Kontakt</a>
       <a class="nav-partner" href="partner.html" data-i18n="nav_partner">Bli partner</a>
       <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
     </nav>
@@ -454,23 +438,7 @@ footer p{max-width:70ch}
       <li class="reveal"><span class="num">2</span><h3 data-i18n="f2_t">Granska</h3><p data-i18n="f2_p">Justera texter och markeringar och godkänn varje steg. Originalet finns alltid kvar.</p></li>
       <li class="reveal"><span class="num">3</span><h3 data-i18n="f3_t">Dela</h3><p data-i18n="f3_p">Exportera till Word, dela som länk eller gör dokumentet till ett test.</p></li>
     </ol>
-  </div>
-</section>
-
-<section id="guider" class="guides-sec">
-  <div class="wrap">
-    <div class="sec-head center reveal">
-      <p class="eyebrow" data-i18n="gd_eyebrow">Guider</p>
-      <h2 data-i18n="gd_title">Lär dig steg för steg</h2>
-      <p class="lead" data-i18n="gd_lead">Korta guider med skärmbilder för varje del av BC Process Studio. Börja med de här.</p>
-    </div>
-    <div class="guide-grid">
-      <a class="gcard reveal" href="kom-igang.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24l6-16 4 9 3-4 4 11z"/></svg><h3 data-i18n="gd1_t">Kom igång</h3><p data-i18n="gd1_p">Installera tillägget, logga in och gör din första inspelning.</p><span class="gmeta"><span data-i18n="gd1_m">ca 5 min</span><b data-i18n="gd_read">Läs guiden →</b></span></a>
-      <a class="gcard reveal" href="guide-dokumentera.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h10l6 6v18H9z"/><path d="M19 4v6h6"/><path d="M13 19l2.5 2.5L20 16"/></svg><h3 data-i18n="gd2_t">Dokumentera en process</h3><p data-i18n="gd2_p">Spela in, granska och hämta ett färdigt Word-dokument.</p><span class="gmeta"><span data-i18n="gd2_m">ca 15 min</span><b data-i18n="gd_read">Läs guiden →</b></span></a>
-      <a class="gcard reveal" href="guide-testa.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h16v22H8z"/><path d="M12 12l2 2 4-4M12 20l2 2 4-4"/></svg><h3 data-i18n="gd3_t">Testa en process</h3><p data-i18n="gd3_p">Gör om stegen eller låt dem spelas upp, och få ett testprotokoll.</p><span class="gmeta"><span data-i18n="gd3_m">ca 5 min</span><b data-i18n="gd_read">Läs guiden →</b></span></a>
-      <a class="gcard reveal" href="kom-igang.html#it"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 4v7c0 6.500-4.300 11-10 13-5.700-2-10-6.500-10-13V8z"/><path d="M11.500 16l3 3 6-6"/></svg><h3 data-i18n="gd4_t">Godkännande för IT</h3><p data-i18n="gd4_p">Godkänn appen i Entra för hela organisationen och rulla ut tillägget.</p><span class="gmeta"><span data-i18n="gd4_m">ca 5 min</span><b data-i18n="gd_read">Läs guiden →</b></span></a>
-    </div>
-    <p class="guides-all reveal"><a class="btn btn-primary" href="guider.html" data-i18n="gd_all">Se alla guider</a></p>
+    <p class="sec-more center reveal"><a class="more" href="guider.html" data-i18n="gd_all">Se hur du gör i guiderna →</a></p>
   </div>
 </section>
 
@@ -636,22 +604,9 @@ footer p{max-width:70ch}
 </section>
 
 <section id="partner" class="partner-sec">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow" data-i18n="pp_eyebrow">Partnerprogram</p>
-      <h2 data-i18n="pp_title">Sälj BC Process Studio till era kunder</h2>
-      <p class="lead" data-i18n="pp_lead">Arbetar ni med Business Central hos kunder? Som partner använder hela ert konsultföretag BC Process Studio gratis, och ni köper era kunders licenser med partnerrabatt och fakturerar dem själva till ert eget pris.</p>
-      <div class="cta-row">
-        <a class="btn btn-light" href="partner.html#anmalan" data-i18n="pp_cta">Bli partner</a>
-        <a class="btn btn-ghost" href="partner.html" data-i18n="pp_more">Läs om partnerprogrammet</a>
-      </div>
-    </div>
-    <ul class="partner-perks reveal">
-      <li><b data-i18n="pp1_t">Gratis konsultlicens</b><span data-i18n="pp1_p">Alla konsulter i företaget dokumenterar med BC Process Studio hos alla era kunder och kör tester i er egen tenant.</span></li>
-      <li><b data-i18n="pp2_t">Partnerrabatt på kundernas licenser</b><span data-i18n="pp2_p">Vi fakturerar er listpriset minus er rabatt, och ni fakturerar kunden till ert eget pris.</span></li>
-      <li><b data-i18n="pp3_t">Högre nivå med fler kunder</b><span data-i18n="pp3_p">Ju fler betalande kunder ni har, desto högre partnernivå och rabatt.</span></li>
-      <li><b data-i18n="pp4_t">Inget för kunden att fylla i</b><span data-i18n="pp4_p">Kunden kopplas till er när era konsulter arbetar hos kunden med BC Process Studio.</span></li>
-    </ul>
+  <div class="wrap reveal">
+    <p><b data-i18n="pp_title">Är ni Business Central-partner?</b> <span data-i18n="pp_lead">Använd BC Process Studio gratis och sälj kundernas licenser med partnerrabatt.</span></p>
+    <a class="btn btn-light" href="partner.html" data-i18n="pp_more">Läs om partnerprogrammet</a>
   </div>
 </section>
 
@@ -672,14 +627,10 @@ footer p{max-width:70ch}
     <div class="faq reveal">
       <details open><summary data-i18n="a1_q">Vad behöver jag för att komma igång?</summary><p data-i18n="a1_a">Microsoft Edge och tillgång till Business Central online. BC Process Studio är ett webbläsartillägg, så inget installeras i Business Central och ingen utvecklare behövs. Följ <a href="kom-igang.html">Kom igång-guiden</a>, så har du din första inspelning klar på fem minuter.</p></details>
       <details><summary data-i18n="a2_q">Var sparas inspelningarna?</summary><p data-i18n="a2_a">Lokalt i tilläggets lagring i din webbläsare. Du väljer själv när ett dokument exporteras, skickas eller delas via en gemensam mapp.</p></details>
-      <details><summary data-i18n="a3_q">Använder ni AI för att skriva stegen?</summary><p data-i18n="a3_a">Nej. Stegen härleds ur det som observerades under inspelningen, tillsammans med kunskapspaketen. Därför går varje steg att spåra tillbaka till en händelse.</p></details>
       <details><summary data-i18n="a4_q">Fungerar det med våra tillägg och anpassningar?</summary><p data-i18n="a4_a">Ja. Sidor från tillägg och egna anpassningar går att spela in och dokumentera även om det inte finns något kunskapspaket för dem. Control Add-ins och inbäddade ramar stöds.</p></details>
       <details><summary data-i18n="a5_q">Hur fungerar licensen?</summary><p data-i18n="a5_a">Licensen gäller per Business Central-tenant, så alla användare i samma tenant delar den. En testperiod på 14 dagar startar du med Starta 14-dagars trial i BC Process Studio-knappens meny, en gång per tenant. För konsulter som arbetar i flera kunders miljöer finns konsultlicenser: de dokumenterar hos alla kunder, men tester hos en kund kräver kundens egen licens eller provperiod. Licensen kostar 1 800 kr per månad exkl. moms med alla användare, eller 1 500 kr per månad med 12 månaders licens via er partner, se <a href="priser.html">priser</a>.</p></details>
-      <details><summary data-i18n="a9_q">Inloggningen stoppas och säger att organisationen måste godkänna appen. Vad gör jag?</summary><p data-i18n="a9_a">Er organisation låter inte användare godkänna appar själva. Be er IT-administratör att godkänna BC Process Studio en gång för hela organisationen på <a href="admin-consent.html?lang=sv">sidan för administratörsgodkännande</a>. Starta sedan inspelningen igen.</p></details>
-      <details><summary data-i18n="a6_q">Kan teamet dela ett gemensamt bibliotek?</summary><p data-i18n="a6_a">Ja. Biblioteket kan synkas via en delad mapp, till exempel i OneDrive eller i en Teams-kanals filer. Dokumentmallar och testsviter följer med, så alla ser samma sak.</p></details>
-      <details><summary data-i18n="a7_q">Kan dokumenten se ut som våra egna?</summary><p data-i18n="a7_a">Ja. Kopiera en dokumentmall och ge den er logotyp, ert företagsnamn, er färg, ert typsnitt och er sidfot. Du väljer också vilka avsnitt dokumenten ska ha, till exempel försättsblad och innehållsförteckning. En ändring i mallen syns i alla dokument som använder den, och innehållet i dokumenten ändras aldrig.</p></details>
-      <details><summary data-i18n="a8_q">Kan testerna köras automatiskt?</summary><p data-i18n="a8_a">Ja. Med tillägget BC Process Studio Player spelar BC Process Studio upp testet åt dig i Business Central, ett steg i taget eller alla i följd. Player fyller i fält, klickar på knappar och väntar tills Business Central är klart innan nästa steg. Varje steg får ett resultat och en skärmbild, och ett steg där Business Central visar ett fel underkänns med felmeddelandet. Före bokföring, släpp och borttagning stannar uppspelningen om du vill, och steg den inte kan göra lämnar den till dig. Som alternativ kan du spara testet som ett Page Scripting-test och spela upp det med Business Central Page Scripting, till exempel där Player inte kan installeras.</p></details>
     </div>
+    <p class="sec-more reveal"><a class="more" href="vanliga-fragor.html" data-i18n="a_all">Alla frågor och svar →</a></p>
   </div>
 </section>
 
@@ -704,7 +655,7 @@ footer p{max-width:70ch}
         <p data-i18n="ft_tag">Processdokument, tester och felrapporter för Business Central.</p>
       </div>
       <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a></div>
-      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">Vanliga frågor</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
       <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html" data-i18n="ft_policy">Integritetspolicy</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="kontakt.html" data-i18n="ft_contact">Kontakt</a></div>
     </div>
     <div class="foot-legal">
@@ -742,6 +693,8 @@ const EN = {
   nav_start_d: "Install and make your first recording.",
   nav_guides: "Guides",
   nav_guides_d: "Step by step for every feature.",
+  nav_faq: "Frequently asked questions",
+  nav_faq_d: "Answers about licensing, data, documents and tests.",
   nav_news: "What's new",
   nav_news_d: "What is new in each version.",
   nav_privacy: "Privacy",
@@ -803,15 +756,7 @@ const EN = {
   f2_p: "Adjust texts and highlights and approve each step. The original is always kept.",
   f3_t: "Share",
   f3_p: "Export to Word, share as a link or turn the document into a test.",
-  gd_eyebrow: "Guides",
-  gd_title: "Learn step by step",
-  gd_lead: "Short guides with screenshots for every part of BC Process Studio. Start with these.",
-  gd_read: "Read the guide →",
-  gd_all: "See all guides",
-  gd1_t: "Get started", gd1_p: "Install the extension, sign in and make your first recording.", gd1_m: "about 5 min",
-  gd2_t: "Document a process", gd2_p: "Record, review and download a finished Word document.", gd2_m: "about 15 min",
-  gd3_t: "Test a process", gd3_p: "Do the steps again or let them play back, and get a test protocol.", gd3_m: "about 5 min",
-  gd4_t: "Approval for IT", gd4_p: "Approve the app in Entra for the whole organization and roll out the extension.", gd4_m: "about 5 min",
+  gd_all: "See how it is done in the guides →",
   d_eyebrow: "Process documents",
   d_title: "Documentation that stays up to date",
   d_lead: "Step-by-step instructions with screenshots where the clicked field is highlighted. Export to Word with your own template or share the document as a link.",
@@ -901,19 +846,9 @@ const EN = {
   p3_t: "Follow test status all the way to go-live",
   p3_p: "Gather tests in suites and rounds, assign them to colleagues and see which processes are done.",
   p3_more: "More for test and project managers →",
-  pp_eyebrow: "Partner program",
-  pp_title: "Sell BC Process Studio to your customers",
-  pp_lead: "Do you work with Business Central at customers? As a partner, your whole consulting company uses BC Process Studio free of charge, and you buy your customers' licenses at a partner discount and invoice them yourselves at your own price.",
-  pp_cta: "Become a partner",
+  pp_title: "Are you a Business Central partner?",
+  pp_lead: "Use BC Process Studio free of charge and sell your customers' licenses at a partner discount.",
   pp_more: "Read about the partner program",
-  pp1_t: "Free consultant license",
-  pp1_p: "Every consultant in your company documents with BC Process Studio at all your customers and runs tests in your own tenant.",
-  pp2_t: "Partner discount on your customers' licenses",
-  pp2_p: "We invoice you the list price minus your discount, and you invoice the customer at your own price.",
-  pp3_t: "A higher level with more customers",
-  pp3_p: "The more paying customers you have, the higher your partner level and discount.",
-  pp4_t: "Nothing for the customer to fill in",
-  pp4_p: "The customer is linked to you when your consultants work at the customer with BC Process Studio.",
   p3_a: "Test suites and test rounds",
   p3_b: "Test protocols",
   p3_c: "Go-live report to share",
@@ -927,24 +862,15 @@ const EN = {
   t3_more: "Get started →",
   a_eyebrow: "Questions and answers",
   a_title: "Frequently asked questions",
+  a_all: "All questions and answers →",
   a1_q: "What do I need to get started?",
   a1_a: "Microsoft Edge and access to Business Central online. BC Process Studio is a browser extension, so nothing is installed in Business Central and no developer is needed. Follow the <a href=\"kom-igang.html\">Get started guide</a> and your first recording is done in five minutes.",
   a2_q: "Where are the recordings stored?",
   a2_a: "Locally, in the extension's storage in your browser. You decide when a document is exported, sent or shared through a shared folder.",
-  a3_q: "Do you use AI to write the steps?",
-  a3_a: "No. The steps are derived from what was observed during the recording, together with the knowledge packs. That is why every step can be traced back to an event.",
   a4_q: "Does it work with our extensions and customizations?",
   a4_a: "Yes. Pages from extensions and your own customizations can be recorded and documented even when there is no knowledge pack for them. Control add-ins and embedded frames are supported.",
   a5_q: "How does licensing work?",
   a5_a: "The license applies per Business Central tenant, so every user in the same tenant shares it. You start a 14-day trial with Start 14-day trial in the BC Process Studio button's menu, once per tenant. Consultants who work in several customers' environments can get a consultant license: it documents at every customer, but tests at a customer need the customer's own license or trial. The license costs €180 per month excluding VAT with every user included, or €150 per month with a 12-month license through your partner, see <a href=\"priser.html\">pricing</a>.",
-  a9_q: "Sign-in stops and says my organization must approve the app. What do I do?",
-  a9_a: "Your organization does not let users approve apps themselves. Ask your IT administrator to approve BC Process Studio once for the whole organization on the <a href=\"admin-consent.html\">admin consent page</a>. Then start the recording again.",
-  a6_q: "Can the team share one library?",
-  a6_a: "Yes. The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Document templates and test suites come along, so everyone sees the same thing.",
-  a7_q: "Can the documents look like our own?",
-  a7_a: "Yes. Copy a document template and give it your logo, company name, colour, font and footer. You also choose which sections documents have, such as a cover page and a table of contents. A change to the template shows in every document that uses it, and the content of the documents is never changed.",
-  a8_q: "Can the tests run automatically?",
-  a8_a: "Yes. With the BC Process Studio Player extension, BC Process Studio plays the test for you in Business Central, one step at a time or all in a row. Player fills in fields, clicks buttons and waits until Business Central is ready before the next step. Every step gets a result and a screenshot, and a step where Business Central shows an error fails with its message. Playback can stop before posting, releasing and deleting, and leaves steps it cannot do to you. As an alternative you can save the test as a Page Scripting test and play it back with Business Central Page Scripting, for example where Player cannot be installed.",
   e_title2: "Make your first recording today",
   e_lead2: "Install the extension and try it for 14 days, or book a demo and we will record one of your processes together.",
   ft_tag: "Process documents, tests and bug reports for Business Central.",

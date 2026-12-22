@@ -1,4 +1,5 @@
-// Toppmenyn för alla sidor: Produkt, För vem och Resurser, plus Guider, Priser, Kontakt och knapparna Bli partner och Kom igång.
+// Toppmenyn för alla sidor: Produkt, För vem och Resurser, plus Priser och knapparna Bli partner och Kom igång.
+// Guider, Vanliga frågor och Kontakt ligger under Resurser, så att menyraden håller sig till sex val.
 // Används av build-guides.js, build-news.js och build-products.js. index.html, guider.html,
 // guide-spela-in.html och kom-igang.html är handskrivna och har en kopia: kör
 // node site-nav.js > /tmp/nav.html för att få markeringen att klistra in.
@@ -17,8 +18,11 @@ const MENUS = [
     ["who3", "projektledare.html", "nav_who3", "Test- och projektledare", "nav_who3_d", "Följ testläget och se när ni är redo för go-live."]
   ]],
   ["nav_res", "Resurser", [
+    ["guides", "guider.html", "nav_guides", "Guider", "nav_guides_d", "Steg för steg för varje funktion."],
+    ["faq", "vanliga-fragor.html", "nav_faq", "Vanliga frågor", "nav_faq_d", "Svar om licens, data, dokument och tester."],
     ["news", "nyheter.html", "nav_news", "Nyheter", "nav_news_d", "Vad som är nytt i varje version."],
-    ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."]
+    ["privacy", "guide-integritet.html", "nav_privacy", "Integritet", "nav_privacy_d", "Var dina data sparas och när de lämnar datorn."],
+    ["contact", "kontakt.html", "nav_contact", "Kontakt", "nav_contact_d", "Boka en demo eller ställ en fråga."]
   ]]
 ];
 
@@ -34,6 +38,7 @@ const NAV_EN = {
   nav_who3: "Test and project managers", nav_who3_d: "Follow test status and see when you are ready for go-live.",
   nav_start: "Get started", nav_start_d: "Install and make your first recording.",
   nav_guides: "Guides", nav_guides_d: "Step by step for every feature.",
+  nav_faq: "Frequently asked questions", nav_faq_d: "Answers about licensing, data, documents and tests.",
   nav_news: "What's new", nav_news_d: "What is new in each version.",
   nav_privacy: "Privacy", nav_privacy_d: "Where your data is stored and when it leaves your computer.",
   nav_pricing: "Pricing", nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question.", nav_partner: "Become a partner"
@@ -55,9 +60,7 @@ function nav(current) {
   return `<button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
     <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
       ${menus}
-      <a class="nav-link" href="guider.html"${current === "guides" ? ' aria-current="page"' : ""} data-i18n="nav_guides">Guider</a>
       <a class="nav-link" href="priser.html"${current === "pricing" ? ' aria-current="page"' : ""} data-i18n="nav_pricing">Priser</a>
-      <a class="nav-link" href="kontakt.html"${current === "contact" ? ' aria-current="page"' : ""} data-i18n="nav_contact">Kontakt</a>
       <a class="nav-partner" href="partner.html"${current === "partner" ? ' aria-current="page"' : ""} data-i18n="nav_partner">Bli partner</a>
       <a class="nav-cta" href="kom-igang.html"${current === "start" ? ' aria-current="page"' : ""} data-i18n="nav_cta">Kom igång</a>
     </nav>`;
