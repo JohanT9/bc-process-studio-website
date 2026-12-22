@@ -1,14 +1,14 @@
 // FAQ. Startsidan visar fyra av dem (vad som behövs, var data sparas, anpassningar och licensen):
 // ändras ett sådant svar här ska det ändras i index.html också.
 module.exports = () => ({
-  file: "vanliga-fragor.html", cls: "p-doc", current: "faq",
+  file: "vanliga-fragor.html", cls: "p-doc", current: "faq", noFinal: true, script: "kontakt.js",
   title: ["FAQ", "FAQ"],
   desc: ["Svar på vanliga frågor om BC Process Studio: licens, inloggning, var data sparas, dokumentmallar, gemensamt bibliotek och tester.",
     "Answers to common questions about BC Process Studio: licensing, sign-in, where data is stored, document templates, shared library and tests."],
   eyebrow: ["Frågor och svar", "Questions and answers"],
   h1: ["FAQ", "FAQ"],
-  lead: ["Hittar du inte svaret här? <a href=\"kontakt.html?amne=question\">Skriv till oss</a>, så hjälper vi dig.",
-    "Can't find the answer here? <a href=\"kontakt.html?amne=question\">Write to us</a> and we will help you."],
+  lead: ["Hittar du inte svaret här? <a href=\"#fraga\">Skriv till oss</a>, så hjälper vi dig.",
+    "Can't find the answer here? <a href=\"#fraga\">Write to us</a> and we will help you."],
   blocks: [
     { type: "faq", title: ["Kom igång och licens", "Getting started and licensing"], items: [
       ["Vad behöver jag för att komma igång?",
@@ -51,6 +51,8 @@ module.exports = () => ({
         "Can the tests run automatically?",
         "Ja. Med tillägget BC Process Studio Player spelar BC Process Studio upp testet åt dig i Business Central, ett steg i taget eller alla i följd. Player fyller i fält, klickar på knappar och väntar tills Business Central är klart innan nästa steg. Varje steg får ett resultat och en skärmbild, och ett steg där Business Central visar ett fel underkänns med felmeddelandet. Före bokföring, släpp och borttagning stannar uppspelningen om du vill, och steg den inte kan göra lämnar den till dig. Som alternativ kan du spara testet som ett Page Scripting-test och spela upp det med Business Central Page Scripting, till exempel där Player inte kan installeras.",
         "Yes. With the BC Process Studio Player extension, BC Process Studio plays the test for you in Business Central, one step at a time or all in a row. Player fills in fields, clicks buttons and waits until Business Central is ready before the next step. Every step gets a result and a screenshot, and a step where Business Central shows an error fails with its message. Playback can stop before posting, releasing and deleting, and leaves steps it cannot do to you. As an alternative you can save the test as a Page Scripting test and play it back with Business Central Page Scripting, for example where Player cannot be installed."]
-    ] }
+    ] },
+    { type: "questionForm", id: "fraga", alt: true, title: ["Finns inte din fråga här?", "Is your question not here?"],
+      lead: ["Skriv den här, så svarar vi via e-post.", "Write it here and we will reply by email."] }
   ]
 });

@@ -22,6 +22,32 @@ function helpers() {
 
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 
+// Frågeformuläret på vanliga-fragor.html: samma skript och mottagare som kontaktformuläret, men bara det som behövs för ett svar.
+function questionForm(h) {
+  const { t } = h;
+  const field = (name, sv, en, input) =>
+    `<div class="c-field">${t(sv, en, "label", `for="c-${name}"`)}${input}</div>`;
+  return `<form class="c-form c-short" id="contact-form" action="contact.php" method="post" novalidate>
+      ${field("message", "Din fråga", "Your question", '<textarea id="c-message" name="message" rows="4" required maxlength="5000"></textarea>')}
+      <div class="c-row">
+        ${field("name", "Namn", "Name", '<input id="c-name" name="name" type="text" autocomplete="name" required maxlength="120">')}
+        ${field("email", "E-post", "Email", '<input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200">')}
+      </div>
+      <div class="c-hp" aria-hidden="true"><label for="c-website">Webbplats</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="topic" value="faq">
+      <input type="hidden" name="elapsed" value="0">
+      <input type="hidden" name="lang" value="sv">
+      <div class="c-send">
+        ${t("Skicka frågan", "Send question", "button", 'type="submit" class="btn btn-primary"')}
+        <p class="c-status" role="status" aria-live="polite"></p>
+      </div>
+      ${t("Fyll i din fråga, ditt namn och en giltig e-postadress.", "Fill in your question, your name and a valid email address.", "span", 'hidden data-msg="invalid"')}
+      ${t("Skickar …", "Sending …", "span", 'hidden data-msg="sending"')}
+      ${t("Tack! Vi har fått din fråga och svarar så snart vi kan.", "Thank you! We have received your question and will reply as soon as we can.", "span", 'hidden data-msg="ok"')}
+      ${t("Frågan kunde inte skickas. Mejla oss på info@bc-process-studio.com i stället.", "The question could not be sent. Email us at info@bc-process-studio.com instead.", "span", 'hidden data-msg="error"')}
+    </form>`;
+}
+
 // Kontaktformuläret på kontakt.html. Skickas till contact.php av kontakt.js.
 function contactForm(h) {
   const { t } = h;
@@ -126,6 +152,8 @@ function block(b, h) {
       `<details>${t(qSv, qEn, "summary")}${t(aSv, aEn, "p")}</details>`).join("")}</div>`;
   } else if (b.type === "form") {
     inner = contactForm(h);
+  } else if (b.type === "questionForm") {
+    inner = questionForm(h);
   } else if (b.type === "partnerForm") {
     inner = partnerForm(h);
   } else if (b.type === "levels") {
