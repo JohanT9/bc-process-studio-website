@@ -21,16 +21,16 @@ module.exports = () => ({
     { type: "feats", alt: true, title: ["Allt för acceptanstest och go-live", "Everything for acceptance testing and go-live"], items: [
       ["Testomgångar", "Test rounds", "Kör en ny omgång efter varje uppdatering och se vad som är nytt fel och vad som är åtgärdat.",
         "Run a new round after every update and see what is a new failure and what is fixed."],
-      ["Testprotokoll", "Test protocols", "Testprotokoll för hela sviten, med plats för underskrift vid godkännande.",
-        "A test protocol for the whole suite, with room for a signature at sign-off."],
+      ["Testprotokoll", "Test protocols", "Protokoll för ett test eller hela sviten. Första sidan säger hur det gick och vad som inte fungerade, med plats för underskrift.",
+        "A protocol for one test or the whole suite. The first page says how it went and what did not work, with room for a signature."],
       ["Kritiska processer först", "Critical processes first", "Markera processer som kritiska eller som inte behövs för go-live.",
         "Mark processes as critical or as not needed for go-live."],
       ["Luckor i testningen", "Gaps in testing", "Processer som ingen testsvit täcker visas, och kan läggas till med ett klick.",
         "Processes that no test suite covers are shown, and can be added with one click."],
       ["Felrapporter i samma bild", "Bug reports in the same view", "Öppna felrapporter från processernas tester räknas in i analysen.",
         "Open bug reports from the processes' tests count in the analysis."],
-      ["Go-live-rapport", "Go-live report", "Skriv ut rapporten eller spara den som PDF och dela den med projektet.",
-        "Print the report or save it as PDF and share it with the project."]
+      ["Go-live-rapport", "Go-live report", "Börjar med hur många processer som är klara och säger vad som ska göras för resten. Skriv ut eller spara som PDF.",
+        "Starts with how many processes are ready and says what to do about the rest. Print it or save it as PDF."]
     ] }
   ],
   next: { title: ["Se hur analysen fungerar", "See how the analysis works"],

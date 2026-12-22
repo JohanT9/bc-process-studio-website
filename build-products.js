@@ -135,6 +135,8 @@ function block(b, h) {
     // Pris per månad med årsabonnemang, vad det blir per år och priset månadsvis.
     inner = `<div class="p-levels p-prices">${b.items.map(([nSv, nEn, pSv, pEn, ySv, yEn, mSv, mEn, dSv, dEn]) =>
       `<div>${t(nSv, nEn, "h3")}${t(pSv, pEn, "p", 'class="rate"')}${t(ySv, yEn, "p", 'class="per"')}${t(mSv, mEn, "p", 'class="monthly"')}${t(dSv, dEn, "p")}</div>`).join("")}</div>`;
+  } else if (b.type === "html") {
+    inner = b.html;
   } else if (b.type === "quote") {
     inner = t(b.text[0], b.text[1], "p", 'class="p-quote"');
   }

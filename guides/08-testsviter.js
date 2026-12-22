@@ -16,7 +16,7 @@ module.exports = h => {
         duo(txt(steps([
             ["Öppna <b>Tester</b> i biblioteket och fliken <b>Processer</b>. Där ser du senaste resultatet för varje process.", "Open <b>Tests</b> in the library and the <b>Processes</b> tab. There you see the latest result for each process."],
             ["Markera processerna som ska testas och välj <span class=\"ui\">Skapa testsvit</span>.", "Select the processes to test and choose <span class=\"ui\">Create test suite</span>."],
-            ["Fyll i <b>Miljö</b> och <b>Business Central-version</b>, till exempel BC 28. Namnet föreslås från dem. Lägg gärna sviten i en <b>Testmapp</b>, till exempel Go-live Kund AB, så hålls projektets omgångar ihop.", "Fill in <b>Environment</b> and <b>Business Central version</b>, for example BC 28. The name is suggested from them. Put the suite in a <b>Test folder</b> if you like, for example Go-live Contoso, so the project's rounds stay together."],
+            ["Fyll i <b>Miljö</b> och <b>Business Central-version</b>, till exempel BC 28. Namnet föreslås från dem. Fyll gärna i ett <b>Projektnamn</b>, till exempel Go-live Kund AB, så hålls projektets omgångar ihop.", "Fill in <b>Environment</b> and <b>Business Central version</b>, for example BC 28. The name is suggested from them. Fill in a <b>Project name</b> if you like, for example Go-live Contoso, so the project's rounds stay together."],
             ["Välj <span class=\"ui\">Skapa</span>. Ett test skapas för varje process.", "Choose <span class=\"ui\">Create</span>. A test is created for each process."]
           ])),
           fig("sviter-skapa", `<div class="xp"><div class="xd" style="margin:12px">${t("Skapa testsvit", "Create test suite", "h4")}

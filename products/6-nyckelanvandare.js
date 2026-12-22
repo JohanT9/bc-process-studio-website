@@ -21,6 +21,10 @@ module.exports = () => ({
     { type: "feats", alt: true, title: ["Allt för att lära upp kollegor", "Everything for training colleagues"], items: [
       ["Guidning i Business Central", "Guidance in Business Central", "Dokumentet leder kollegan genom processen inne i Business Central.",
         "The document leads a colleague through the process inside Business Central."],
+      ["Interaktiv guide att öva i", "Interactive guide to practise in", "Kollegan klickar och skriver i skärmbilderna och ser hur det gick, utan att röra Business Central.",
+        "The colleague clicks and types in the screenshots and sees how it went, without touching Business Central."],
+      ["Lathund att skriva ut", "Quick card to print", "Stegen på en A4-sida, med bild till varje steg.",
+        "The steps on one A4 page, with a picture for each step."],
       ["Dela som länk", "Share as a link", "Kollegor läser dokumentet i webbläsaren via OneDrive, utan BC Process Studio.",
         "Colleagues read the document in the browser through OneDrive, without BC Process Studio."],
       ["Gemensamt bibliotek", "Shared library", "Synka biblioteket via en gemensam mapp, så att alla ser samma dokument.",

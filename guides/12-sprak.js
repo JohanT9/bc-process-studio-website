@@ -39,10 +39,14 @@ module.exports = h => {
           <div>${t("Markera den klickade kontrollen", "Outline the clicked control", "h3")}${p("Nya dokument får en röd ram runt kontrollen varje steg klickade på, skrev i eller valde. Du kan flytta eller ta bort den i granskningen.", "New documents get a red frame around the control each step clicked, typed in or chose. You can move or remove it in the review.")}</div>
           <div>${t("Zooma in på markeringen", "Zoom in on the mark", "h3")}${p("Dokumentet visar delen av skärmbilden runt markeringarna, så att texten går att läsa.", "The document shows the part of the screenshot around the marks, so the text is readable.")}</div>
         </div>`
+      },
+      { id: "last", title: ["En inställning är nedtonad", "A setting is greyed out"], body:
+        txt(p("Står det ”Inställd av din organisation.” under en inställning har er IT-administratör bestämt den för alla. Be administratören om den behöver ändras.",
+          "If it says “Set by your organization.” under a setting, your IT administrator has decided it for everyone. Ask the administrator if it needs to change."))
       }
     ],
     next: [
-      ["guide-word.html", "Word-dokument och dokumentspråk", "Word documents and document language", "Byt språk på ett dokument som redan finns.", "Change the language of an existing document."],
+      ["guide-word.html", "Word, PDF och dokumentspråk", "Word, PDF and document language", "Byt språk på ett dokument som redan finns.", "Change the language of an existing document."],
       ["guide-integritet.html", "Integritet och maskering", "Privacy and masking", "Vad som stannar på datorn.", "What stays on the computer."]
     ]
   };
