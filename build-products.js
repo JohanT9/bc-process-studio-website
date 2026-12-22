@@ -121,6 +121,9 @@ function block(b, h) {
     inner = `<div class="p-two">${b.items.map(([tSv, tEn, pSv, pEn]) => `<div>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</div>`).join("")}</div>`;
   } else if (b.type === "feats") {
     inner = `<div class="p-feats">${b.items.map(([tSv, tEn, pSv, pEn]) => `<div>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</div>`).join("")}</div>`;
+  } else if (b.type === "faq") {
+    inner = `<div class="p-faq">${b.items.map(([qSv, qEn, aSv, aEn]) =>
+      `<details>${t(qSv, qEn, "summary")}${t(aSv, aEn, "p")}</details>`).join("")}</div>`;
   } else if (b.type === "form") {
     inner = contactForm(h);
   } else if (b.type === "partnerForm") {
