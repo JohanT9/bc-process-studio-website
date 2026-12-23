@@ -15,20 +15,20 @@ module.exports = () => ({
         "A test is created for each chosen document, with the environment and version being tested."],
       ["Fördela testerna", "Assign the tests", "Välj tester och person. Kollegan får ett mejl med länk till sina tester.",
         "Choose the tests and the person. The colleague gets an email with a link to their tests."],
-      ["Följ läget till go-live", "Follow status to go-live", "Go-live-analysen visar vad som återstår och ger en rapport att skicka till styrgruppen.",
-        "The go-live analysis shows what is left and gives a report to send to the steering group."]
+      ["Följ läget till go-live", "Follow status to go-live", "Översikten visar hur många processer som är klara och vem ni väntar på. Därifrån gör du en rapport att skicka till styrgruppen.",
+        "Overview shows how many processes are ready and who you are waiting for. From there you make a report to send to the steering group."]
     ] },
     { type: "feats", alt: true, title: ["Allt för acceptanstest och go-live", "Everything for acceptance testing and go-live"], items: [
       ["Testomgångar", "Test rounds", "Kör en ny omgång efter varje uppdatering och se vad som är nytt fel och vad som är åtgärdat.",
         "Run a new round after every update and see what is a new failure and what is fixed."],
       ["Testprotokoll", "Test protocols", "Protokoll för ett test eller hela sviten. Första sidan säger hur det gick och vad som inte fungerade, med plats för underskrift.",
         "A protocol for one test or the whole suite. The first page says how it went and what did not work, with room for a signature."],
-      ["Kritiska processer först", "Critical processes first", "Markera processer som kritiska eller som inte behövs för go-live.",
-        "Mark processes as critical or as not needed for go-live."],
-      ["Luckor i testningen", "Gaps in testing", "Processer som ingen testsvit täcker visas, och kan läggas till med ett klick.",
-        "Processes that no test suite covers are shown, and can be added with one click."],
-      ["Felrapporter i samma bild", "Bug reports in the same view", "Öppna felrapporter från processernas tester räknas in i analysen.",
-        "Open bug reports from the processes' tests count in the analysis."],
+      ["Datum för go-live", "A go-live date", "Se hur många dagar som är kvar, och få veta om ni inte hinner testa allt i den takt ni har.",
+        "See how many days are left, and find out if you will not have time to test everything at your current pace."],
+      ["Påminnelser", "Reminders", "Påminn öppnar ett färdigt mejl med de tester som en kollega har kvar. Du skickar det själv.",
+        "Remind opens a finished email with the tests a colleague has left. You send it yourself."],
+      ["Hela teamet i samma mapp", "The whole team in one folder", "Anslut en delad mapp och bjud in de andra. Allas tester behålls, och du ser vad som är nytt sedan sist.",
+        "Connect a shared folder and invite the others. Everyone's tests are kept, and you see what is new since last time."],
       ["Go-live-rapport", "Go-live report", "Börjar med hur många processer som är klara och säger vad som ska göras för resten. Skriv ut eller spara som PDF.",
         "Starts with how many processes are ready and says what to do about the rest. Print it or save it as PDF."]
     ] }

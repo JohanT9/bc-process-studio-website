@@ -28,8 +28,8 @@ module.exports = h => {
       },
       { id: "oppna", title: ["Öppna go-live-analysen", "Open the go-live analysis"], body:
         duo(txt(steps([
-            ["Öppna <b>Dokumentbiblioteket</b> från BC Process Studio-knappen och välj <span class=\"ui\">Tester</span> högst upp.", "Open the <b>Document Library</b> from the BC Process Studio button and choose <span class=\"ui\">Tests</span> at the top."],
-            ["Fliken <span class=\"ui\">Go-live-analys</span> öppnas först.", "The <span class=\"ui\">Go-live analysis</span> tab opens first."],
+            ["Öppna <b>Dokumentbiblioteket</b> från BC Process Studio-knappen och välj <span class=\"ui\">Översikt</span> högst upp.", "Open the <b>Document Library</b> from the BC Process Studio button and choose <span class=\"ui\">Overview</span> at the top."],
+            ["Under läget i projektet väljer du <span class=\"ui\">Visa hela analysen</span>. Den delen visas när det finns en testsvit eller ett påbörjat test.", "Under the project's status, choose <span class=\"ui\">Show the whole analysis</span>. That part appears once there is a test suite or a started test."],
             ["Under <span class=\"ui\">Bedöm mot</span> väljer du vilka tester som räknas: ett projekt, testsviterna för en miljö och version, eller <span class=\"ui\">Senaste testet, oavsett version</span>.", "Under <span class=\"ui\">Assess against</span> you choose which tests count: a project, the test suites for an environment and version, or <span class=\"ui\">Latest test, any version</span>."],
             ["Under <span class=\"ui\">Omfattning</span> väljer du vilka processer som bedöms: <span class=\"ui\">Hela biblioteket</span>, <span class=\"ui\">Processerna i testsviterna</span> eller ett område, alltså en av bibliotekets mappar.", "Under <span class=\"ui\">Scope</span> you choose which processes are assessed: <span class=\"ui\">The whole library</span>, <span class=\"ui\">The processes in the test suites</span> or an area, that is, one of the library's folders."]
           ])),

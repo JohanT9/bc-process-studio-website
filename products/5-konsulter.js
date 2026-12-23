@@ -21,14 +21,18 @@ module.exports = () => ({
     { type: "feats", alt: true, title: ["Byggt för flera kunder samtidigt", "Built for several customers at once"], items: [
       ["Ett bibliotek per kund", "One library per customer", "Dokument, inspelningar, tester, testsviter, felrapporter och synkmapp hålls isär. Byt kund med ett val.",
         "Documents, recordings, tests, test suites, bug reports and the sync folder are kept apart. Switch customer with one choice."],
-      ["Dela med projektet", "Share with the project", "Välj en delad mapp per kund, till exempel kundens projektmapp i OneDrive eller SharePoint, så ser kollegorna samma dokument och testsviter.",
-        "Choose a shared folder per customer, for example the customer's project folder in OneDrive or SharePoint, so colleagues see the same documents and test suites."],
+      ["Dela med projektet", "Share with the project", "Välj en delad mapp per kund, till exempel kundens projektmapp i OneDrive eller SharePoint, så ser kollegorna samma dokument och testsviter. En guide hjälper dig att ansluta mappen och bjuda in de andra.",
+        "Choose a shared folder per customer, for example the customer's project folder in OneDrive or SharePoint, so colleagues see the same documents and test suites. A guide helps you connect the folder and invite the others."],
+      ["Alla kunder i en översikt", "Every customer in one overview", "Se hur många processer som är klara för go-live hos varje kund, vad som ska rättas och vad som väntar på dig.",
+        "See how many processes are ready for go-live at each customer, what needs fixing and what is waiting for you."],
+      ["Handbok till kunden", "A handbook for the customer", "Samla flera processer i en fil med innehållsförteckning och egen inledning, som Word, PDF eller interaktiv guide.",
+        "Gather several processes in one file with a table of contents and your own introduction, as Word, PDF or an interactive guide."],
       ["Felrapporter till leverantören", "Bug reports to the vendor", "Felmeddelande, tekniska detaljer och steg följer med, så att leverantören slipper fråga efter dem.",
         "The error message, technical details and steps come along, so the vendor doesn't have to ask for them."],
       ["Dokument på kundens språk", "Documents in the customer's language", "Skriv om dokumentet på ett annat språk, med de namn Business Central själv använder.",
         "Rewrite the document in another language, with the names Business Central itself uses."],
-      ["Nya versioner", "New versions", "När processen ändras ger du ut en ny version, med versionsnummer och versionshistorik i Word-filen.",
-        "When the process changes you publish a new version, with a version number and version history in the Word file."],
+      ["Nya versioner", "New versions", "När processen ändras ger du ut en ny version, med versionsnummer, versionshistorik och en tabell över vad som är nytt.",
+        "When the process changes you publish a new version, with a version number, version history and a table of what is new."],
       ["Konsultlicens", "Consultant license", "Arbetar du i flera kunders miljöer finns konsultlicenser för 480 kr per konsult och månad, se <a href=\"priser.html\">priser</a>. Med den spelar du in och dokumenterar hos alla kunder, med Word och PDF utan vattenstämpel. Tester kör du med den i ert eget företags tenant; för att köra tester hos en kund behöver kunden en egen licens, eller sin kostnadsfria provperiod på 14 dagar. Säljer ni BC Process Studio till era kunder är den gratis i partnerprogrammet.",
         "If you work in several customers' environments, consultant licenses are available for €48 per consultant and month, see <a href=\"priser.html\">pricing</a>. With it you record and document at every customer, with Word and PDF without a watermark. You run tests with it in your own company's tenant; to run tests at a customer, the customer needs its own license, or its free 14-day trial. If you sell BC Process Studio to your customers, it is free in the partner program."]
     ] }
