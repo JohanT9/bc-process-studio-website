@@ -84,6 +84,16 @@
     apply();
   }
 
+  // Bilderna rör sig en gång när de syns. Utan stöd, eller med minskad rörelse, visas de färdiga från början.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const show = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { show.unobserve(e.target); requestAnimationFrame(() => e.target.classList.remove("wait")); }
+    }, { rootMargin: "0px 0px -18% 0px", threshold: .12 });
+    for (const m of document.querySelectorAll(".mock")) { m.classList.add("wait"); show.observe(m); }
+    // Utskrift ska visa hela bilderna.
+    addEventListener("beforeprint", () => document.querySelectorAll(".mock.wait").forEach(m => m.classList.remove("wait")));
+  }
+
   // En guide: markera avsnittet som syns i innehållsförteckningen.
   const toc = [...document.querySelectorAll(".toc a[href^='#']")];
   if (toc.length && "IntersectionObserver" in window) {

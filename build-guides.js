@@ -1,7 +1,8 @@
 // Bygger guidesidorna från guides/*.js:  node build-guides.js
 // Varje guide skrivs med svensk och engelsk text sida vid sida. Skriptet ger varje text en nyckel,
 // lägger svenskan i sidan och engelskan i window.GUIDE_EN, och guide.js byter språk.
-// guide-spela-in.html är handskriven och byggs inte här.
+// Bilderna ritas i guide-shots.js av delarna i guide-ui.js.
+// guide-spela-in.html är handskriven: där byts bara bilderna och deras engelska text.
 const fs = require("fs");
 const path = require("path");
 const root = __dirname;
@@ -21,17 +22,27 @@ const CATS = {
   admin: ["Inställningar och IT", "Settings and IT"]
 };
 
-function helpers() {
+// Bilder som visar en hel sida i programmet får hela spaltens bredd.
+const WIDE = new Set(["granska-oversikt", "granska-bild", "mallar-redigera", "bibliotek-lista", "sviter-oversikt", "golive-svar", "kunder-oversikt", "oversikt-vantar", "oversikt-datum", "interaktiv-steg", "visa-mig-ring", "testa-panel", "varden-kor", "spela-in-arbeta"]);
+const used = new Set();
+function mock(h, shot) {
+  h.shots = h.shots || require("./guide-shots")(h);
+  if (!h.shots[shot]) throw new Error("Bilden finns inte i guide-shots.js: " + shot);
+  used.add(shot);
+  return `<div class="mock" aria-hidden="true">${h.shots[shot]()}</div>`;
+}
+
+function helpers(prefix = "k") {
   let n = 0;
   const en = {};
   const esc = s => String(s).replace(/&(?![a-z#0-9]+;)/gi, "&amp;");
   const t = (sv, eng, tag = "span", attrs = "") => {
-    const key = "k" + (++n);
+    const key = prefix + (++n);
     en[key] = eng;
     return `<${tag}${attrs ? " " + attrs : ""} data-i18n="${key}">${esc(sv)}</${tag}>`;
   };
   const h = {
-    en, t,
+    en, t, released,
     p: (sv, eng) => t(sv, eng, "p"),
     b: (sv, eng) => t(sv, eng, "b"),
     steps: list => `<ol class="do">${list.map(([sv, eng]) => t(sv, eng, "li")).join("")}</ol>`,
@@ -41,8 +52,9 @@ function helpers() {
     soon: (sv, eng) => released ? "" : `<div class="note soon">${t("Nästa version", "Next version", "span", 'class="soon-tag"')}${t(sv, eng, "p")}</div>`,
     txt: (...parts) => `<div class="txt">${parts.join("")}</div>`,
     duo: (a, b) => `<div class="duo">${a}${b}</div>`,
-    fig: (shot, inner, capSv, capEn) =>
-      `<figure class="shot" data-shot="${shot}"><div class="mock" aria-hidden="true">${inner}</div>${t(capSv, capEn, "figcaption")}</figure>`,
+    // Bilden själv ritas i guide-shots.js.
+    fig: (shot, capSv, capEn) =>
+      `<figure class="shot${WIDE.has(shot) ? " wide" : ""}" data-shot="${shot}">${mock(h, shot)}${t(capSv, capEn, "figcaption")}</figure>`,
     chrome: (url = "businesscentral.dynamics.com", ext = "") =>
       `<div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">${url}</span>${ext}</div>`,
     extIcon: (pin) => `<span class="ext hot${pin ? " pin" : ""}"${pin ? ` data-pin="${pin}"` : ""}><svg viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="26" fill="#00838a"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial" font-size="64" font-weight="700" text-anchor="middle">B</text></svg></span>`,
@@ -96,6 +108,7 @@ function page(g, h) {
 <meta name="description" content="${g.desc[0]}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="guide-bilder.css">
 <link rel="stylesheet" href="site-nav.css">
 </head>
 <body>
@@ -187,6 +200,18 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort()) {
   fs.writeFileSync(out, page(g, h), "utf8");
   built.push(g.file);
 }
+// Bilderna i guide-spela-in.html. Texten i bilderna har nycklarna m_1, m_2 och så vidare.
+{
+  const file = path.join(root, "guide-spela-in.html");
+  const h = helpers("m_");
+  const page = fs.readFileSync(file, "utf8")
+    .replace(/(<figure class="shot)(?: wide)?(" data-shot="([^"]+)">)[\s\S]*?(\s*<figcaption)/g, (all, open, rest, shot, end) =>
+      open + (WIDE.has(shot) ? " wide" : "") + rest + mock(h, shot) + end)
+    .replace(/(\/\/ Bilderna, från build-guides\.js\n)[^\n]*/, (all, head) => head + JSON.stringify(h.en).slice(1, -1).replace(/</g, "\\u003c"));
+  fs.writeFileSync(file, page, "utf8");
+}
+const unused = Object.keys(require("./guide-shots")(helpers())).filter(shot => !used.has(shot));
+if (unused.length) console.warn("Bilder som ingen guide använder: " + unused.join(", "));
 if (released) {
   // Märkningen på korten i guider.html.
   const index = path.join(root, "guider.html");

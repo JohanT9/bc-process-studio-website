@@ -1,7 +1,7 @@
 // Felrapport. Etiketter från recorder.*, recPanel.*, technical.*, outlook.*, teams.* i src/ui/i18n.js (5.0.1) och
 // src/bug-report/error-cause.js. Flöde enligt docs/BUG_REPORTING_USER_FLOW.md.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-felrapport.html", cat: "bug",
     title: ["Skapa en felrapport", "Create a bug report"],
@@ -19,20 +19,14 @@ module.exports = h => {
             ["<span class=\"ui\">Ja, rapportera det nu</span> skapar rapporten direkt, utan inspelning. Visar Business Central ett felmeddelande fångas det med sina detaljer och en skärmbild. Visas inget felmeddelande, till exempel vid en felaktig inställning eller ett värde som ser fel ut, bygger rapporten på en skärmbild av sidan, och du beskriver vad som är fel.", "<span class=\"ui\">Yes, report it now</span> creates the report right away, without recording. If Business Central shows an error message, it is captured with its details and a screenshot. If no error message is shown, for example a wrong setup or a value that looks wrong, the report is based on a screenshot of the page, and you describe what is wrong."],
             ["<span class=\"ui\">Nej, spela in stegen</span> spelar in medan du återskapar problemet. Bäst när mottagaren behöver se vägen dit.", "<span class=\"ui\">No, record the steps</span> records while you reproduce the problem. Best when the recipient needs to see the way there."]
           ])),
-          fig("fel-popup", `<div class="pop-stage">${h.chrome("businesscentral.dynamics.com", h.extIcon())}<div class="pop"><div class="ph">${t("Record once. Document, test and go live.", "Record once. Document, test and go live.", "small")}<b>BC Process Studio</b></div><div class="pb">
-            <div class="opt">${t("Dokumentera en process", "Document a process", "b")}${t("Spela in och skapa steg-för-steg-dokumentation.", "Record a workflow as step-by-step documentation.")}</div>
-            <div class="opt bug">${t("Rapportera ett problem", "Report a problem", "b")}${t("Syns problemet i Business Central nu?", "Is the problem showing in Business Central now?")}
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:7px">${t("Ja, rapportera det nu", "Yes, report it now", "span", 'class="pin" data-pin="1" style="background:#fff;color:#0f2a44;border-radius:5px;padding:4px 7px;font-size:10.5px;font-weight:600;display:inline-block;position:relative"')}${t("Nej, spela in stegen", "No, record the steps", "span", 'class="pin" data-pin="2" style="background:#fff;color:#0f2a44;border-radius:5px;padding:4px 7px;font-size:10.5px;font-weight:600;display:inline-block;position:relative"')}</div></div></div></div></div>`,
+          fig("fel-popup",
             "Rapportera det som syns nu (1), eller spela in vägen dit (2).", "Report what is showing now (1), or record the way there (2)."))
       },
       { id: "aterskapa", title: ["Återskapa felet", "Reproduce the error"], body:
         duo(txt(p("Gör samma sak som när felet uppstod. Panelen bredvid Business Central visar stegen. Visar Business Central ett fel, visas det överst i panelen med en möjlig orsak när BC Process Studio känner igen felet.",
             "Do the same thing as when the error happened. The panel beside Business Central shows the steps. If Business Central shows an error, it appears at the top of the panel with a possible cause when BC Process Studio recognises the error."),
           p("Välj <span class=\"ui\">Avsluta och skapa felrapport</span> när felet har visats.", "Choose <span class=\"ui\">Finish and create issue report</span> when the error has been shown.")),
-          fig("fel-panel", `<div class="rp"><div class="rp-h"><div class="rp-s"><i></i>${t("Spelar in ett fel", "Recording an error")}<em>01:12</em></div>
-            <div class="rp-cause" style="margin:6px 0 0;padding:8px 10px;border:1px solid #66558f;border-radius:6px;background:#f5f3ff;font-size:11.5px;display:grid;gap:3px">${t("Business Central visade ett fel", "Business Central showed an error", "b")}${t("Bokföringsdatumet är inte inom det tillåtna intervallet för bokföringsdatum.", "Posting date is not within the range of allowed posting dates.")}${t("Felet sparas med felrapporten.", "The error is saved with the bug report.", "span", 'style="color:#526273"')}</div></div>
-            <div class="rp-b"><div class="rp-st"><div class="rp-row"><span class="rp-n">4</span><div>${t("Välj <b>Bokför</b>.", "Choose <b>Post</b>.", "div", 'class="rp-t"')}</div><span class="rp-th"></span></div></div></div>
-            <div class="rp-f">${t("Avsluta och skapa felrapport", "Finish and create issue report", "span", 'class="rp-btn pri hot"')}</div></div>`,
+          fig("fel-panel",
             "Felmeddelandet fångas när det visas.", "The error message is captured when it is shown."))
       },
       { id: "rapporten", title: ["Gör rapporten färdig", "Finish the report"], body:
@@ -49,12 +43,7 @@ module.exports = h => {
             "If BC Process Studio recognises the error message, a <b>possible cause</b> and what you can check are shown. It is based only on what the error message says and is always marked <b>Not confirmed</b>."),
           p("Bocka i <span class=\"ui\">Ta med när rapporten skickas eller exporteras</span> om mottagaren ska se den. Passar den inte, välj <span class=\"ui\">Stämmer inte, dölj</span>.",
             "Tick <span class=\"ui\">Include when the report is sent or exported</span> if the recipient should see it. If it does not fit, choose <span class=\"ui\">Doesn't fit, hide</span>.")),
-          fig("fel-orsak", `<div class="xp"><div class="xp-body"><div style="display:grid;gap:6px;padding:10px;border:1px solid #66558f;border-radius:8px;background:#f5f3ff">
-            <span>${t("Möjlig orsak", "Possible cause", "b")} ${t("Inte bekräftad", "Not confirmed", "span", 'class="xt" style="background:#fff;border:1px solid #66558f;color:#6d28d9"')}</span>
-            ${t("Bokföringsdatumet ligger utanför de datum som användaren får bokföra på.", "The posting date is outside the dates the user is allowed to post on.", "p", 'style="font-size:11.5px"')}
-            ${t("Det här kan du kontrollera", "What you can check", "b", 'style="font-size:11.5px"')}
-            <ul style="margin:0;padding-left:16px;font-size:11px;color:#334155">${t("Vilket bokföringsdatum dokumentet eller journalraden har.", "Which posting date the document or journal line has.", "li")}${t("Vilka datum användaren får bokföra på. De kan anges för användaren och för hela företaget.", "Which dates the user may post on. They can be set for the user and for the whole company.", "li")}</ul>
-            <span class="xc"><i class="y">✓</i>${t("Ta med när rapporten skickas eller exporteras", "Include when the report is sent or exported")}</span></div></div></div>`,
+          fig("fel-orsak",
             "Förslaget är hjälp, inte facit. Felmeddelandet är alltid med.", "The suggestion is help, not the answer. The error message is always included."))
       },
       { id: "maskera", title: ["Dölj känsliga värden", "Hide sensitive values"], body:

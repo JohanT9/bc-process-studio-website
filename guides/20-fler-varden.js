@@ -1,7 +1,7 @@
 // Kör samma test med flera värden. Etiketter från test.testMore, test.addValue, test.runAgain*, test.variableNow och
 // test.series* i src/ui/i18n.js. Kommer med versionen efter 5.0.4.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-fler-varden.html", cat: "test",
     title: ["Kör samma test med flera värden", "Run the same test with several values"],
@@ -29,9 +29,7 @@ module.exports = h => {
             ["Skriv de andra värdena. <span class=\"ui\">Lägg till värde</span> ger en rad till.", "Type the other values. <span class=\"ui\">Add value</span> gives one more line."]
           ]),
           p("Har du värdena i Excel? Kopiera kolumnen och klistra in den. Varje rad blir ett värde. Lämnar du ett värde tomt väljer testaren det under testet.", "Do you have the values in Excel? Copy the column and paste it. Each line becomes a value. If you leave a value empty, the tester chooses it during the test.")),
-          fig("varden-lagg-till", `<div class="xp"><div class="xd" style="margin:12px">${t("Värden för Leverantörsnr", "Values for Vendor No.", "h4")}
-            <span class="xf">${t("Värde 1", "Value 1")}<i>10000</i></span><span class="xf">${t("Värde 2", "Value 2")}<i>20000</i></span><span class="xf">${t("Värde 3", "Value 3")}<i>30000</i></span>
-            <div class="xbtns" style="justify-content:flex-start">${t("Lägg till värde", "Add value", "span", 'class="xb"')}</div></div></div>`,
+          fig("varden-lagg-till",
             "Tre leverantörer i samma test.", "Three vendors in the same test.")) +
         note("Lägg in värdena innan du börjar testa. De ändras i testets första körning, och ett värde som redan är testat kan inte tas bort.", "Add the values before you start testing. They are changed in the test's first run, and a value already tested cannot be removed.")
       },
@@ -42,8 +40,7 @@ module.exports = h => {
             ["När ett värde är klart går panelen vidare till nästa av sig själv. Välj <span class=\"ui\">Stanna på den här</span> om du vill titta på resultatet först.", "When a value is done, the panel moves on to the next by itself. Choose <span class=\"ui\">Stay on this one</span> if you want to look at the result first."]
           ]),
           p("Underkänns ett steg stannar panelen, så att du kan beskriva felet innan du fortsätter.", "If a step fails, the panel stays, so you can describe the error before you go on.")),
-          fig("varden-kor", `<div class="rp"><div class="rp-h"><div class="rp-s"><i></i>${t("Testet spelas in", "The test is being recorded")}<em>${t("3 av 7", "3 of 7")}</em></div></div>
-            <div class="rp-b"><div class="rp-st last"><div class="rp-row"><span class="rp-n">3</span><div>${t("Ange <b>20000</b> i <b>Leverantörsnr</b>.", "Enter <b>20000</b> in <b>Vendor No.</b>", "div", 'class="rp-t"')}${t("Nu: 20000 (2 av 3)", "Now: 20000 (2 of 3)", "span", 'class="xt info"')}</div><span></span></div></div></div></div>`,
+          fig("varden-kor",
             "Panelen byter värde åt dig.", "The panel changes the value for you.")) +
         note("Varje värde är en egen körning. Testet skapar till exempel tre inköpsorder, så använd en testmiljö.", "Each value is a run of its own. The test creates, for example, three purchase orders, so use a test environment.", true)
       },
@@ -51,8 +48,7 @@ module.exports = h => {
         duo(txt(p("Protokollet börjar med svaret och visar sedan värdena bredvid varandra i en tabell. Testet räknas som godkänt först när alla värden är godkända, även i testsviten och go-live-analysen.",
             "The protocol starts with the answer and then shows the values side by side in a table. The test counts as passed only when every value has passed, also in the test suite and the go-live analysis."),
           p("Med fler än fem värden visar varje steg hur många som är godkända och vilka som föll. Välj <span class=\"ui\">Skärmbilder för alla värden</span> för att ta med alla bilder.", "With more than five values, each step shows how many passed and which failed. Choose <span class=\"ui\">Screenshots of every value</span> to include every picture.")),
-          fig("varden-protokoll", `<div class="doc">${t("Testprotokoll", "Test protocol", "h5")}${t("2 av 3 godkända. 30000 föll på steg 6.", "2 of 3 passed. 30000 failed at step 6.", "p", 'style="font-weight:650"')}
-            <div class="xtbl"><div>${t("Värde", "Value", "span")}${t("Resultat", "Result", "span")}<span></span></div><div><span>10000</span>${t("Godkänd", "Passed", "span", 'class="xt ok"')}<span></span></div><div><span>20000</span>${t("Godkänd", "Passed", "span", 'class="xt ok"')}<span></span></div><div><span>30000</span>${t("Föll", "Failed", "span", 'class="xt bad"')}${t("Steg 6", "Step 6", "span")}</div></div></div>`,
+          fig("varden-protokoll",
             "Svaret står först.", "The answer comes first."))
       },
       { id: "igen", title: ["Kör bara det som föll", "Run only what failed"], body:

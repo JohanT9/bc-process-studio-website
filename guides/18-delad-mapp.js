@@ -1,8 +1,7 @@
 // Testa tillsammans i en delad mapp. Etiketter från folderGuide.*, suite.*, test.sync* och overview.* i src/ui/i18n.js,
 // flöde enligt src/ui/folder-guide.js och src/ui/test-done.js. Kommer med versionen efter 5.0.4.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig, soon } = h;
-  const radio = (on, sv, en, nSv, nEn) => `<div class="xs${on ? " info" : ""}" style="flex-direction:column;gap:2px;${on ? "" : "border:1px solid #dbe3ea"}">${t((on ? "◉ " : "○ ") + sv, (on ? "◉ " : "○ ") + en, "b")}${t(nSv, nEn)}</div>`;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-delad-mapp.html", cat: "test",
     title: ["Testa tillsammans i en delad mapp", "Test together in a shared folder"],
@@ -36,11 +35,7 @@ module.exports = h => {
             ["Välj mappen. Den ligger under OneDrive eller organisationens namn i Utforskaren.", "Choose the folder. It is under OneDrive or the organization's name in File Explorer."],
             ["Guiden visar vad som finns i mappen. Stämmer det väljer du <span class=\"ui\">Anslut och synka</span>.", "The guide shows what is in the folder. If it is right, choose <span class=\"ui\">Connect and sync</span>."]
           ])),
-          fig("delad-anslut", `<div class="xp"><div class="xd" style="margin:12px">${t("Hur vill du dela dokument och tester?", "How do you want to share documents and tests?", "h4")}
-            ${radio(true, "Jag startar ett projekt med andra", "I am starting a project with others", "Du ansluter kundens mapp och bjuder in de andra.", "You connect the customer's folder and invite the others.")}
-            ${radio(false, "Jag har fått en inbjudan", "I have received an invitation", "Mappen är redan gjord i ordning.", "The folder is already prepared.")}
-            ${radio(false, "Jag använder flera egna datorer", "I use several computers of my own", "Biblioteket blir detsamma på alla dina datorer.", "The library is the same on all your computers.")}
-            <div class="xbtns">${t("Avbryt", "Cancel", "span", 'class="xb"')}${t("Fortsätt", "Continue", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("delad-anslut",
             "Den som startar projektet väljer det första alternativet.", "Whoever starts the project chooses the first option."))
       },
       { id: "bjud-in", title: ["Bjud in testaren", "Invite the tester"], body:
@@ -50,10 +45,7 @@ module.exports = h => {
             ["Välj <span class=\"ui\">Kopiera inbjudan</span> och skicka texten i Teams eller mejl. Koden längst ned ska vara med.", "Choose <span class=\"ui\">Copy the invitation</span> and send the text in Teams or by email. The code at the bottom must be included."]
           ]),
           p("Fler personer bjuder du in senare med <span class=\"ui\">Bjud in andra…</span> under <span class=\"ui\">Synka</span>.", "You invite more people later with <span class=\"ui\">Invite others…</span> under <span class=\"ui\">Sync</span>.")),
-          fig("delad-bjud-in", `<div class="xp"><div class="xd" style="margin:12px">${t("Bjud in de andra", "Invite the others", "h4")}
-            <span class="xf">${t("Länk till mappen", "Link to the folder")}<i>https://…</i></span>
-            <div class="xs info" style="flex-direction:column;gap:5px">${t("Hej! Vi samlar processdokument och tester för Kund AB i mappen Go-live.", "Hi! We are gathering process documents and tests for Contoso in the folder Go-live.")}${t("1. Öppna mappen och lägg till den på datorn …", "1. Open the folder and add it to your computer …")}${t("2. Öppna biblioteket i BC Process Studio …", "2. Open the library in BC Process Studio …")}${t("Kod: …", "Code: …")}</div>
-            <div class="xbtns">${t("Kopiera inbjudan", "Copy the invitation", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("delad-bjud-in",
             "Inbjudan säger vad testaren ska göra.", "The invitation tells the tester what to do."))
       },
       { id: "ga-med", title: ["Testaren: gå med", "The tester: join"], body:
@@ -81,10 +73,7 @@ module.exports = h => {
             ["När alla steg har ett resultat skickas det till mappen av sig självt. Sidan säger när det är framme.", "When every step has a result, it is sent to the folder by itself. The page says when it is there."],
             ["Välj <span class=\"ui\">Skapa felrapport</span> om ett steg underkändes, eller gå vidare med <span class=\"ui\">Nästa test</span>.", "Choose <span class=\"ui\">Create bug report</span> if a step failed, or go on with <span class=\"ui\">Next test</span>."]
           ])),
-          fig("delad-klart", `<div class="xp"><div class="xp-body">
-            <div class="xs ok"><b>${t("Klart! Alla steg är godkända.", "Done! Every step passed.")}</b></div>
-            ${t("Resultatet finns i den delade mappen.", "The result is in the shared folder.", "small", 'style="font-size:11.5px;color:#526273"')}
-            <div class="xbtns" style="justify-content:flex-start">${t("Nästa test: Bokför inköpsfaktura", "Next test: Post purchase invoice", "span", 'class="xb pri"')}${t("Visa Översikt", "Show Overview", "span", 'class="xb"')}</div></div></div>`,
+          fig("delad-klart",
             "Testaren behöver inte skicka någonting.", "The tester does not have to send anything."))
       },
       { id: "folj", title: ["Följ resultatet", "Follow the result"], body:
@@ -94,10 +83,7 @@ module.exports = h => {
             ["<b>Vi väntar på</b> visar vem som har tester kvar. <span class=\"ui\">Påminn</span> öppnar ett färdigt mejl som du skickar själv.", "<b>We are waiting for</b> shows who has tests left. <span class=\"ui\">Remind</span> opens a finished email that you send yourself."]
           ]),
           p("Mer om sidan står i guiden <a href=\"guide-oversikt.html\">Översikt</a>.", "More about the page is in the guide <a href=\"guide-oversikt.html\">Overview</a>.")),
-          fig("delad-nytt", `<div class="xp"><div class="xp-body">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${t("Nytt sedan 12 jan.", "New since Jan 12", "b", 'style="font-size:12.5px"')}${t("Markera som läst", "Mark as read", "span", 'class="xb"')}</div>
-            <div class="xs" style="flex-direction:column;gap:3px;border:1px solid #dbe3ea">${t("Anna Berg har testat 3 processer", "Anna Berg has tested 3 processes", "b")}${t("Underkänt: Bokför inköpsfaktura", "Failed: Post purchase invoice", "span", 'style="color:#a4262c"')}${t("Godkänt: Skapa inköpsorder, Ta emot varor", "Passed: Create purchase order, Receive goods")}</div>
-            <div class="xs" style="border:1px solid #dbe3ea"><b>${t("1 fel är rättat", "1 error has been fixed")}</b></div></div></div>`,
+          fig("delad-nytt",
             "Det som har hänt sedan du läste senast.", "What has happened since you last read it."))
       }
     ],

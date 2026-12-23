@@ -13,15 +13,11 @@ module.exports = h => {
     sections: [
       { id: "sprak", title: ["Två språk", "Two languages"], body:
         duo(txt(steps([
-            ["Klicka på BC Process Studio-knappen och öppna språkinställningarna, eller välj <b>Inställningar</b> i Dokumentbiblioteket.", "Click the BC Process Studio button and open the language settings, or choose <b>Settings</b> in the Document Library."],
+            ["Klicka på BC Process Studio-knappen och öppna språkinställningarna, eller välj <b>Inställningar</b> i Dokumentbiblioteket. Där står gränssnittsspråket under <b>Allmänt</b> och dokumentspråket under <b>Dokument</b>.", "Click the BC Process Studio button and open the language settings, or choose <b>Settings</b> in the Document Library. There, the interface language is under <b>General</b> and the document language under <b>Document</b>."],
             ["<b>Gränssnittsspråk</b> ändrar språket i BC Process Studio. Inspelat innehåll och dokument påverkas inte.", "<b>Interface language</b> changes the language in BC Process Studio. Recorded content and documents are not affected."],
             ["<b>Dokumentspråk</b> är språket nya dokument och felrapporter får. Business Central-namnen skrivs som Business Central visar dem på det språket.", "<b>Document language</b> is the language new documents and bug reports get. Business Central names are written as Business Central shows them in that language."]
           ]), p("Ändringar sparas direkt.", "Changes are saved automatically.")),
-          fig("sprak-installningar", `<div class="xp"><div class="xd" style="margin:12px">${t("Språkinställningar", "Language settings", "h4")}
-            <span class="xf">${t("Gränssnittsspråk", "Interface language")}<i>Svenska ▾</i>${t("Ändrar språket i BC Process Studio.", "Changes the language in BC Process Studio.", "small")}</span>
-            <span class="xf">${t("Dokumentspråk", "Document language")}<i>English (United States) ▾</i>${t("Standardspråk för nya processdokument.", "Default language for new process documents.", "small")}</span>
-            ${t("Ändringar sparas direkt.", "Changes are saved automatically.", "p")}
-            <div class="xbtns">${t("Klar", "Done", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("sprak-installningar",
             "Två oberoende val: tilläggets språk och dokumentens språk.", "Two independent choices: the extension's language and the documents' language."))
       },
       { id: "sprakval", title: ["Vilka språk finns?", "Which languages are there?"], body:

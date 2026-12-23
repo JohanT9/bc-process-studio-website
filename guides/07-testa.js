@@ -1,7 +1,6 @@
-// Testa en process. Etiketter från test.*, player.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.0.1).
+// Testa en process. Etiketter från test.*, player.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.1.0).
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
-  const st = (n, sv, en, tag, last) => `<div class="rp-st${last ? " last" : ""}"><div class="rp-row"><span class="rp-n">${n}</span><div>${t(sv, en, "div", 'class="rp-t"')}${tag || ""}</div><span></span></div></div>`;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-testa.html", cat: "test",
     title: ["Testa en process", "Test a process"],
@@ -19,10 +18,7 @@ module.exports = h => {
             ["Gå till Business Central-fliken. Klicka på BC Process Studio-knappen och välj <span class=\"ui\">Starta testet</span>.", "Go to the Business Central tab. Click the BC Process Studio button and choose <span class=\"ui\">Start the test</span>."],
             ["Testpanelen öppnas bredvid Business Central. Det behövs för att skärmbilder ska fungera.", "The test panel opens beside Business Central. This is needed for screenshots to work."]
           ])),
-          fig("testa-starta", `<div class="pop-stage">${h.chrome("businesscentral.dynamics.com", h.extIcon(1))}<div class="pop"><div class="ph">${t("Pågående test", "Test in progress", "small")}<b>BC Process Studio</b></div><div class="pb">
-            ${t("Skapa och släppa inköpsorder", "Create and release a purchase order", "div", 'class="st"')}
-            <div class="opt hot pin" data-pin="2">${t("Starta testet", "Start the test", "b")}${t("Startar inspelningen och öppnar testet bredvid Business Central, med skärmbilder.", "Starts the recording and opens the test beside Business Central, with screenshots.")}</div>
-            ${t("Avsluta testet", "End test", "div", 'class="lib"')}</div></div></div>`,
+          fig("testa-starta",
             "Knappen i verktygsfältet (1) och Starta testet (2).", "The toolbar button (1) and Start the test (2)."))
       },
       { id: "spela-upp", title: ["Låt BC Process Studio göra stegen", "Let BC Process Studio do the steps"], body:
@@ -48,21 +44,16 @@ module.exports = h => {
           ]),
           p("Underkänns ett steg stannar panelen, så att du kan beskriva felet först. Testet räknas som godkänt när alla värden är godkända.", "If a step fails, the panel stays, so you can describe the error first. The test counts as passed when every value has passed."),
           p("Mer om det, med ett exempel, står i guiden <a href=\"guide-fler-varden.html\">Kör samma test med flera värden</a>.", "More about this, with an example, is in the guide <a href=\"guide-fler-varden.html\">Run the same test with several values</a>.")),
-          fig("testa-fler-varden", `<div class="rp"><div class="rp-h"><div class="rp-s"><i></i>${t("Testet spelas in", "The test is being recorded")}<em>${t("2 av 7", "2 of 7")}</em></div></div>
-            <div class="rp-b">${st(3, "Ange <b>20000</b> i <b>Leverantörsnr</b>.", "Enter <b>20000</b> in <b>Vendor No.</b>", t("Nu: 20000 (2 av 3)", "Now: 20000 (2 of 3)", "span", 'class="xt info"'), true)}</div></div>`,
+          fig("testa-fler-varden",
             "Panelen visar vilket värde som testas nu.", "The panel shows which value is being tested now."))
       },
       { id: "gor", title: ["Gör stegen i Business Central", "Do the steps in Business Central"], body:
-        duo(txt(p("Arbeta som vanligt. Panelen visar stegen, och varje steg du utför godkänns enligt inspelningen medan du arbetar. Visar Business Central ett fel underkänns steget.",
-            "Work as usual. The panel shows the steps, and each step you do is passed according to the recording while you work. If Business Central shows an error, the step is failed."),
+        duo(txt(p("Arbeta som vanligt. Panelen visar steget du är på, och varje steg du utför godkänns enligt inspelningen medan du arbetar. Visar Business Central ett fel underkänns steget.",
+            "Work as usual. The panel shows the step you are at, and each step you do is passed according to the recording while you work. If Business Central shows an error, the step is failed."),
           p("För varje steg kan du öppna <b>Förväntat resultat och kommentar</b>, ta en skärmbild med <span class=\"ui\">Ta skärmbild</span> eller sätta resultatet själv: <b>Godkänd</b>, <b>Underkänd</b> eller <b>Överhoppad</b>.",
             "For each step you can open <b>Expected result and comment</b>, take a screenshot with <span class=\"ui\">Take screenshot</span> or set the result yourself: <b>Passed</b>, <b>Failed</b> or <b>Skipped</b>.")),
-          fig("testa-panel", `<div class="rp"><div class="rp-h"><div class="rp-s"><i></i>${t("Testet spelas in", "The test is being recorded")}<em>${t("3 av 7", "3 of 7")}</em></div>${t("3 av 7 steg utförda enligt inspelningen.", "3 of 7 steps done according to the recording.", "div", 'class="rp-m"')}</div>
-            <div class="rp-b">${st(2, "Välj <b>Ny</b>.", "Choose <b>New</b>.", t("Godkänd enligt inspelningen", "Passed according to the recording", "span", 'class="xt ok"'))}
-            ${st(3, "Ange <b>10000</b> i <b>Leverantörsnr</b>.", "Enter <b>10000</b> in <b>Vendor No.</b>", t("Godkänd enligt inspelningen", "Passed according to the recording", "span", 'class="xt ok"'))}
-            ${st(4, "Ange <b>5</b> i <b>Antal</b>.", "Enter <b>5</b> in <b>Quantity</b>.", `<div class="rp-tools" style="padding:5px 0 0">${t("Godkänd", "Passed", "span", 'class="rp-c"')}${t("Underkänd", "Failed", "span", 'class="rp-c"')}${t("Ta skärmbild", "Take screenshot", "span", 'class="rp-c"')}</div>`, true)}</div>
-            <div class="rp-f">${t("Avsluta testet", "Finish the test", "span", 'class="rp-btn pri"')}</div></div>`,
-            "Stegen bockas av medan du arbetar. Resultatet kan alltid ändras.", "The steps are checked off while you work. The result can always be changed."))
+          fig("testa-panel",
+            "Panelen visar ett steg i taget. Resultatet sätts medan du arbetar, och du kan alltid ändra det.", "The panel shows one step at a time. The result is set while you work, and you can always change it."))
       },
       { id: "avsluta", title: ["Avsluta och kontrollera", "Finish and check"], body:
         txt(steps([
@@ -83,9 +74,7 @@ module.exports = h => {
           p("Har du testat med flera värden står de bredvid varandra i en och samma tabell. Med fler än fem värden visar varje steg hur många som är godkända och vilka som föll; välj <span class=\"ui\">Skärmbilder för alla värden</span> för att ta med alla bilder.", "If you tested with several values, they are side by side in one table. With more than five values, each step shows how many passed and which failed; choose <span class=\"ui\">Screenshots of every value</span> to include every picture."),
           p("Välj <span class=\"ui\">Skriv ut eller spara som PDF</span> och sedan Spara som PDF i utskriftsdialogen. Resultaten kan också exporteras till Excel (CSV) eller Markdown.",
             "Choose <span class=\"ui\">Print or save as PDF</span>, then Save as PDF in the print dialog. The results can also be exported to Excel (CSV) or Markdown.")),
-          fig("testa-protokoll", `<div class="doc">${t("Testprotokoll", "Test protocol", "h5")}<p>${t("Skapa och släppa inköpsorder · BC 28 Sandbox", "Create and release a purchase order · BC 28 Sandbox")}</p>
-            <div class="xtbl"><div>${t("Steg", "Step", "span")}${t("Resultat", "Result", "span")}<span></span></div><div><span>1–3</span>${t("Godkänd", "Passed", "span", 'class="xt ok"')}<span></span></div><div><span>4</span>${t("Underkänd", "Failed", "span", 'class="xt bad"')}<span></span></div><div><span>5–7</span>${t("Godkänd", "Passed", "span", 'class="xt ok"')}<span></span></div></div>
-            ${t("Underskrifter", "Signatures", "h6")}<div class="ft">${t("Testat av", "Tested by")}<span>${t("Godkänt av", "Approved by")}</span></div></div>`,
+          fig("testa-protokoll",
             "Protokollet går att skriva ut eller spara som PDF.", "The protocol can be printed or saved as PDF."))
       },
       { id: "testdata", title: ["Förutsättningar och testdata", "Prerequisites and test data"], body:

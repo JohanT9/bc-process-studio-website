@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const root = __dirname;
-const assets = ["grafik.css", "grafik.js", "guide.css", "produkt.css", "site-nav.css", "guide.js", "site-menu.js", "kontakt.js", "partner.js"];
+const assets = ["grafik.css", "grafik.js", "guide.css", "guide-bilder.css", "produkt.css", "site-nav.css", "guide.js", "site-menu.js", "kontakt.js", "partner.js"];
 const hash = Object.fromEntries(assets.map(a =>
   [a, crypto.createHash("sha1").update(fs.readFileSync(path.join(root, a))).digest("hex").slice(0, 8)]));
 const pattern = new RegExp(`((?:href|src)=")(${assets.map(a => a.replace(".", "\\.")).join("|")})(?:\\?v=[0-9a-f]+)?(")`, "g");

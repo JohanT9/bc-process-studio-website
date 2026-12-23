@@ -1,6 +1,6 @@
 // Testsviter. Etiketter från suite.*, testOverview.* och testHistory.* i src/ui/i18n.js.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-testsviter.html", cat: "test",
     title: ["Testsviter efter en uppdatering", "Test suites after an update"],
@@ -19,12 +19,7 @@ module.exports = h => {
             ["Fyll i <b>Miljö</b> och <b>Business Central-version</b>, till exempel BC 28. Namnet föreslås från dem. Fyll gärna i ett <b>Projektnamn</b>, till exempel Go-live Kund AB, så hålls projektets omgångar ihop.", "Fill in <b>Environment</b> and <b>Business Central version</b>, for example BC 28. The name is suggested from them. Fill in a <b>Project name</b> if you like, for example Go-live Contoso, so the project's rounds stay together."],
             ["Välj <span class=\"ui\">Skapa</span>. Ett test skapas för varje process.", "Choose <span class=\"ui\">Create</span>. A test is created for each process."]
           ])),
-          fig("sviter-skapa", `<div class="xp"><div class="xd" style="margin:12px">${t("Skapa testsvit", "Create test suite", "h4")}
-            ${t("Ett test skapas för varje valt dokument. Sviten samlar testerna med miljön och versionen som testas.", "A test is created for each selected document. The suite groups the tests with the environment and version being tested.", "p")}
-            <span class="xf">${t("Miljö", "Environment")}<i>Sandbox UAT</i></span>
-            <span class="xf">${t("Business Central-version", "Business Central version")}<i>BC 28</i></span>
-            <span class="xf">${t("Namn", "Name")}<i>Sandbox UAT · BC 28</i>${t("Föreslås från miljö och version. Du kan ändra det.", "Suggested from the environment and version. You can change it.", "small")}</span>
-            <div class="xbtns">${t("Avbryt", "Cancel", "span", 'class="xb"')}${t("Skapa", "Create", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("sviter-skapa",
             "Miljö och version gör det lätt att jämföra omgångar.", "Environment and version make rounds easy to compare."))
       },
       { id: "tilldela", title: ["Fördela testerna", "Assign the tests"], body:
@@ -43,12 +38,7 @@ module.exports = h => {
             ["<b>Underkänt även förra gången:</b> ett känt problem.", "<b>Failed last time too:</b> a known problem."],
             ["<b>Godkänt nu men underkänt förra gången:</b> något har rättats.", "<b>Passed now but failed last time:</b> something was fixed."]
           ])),
-          fig("sviter-oversikt", `<div class="xp"><div class="xp-top">${t("Sandbox UAT · BC 28", "Sandbox UAT · BC 28", "b")}<span class="sp"></span>${t("Omgång 2", "Round 2", "small")}</div>
-            <div class="xp-body"><div class="xprog"><i style="width:70%"></i></div>${t("Körda tester: 7 av 10 · Underkända: 1", "Tests run: 7 of 10 · Failed: 1", "small", 'style="font-size:11px;color:#526273"')}
-            <div class="xtbl"><div>${t("Process", "Process", "span")}${t("Resultat", "Result", "span")}${t("Ändring", "Change", "span")}</div>
-              <div>${t("Inköpsorder", "Purchase order", "span")}${t("Underkänd", "Failed", "span", 'class="xt bad"')}${t("Nytt fel", "New failure", "span", 'class="xt warn"')}</div>
-              <div>${t("Försäljningsorder", "Sales order", "span")}${t("Godkänd", "Passed", "span", 'class="xt ok"')}<span></span></div>
-              <div>${t("Lagerplockning", "Warehouse pick", "span")}${t("Ej testad", "Not tested", "span", 'class="xt"')}<span></span></div></div></div></div>`,
+          fig("sviter-oversikt",
             "Nya fel sticker ut, så du vet var du ska börja.", "New failures stand out, so you know where to start."))
       },
       { id: "omgang", title: ["Nästa uppdatering: ny omgång", "Next update: a new round"], body:

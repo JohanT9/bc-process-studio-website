@@ -15,13 +15,10 @@ module.exports = h => {
       { id: "lagg-till", title: ["Lägg till appar", "Add apps"], body:
         duo(txt(steps([
             ["Öppna Dokumentbiblioteket och välj <b>Inställningar</b>.", "Open the Document Library and choose <b>Settings</b>."],
-            ["Under <b>Egna appar</b>, välj <span class=\"ui\">Lägg till .app-filer…</span>.", "Under <b>Your own apps</b>, choose <span class=\"ui\">Add .app files…</span>."],
+            ["Välj <b>Felrapporter</b>. Under <b>Egna appar</b> väljer du <span class=\"ui\">Lägg till .app-filer…</span>.", "Choose <b>Bug reports</b>. Under <b>Your own apps</b>, choose <span class=\"ui\">Add .app files…</span>."],
             ["Välj en eller flera .app-filer. Listan visar varje app med version och hur många felmeddelanden och namn som hittades.", "Choose one or more .app files. The list shows each app with its version and how many error messages and names were found."]
           ])),
-          fig("appar-lista", `<div class="xp"><div class="xp-body">${t("Egna appar", "Your own apps", "b")}
-            <div class="xr"><span class="ic">${h.icon.list}</span><span><b>Contoso Weighing</b>${t("version 3.2.0.14 · 46 felmeddelanden", "version 3.2.0.14 · 46 error messages", "small")}</span><span class="r">${t("Ta bort", "Remove", "span", 'class="xb ghost"')}</span></div>
-            <div class="xr"><span class="ic">${h.icon.list}</span><span><b>Fabrikam Quality</b>${t("version 1.8.0.0 · 210 namn på sidor, åtgärder och fält", "version 1.8.0.0 · 210 names of pages, actions and fields", "small")}</span><span class="r">${t("Ta bort", "Remove", "span", 'class="xb ghost"')}</span></div>
-            ${t("Lägg till .app-filer…", "Add .app files…", "span", 'class="xb pri hot" style="justify-self:start"')}</div></div>`,
+          fig("appar-lista",
             "Varje app visas med version och vad som hittades i den.", "Each app is shown with its version and what was found in it."))
       },
       { id: "vad", title: ["Vad det ger", "What it gives you"], body:

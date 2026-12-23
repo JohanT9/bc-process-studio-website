@@ -1,8 +1,7 @@
 // Interaktiv guide och lathund. Etiketter från export.guide*, export.card* i src/ui/i18n.js och
 // src/exporters/guide/guide-texts.js, beteende enligt docs/INTERACTIVE_GUIDE.md.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
-  const tile = (n, sv, en) => `<div style="border:1px solid #dbe3ea;border-radius:7px;padding:7px;display:grid;gap:6px;align-content:start;font-size:10.5px"><span><b style="color:#008489">${n}</b> ${t(sv, en)}</span><span class="ximg" style="height:44px"><span class="box" style="left:${12 + n * 9}%;top:16px;width:34%;height:14px"></span></span></div>`;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-interaktiv.html", cat: "doc",
     title: ["Interaktiv guide och lathund", "Interactive guide and quick card"],
@@ -22,8 +21,7 @@ module.exports = h => {
           ]),
           p("I Dokumentbiblioteket finns <span class=\"ui\">Exportera guide</span> och <span class=\"ui\">Exportera lathund</span> i dokumentets meny <b>⋯</b>. Du kan också markera flera dokument och exportera alla på en gång.",
             "In the Document Library, <span class=\"ui\">Export guide</span> and <span class=\"ui\">Export quick card</span> are in the document's <b>⋯</b> menu. You can also select several documents and export them all at once.")),
-          fig("interaktiv-meny", `<div class="xp"><div class="xp-top"><span class="sp"></span>${t("Exportera Word", "Export Word", "span", 'class="xb pri"')}<span class="xb pri">▾</span></div>
-            <div class="xp-body"><div class="xm" style="width:250px"><span>Word</span><span>PDF</span>${t("Interaktiv guide", "Interactive guide", "span", 'class="on"')}${t("Lathund", "Quick card")}${t("Dela länk", "Share link")}</div></div></div>`,
+          fig("interaktiv-meny",
             "Pilen visar alla sätt att exportera. Knappen minns det du valde senast.", "The arrow shows every way to export. The button remembers what you chose last."))
       },
       { id: "guiden", title: ["Klicka sig igenom guiden", "Click through the guide"], body:
@@ -35,9 +33,7 @@ module.exports = h => {
             ["<span class=\"ui\">Kopiera</span> tar med värdet som ska skrivas till Business Central.", "<span class=\"ui\">Copy</span> takes the value to type along to Business Central."],
             ["<span class=\"ui\">Språk</span> byter mellan de åtta dokumentspråken. Guiden öppnas på läsarens eget språk. Text du har skrivit själv översätts inte.", "<span class=\"ui\">Language</span> switches between the eight document languages. The guide opens in the reader's own language. Text you wrote yourself is not translated."]
           ])),
-          fig("interaktiv-steg", `<div class="xp"><div class="xp-body" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:stretch">
-            <div style="display:grid;gap:9px;align-content:start">${t("Steg 3 av 7", "Step 3 of 7", "small")}<b style="font-size:13px">${t("Ange 10000 i Leverantörsnr.", "Enter 10000 in Vendor No.")}</b>${t("Kopiera", "Copy", "span", 'class="xb" style="justify-self:start"')}<div class="xbtns" style="justify-content:flex-start">${t("Bakåt", "Back", "span", 'class="xb"')}${t("Nästa", "Next", "span", 'class="xb pri"')}</div>${t("Öva själv", "Practice", "span", 'class="xb" style="justify-self:start"')}</div>
-            <div class="ximg big"><span class="box" style="left:22%;top:62px;width:52%;height:28px"></span></div></div></div>`,
+          fig("interaktiv-steg",
             "Stegets text till vänster, skärmbilden med rätt fält inramat till höger.", "The step's text on the left, the screenshot with the right field outlined on the right."))
       },
       { id: "ova", title: ["Öva själv", "Practice"], body:
@@ -50,8 +46,7 @@ module.exports = h => {
             "The quick card is a PDF to print. The steps are numbered tiles, each with the part of the screenshot that shows the right field or button."),
           p("Upp till tolv steg får plats på en A4-sida. Längre processer fortsätter på nästa sida. Har du skrivit ett förväntat resultat står det sist, under <b>Klart när</b>. Anteckningar tas inte med.",
             "Up to twelve steps fit on one A4 page. Longer processes go on to the next page. If you wrote an expected result, it comes last, under <b>Done when</b>. Notes are left out.")),
-          fig("interaktiv-lathund", `<div class="doc"><div class="hd"><span class="logo"></span>${t("Lathund för Business Central", "Quick card for Business Central")}</div>${t("Skapa och släppa inköpsorder", "Create and release a purchase order", "h5")}
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${tile(1, "Välj <b>Ny</b>.", "Choose <b>New</b>.")}${tile(2, "Ange <b>10000</b> i <b>Leverantörsnr</b>.", "Enter <b>10000</b> in <b>Vendor No.</b>")}${tile(3, "Ange <b>5</b> i <b>Antal</b>.", "Enter <b>5</b> in <b>Quantity</b>.")}${tile(4, "Välj <b>Släpp</b>.", "Choose <b>Release</b>.")}</div></div>`,
+          fig("interaktiv-lathund",
             "Upp till sex steg i två kolumner, upp till tolv i tre.", "Up to six steps in two columns, up to twelve in three."))
       },
       { id: "utseende", title: ["Utseende och licens", "Look and license"], body:
