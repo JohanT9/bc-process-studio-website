@@ -7,6 +7,13 @@ const path = require("path");
 const root = __dirname;
 const nav = require("./site-nav");
 
+// Det som hör till versionen efter 5.0.4 märks med "Nästa version" (soon) tills Edge Add-ons har den
+// (storeVersion i news-gate.json). Vid nästa bygge efter det försvinner märkningen av sig själv.
+const SOON_AFTER = [5, 0, 4];
+const store = String(require("./news-gate.json").storeVersion || "0.0.0").split(".").map(Number);
+const diff = store.map((v, k) => v - SOON_AFTER[k]).find(v => v) || 0;
+const released = diff > 0;
+
 const CATS = {
   doc: ["Dokumentera", "Document"],
   test: ["Testa", "Test"],
@@ -31,6 +38,7 @@ function helpers() {
     note: (sv, eng, warn) => `<div class="note${warn ? " warn" : ""}">${warn
       ? '<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>'
       : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'}${t(sv, eng, "p")}</div>`,
+    soon: (sv, eng) => released ? "" : `<div class="note soon">${t("Nästa version", "Next version", "span", 'class="soon-tag"')}${t(sv, eng, "p")}</div>`,
     txt: (...parts) => `<div class="txt">${parts.join("")}</div>`,
     duo: (a, b) => `<div class="duo">${a}${b}</div>`,
     fig: (shot, inner, capSv, capEn) =>
@@ -125,6 +133,7 @@ function page(g, h) {
   <div class="g-layout">
     <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label">${t("Innehåll", "Contents", "p")}${toc}</nav>
     <div class="g-main">
+${g.soon ? h.soon(...g.soon) : ""}
 ${learn}
 ${sections}
 ${tips}
@@ -177,6 +186,11 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort()) {
   const out = path.join(root, g.file);
   fs.writeFileSync(out, page(g, h), "utf8");
   built.push(g.file);
+}
+if (released) {
+  // Märkningen på korten i guider.html.
+  const index = path.join(root, "guider.html");
+  fs.writeFileSync(index, fs.readFileSync(index, "utf8").replace(/<span class="soon-tag"[^>]*>[^<]*<\/span>/g, ""), "utf8");
 }
 console.log("Byggde " + built.length + " guider: " + built.join(", "));
 

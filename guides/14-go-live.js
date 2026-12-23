@@ -1,6 +1,6 @@
 // Förbered go-live. Etiketter från goLive.*, suite.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.0.1).
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { t, p, steps, note, txt, duo, fig, soon } = h;
   const tile = (n, sv, en) => `<div class="xs info" style="flex:1;flex-direction:column;gap:2px">${t(n, n.replace(" av ", " of "), "b", 'style="font-size:15px"')}${t(sv, en, "span")}</div>`;
   return {
     file: "guide-go-live.html", cat: "test",
@@ -38,7 +38,11 @@ module.exports = h => {
             <div class="xs warn"><b>${t("14 av 20 processer är klara för go-live", "14 of 20 processes are ready for go-live")}</b></div>
             <div style="display:flex;gap:6px">${tile("18 av 20", "Granskade", "Reviewed")}${tile("15 av 20", "Testade och godkända", "Tested and passed")}${tile("2", "Öppna felrapporter", "Open bug reports")}</div>
             </div></div>`,
-            "Svaret högst upp, och rutor som visar var det brister.", "The answer at the top, and tiles that show where it falls short."))
+            "Svaret högst upp, och rutor som visar var det brister.", "The answer at the top, and tiles that show where it falls short.")) +
+        soon("Översikt kommer med nästa version av BC Process Studio. I version 5.0.4 öppnar du i stället <span class=\"ui\">Tester</span> högst upp i biblioteket; fliken <span class=\"ui\">Go-live-analys</span> öppnas först.",
+          "Overview comes with the next version of BC Process Studio. In version 5.0.4, open <span class=\"ui\">Tests</span> at the top of the library instead; the <span class=\"ui\">Go-live analysis</span> tab opens first.") +
+        note("I Översikt kan du också sätta datum för go-live och påminna den ni väntar på. Se guiden <a href=\"guide-oversikt.html\">Översikt</a>.",
+          "In Overview you can also set a go-live date and remind the person you are waiting for. See the guide <a href=\"guide-oversikt.html\">Overview</a>.")
       },
       { id: "prioritet", title: ["Markera det som är kritiskt", "Mark what is critical"], body:
         txt(p("Alla processer är inte lika viktiga på dag ett. Ge varje process en <span class=\"ui\">Prioritet för go-live</span>:",
@@ -92,6 +96,7 @@ module.exports = h => {
         a: ["Titta på raden under Det här återstår. Oftast är granskningen inte slutförd, eller så finns en felrapport som fortfarande är Öppen.", "Look at the line under What is left. Usually the review is not completed, or a bug report is still Open."] }
     ],
     next: [
+      ["guide-oversikt.html", "Översikt", "Overview", "Vad som väntar på dig, datum och påminnelser.", "What is waiting for you, dates and reminders."],
       ["guide-testsviter.html", "Testsviter efter en uppdatering", "Test suites after an update", "Samla testerna och fördela dem i teamet.", "Gather the tests and spread them across the team."],
       ["guide-felrapport.html", "Skapa en felrapport", "Create a bug report", "Rapportera det som inte fungerade.", "Report what did not work."]
     ]
