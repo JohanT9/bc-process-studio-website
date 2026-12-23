@@ -1,7 +1,7 @@
 // Prissidan. Priserna ska stämma med villkor.html (products/41-villkor.js), partnersidan och
 // licensadministrationens prislista (services/licensing/prices.js i produktrepot).
 // Svenska i kronor, engelska i euro (1 € = 10 kr). Direkt av oss säljs bara månadsabonnemang;
-// årspriset (20 % lägre, 12 månader) finns bara via partner (beslut 2026-12-09).
+// årspriset (1 500 i stället för 1 800 kr per månad, 12 månader) finns bara via partner (beslut 2026-12-09).
 const person = i => `<svg viewBox="0 0 24 30" style="--n:${i}" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M1 30c0-8 4.500-13 11-13s11 5 11 13z"/></svg>`;
 // Priserna som räknaren använder, i kronor per månad. Euro är en tiondel.
 const PRICE = { direct: 1800, directExtra: 600, partner: 1500, partnerExtra: 500 };
@@ -12,8 +12,8 @@ module.exports = ({ t }) => ({
     "BC Process Studio pricing: one license per Business Central tenant with every user included, monthly direct or yearly through a partner."],
   eyebrow: ["Priser", "Pricing"],
   h1: ["Ett pris per företag, alla användare ingår", "One price per company, every user included"],
-  lead: ["Licensen gäller hela er Business Central-tenant. Köper ni direkt av oss är det ett månadsabonnemang som betalas med kort och kan sägas upp varje månad. Köper ni via er Business Central-partner får ni årspriset, 20 % lägre. Alla priser är exklusive moms.",
-    "The license covers your whole Business Central tenant. Bought directly from us, it is a monthly subscription paid by card that you can cancel every month. Bought through your Business Central partner, you get the yearly price, 20% lower. All prices exclude VAT."],
+  lead: ["Licensen gäller hela er Business Central-tenant. Köper ni direkt av oss är det ett månadsabonnemang som betalas med kort och kan sägas upp varje månad. Köper ni via er Business Central-partner får ni årspriset, 300 kr lägre per månad. Alla priser är exklusive moms.",
+    "The license covers your whole Business Central tenant. Bought directly from us, it is a monthly subscription paid by card that you can cancel every month. Bought through your Business Central partner, you get the yearly price, €30 lower per month. All prices exclude VAT."],
   guide: ["#exempel", "Räkna ut ert pris", "Work out your price"],
   blocks: [
     { type: "prices", items: [
@@ -62,8 +62,8 @@ module.exports = ({ t }) => ({
       </div>
       ${t("Priserna är exklusive moms. Sandlådor och testmiljöer räknas inte.", "Prices exclude VAT. Sandboxes and test environments do not count.", "p", 'class="g-cap"')}` },
     { type: "faq", alt: true, title: ["Vanliga frågor", "Common questions"], items: [
-      ["Direkt eller via partner?", "Direct or through a partner?", "Direkt av oss köper ni ett månadsabonnemang som dras från ert kort varje månad och kan sägas upp när som helst. Vill ni ha årspriset, 20 % lägre, köper ni licensen för 12 månader i taget via er Business Central-partner, som också hjälper er att komma igång. Har ni ingen partner, eller är er partner inte med ännu, <a href=\"kontakt.html?amne=license\">kontakta oss</a> så hjälper vi er.",
-        "Directly from us you buy a monthly subscription that is charged to your card every month and can be cancelled at any time. For the yearly price, 20% lower, buy the license 12 months at a time through your Business Central partner, who also helps you get started. If you have no partner, or your partner is not on board yet, <a href=\"kontakt.html?amne=license\">contact us</a> and we will help."],
+      ["Direkt eller via partner?", "Direct or through a partner?", "Direkt av oss köper ni ett månadsabonnemang som dras från ert kort varje månad och kan sägas upp när som helst. Vill ni ha årspriset, 300 kr lägre per månad för kundlicensen, köper ni licensen för 12 månader i taget via er Business Central-partner, som också hjälper er att komma igång. Har ni ingen partner, eller är er partner inte med ännu, <a href=\"kontakt.html?amne=license\">kontakta oss</a> så hjälper vi er.",
+        "Directly from us you buy a monthly subscription that is charged to your card every month and can be cancelled at any time. For the yearly price, €30 lower per month for the customer license, buy the license 12 months at a time through your Business Central partner, who also helps you get started. If you have no partner, or your partner is not on board yet, <a href=\"kontakt.html?amne=license\">contact us</a> and we will help."],
       ["Vad räknas som produktionsmiljö?", "What counts as a production environment?", "En miljö som Business Central anger som produktion. Sandlådor räknas inte. Har ni flera tenanter behöver varje tenant en egen licens.",
         "An environment Business Central marks as production. Sandboxes do not count. If you have several tenants, each tenant needs its own license."],
       ["Vad ingår i provperioden?", "What does the trial include?", "Inspelning, granskning, tester, felrapporter och go-live-analys i 14 dagar. Era egna dokument exporteras som PDF, interaktiv guide eller lathund med vattenstämpel under tiden. Word-filen, Dela länk och PDF utan vattenstämpel ingår i licensen. Exempeldokumenten kan ni exportera till Word redan nu, så att ni ser hur filen blir.",
