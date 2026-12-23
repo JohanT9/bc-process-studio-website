@@ -1,5 +1,5 @@
 // Produktsidan Felrapporter. Knappnamn som i tillägget (se guides/10-felrapport.js).
-module.exports = ({ t, ph }) => ({
+module.exports = ({ t }) => ({
   file: "felrapporter.html", cls: "p-bug", current: "bugs",
   title: ["Felrapporter", "Bug reports"],
   desc: ["Felrapporter från Business Central med steg, felmeddelande, tekniska detaljer och skärmbilder. Skicka som PDF via Outlook eller dela i Teams.",
@@ -22,18 +22,29 @@ module.exports = ({ t, ph }) => ({
         </div></div>
       </div>`,
   blocks: [
+    { type: "html", id: "underlaget", title: ["Visa felet en gång, så följer underlaget med", "Show the error once, and the details come along"],
+      lead: ["Du behöver inte veta vad utvecklaren kommer att fråga efter.", "You don't need to know what the developer will ask for."],
+      html: `<div class="trace" data-draw>
+        <div class="trace-src" aria-hidden="true"><div class="bf"><div class="bf-bar">Dynamics 365 Business Central</div><div class="bf-body">
+          <p class="bf-title">1043 · Demokund AB</p><div class="bf-acts"><span>${t("Bokför…", "Post…")}</span><span>${t("Släpp", "Release")}</span></div>
+          <div class="bf-dlg"><div class="bf-err bf-hitbtn">${t("Lokationskod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line.")}</div><span class="bf-ok">OK</span></div>
+        </div></div></div>
+        <svg viewBox="0 0 90 500" preserveAspectRatio="none" aria-hidden="true">${[50, 150, 250, 350, 450].map(y => `<path d="M0 250C50 250 40 ${y} 90 ${y}"/>`).join("")}</svg>
+        <ul>${[
+          ["Felmeddelandet", "The error message", "Med exakt den text Business Central visade.", "With exactly the text Business Central showed."],
+          ["Stegen dit", "The steps to it", "Skrivna från inspelningen, och du kan ändra dem.", "Written from the recording, and you can edit them."],
+          ["Skärmbilderna", "The screenshots", "En från varje steg, med felet inramat i rött. Känsliga värden kan maskeras.", "One from every step, with the error outlined in red. Sensitive values can be masked."],
+          ["Tekniska detaljer", "Technical details", "Sidan, användaren, tiden och det Business Central själv lämnar ut.", "The page, the user, the time and what Business Central itself gives out."],
+          ["Vad som borde ha hänt", "What should have happened", "Rapporten frågar efter det, så att det inte glöms bort.", "The report asks for it, so it is not forgotten."]
+        ].map(([a, b, c, d], i) => `<li style="--n:${i}">${t(a, b, "b")}${t(c, d)}</li>`).join("")}</ul>
+      </div>` },
     { type: "two", title: ["Två sätt att rapportera", "Two ways to report"], items: [
       ["Spela in felet", "Record the bug", "Välj Rapportera ett problem och gör om det som gick fel. Inspelningen startar direkt och rapporten öppnas när du stoppar. Det fungerar även när Business Central inte visar något felmeddelande.",
         "Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message."],
       ["Rapportera felet som visas nu", "Report the error showing now", "Är felmeddelandet redan öppet? Rapportera det med ett klick, med meddelande, detaljer och skärmbild. Stegen skriver du själv.",
         "Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself."]
     ] },
-    { type: "feats", alt: true, title: ["Allt utvecklaren behöver i en rapport", "Everything the developer needs in one report"], items: [
-      ["Steg för att återskapa", "Steps to reproduce", "Stegen skrivs från inspelningen och går att redigera.", "The steps are written from the recording and can be edited."],
-      ["Felmeddelande och detaljer", "Error message and details", "Business Centrals felmeddelande och tekniska detaljer följer med som de visades.",
-        "Business Central's error message and technical details come along as they were shown."],
-      ["Skärmbilder", "Screenshots", "Skärmbilder från varje steg, med felmeddelandet inramat i rött. Du kan maskera värden innan du skickar.", "Screenshots from every step, with the error message outlined in red. You can mask values before you send."],
-      ["Vad borde ha hänt?", "What should have happened?", "Rapporten ber om det som saknas, så att inget viktigt glöms bort.", "The report asks for what is missing, so nothing important is forgotten."],
+    { type: "two", alt: true, title: ["Skicka den dit ni redan arbetar", "Send it where you already work"], items: [
       ["PDF via Outlook eller Teams", "PDF through Outlook or Teams", "PDF:en börjar med vad som gick fel och skärmbilden på det. Skicka den via Outlook, dela i Teams eller exportera.",
         "The PDF starts with what went wrong and the screenshot of it. Send it through Outlook, share it in Teams or export it."],
       ["Sparas automatiskt", "Saved automatically", "Utkastet sparas medan du skriver, i din webbläsare.", "The draft is saved while you write, in your browser."]

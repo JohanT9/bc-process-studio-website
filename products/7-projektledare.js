@@ -1,5 +1,5 @@
 // För vem: test- och projektledare. Bygger på guiderna Testsviter, Testa en process och Förbered go-live.
-module.exports = () => ({
+module.exports = ({ t, ring, units }) => ({
   file: "projektledare.html", cls: "p-doc", current: "who3",
   title: ["Test- och projektledare", "Test and project managers"],
   desc: ["BC Process Studio för test- och projektledare i Business Central-projekt: testsviter, testomgångar, testprotokoll och go-live-analys.",
@@ -9,6 +9,14 @@ module.exports = () => ({
   lead: ["Samla processerna i testsviter, fördela testerna i teamet och se vilka processer som är granskade, testade och utan öppna fel.",
     "Gather the processes in test suites, assign the tests in the team and see which processes are reviewed, tested and free of open bugs."],
   guide: ["guide-testsviter.html", "Läs guiden om testsviter", "Read the guide on test suites"],
+  exLabel: ["Exempel på översikten: 14 av 20 processer är klara, 9 dagar kvar och vem ni väntar på", "Example of the overview: 14 of 20 processes are ready, 9 days left and who you are waiting for"],
+  example: `<div class="ex-ans" style="margin-bottom:0">${ring(14, 20)}<div>
+        <h3>${t("14 av 20 processer är klara för go‑live", "14 of 20 processes are ready for go‑live")}</h3>
+        <p class="sub">${t("9 dagar kvar till go‑live", "9 days left until go‑live")}</p>
+        <p class="ex-dsec">${t("Vi väntar på", "We are waiting for")}</p>
+        <ul class="wait-for">${[["Anna", "Anna", 3], ["Erik", "Erik", 2], ["Inte tilldelade", "Not assigned", 1]].map(([sv, en, n]) =>
+          `<li>${t(sv, en)}${units(n, n)}${t(n === 1 ? "1 test" : n + " tester", n === 1 ? "1 test" : n + " tests", "b")}</li>`).join("")}</ul>
+      </div></div>`,
   blocks: [
     { type: "steps", title: ["Från testsvit till go-live", "From test suite to go-live"], items: [
       ["Skapa en testsvit", "Create a test suite", "Ett test skapas för varje valt dokument, med miljön och versionen som testas.",

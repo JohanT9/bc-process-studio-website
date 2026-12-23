@@ -1,5 +1,7 @@
+const pic = require("../products-art");
 // Produktsidan Processdokument. Funktionerna beskrivs som i guiderna (guides/01–06, 12).
-module.exports = ({ t, ph }) => {
+module.exports = ({ t }) => {
+  const form = (name, tSv, tEn, pSv, pEn) => `<figure>${pic[name]}<figcaption>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</figcaption></figure>`;
   const step = (n, sv, en) =>
     `<li><span class="n">${n}</span>${t(sv, en)}</li>`;
   return {
@@ -51,6 +53,16 @@ module.exports = ({ t, ph }) => {
         ["Dela", "Share", "Exportera till Word eller PDF med er mall, dela som länk eller låt dokumentet guida en kollega i Business Central.",
           "Export to Word or PDF with your template, share it as a link or let the document guide a colleague in Business Central."]
       ] },
+      { type: "html", id: "former", alt: true, title: ["En inspelning, sex sätt att använda den", "One recording, six ways to use it"],
+        lead: ["Du granskar dokumentet en gång och väljer sedan formen som passar läsaren.", "You review the document once and then choose the form that suits the reader."],
+        html: `<div class="forms">
+            ${form("word", "Word och PDF med er mall", "Word and PDF with your template", "Titel och steg redan på första sidan, med text och skärmbild bredvid varandra. Er logotyp, färg, typsnitt och sidfot. PDF-filen har bokmärken för rubriker och steg.", "Title and steps already on the first page, with text and screenshot side by side. Your logo, colour, font and footer. The PDF has bookmarks for headings and steps.")}
+            ${form("link", "Dela som länk", "Share as a link", "Dokumentet läggs i din OneDrive, och kollegor läser det i webbläsaren utan att installera något.", "The document goes to your OneDrive, and colleagues read it in the browser without installing anything.")}
+            ${form("guide", "Interaktiv guide", "Interactive guide", "Kollegan öppnar filen i webbläsaren och övar i skärmbilderna, utan licens eller internet.", "A colleague opens the file in the browser and practises in the screenshots, without a license or internet.")}
+            ${form("card", "Lathund på en A4-sida", "Quick card on one A4 page", "Upp till tolv steg som numrerade rutor med bild, att skriva ut och ha bredvid skärmen.", "Up to twelve steps as numbered tiles with pictures, to print and keep beside the screen.")}
+            ${form("book", "Handbok med flera processer", "Handbook of several processes", "Gör processerna till kapitel i samma fil, med innehållsförteckning, inledning och egen text före varje kapitel.", "Turn the processes into chapters of one file, with a table of contents, an introduction and your own text before each chapter.")}
+            ${form("lead", "Guidning i Business Central", "Guidance in Business Central", "Dokumentet ringar in fältet eller knappen för varje steg och går vidare när steget är gjort.", "The document circles the field or button for each step and moves on when the step is done.")}
+          </div>` },
       { type: "html", id: "interaktiv-guide", title: ["Samma dokument blir en guide att öva i", "The same document becomes a guide to practise in"],
         lead: ["Exportera en interaktiv guide som kollegan öppnar i sin webbläsare, utan BC Process Studio, licens eller internet. Klicka sig igenom, spela upp eller öva själv.",
           "Export an interactive guide that a colleague opens in the browser, without BC Process Studio, a license or an internet connection. Click through it, play it or practise."],
@@ -74,21 +86,11 @@ module.exports = ({ t, ph }) => {
           </div>
         </div>
         <p class="ex-more">${t("Läs mer om interaktiv guide och lathund →", "Read more about the interactive guide and quick card →", "a", 'class="more" href="guide-interaktiv.html"')}</p>` },
-      { type: "feats", alt: true, title: ["Allt du behöver för dokumentationen", "Everything you need for documentation"], items: [
-        ["Word och PDF med er mall", "Word and PDF with your template", "Titel och steg redan på första sidan, med text och skärmbild bredvid varandra. Er logotyp, färg, typsnitt och sidfot. PDF-filen har bokmärken för rubriker och steg.",
-          "Title and steps already on the first page, with text and screenshot side by side. Your logo, colour, font and footer. The PDF has bookmarks for headings and steps."],
-        ["Lathund på en A4-sida", "Quick card on one A4 page", "Upp till tolv steg som numrerade rutor med bild, att skriva ut och ha bredvid skärmen.",
-          "Up to twelve steps as numbered tiles with pictures, to print and keep beside the screen."],
-        ["Handbok med flera processer", "Handbook of several processes", "Gör processerna till kapitel i samma fil, med innehållsförteckning, inledning och egen text före varje kapitel.",
-          "Turn the processes into chapters of one file, with a table of contents, an introduction and your own text before each chapter."],
+      { type: "feats", alt: true, title: ["Dokumentation som går att hålla aktuell", "Documentation you can keep up to date"], items: [
         ["Nytt sedan förra versionen", "New since the previous version", "En ny version börjar med en tabell över steg som är nya, ändrade, flyttade eller borttagna.",
           "A new version starts with a table of steps that are new, changed, moved or removed."],
-        ["Dela som länk", "Share as a link", "Dokumentet läggs i din OneDrive, och kollegor läser det i webbläsaren utan att installera något.",
-          "The document goes to your OneDrive, and colleagues read it in the browser without installing anything."],
         ["Dokumentbibliotek", "Document library", "Hitta, ordna i mappar, arkivera och synka dokumenten med kollegor.",
           "Find, organise in folders, archive and sync the documents with colleagues."],
-        ["Guidning i Business Central", "Guidance in Business Central", "Dokumentet ringar in fältet eller knappen för varje steg och går vidare när steget är gjort.",
-          "The document circles the field or button for each step and moves on when the step is done."],
         ["Åtta språk", "Eight languages", "Skriv om dokumentet på ett annat språk, med de namn Business Central själv använder.",
           "Rewrite the document in another language, with the names Business Central itself uses."],
         ["Originalet sparas", "The original is kept", "Inspelningen finns kvar, så dokumentet kan alltid skrivas om från den.",

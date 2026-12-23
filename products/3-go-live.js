@@ -1,11 +1,12 @@
 // Produktsidan Go-live. Begrepp som i tillägget (goLive.* i src/ui/i18n.js, se guides/14-go-live.js).
-module.exports = ({ t, ph }) => {
-  const tile = (sv, en, n, of, cls = "") => `<div class="${cls}">${t(sv, en)}<b>${n}</b>${of ? t(`av ${of}`, `of ${of}`, "small") : ""}</div>`;
+module.exports = ({ t, ring, meter, units }) => {
+  const part = (sv, en, n, of) => `<li>${t(sv, en)}<b>${of ? `${n} / ${of}` : n}</b>${of ? meter(n, of) : ""}</li>`;
+  const area = (sv, en, done, total) => `<li>${t(sv, en)}${t(`${done} av ${total}`, `${done} of ${total}`, "small")}${units(done, total)}</li>`;
   const row = (title, ten, chk, cen, act, aen) =>
     `<li><span>${t(title, ten, "b")}${t(chk, cen, "small")}</span>${t(act, aen, "span", 'class="ex-act"')}</li>`;
   return {
     file: "go-live.html", cls: "p-live", current: "golive",
-    title: ["Go-live", "Go-live"],
+    title: ["Go-live", "Go-live"], strings: { pace_alt: "Line chart: 12 of 20 processes have passed today, and a dashed line shows the pace towards go-live." },
     desc: ["Go-live-analysen i BC Process Studio visar vilka processer i Business Central som är granskade, testade och utan öppna felrapporter.",
       "The go-live analysis in BC Process Studio shows which Business Central processes are reviewed, tested and free of open bug reports."],
     eyebrow: ["Go-live-analys", "Go-live analysis"],
@@ -13,14 +14,16 @@ module.exports = ({ t, ph }) => {
     lead: ["Granskning, tester och felrapporter samlade i ett svar. Du ser vad som återstår och vad du gör härnäst.",
       "Reviews, tests and bug reports gathered in one answer. You see what is left and what to do next."],
     guide: ["guide-go-live.html", "Läs guiden", "Read the guide"],
-    exLabel: ["Exempel på go-live-analysen med svaret och tre rutor", "Example of the go-live analysis with the answer and three tiles"],
-    example: `<h3>${t("11 av 14 processer är klara för go-live", "11 of 14 processes are ready for go-live")}</h3>
-      <p class="sub">${t("Bedöm mot", "Assess against")}: UAT · Business Central 28.0 · ${t("testsviter: 2", "test suites: 2")}</p>
-      <div class="ex-tiles">
-        ${tile("Granskade", "Reviewed", 13, 14)}
-        ${tile("Testade och godkända", "Tested and passed", 12, 14)}
-        ${tile("Öppna felrapporter", "Open bug reports", 1, 0, "bad")}
-      </div>
+    exLabel: ["Exempel på go-live-analysen med svaret, en ring och vad som återstår", "Example of the go-live analysis with the answer, a ring and what is left"],
+    example: `<div class="ex-ans">${ring(11, 14)}<div>
+        <h3>${t("11 av 14 processer är klara för go‑live", "11 of 14 processes are ready for go‑live")}</h3>
+        <p class="sub">${t("Bedöm mot", "Assess against")}: UAT · Business Central 28.0 · ${t("testsviter: 2", "test suites: 2")}</p>
+        <ul>
+          ${part("Granskade", "Reviewed", 13, 14)}
+          ${part("Testade och godkända", "Tested and passed", 12, 14)}
+          ${part("Öppna felrapporter", "Open bug reports", 1).replace("<li>", '<li class="bad">')}
+        </ul>
+      </div></div>
       <div class="ex-groups">
         ${t("Rätta fel", "Fix failures", "h4")}
         <ul>${row("Skapa och bokföra försäljningsorder", "Create and post a sales order", "Öppen felrapport: Bokföring av försäljningsorder 1043 stoppas", "Open bug report: Posting sales order 1043 stops", "Öppna testet", "Open the test")}</ul>
@@ -36,6 +39,30 @@ module.exports = ({ t, ph }) => {
         ["Testad och godkänd", "Tested and passed", "Det senaste testet i den version ni bedömer gick igenom.", "The latest test in the version you are assessing passed."],
         ["Inga öppna felrapporter", "No open bug reports", "Inga felrapporter från processens tester är fortfarande öppna.", "No bug reports from the process's tests are still open."]
       ] },
+      { type: "html", id: "takt", title: ["Hinner ni till go‑live?", "Will you make it to go‑live?"],
+        lead: ["Se var det återstår arbete, och om takten räcker till det datum ni har satt.", "See where there is work left, and whether the pace is enough for the date you have set."],
+        html: `<div class="g-two">
+          <div class="g-card" data-draw>
+            ${t("Läget per område", "Status by area", "h3")}
+            ${t("En ruta per process. Ifylld är redo.", "One box per process. Filled means ready.", "p")}
+            <ul class="areas">
+              ${area("Försäljning", "Sales", 3, 5)}
+              ${area("Inköp", "Purchasing", 3, 3)}
+              ${area("Lager", "Inventory", 2, 3)}
+              ${area("Ekonomi", "Finance", 3, 3)}
+            </ul>
+          </div>
+          <div class="g-card pace" id="pace">
+            ${t("Takten fram till go‑live", "The pace towards go‑live", "h3")}
+            ${t("Dra i datumet och se när Översikt säger till.", "Drag the date and see when Overview tells you.", "p")}
+            <svg role="img" data-i18n-attr="aria-label:pace_alt" aria-label="Linjediagram: 12 av 20 processer är godkända i dag, och en streckad linje visar takten fram till go-live."></svg>
+            <label for="pace-days">${t("Datum för go‑live", "Go‑live date")}<span data-days></span></label>
+            <input id="pace-days" type="range" min="4" max="21" value="7">
+            <output for="pace-days"></output>
+          </div>
+        </div>
+        ${t("Påhittade exempeldata. Diagrammen är ritade för den här sidan. I BC Process Studio visas läget per område som siffror och varningen om takten som text.",
+          "Made-up sample data. The charts are drawn for this page. In BC Process Studio the status by area is shown as numbers and the warning about the pace as text.", "p", 'class="g-cap"')}` },
       { type: "feats", alt: true, title: ["Från läge till nästa steg", "From status to next step"], items: [
         ["Vad återstår", "What is left", "Processerna grupperas efter vad som ska göras, med knappar för nästa steg.", "The processes are grouped by what needs doing, with buttons for the next step."],
         ["Per område", "By area", "Se hur många som är redo inom försäljning, inköp, lager och andra områden.", "See how many are ready in sales, purchasing, inventory and other areas."],

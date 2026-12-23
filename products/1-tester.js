@@ -1,5 +1,5 @@
 // Produktsidan Tester. Knappnamn och statusar som i tillägget (test.* i src/ui/i18n.js).
-module.exports = ({ t, ph }) => {
+module.exports = ({ t }) => {
   const step = (n, cls, sv, en, ssv, sen, how = "", note = "") =>
     `<li><span class="n">${n}</span><span class="ex-stxt">${t(ssv, sen)}${how}${note}</span>${t(sv, en, "span", `class="st ${cls}"`)}</li>`;
   const play = t("Vid uppspelningen", "In playback", "small", 'class="ex-how"');
@@ -33,6 +33,16 @@ module.exports = ({ t, ph }) => {
         ["Få protokollet", "Get the protocol", "Protokollet börjar med svaret: hur det gick, vad som inte fungerade och plats för underskrift. Skriv ut det, spara som PDF eller exportera till Excel eller Markdown.",
           "The protocol starts with the answer: how it went, what did not work and room for signatures. Print it, save it as PDF or export it to Excel or Markdown."]
       ] },
+      { type: "html", id: "omgangar", alt: true, title: ["Se direkt vad en uppdatering ändrade", "See at once what an update changed"],
+        lead: ["Kör sviten igen och jämför med förra omgången. Välj en omgång för att se vad som är nytt fel och vad som är åtgärdat.",
+          "Run the suite again and compare with the previous round. Choose a round to see what is a new failure and what is fixed."],
+        html: `<div class="g-card">
+          <div class="rkey"><span><i></i>${t("Godkänt test", "Passed test")}</span><span><i class="no">✕</i>${t("Underkänt test", "Failed test")}</span></div>
+          <div class="rounds" id="rounds"></div>
+          <div class="rdet" id="round-detail" aria-live="polite"></div>
+        </div>
+        ${t("Påhittade exempeldata: 22 tester i fyra omgångar. Diagrammet är ritat för den här sidan. I BC Process Studio visas jämförelsen med förra omgången som en lista.",
+          "Made-up sample data: 22 tests in four rounds. The chart is drawn for this page. In BC Process Studio the comparison with the previous round is shown as a list.", "p", 'class="g-cap"')}` },
       { type: "html", id: "fler-varden", title: ["Samma test, med flera värden", "The same test, with several values"],
         lead: ["Fungerar processen för alla era leverantörer, kunder och artiklar? Skriv värdena direkt i steget, så körs testet en gång per värde och allt hamnar i ett protokoll.",
           "Does the process work for all your vendors, customers and items? Type the values right in the step, and the test runs once per value, with everything in one protocol."],

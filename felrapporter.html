@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="guide.css?v=5bfce6ae">
 <link rel="stylesheet" href="site-nav.css?v=61951788">
 <link rel="stylesheet" href="produkt.css?v=2413f6d8">
+<link rel="stylesheet" href="grafik.css?v=9ee7268c">
 </head>
 <body class="p-bug">
 <!-- Byggd av build-products.js från products/2-felrapporter.js. Ändra där och kör node build-products.js. -->
@@ -78,20 +79,20 @@
 <main>
 <section class="hero p-hero">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="p19">Felrapporter</p>
-    <h1 data-i18n="p20">Felrapporter som går att agera på direkt</h1>
-    <p class="lead" data-i18n="p21">Visa felet en gång i Business Central. Rapporten får stegen, felmeddelandet, tekniska detaljer och skärmbilder.</p>
+    <p class="eyebrow" data-i18n="p32">Felrapporter</p>
+    <h1 data-i18n="p33">Felrapporter som går att agera på direkt</h1>
+    <p class="lead" data-i18n="p34">Visa felet en gång i Business Central. Rapporten får stegen, felmeddelandet, tekniska detaljer och skärmbilder.</p>
     <div class="row">
-      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p22">Prova gratis</a>
-      <a class="btn btn-ghost" href="guide-felrapport.html" data-i18n="p23">Läs guiden</a>
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p35">Prova gratis</a>
+      <a class="btn btn-ghost" href="guide-felrapport.html" data-i18n="p36">Läs guiden</a>
     </div>
   </div>
 </section>
 
 <div class="wrap p-shot">
   <figure class="p-frame" style="margin:0">
-    <div class="p-ex" role="img" data-i18n-attr="aria-label:ex_label" aria-label="Exempel på en felrapport med felmeddelande, steg och skärmbilder">
-      <span class="ex" data-i18n="p24">Exempel</span>
+    <div class="p-ex" data-draw role="img" data-i18n-attr="aria-label:ex_label" aria-label="Exempel på en felrapport med felmeddelande, steg och skärmbilder">
+      <span class="ex" data-i18n="p37">Exempel</span>
       <h3><span data-i18n="p1">Bokföring av försäljningsorder 1043 stoppas</span></h3>
       <p class="sub"><span data-i18n="p2">Försäljningsorder</span> · Testbolaget AB · UAT · Business Central 28.0 · 2026-12-09</p>
       <div class="ex-err"><b data-i18n="p3">Felmeddelande</b><span data-i18n="p4">Lokationskod måste ha ett värde i Försäljningsrad: Dokumenttyp=Order, Dokumentnr=1043, Radnr=10000. Det får inte vara noll eller tomt.</span></div>
@@ -104,38 +105,51 @@
         </div></div>
       </div>
     </div>
-    <figcaption class="p-cap" data-i18n="p25">Förenklad exempelbild med påhittade exempeldata.</figcaption>
+    <figcaption class="p-cap" data-i18n="p38">Förenklad exempelbild med påhittade exempeldata.</figcaption>
   </figure>
 </div>
 
+<section class="p-sec" id="underlaget">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="p39">Visa felet en gång, så följer underlaget med</h2><p data-i18n="p40">Du behöver inte veta vad utvecklaren kommer att fråga efter.</p></div><div class="trace" data-draw>
+        <div class="trace-src" aria-hidden="true"><div class="bf"><div class="bf-bar">Dynamics 365 Business Central</div><div class="bf-body">
+          <p class="bf-title">1043 · Demokund AB</p><div class="bf-acts"><span><span data-i18n="p19">Bokför…</span></span><span><span data-i18n="p20">Släpp</span></span></div>
+          <div class="bf-dlg"><div class="bf-err bf-hitbtn"><span data-i18n="p21">Lokationskod måste ha ett värde i Försäljningsrad.</span></div><span class="bf-ok">OK</span></div>
+        </div></div></div>
+        <svg viewBox="0 0 90 500" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250C50 250 40 50 90 50"/><path d="M0 250C50 250 40 150 90 150"/><path d="M0 250C50 250 40 250 90 250"/><path d="M0 250C50 250 40 350 90 350"/><path d="M0 250C50 250 40 450 90 450"/></svg>
+        <ul><li style="--n:0"><b data-i18n="p22">Felmeddelandet</b><span data-i18n="p23">Med exakt den text Business Central visade.</span></li><li style="--n:1"><b data-i18n="p24">Stegen dit</b><span data-i18n="p25">Skrivna från inspelningen, och du kan ändra dem.</span></li><li style="--n:2"><b data-i18n="p26">Skärmbilderna</b><span data-i18n="p27">En från varje steg, med felet inramat i rött. Känsliga värden kan maskeras.</span></li><li style="--n:3"><b data-i18n="p28">Tekniska detaljer</b><span data-i18n="p29">Sidan, användaren, tiden och det Business Central själv lämnar ut.</span></li><li style="--n:4"><b data-i18n="p30">Vad som borde ha hänt</b><span data-i18n="p31">Rapporten frågar efter det, så att det inte glöms bort.</span></li></ul>
+      </div>
+  </div>
+</section>
+
 <section class="p-sec">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="p26">Två sätt att rapportera</h2></div><div class="p-two"><div><h3 data-i18n="p27">Spela in felet</h3><p data-i18n="p28">Välj Rapportera ett problem och gör om det som gick fel. Inspelningen startar direkt och rapporten öppnas när du stoppar. Det fungerar även när Business Central inte visar något felmeddelande.</p></div><div><h3 data-i18n="p29">Rapportera felet som visas nu</h3><p data-i18n="p30">Är felmeddelandet redan öppet? Rapportera det med ett klick, med meddelande, detaljer och skärmbild. Stegen skriver du själv.</p></div></div>
+    <div class="head"><h2 data-i18n="p41">Två sätt att rapportera</h2></div><div class="p-two"><div><h3 data-i18n="p42">Spela in felet</h3><p data-i18n="p43">Välj Rapportera ett problem och gör om det som gick fel. Inspelningen startar direkt och rapporten öppnas när du stoppar. Det fungerar även när Business Central inte visar något felmeddelande.</p></div><div><h3 data-i18n="p44">Rapportera felet som visas nu</h3><p data-i18n="p45">Är felmeddelandet redan öppet? Rapportera det med ett klick, med meddelande, detaljer och skärmbild. Stegen skriver du själv.</p></div></div>
   </div>
 </section>
 
 <section class="p-sec alt">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="p31">Allt utvecklaren behöver i en rapport</h2></div><div class="p-feats"><div><h3 data-i18n="p32">Steg för att återskapa</h3><p data-i18n="p33">Stegen skrivs från inspelningen och går att redigera.</p></div><div><h3 data-i18n="p34">Felmeddelande och detaljer</h3><p data-i18n="p35">Business Centrals felmeddelande och tekniska detaljer följer med som de visades.</p></div><div><h3 data-i18n="p36">Skärmbilder</h3><p data-i18n="p37">Skärmbilder från varje steg, med felmeddelandet inramat i rött. Du kan maskera värden innan du skickar.</p></div><div><h3 data-i18n="p38">Vad borde ha hänt?</h3><p data-i18n="p39">Rapporten ber om det som saknas, så att inget viktigt glöms bort.</p></div><div><h3 data-i18n="p40">PDF via Outlook eller Teams</h3><p data-i18n="p41">PDF:en börjar med vad som gick fel och skärmbilden på det. Skicka den via Outlook, dela i Teams eller exportera.</p></div><div><h3 data-i18n="p42">Sparas automatiskt</h3><p data-i18n="p43">Utkastet sparas medan du skriver, i din webbläsare.</p></div></div>
+    <div class="head"><h2 data-i18n="p46">Skicka den dit ni redan arbetar</h2></div><div class="p-two"><div><h3 data-i18n="p47">PDF via Outlook eller Teams</h3><p data-i18n="p48">PDF:en börjar med vad som gick fel och skärmbilden på det. Skicka den via Outlook, dela i Teams eller exportera.</p></div><div><h3 data-i18n="p49">Sparas automatiskt</h3><p data-i18n="p50">Utkastet sparas medan du skriver, i din webbläsare.</p></div></div>
   </div>
 </section>
 
 <section class="p-sec" style="padding-top:0">
   <div class="wrap">
     <div class="p-next">
-      <div><h2 data-i18n="p44">Se felen i helheten</h2><p data-i18n="p45">Go-live-analysen visar vilka processer som har öppna felrapporter.</p></div>
-      <a class="btn btn-line" href="go-live.html" data-i18n="p46">Läs om go-live →</a>
+      <div><h2 data-i18n="p51">Se felen i helheten</h2><p data-i18n="p52">Go-live-analysen visar vilka processer som har öppna felrapporter.</p></div>
+      <a class="btn btn-line" href="go-live.html" data-i18n="p53">Läs om go-live →</a>
     </div>
   </div>
 </section>
 
 <section class="final" style="margin-top:0">
   <div class="wrap">
-    <h2 data-i18n="p47">Se det med era egna processer</h2>
-    <p class="lead" data-i18n="p48">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
+    <h2 data-i18n="p54">Se det med era egna processer</h2>
+    <p class="lead" data-i18n="p55">Installera tillägget och prova i 14 dagar, eller hör av dig så visar vi.</p>
     <div class="row">
-      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p49">Kom igång</a>
-      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p50">Kontakta oss</a>
+      <a class="btn btn-primary" href="kom-igang.html" data-i18n="p56">Kom igång</a>
+      <a class="btn btn-ghost" href="kontakt.html?amne=question" data-i18n="p57">Kontakta oss</a>
     </div>
   </div>
 </section>
@@ -143,15 +157,16 @@
 
 <footer>
   <div class="wrap">
-    <p data-i18n="p51">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p data-i18n="p58">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
     <p>© <span id="yr"></span> BC Process Studio</p>
   </div>
 </footer>
 
 <script>
-window.GUIDE_EN = {"_title":"Bug reports – BC Process Studio","_desc":"Bug reports from Business Central with steps, the error message, technical details and screenshots. Send as PDF through Outlook or share in Teams.","nav_label":"Site","ex_label":"Example of a bug report with the error message, steps and screenshots","p1":"Posting sales order 1043 stops","p2":"Sales Order","p3":"Error message","p4":"Location Code must have a value in Sales Line: Document Type=Order, Document No.=1043, Line No.=10000. It cannot be zero or empty.","p5":"Steps to reproduce","p6":"Open sales order 1043.","p7":"Choose \u003cb>Post…\u003c/b> in the action bar.","p8":"Choose \u003cb>Ship and Invoice\u003c/b> and \u003cb>OK\u003c/b>.","p9":"Technical details","p10":"Page 42 Sales Order · User TESTER1 · 10:42","p11":"Screenshots","p12":"Sales Order","p13":"Post…","p14":"Release","p15":"Customer Name","p16":"Released","p17":"Sales Order","p18":"Location Code must have a value in Sales Line.","p19":"Bug reports","p20":"Bug reports someone can act on right away","p21":"Show the error once in Business Central. The report gets the steps, the error message, technical details and screenshots.","p22":"Try it free","p23":"Read the guide","p24":"Example","p25":"Simplified example with made-up sample data.","p26":"Two ways to report","p27":"Record the bug","p28":"Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message.","p29":"Report the error showing now","p30":"Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself.","p31":"Everything the developer needs in one report","p32":"Steps to reproduce","p33":"The steps are written from the recording and can be edited.","p34":"Error message and details","p35":"Business Central's error message and technical details come along as they were shown.","p36":"Screenshots","p37":"Screenshots from every step, with the error message outlined in red. You can mask values before you send.","p38":"What should have happened?","p39":"The report asks for what is missing, so nothing important is forgotten.","p40":"PDF through Outlook or Teams","p41":"The PDF starts with what went wrong and the screenshot of it. Send it through Outlook, share it in Teams or export it.","p42":"Saved automatically","p43":"The draft is saved while you write, in your browser.","p44":"See the bugs in the big picture","p45":"The go-live analysis shows which processes have open bug reports.","p46":"Read about go-live →","p47":"See it with your own processes","p48":"Install the extension and try it for 14 days, or get in touch and we will show you.","p49":"Get started","p50":"Contact us","p51":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+window.GUIDE_EN = {"_title":"Bug reports – BC Process Studio","_desc":"Bug reports from Business Central with steps, the error message, technical details and screenshots. Send as PDF through Outlook or share in Teams.","nav_label":"Site","ex_label":"Example of a bug report with the error message, steps and screenshots","p1":"Posting sales order 1043 stops","p2":"Sales Order","p3":"Error message","p4":"Location Code must have a value in Sales Line: Document Type=Order, Document No.=1043, Line No.=10000. It cannot be zero or empty.","p5":"Steps to reproduce","p6":"Open sales order 1043.","p7":"Choose \u003cb>Post…\u003c/b> in the action bar.","p8":"Choose \u003cb>Ship and Invoice\u003c/b> and \u003cb>OK\u003c/b>.","p9":"Technical details","p10":"Page 42 Sales Order · User TESTER1 · 10:42","p11":"Screenshots","p12":"Sales Order","p13":"Post…","p14":"Release","p15":"Customer Name","p16":"Released","p17":"Sales Order","p18":"Location Code must have a value in Sales Line.","p19":"Post…","p20":"Release","p21":"Location Code must have a value in Sales Line.","p22":"The error message","p23":"With exactly the text Business Central showed.","p24":"The steps to it","p25":"Written from the recording, and you can edit them.","p26":"The screenshots","p27":"One from every step, with the error outlined in red. Sensitive values can be masked.","p28":"Technical details","p29":"The page, the user, the time and what Business Central itself gives out.","p30":"What should have happened","p31":"The report asks for it, so it is not forgotten.","p32":"Bug reports","p33":"Bug reports someone can act on right away","p34":"Show the error once in Business Central. The report gets the steps, the error message, technical details and screenshots.","p35":"Try it free","p36":"Read the guide","p37":"Example","p38":"Simplified example with made-up sample data.","p39":"Show the error once, and the details come along","p40":"You don't need to know what the developer will ask for.","p41":"Two ways to report","p42":"Record the bug","p43":"Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message.","p44":"Report the error showing now","p45":"Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself.","p46":"Send it where you already work","p47":"PDF through Outlook or Teams","p48":"The PDF starts with what went wrong and the screenshot of it. Send it through Outlook, share it in Teams or export it.","p49":"Saved automatically","p50":"The draft is saved while you write, in your browser.","p51":"See the bugs in the big picture","p52":"The go-live analysis shows which processes have open bug reports.","p53":"Read about go-live →","p54":"See it with your own processes","p55":"Install the extension and try it for 14 days, or get in touch and we will show you.","p56":"Get started","p57":"Contact us","p58":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="guide.js?v=55e0ccc9"></script>
 <script src="site-menu.js?v=a1637243"></script>
+<script src="grafik.js?v=1713b5da"></script>
 </body>
 </html>
