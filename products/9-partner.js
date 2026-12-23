@@ -1,7 +1,12 @@
 // Partnerprogrammet: villkor, nivåer och anmälan (formuläret byggs av partnerForm i build-products.js,
 // skickas av partner.js till partner.php). Nivåerna och reglerna ska stämma med licenstjänstens
 // services/licensing/partners.js i produktrepot.
-module.exports = () => ({
+// Rabatt per nivå, som i services/licensing/partners.js. LIST är årspriset för en kundlicens i kronor (se products/4-priser.js).
+const LEVELS = [[1, 10], [6, 20], [11, 25]];
+const LIST = 18000;
+const MAX = 15;
+const rate = n => LEVELS.filter(([from]) => n >= from).pop()[1];
+module.exports = ({ t }) => ({
   file: "partner.html", cls: "p-doc", current: "partner", noFinal: true, script: "partner.js",
   title: ["Partnerprogram", "Partner program"],
   desc: ["Partnerprogrammet för Business Central-konsulter som säljer BC Process Studio vidare: gratis konsultlicens och partnerrabatt på kundernas licenser.",
@@ -10,8 +15,14 @@ module.exports = () => ({
   h1: ["Sälj BC Process Studio till dina kunder", "Sell BC Process Studio to your customers"],
   lead: ["Som partner använder hela ert konsultföretag BC Process Studio gratis hos alla kunder, och ni köper era kunders licenser med partnerrabatt och fakturerar dem själva till ert eget pris.",
     "As a partner, your whole consulting company uses BC Process Studio free of charge at every customer, and you buy your customers' licenses at a partner discount and invoice them yourselves at your own price."],
+  strings: { pf_alt: "BC Process Studio invoices you the list price minus your discount. You deliver the license, documentation and tests to your customer and invoice your own price." },
   blocks: [
-    { type: "feats", title: ["Det här får ni", "What you get"], items: [
+    { type: "html", id: "affaren", title: ["Så fungerar affären", "How the business works"],
+      html: `<div class="flow" data-draw role="img" data-i18n-attr="aria-label:pf_alt" aria-label="BC Process Studio fakturerar er listpriset minus er rabatt. Ni levererar licens, dokumentation och tester till er kund och fakturerar ert eget pris.">
+        <svg class="f-wide" viewBox="0 0 1080 150" aria-hidden="true"><g transform="translate(30 8)"><g class="nd" style="--d:0s"><rect x="15" y="0" width="100" height="100" rx="22" fill="#00838a"/><text x="67" y="71" text-anchor="middle" style="font-size:58px;font-weight:700;fill:#fff">B</text></g></g>${t("BC Process Studio", "BC Process Studio", "text", 'class="nt" x="95" y="136" text-anchor="middle" style="--d:0s"')}<path class="ln" pathLength="1" d="M172 58H452" style="--d:0.4s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(463 58) rotate(0)" style="--d:0.4s"/>${t("Kundens licens", "The customer's license", "text", 'class="lt" x="317" y="44" text-anchor="middle" style="--d:0.4s"')}${t("Faktura: listpris minus er rabatt", "Invoice: list price minus discount", "text", 'class="lt" x="317" y="84" text-anchor="middle" style="--d:0.4s"')}<g transform="translate(475 8)"><g class="nd" style="--d:1s"><rect x="0" y="8" width="130" height="92" rx="10" fill="#063b40"/><circle cx="42" cy="44" r="11" fill="#8dd6d6"/><path d="M22 84c0-15 8-24 20-24s20 9 20 24z" fill="#8dd6d6"/><circle cx="88" cy="44" r="11" fill="#fff"/><path d="M68 84c0-15 8-24 20-24s20 9 20 24z" fill="#fff"/></g></g>${t("Ni som partner", "You, the partner", "text", 'class="nt" x="540" y="136" text-anchor="middle" style="--d:1s"')}<path class="ln" pathLength="1" d="M617 58H897" style="--d:1.4s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(908 58) rotate(0)" style="--d:1.4s"/>${t("Licens, dokumentation och tester", "License, documentation and tests", "text", 'class="lt" x="762" y="44" text-anchor="middle" style="--d:1.4s"')}${t("Faktura: ert eget pris", "Invoice: your own price", "text", 'class="lt" x="762" y="84" text-anchor="middle" style="--d:1.4s"')}<g transform="translate(920 8)"><g class="nd" style="--d:2s"><rect x="0" y="0" width="130" height="100" rx="8" fill="#fff" stroke="#b9cdcf" stroke-width="1.500"/><path d="M0 20V8a8 8 0 0 1 8-8h114a8 8 0 0 1 8 8v12z" fill="#006f75"/><rect x="14" y="34" width="46" height="7" rx="3" fill="#0e2326"/><rect x="14" y="52" width="60" height="6" rx="3" fill="#d5e0e1"/><rect x="14" y="66" width="48" height="6" rx="3" fill="#d5e0e1"/><rect x="14" y="80" width="56" height="6" rx="3" fill="#d5e0e1"/><circle cx="100" cy="64" r="17" fill="#107c41"/><path d="M92 65l6 6 11-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>${t("Er kund", "Your customer", "text", 'class="nt" x="985" y="136" text-anchor="middle" style="--d:2s"')}</svg>
+        <svg class="f-tall" viewBox="-24 0 360 564" aria-hidden="true"><g transform="translate(0 8)"><g class="nd" style="--d:0s"><rect x="15" y="0" width="100" height="100" rx="22" fill="#00838a"/><text x="67" y="71" text-anchor="middle" style="font-size:58px;font-weight:700;fill:#fff">B</text></g></g>${t("BC Process Studio", "BC Process Studio", "text", 'class="nt" x="65" y="136" text-anchor="middle" style="--d:0s"')}<path class="ln" pathLength="1" d="M65 150V204" style="--d:0.4s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(65 215) rotate(90)" style="--d:0.4s"/>${t("Kundens licens", "The customer's license", "text", 'class="lt" x="84" y="176" text-anchor="start" style="--d:0.4s"')}${t("Faktura: listpris minus er rabatt", "Invoice: list price minus discount", "text", 'class="lt" x="84" y="197" text-anchor="start" style="--d:0.4s"')}<g transform="translate(0 222)"><g class="nd" style="--d:1s"><rect x="0" y="8" width="130" height="92" rx="10" fill="#063b40"/><circle cx="42" cy="44" r="11" fill="#8dd6d6"/><path d="M22 84c0-15 8-24 20-24s20 9 20 24z" fill="#8dd6d6"/><circle cx="88" cy="44" r="11" fill="#fff"/><path d="M68 84c0-15 8-24 20-24s20 9 20 24z" fill="#fff"/></g></g>${t("Ni som partner", "You, the partner", "text", 'class="nt" x="65" y="350" text-anchor="middle" style="--d:1s"')}<path class="ln" pathLength="1" d="M65 364V408" style="--d:1.4s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(65 419) rotate(90)" style="--d:1.4s"/>${t("Licens, dokumentation och tester", "License, documentation and tests", "text", 'class="lt" x="84" y="384" text-anchor="start" style="--d:1.4s"')}${t("Faktura: ert eget pris", "Invoice: your own price", "text", 'class="lt" x="84" y="405" text-anchor="start" style="--d:1.4s"')}<g transform="translate(0 426)"><g class="nd" style="--d:2s"><rect x="0" y="0" width="130" height="100" rx="8" fill="#fff" stroke="#b9cdcf" stroke-width="1.500"/><path d="M0 20V8a8 8 0 0 1 8-8h114a8 8 0 0 1 8 8v12z" fill="#006f75"/><rect x="14" y="34" width="46" height="7" rx="3" fill="#0e2326"/><rect x="14" y="52" width="60" height="6" rx="3" fill="#d5e0e1"/><rect x="14" y="66" width="48" height="6" rx="3" fill="#d5e0e1"/><rect x="14" y="80" width="56" height="6" rx="3" fill="#d5e0e1"/><circle cx="100" cy="64" r="17" fill="#107c41"/><path d="M92 65l6 6 11-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></g>${t("Er kund", "Your customer", "text", 'class="nt" x="65" y="554" text-anchor="middle" style="--d:2s"')}</svg>
+      </div>` },
+    { type: "feats", alt: true, title: ["Det här får ni", "What you get"], items: [
       ["Gratis konsultlicens", "Free consultant license", "Alla konsulter i ert företag får konsultlicensen gratis de första 6 månaderna, och sedan så länge ni har minst en betalande kund. Med den dokumenterar ni hos alla kunder och kör tester i er egen tenant; tester hos kunden kör ni med kundens licens, som ni säljer med partnerrabatt.",
         "Every consultant in your company gets the consultant license free for the first 6 months, and after that for as long as you have at least one paying customer. With it you document at every customer and run tests in your own tenant; tests at the customer run on the customer's license, which you sell with a partner discount."],
       ["Partnerrabatt på kundernas licenser", "Partner discount on your customers' licenses", "Vi fakturerar er listpriset minus er rabatt, och ni fakturerar kunden till det pris ni själva bestämmer.",
@@ -19,15 +30,20 @@ module.exports = () => ({
       ["Ingen kod för kunden", "Nothing for the customer to enter", "Kunden kopplas till er när era konsulter arbetar hos kunden med BC Process Studio. Vi bekräftar kopplingen när kundens licens aktiveras.",
         "The customer is linked to you when your consultants work at the customer with BC Process Studio. We confirm the link when the customer's license is activated."]
     ] },
-    { type: "levels", alt: true, title: ["Nivåer", "Levels"],
-      lead: ["Nivån och rabatten beror på hur många betalande kunder ni har. En ny rabatt gäller befintliga kunder från deras nästa förnyelse och nya kunder direkt.",
-        "The level and discount depend on how many paying customers you have. A new discount applies to existing customers from their next renewal and to new customers straight away."],
-      items: [
-        ["Partner", "Partner", "1–5 betalande kunder", "1–5 paying customers", "10 %"],
-        ["Premiumpartner", "Premium partner", "6–10 betalande kunder", "6–10 paying customers", "20 %"],
-        ["Elitpartner", "Elite partner", "11 eller fler betalande kunder", "11 or more paying customers", "25 %"]
-      ] },
-    { type: "steps", title: ["Så blir ni partner", "How to become a partner"], items: [
+    { type: "html", id: "nivaer", title: ["Fler kunder ger högre rabatt", "More customers give a higher discount"],
+      lead: ["Nivån beror på hur många betalande kunder ni har. Dra i reglaget och se vad rabatten blir.",
+        "The level depends on how many paying customers you have. Drag the slider and see what the discount becomes."],
+      html: `<div class="g-card lvl" id="levels" data-levels='${JSON.stringify(LEVELS)}' data-list="${LIST}">
+        <div class="lvl-names">${[["Partner", "Partner", "1–5 betalande kunder", "1–5 paying customers", 5, 10], ["Premiumpartner", "Premium partner", "6–10 betalande kunder", "6–10 paying customers", 5, 20], ["Elitpartner", "Elite partner", "11 eller fler betalande kunder", "11 or more paying customers", 5, 25]].map(([a, b, c, d, w, r]) =>
+          `<div>${t(a, b, "h3")}<p class="rate">${t(`${r} %`, `${r}%`)}</p>${t(c, d, "p")}</div>`).join("")}</div>
+        <div class="lvl-bars" data-draw aria-hidden="true">${Array.from({ length: MAX }, (_, i) => `<i style="--n:${i};--h:${rate(i + 1) * 4}%"></i>`).join("")}</div>
+        ${t("Betalande kunder", "Paying customers", "label", 'for="lvl-n"')}
+        <input id="lvl-n" type="range" min="1" max="${MAX}" value="8">
+        <div class="lvl-out" aria-live="polite"><p data-what></p><p class="calc-sum" data-sum></p></div>
+      </div>
+      ${t("Räkneexempel: varje kund har en kundlicens för 18 000 kr per år exklusive moms, och samma rabatt gäller alla kunder. En ny rabatt gäller befintliga kunder från deras nästa förnyelse och nya kunder direkt.",
+        "Example calculation: every customer has a customer license at €1,800 per year excluding VAT, and the same discount applies to all of them. A new discount applies to existing customers from their next renewal and to new customers straight away.", "p", 'class="g-cap"')}` },
+    { type: "steps", alt: true, title: ["Så blir ni partner", "How to become a partner"], items: [
       ["Anmäl ert företag", "Sign up your company", "Fyll i formuläret nedan. Vi går igenom anmälan och hör av oss.",
         "Fill in the form below. We review the application and get in touch."],
       ["Logga in med konsultlicens", "Sign in with a consultant license", "Installera tillägget och logga in med konsultlicens med ert Microsoft-arbetskonto. Då vet vi vilken organisation som är er.",
@@ -35,7 +51,7 @@ module.exports = () => ({
       ["Vi aktiverar er som partner", "We activate you as a partner", "När vi godkänt anmälan blir konsultlicensen aktiv för hela företaget, och ni ser er partnernivå på licenssidan i tillägget.",
         "Once we approve the application the consultant license becomes active for the whole company, and you see your partner level on the extension's license page."]
     ] },
-    { type: "two", alt: true, title: ["Villkor i korthet", "Terms in brief"], items: [
+    { type: "two", title: ["Villkor i korthet", "Terms in brief"], items: [
       ["Betalande kund", "Paying customer", "En kund med en aktiv ordinarie licens, inte en testlicens. Ert eget företag räknas inte, och varje kund hör till en partner.",
         "A customer with an active standard license, not a trial. Your own company does not count, and each customer belongs to one partner."],
       ["Fakturering", "Invoicing", "Kundlicenser via partner gäller 12 månader, och årspriset finns bara via partner; direkt av oss kan kunden bara köpa månadsvis till ett högre pris. Vi fakturerar er vid varje förnyelse: <a href=\"priser.html\">listpriset</a> för årsabonnemang utan moms, inklusive extra produktionsmiljöer, minus er rabatt. Ni fakturerar kunden själva.",
@@ -45,7 +61,7 @@ module.exports = () => ({
       ["Partneravtal", "Partner agreement", "De fullständiga villkoren får ni i partneravtalet när vi godkänt anmälan.",
         "You receive the full terms in the partner agreement once we approve the application."]
     ] },
-    { type: "partnerForm", id: "anmalan", title: ["Anmäl ert företag", "Sign up your company"],
+    { type: "partnerForm", alt: true, id: "anmalan", title: ["Anmäl ert företag", "Sign up your company"],
       lead: ["Vi svarar omgående.", "We reply promptly."] }
   ]
 });

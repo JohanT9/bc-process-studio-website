@@ -234,4 +234,46 @@
     new ResizeObserver(draw).observe(svg);
     draw();
   }
+
+  // --- Priser: räknaren. Listpriserna kommer från products/4-priser.js, i kronor; euro är en tiondel.
+  const money = kr => T(String(kr).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0kr", "€" + String(kr / 10).replace(/\B(?=(\d{3})+$)/g, ","));
+  const calc = document.getElementById("calc");
+  if (calc) {
+    const p = JSON.parse(calc.dataset.prices), $ = s => calc.querySelector(s);
+    const envs = $("#calc-envs"), users = $("#calc-users"), max = p.direct + p.directExtra * (envs.max - 1);
+    const sum = (el, kr) => { el.textContent = money(kr) + " "; const small = document.createElement("small"); small.textContent = T("per månad", "per month"); el.append(small); };
+    function draw() {
+      const n = Number(envs.value), direct = p.direct + p.directExtra * (n - 1), partner = p.partner + p.partnerExtra * (n - 1);
+      const how = (base, extra) => n === 1 ? "" : `${money(base)} + ${n - 1} × ${money(extra)}. `;
+      $("[data-envs]").textContent = n;
+      $("[data-users]").textContent = users.value + T(", samma pris", ", same price");
+      sum($("[data-direct]"), direct); sum($("[data-partner]"), partner);
+      $("[data-direct-bar]").style.setProperty("--w", 100 * direct / max + "%");
+      $("[data-partner-bar]").style.setProperty("--w", 100 * partner / max + "%");
+      $("[data-direct-how]").textContent = how(p.direct, p.directExtra) + T("Kan sägas upp varje månad.", "Can be cancelled every month.");
+      $("[data-partner-how]").textContent = how(p.partner, p.partnerExtra) + T(`${money(partner * 12)} per år, ${money((direct - partner) * 12)} lägre än månadsvis.`, `${money(partner * 12)} per year, ${money((direct - partner) * 12)} less than monthly.`);
+    }
+    envs.addEventListener("input", draw); users.addEventListener("input", draw);
+    onLang.push(draw); draw();
+  }
+
+  // --- Partnersidan: nivå och rabatt efter antal betalande kunder.
+  const levels = document.getElementById("levels");
+  if (levels) {
+    const steps = JSON.parse(levels.dataset.levels), list = Number(levels.dataset.list), input = levels.querySelector("input");
+    const names = [["Partner", "Partner"], ["Premiumpartner", "Premium partner"], ["Elitpartner", "Elite partner"]];
+    function draw() {
+      const n = Number(input.value), at = steps.filter(([from]) => n >= from).length - 1, rate = steps[at][1];
+      levels.querySelectorAll(".lvl-names > div").forEach((d, i) => d.classList.toggle("on", i === at));
+      levels.querySelectorAll(".lvl-bars i").forEach((b, i) => b.classList.toggle("on", i < n));
+      levels.querySelector("[data-what]").textContent = T(`${n} ${n === 1 ? "betalande kund" : "betalande kunder"}, ${rate} % rabatt`, `${n} paying ${n === 1 ? "customer" : "customers"}, ${rate}% discount`);
+      const sum = levels.querySelector("[data-sum]"), small = document.createElement("small");
+      sum.textContent = money(n * list * rate / 100) + " ";
+      small.textContent = T("i rabatt per år", "in discount per year");
+      sum.append(small);
+      input.setAttribute("aria-valuetext", levels.querySelector("[data-what]").textContent);
+    }
+    input.addEventListener("input", draw);
+    onLang.push(draw); draw();
+  }
 })();
