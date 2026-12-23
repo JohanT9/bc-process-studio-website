@@ -1,7 +1,9 @@
 // Uppdatera ett dokument och ge ut en ny version. Etiketter från version.*, granskningens verktygsfält
 // och regenereringen i src/ui/dashboard.html och src/ui/i18n.js (BC Process Studio 5.0.1).
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { t, p, steps, note, txt, duo, fig, soon } = h;
+  // "Uppdatera skärmbilder" är inte provad i riktiga Business Central (2026-12-23). Sätt true när den är det.
+  const PICTURE_UPDATE = false;
   return {
     file: "guide-ny-version.html", cat: "doc",
     title: ["Uppdatera ett dokument och ge ut en ny version", "Update a document and publish a new version"],
@@ -40,6 +42,17 @@ module.exports = h => {
         note("Regenereringen ersätter de berörda stegens texter och bildval med nya från inspelningen. Har du skrivit om ett steg själv, regenerera bara de steg du vill förnya.",
           "Regenerating replaces the texts and image choices of the steps concerned with new ones from the recording. If you rewrote a step yourself, regenerate only the steps you want renewed.", true)
       },
+      ...(PICTURE_UPDATE ? [{ id: "skarmbilder", title: ["Uppdatera skärmbilderna", "Update the screenshots"], body:
+        soon("Uppdatera skärmbilder kommer med nästa version av BC Process Studio.", "Update screenshots comes with the next version of BC Process Studio.") +
+        txt(p("Är stegen desamma men Business Central ser annorlunda ut? Då kan du byta alla skärmbilder på en gång. Det kräver BC Process Studio Player och samma licens som att spela upp ett test.",
+            "Are the steps the same but Business Central looks different? Then you can replace all screenshots at once. It needs BC Process Studio Player and the same license as playing a test."),
+          steps([
+            ["Välj <span class=\"ui\">Uppdatera skärmbilder…</span> under <span class=\"ui\">Fler åtgärder</span> och sedan <span class=\"ui\">Öppna bredvid Business Central</span>.", "Choose <span class=\"ui\">Update screenshots…</span> under <span class=\"ui\">More actions</span> and then <span class=\"ui\">Open beside Business Central</span>."],
+            ["Spela upp stegen. Vid ett steg som bokför eller släpper kan du välja <span class=\"ui\">Ta bara bilden</span>.", "Play the steps. At a step that posts or releases, you can choose <span class=\"ui\">Only take the picture</span>."],
+            ["Välj <span class=\"ui\">Jämför bilderna</span>, bocka för dem som ska bytas och välj <span class=\"ui\">Byt bilder</span>. Texterna ändras inte, och bytet kan ångras.", "Choose <span class=\"ui\">Compare the pictures</span>, tick the ones to replace and choose <span class=\"ui\">Replace pictures</span>. The texts do not change, and it can be undone."]
+          ])) +
+        note("Uppspelningen gör stegen på riktigt. Använd en testmiljö.", "Playback does the steps for real. Use a test environment.", true)
+      }] : []),
       { id: "version", title: ["Ge ut den nya versionen", "Publish the new version"], body:
         duo(txt(p("En version ges ut när du bestämmer det, inte varje gång du sparar. Fram till dess märks Word-filer som utkast.",
             "A version is published when you decide, not every time you save. Until then, Word files are marked as a draft."),
@@ -54,7 +67,19 @@ module.exports = h => {
             <span class="xf">${t("Granskad av", "Reviewed by")}<i>Anna Berg</i></span>
             <span class="xf"><i>☐ ${t("Större ändring – ge ut som 2.0", "Major change – publish as 2.0")}</i></span>
             <div class="xbtns">${t("Avbryt", "Cancel", "span", 'class="xb"')}${t("Ge ut version 1.1", "Publish version 1.1", "span", 'class="xb pri"')}</div></div></div>`,
-            "Det du skriver hamnar i dokumentets versionshistorik. Nästa version börjar också med en tabell över vad som är nytt sedan den förra.", "What you write goes into the document's version history. The next version also starts with a table of what is new since the previous one."))
+            "Det du skriver hamnar i dokumentets versionshistorik.", "What you write goes into the document's version history."))
+      },
+      { id: "nytt", title: ["Nytt sedan förra versionen", "New since the previous version"], body:
+        soon("Tabellen kommer med nästa version av BC Process Studio.", "The table comes with the next version of BC Process Studio.") +
+        duo(txt(p("Från den andra utgivna versionen börjar dokumentet med en tabell över det som är nytt: steg som är nya, ändrade, flyttade eller borttagna. Det du skrev under <span class=\"ui\">Vad har ändrats?</span> står ovanför. Läsaren ser direkt vad som skiljer och behöver inte läsa om allt.",
+            "From the second published version, the document starts with a table of what is new: steps that are new, changed, moved or removed. What you wrote under <span class=\"ui\">What has changed?</span> stands above it. The reader sees the difference right away and does not have to read everything again."),
+          p("Tabellen finns i Word, PDF och delningslänken. Vill ni inte ha den stänger du av avsnittet <span class=\"ui\">Nytt sedan förra versionen</span> i dokumentmallen.",
+            "The table is in Word, PDF and the share link. If you do not want it, turn off the section <span class=\"ui\">New since the previous version</span> in the document template.")),
+          fig("version-nytt", `<div class="doc">${t("Nytt sedan förra versionen", "New since the previous version", "h5")}${t("Nytt godkännandesteg före släpp", "New approval step before release")}
+            <div class="xtbl"><div>${t("Steg", "Step", "span")}${t("Ändring", "Change", "span")}<span></span></div><div><span>5</span>${t("Nytt", "New", "span", 'class="xt ok"')}<span></span></div><div><span>6</span>${t("Ändrat", "Changed", "span", 'class="xt info"')}<span></span></div></div></div>`,
+            "Läsaren ser vilka steg som skiljer.", "The reader sees which steps differ.")) +
+        note("Versioner som gavs ut med 5.0.4 eller tidigare har inga steg att jämföra med. För dem visas tabellen först i versionen efter nästa.",
+          "Versions published with 5.0.4 or earlier have no steps to compare with. For them, the table first appears in the version after the next one.")
       },
       { id: "dela", title: ["Ge kollegorna den nya versionen", "Give colleagues the new version"], body:
         txt(p("Har du delat dokumentet med en länk visar knappen <span class=\"ui\">Delad · uppdatera</span>. Välj den, så får länken den nya versionen. Skickade du en Word-fil skickar du den nya filen.",

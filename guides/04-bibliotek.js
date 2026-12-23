@@ -1,6 +1,6 @@
 // Dokumentbiblioteket. Etiketter från library.*, folder.*, transfer.* och sync.* i src/ui/i18n.js.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig, icon } = h;
+  const { t, p, steps, note, txt, duo, fig, icon, soon } = h;
   const row = (ic, sv, en, msv, men, tag, sel) => `<div class="xr${sel ? " sel" : ""}"><span class="ic${ic === "bug" ? " bug" : ""}">${icon[ic]}</span><span>${t(sv, en, "b")}${t(msv, men, "small")}</span><span class="r">${tag || ""}<span class="xdots">⋯</span></span></div>`;
   return {
     file: "guide-bibliotek.html", cat: "doc",
@@ -62,7 +62,7 @@ module.exports = h => {
           steps([
             ["Välj <span class=\"ui\">Överför</span> uppe till höger i biblioteket och sedan <span class=\"ui\">Synka</span>. Första gången visar en guide hur du ansluter mappen. Välj <span class=\"ui\">Jag startar ett projekt med andra</span>.", "Choose <span class=\"ui\">Transfer</span> at the top right of the library, then <span class=\"ui\">Sync</span>. The first time, a guide shows how to connect the folder. Choose <span class=\"ui\">I am starting a project with others</span>."],
             ["Skicka inbjudan som guiden ger dig till de andra. De väljer <span class=\"ui\">Jag har fått en inbjudan</span>, klistrar in den och väljer samma mapp. Dokumentmallar och testsviter följer med.", "Send the others the invitation the guide gives you. They choose <span class=\"ui\">I have received an invitation</span>, paste it and choose the same folder. Document templates and test suites come along."],
-            ["Välj <span class=\"ui\">Synka nu</span> när du vill hämta och lämna ändringar. Synken kan ångras efteråt.", "Choose <span class=\"ui\">Sync now</span> when you want to fetch and hand over changes. The sync can be undone afterwards."]
+            ["Välj <span class=\"ui\">Synka nu</span> när du vill hämta och lämna ändringar. Den körs också av sig själv när biblioteket öppnas och när ett test blir klart. Synken kan ångras efteråt.", "Choose <span class=\"ui\">Sync now</span> when you want to fetch and hand over changes. It also runs by itself when the library opens and when a test is done. The sync can be undone afterwards."]
           ])),
           fig("bibliotek-synka", `<div class="xp"><div class="xd" style="margin:12px">${t("Synka mellan datorer", "Sync between computers", "h4")}
             ${t("Välj en mapp som redan synkas mellan dina datorer, till exempel en tom mapp i OneDrive.", "Choose a folder that is already synced between your computers, for example an empty folder in OneDrive.", "p")}
@@ -70,6 +70,9 @@ module.exports = h => {
             <div class="xs warn">${t("Ändrade både här och på en annan dator: 1", "Changed both here and on another computer: 1")}</div>
             <div class="xbtns">${t("Koppla från", "Disconnect", "span", 'class="xb ghost"')}${t("Synka nu", "Sync now", "span", 'class="xb pri"')}</div></div></div>`,
             "Har samma dokument ändrats på två datorer väljer du vilken version som gäller. Allas tester behålls.", "If the same document was changed on two computers, you choose which version applies. Everyone's tests are kept.")) +
+        soon("Guiden, inbjudan och synken som körs av sig själv när ett test blir klart kommer med nästa version av BC Process Studio. I version 5.0.4 väljer du <span class=\"ui\">Välj mapp…</span> direkt under <span class=\"ui\">Synka</span>, samma mapp på varje dator.",
+          "The guide, the invitation and the sync that runs by itself when a test is done come with the next version of BC Process Studio. In version 5.0.4, choose <span class=\"ui\">Choose folder…</span> directly under <span class=\"ui\">Sync</span>, the same folder on every computer.") +
+        txt(p("Hela vägen, från mapp till testresultat, står i guiden <a href=\"guide-delad-mapp.html\">Testa tillsammans i en delad mapp</a>.", "The whole way, from folder to test results, is in the guide <a href=\"guide-delad-mapp.html\">Test together in a shared folder</a>.")) +
         note("Tillägget skickar ingenting själv. Filerna flyttas av tjänsten som synkar mappen, och de innehåller inspelningar och skärmbilder. Välj en mapp som bara rätt personer kommer åt.", "The extension sends nothing itself. The files are moved by the service that syncs the folder, and they contain recordings and screenshots. Choose a folder only the right people can reach.")
       },
       { id: "flytta", title: ["Flytta dokument till en annan dator", "Move documents to another computer"], body:

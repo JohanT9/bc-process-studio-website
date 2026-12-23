@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Översikt: vad som väntar och hur långt ni har kommit – BC Process Studio</title>
+<meta name="description" content="Guide: använd Översikt i BC Process Studio för att se vad som väntar på dig, sätta datum för go-live och påminna den ni väntar på.">
+<!-- seo -->
+<link rel="alternate" hreflang="sv" href="https://bc-process-studio.com/guide-oversikt.html?lang=sv">
+<link rel="alternate" hreflang="en" href="https://bc-process-studio.com/guide-oversikt.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bc-process-studio.com/guide-oversikt.html">
+<script>(function(){var l=new URLSearchParams(location.search).get("lang");var c=document.createElement("link");c.rel="canonical";c.href="https://bc-process-studio.com/guide-oversikt.html"+(l==="sv"||l==="en"?"?lang="+l:"");document.head.appendChild(c);})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BC Process Studio">
+<meta property="og:title" content="Översikt: vad som väntar och hur långt ni har kommit – BC Process Studio">
+<meta property="og:description" content="Guide: använd Översikt i BC Process Studio för att se vad som väntar på dig, sätta datum för go-live och påminna den ni väntar på.">
+<meta property="og:url" content="https://bc-process-studio.com/guide-oversikt.html">
+<meta property="og:image" content="https://bc-process-studio.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=5bfce6ae">
+<link rel="stylesheet" href="site-nav.css?v=61951788">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/19-oversikt.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary class="on" data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html" aria-current="page"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="vanliga-fragor.html"><b data-i18n="nav_faq">FAQ</b><small data-i18n="nav_faq_d">Svar om licens, data, dokument och tester.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+          <a href="kontakt.html"><b data-i18n="nav_contact">Kontakt</b><small data-i18n="nav_contact_d">Boka en demo eller ställ en fråga.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="priser.html" data-i18n="nav_pricing">Priser</a>
+      <a class="nav-partner" href="partner.html" data-i18n="nav_partner">Bli partner</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k72">Guider</a><span aria-hidden="true">›</span><span data-i18n="k73">Testa</span></nav>
+    <p class="eyebrow" data-i18n="k74">Guide · Testa</p>
+    <h1 data-i18n="k75">Översikt: vad som väntar och hur långt ni har kommit</h1>
+    <p class="lead" data-i18n="k76">Översikt är första sidan i biblioteket. Den svarar på två frågor: vad ska jag göra nu, och hinner vi till go-live?</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k77">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k78">För testare, projektledare och konsulter</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k79">Kräver: minst ett dokument i biblioteket</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k80">Innehåll</p><a href="#oppna" data-i18n="k48">Öppna Översikt</a><a href="#vantar" data-i18n="k49">Det som väntar på dig</a><a href="#laget" data-i18n="k50">Läget i projektet</a><a href="#datum" data-i18n="k51">Sätt datum för go-live</a><a href="#paminn" data-i18n="k52">Påminn den ni väntar på</a><a href="#nytt" data-i18n="k53">Nytt från de andra</a><a href="#problem" data-i18n="k54">Fungerar det inte?</a></nav>
+    <div class="g-main">
+<div class="note soon"><span class="soon-tag" data-i18n="k81">Nästa version</span><p data-i18n="k82">Översikt kommer med nästa version av BC Process Studio. I version 5.0.4 finns go-live-analysen under Tester: se <a href="guide-go-live.html">Förbered go-live</a>.</p></div>
+
+<section id="oppna" class="g-sec"><h2><span class="n">1</span><span data-i18n="k42">Öppna Översikt</span></h2><div class="txt"><p data-i18n="k1">Öppna biblioteket från BC Process Studio-knappen och välj <span class="ui">Översikt</span> högst upp. Har du fått nya tester öppnas biblioteket där av sig självt.</p><p data-i18n="k2">Överst står om siffrorna gäller bara den här datorn eller en delad mapp, och när mappen hämtades. Arbetar ni flera behövs en <a href="guide-delad-mapp.html">delad mapp</a> för att de andras tester ska räknas med.</p><p data-i18n="k3">En del visas först när den har något att visa. Välj en rubrik för att fälla ihop den.</p></div></section>
+<section id="vantar" class="g-sec"><h2><span class="n">2</span><span data-i18n="k43">Det som väntar på dig</span></h2><div class="duo"><div class="txt"><p data-i18n="k4">Rubriken säger hur många saker som väntar. Varje rad har en knapp som tar dig dit:</p><ol class="do"><li data-i18n="k5"><b>Fortsätt där du slutade</b>: testet du arbetade med senast, med steget du är på.</li><li data-i18n="k6"><b>Tester som väntar på dig</b>: tester som är tilldelade dig.</li><li data-i18n="k7"><b>Att granska</b>: dokument där granskningen inte är klar.</li></ol></div><figure class="shot" data-shot="oversikt-vantar"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body"><b style="font-size:13px" data-i18n="k8">3 saker väntar på dig</b>
+            <div class="xs info" style="flex-direction:column;gap:5px"><small data-i18n="k9">Fortsätt där du slutade</small><b><span data-i18n="k10">Skapa inköpsorder</span></b><div class="xprog" style="align-self:stretch"><i style="width:57%"></i></div><span data-i18n="k11">4 av 7 steg är testade. Nästa steg är 5: Välj Släpp.</span><span class="xb pri" style="justify-self:start;align-self:flex-start" data-i18n="k12">Fortsätt test</span></div>
+            <div class="xtbl"><div><span style="grid-column:1/-1" data-i18n="k13">Tester som väntar på dig (1)</span></div><div><span data-i18n="k14">Bokför inköpsfaktura</span><span data-i18n="k15">9 steg</span><span class="xt info" data-i18n="k16">Kör test</span></div></div>
+            <div class="xtbl"><div><span data-i18n="k17">Att granska (1)</span><span></span><span></span></div><div><span data-i18n="k18">Skapa kreditnota</span><span data-i18n="k19">2 av 6 steg</span><span class="xt info" data-i18n="k20">Öppna</span></div></div></div></div></div><figcaption data-i18n="k21">Det du höll på med senast står först.</figcaption></figure></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k22">Logga in med ditt Microsoft-konto i BC Process Studio, så att tester som är tilldelade dig visas.</p></div></section>
+<section id="laget" class="g-sec"><h2><span class="n">3</span><span data-i18n="k44">Läget i projektet</span></h2><div class="txt"><p data-i18n="k23">Den här delen visas när det finns en testsvit eller ett påbörjat test. Den säger hur många processer som är klara för go-live, alltså granskade, testade och utan öppna felrapporter.</p><p data-i18n="k24">Under <b>Viktigast nu</b> står de tre saker som är viktigast att göra. Kritiska processer kommer först, och det någon annan redan tar hand om är inte med.</p><p data-i18n="k25"><span class="ui">Visa hela analysen</span> öppnar resten, med alla processer och rapporten till styrgruppen. Den beskrivs i guiden <a href="guide-go-live.html">Förbered go-live</a>.</p></div></section>
+<section id="datum" class="g-sec"><h2><span class="n">4</span><span data-i18n="k45">Sätt datum för go-live</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k26">Välj <span class="ui">Ange datum för go-live</span>.</li><li data-i18n="k27">Välj datumet och <span class="ui">Spara</span>. Översikt räknar ned dagarna.</li><li data-i18n="k28">Flyttas go-live väljer du <span class="ui">Ändra datum</span>.</li></ol><p data-i18n="k29">Översikt jämför hur många processer som har godkänts den senaste tiden, högst två veckor, med hur många som är kvar att testa. Räcker inte takten säger den till. Under projektets första fem dagar säger den ingenting om takten.</p></div><figure class="shot" data-shot="oversikt-datum"><div class="mock" aria-hidden="true"><div class="xp"><div class="xp-body"><b style="font-size:13px" data-i18n="k30">14 av 20 processer är klara för go-live</b><div class="xprog"><i style="width:70%"></i></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px"><span data-i18n="k31">Go-live 1 mars, 9 dagar kvar</span><span class="xb" data-i18n="k32">Ändra datum</span></div>
+            <div class="xs warn"><span data-i18n="k33">I den här takten hinner ni inte testa allt före go-live. Godkända i test de senaste 14 dagarna: 5. Kvar att testa: 5.</span></div></div></div></div><figcaption data-i18n="k34">Datumet delas med alla som har projektets testsviter.</figcaption></figure></div></section>
+<section id="paminn" class="g-sec"><h2><span class="n">5</span><span data-i18n="k46">Påminn den ni väntar på</span></h2><div class="txt"><p data-i18n="k35"><b>Vi väntar på</b> visar vilka som har tester kvar och hur många tester som inte är tilldelade någon.</p><ol class="do"><li data-i18n="k36">Välj <span class="ui">Påminn</span> vid personen.</li><li data-i18n="k37">Ditt e-postprogram öppnas med ett färdigt mejl: personens tester, med länkar, och datumet för go-live.</li><li data-i18n="k38">Läs igenom, ändra om du vill och skicka.</li></ol></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k39">BC Process Studio skickar inga påminnelser själv. Inget går iväg förrän du skickar mejlet.</p></div></section>
+<section id="nytt" class="g-sec"><h2><span class="n">6</span><span data-i18n="k47">Nytt från de andra</span></h2><div class="txt"><p data-i18n="k40">Med en delad mapp visar <b>Nytt sedan</b> vad andra har testat, vilka nya tester du har fått och vilka fel som är rättade sedan du läste senast. Välj <span class="ui">Markera som läst</span> när du är klar med listan.</p><p data-i18n="k41">Arbetar du med flera kunder får varje kund en rad högst upp. Se <a href="guide-kunder.html#oversikt">Arbeta med flera kunder</a>.</p></div></section>
+
+<section id="problem" class="g-sec"><h2><span data-i18n="k55">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k56">Ange datum för go-live visas inte</summary><div><p data-i18n="k57">Datumet hör till ett projekt eller till testsviterna för en miljö och version. Öppna Visa hela analysen och välj ett sådant under Bedöm mot.</p></div></details><details><summary data-i18n="k58">De andras tester syns inte</summary><div><p class="says" data-i18n="k59">Översikt visar: ”Tester är tilldelade andra, men ingen delad mapp är ansluten.”</p><p data-i18n="k60">Välj Anslut en delad mapp och följ guiden.</p></div></details><details><summary data-i18n="k61">Mappen kunde inte hämtas</summary><div><p data-i18n="k62">Siffrorna är då från förra gången, och tiden står bredvid. Kontrollera att OneDrive är igång och öppna Översikt igen.</p></div></details><details><summary data-i18n="k63">Jag arbetar själv, behöver jag en mapp?</summary><div><p data-i18n="k64">Nej. Välj Jag arbetar själv när guiden öppnas första gången. Du kan ansluta en mapp senare.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k65">Nästa steg</span></h2><div class="next"><a href="guide-delad-mapp.html"><small data-i18n="k66">Guide</small><b data-i18n="k67">Testa tillsammans i en delad mapp</b><span data-i18n="k68">Samla allas resultat på ett ställe.</span></a><a href="guide-go-live.html"><small data-i18n="k69">Guide</small><b data-i18n="k70">Förbered go-live</b><span data-i18n="k71">Hela analysen och rapporten till styrgruppen.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k83">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k84">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kontakt.html?amne=question" data-i18n="k85">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k86">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k87">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Overview: what is waiting and how far you have come – BC Process Studio","_desc":"Guide: use Overview in BC Process Studio to see what is waiting for you, set a go-live date and remind the person you are waiting for.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open the library from the BC Process Studio button and choose \u003cspan class=\"ui\">Overview\u003c/span> at the top. If you have new tests, the library opens there by itself.","k2":"At the top it says whether the numbers cover this computer only or a shared folder, and when the folder was fetched. If there are several of you, a \u003ca href=\"guide-delad-mapp.html\">shared folder\u003c/a> is needed for the others' tests to count.","k3":"A part appears once it has something to show. Choose a heading to fold it.","k4":"The heading says how many things are waiting. Each line has a button that takes you there:","k5":"\u003cb>Continue where you left off\u003c/b>: the test you worked on last, with the step you are at.","k6":"\u003cb>Tests waiting for you\u003c/b>: tests assigned to you.","k7":"\u003cb>To review\u003c/b>: documents whose review is not finished.","k8":"3 things are waiting for you","k9":"Continue where you left off","k10":"Create purchase order","k11":"4 of 7 steps are tested. The next step is 5: Choose Release.","k12":"Continue test","k13":"Tests waiting for you (1)","k14":"Post purchase invoice","k15":"9 steps","k16":"Run test","k17":"To review (1)","k18":"Create credit memo","k19":"2 of 6 steps","k20":"Open","k21":"What you worked on last comes first.","k22":"Sign in to BC Process Studio with your Microsoft account, so tests assigned to you are shown.","k23":"This part appears once there is a test suite or a started test. It says how many processes are ready for go-live, that is, reviewed, tested and free of open bug reports.","k24":"Under \u003cb>Most important now\u003c/b> are the three most important things to do. Critical processes come first, and what someone else is already taking care of is left out.","k25":"\u003cspan class=\"ui\">Show the whole analysis\u003c/span> opens the rest, with every process and the report for the steering group. It is described in the guide \u003ca href=\"guide-go-live.html\">Prepare for go-live\u003c/a>.","k26":"Choose \u003cspan class=\"ui\">Set a go-live date\u003c/span>.","k27":"Choose the date and \u003cspan class=\"ui\">Save\u003c/span>. Overview counts down the days.","k28":"If go-live moves, choose \u003cspan class=\"ui\">Change date\u003c/span>.","k29":"Overview compares how many processes have passed lately, over at most two weeks, with how many are left to test. If the pace is not enough, it tells you. During the project's first five days it says nothing about the pace.","k30":"14 of 20 processes are ready for go-live","k31":"Go-live March 1, 9 days left","k32":"Change date","k33":"At this pace, not everything will be tested before go-live. Passed in the last 14 days: 5. Left to test: 5.","k34":"The date is shared with everyone who has the project's test suites.","k35":"\u003cb>We are waiting for\u003c/b> shows who has tests left and how many tests are not assigned to anyone.","k36":"Choose \u003cspan class=\"ui\">Remind\u003c/span> next to the person.","k37":"Your email program opens with a finished email: the person's tests, with links, and the go-live date.","k38":"Read it through, change it if you like and send it.","k39":"BC Process Studio sends no reminders itself. Nothing leaves until you send the email.","k40":"With a shared folder, \u003cb>New since\u003c/b> shows what others have tested, which new tests you have and which errors have been fixed since you last read it. Choose \u003cspan class=\"ui\">Mark as read\u003c/span> when you are done with the list.","k41":"If you work with several customers, each customer has a row at the top. See \u003ca href=\"guide-kunder.html#oversikt\">Work with several customers\u003c/a>.","k42":"Open Overview","k43":"What is waiting for you","k44":"Where the project stands","k45":"Set a go-live date","k46":"Remind the person you are waiting for","k47":"News from the others","k48":"Open Overview","k49":"What is waiting for you","k50":"Where the project stands","k51":"Set a go-live date","k52":"Remind the person you are waiting for","k53":"News from the others","k54":"Not working?","k55":"Not working?","k56":"Set a go-live date is not shown","k57":"The date belongs to a project or to the test suites for an environment and version. Open Show the whole analysis and choose one of those under Assess against.","k58":"The others' tests do not show","k59":"Overview shows: “Tests are assigned to others, but no shared folder is connected.”","k60":"Choose Connect a shared folder and follow the guide.","k61":"The folder could not be fetched","k62":"The numbers are then from the last time, and the time is shown beside them. Check that OneDrive is running and open Overview again.","k63":"I work on my own, do I need a folder?","k64":"No. Choose I work on my own when the guide opens the first time. You can connect a folder later.","k65":"Next steps","k66":"Guide","k67":"Test together in a shared folder","k68":"Gather everyone's results in one place.","k69":"Guide","k70":"Prepare for go-live","k71":"The whole analysis and the report for the steering group.","k72":"Guides","k73":"Test","k74":"Guide · Test","k75":"Overview: what is waiting and how far you have come","k76":"Overview is the first page of the library. It answers two questions: what should I do now, and will we make it to go-live?","k77":"about 4 minutes to read","k78":"For testers, project managers and consultants","k79":"Requires: at least one document in the library","k80":"Contents","k81":"Next version","k82":"Overview comes with the next version of BC Process Studio. In version 5.0.4 the go-live analysis is under Tests: see \u003ca href=\"guide-go-live.html\">Prepare for go-live\u003c/a>.","k83":"Stuck somewhere?","k84":"Write to us and we will help you on.","k85":"Contact us","k86":"To all guides","k87":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=55e0ccc9"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>

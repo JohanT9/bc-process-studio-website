@@ -33,7 +33,7 @@ module.exports = h => {
           ["Välj testerna och personen. En ny person anges med namn och e-post, och känns igen på kontot hen loggar in med.", "Choose the tests and the person. A new person is entered with name and email, and is recognised by the account they sign in with."],
           ["Bocka i <span class=\"ui\">Skicka ett e-postmeddelande till personen</span> så får hen en lista med sina tester från ditt Outlook.", "Tick <span class=\"ui\">Email the person</span> and they get a list of their tests from your Outlook."]
         ]), p("Var och en väljer <span class=\"ui\">Visa bara mina tester</span> och ser vad som är kvar att göra.", "Everyone can choose <span class=\"ui\">Show only my tests</span> and see what is left to do.")) +
-        note("Kollegor ser sviten när ni delar biblioteket via en synkad mapp. Se <a href=\"guide-bibliotek.html#synka\">Dela biblioteket med teamet</a>.", "Colleagues see the suite when you share the library through a synced folder. See <a href=\"guide-bibliotek.html#synka\">Share the library with the team</a>.")
+        note("Kollegor ser sviten när ni delar biblioteket via en synkad mapp. Se <a href=\"guide-delad-mapp.html\">Testa tillsammans i en delad mapp</a>.", "Colleagues see the suite when you share the library through a synced folder. See <a href=\"guide-delad-mapp.html\">Test together in a shared folder</a>.")
       },
       { id: "folj", title: ["Följ upp", "Follow up"], body:
         duo(txt(p("Sviten visar hur många tester som är körda och hur många som är underkända. Kolumnen <b>Jämfört med förra omgången</b> visar vad som är nytt.",

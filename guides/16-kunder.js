@@ -1,6 +1,6 @@
 // Arbeta med flera kunder. Etiketter från customer.* i src/ui/i18n.js (BC Process Studio 5.0.1).
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { t, p, steps, note, txt, duo, fig, soon } = h;
   return {
     file: "guide-kunder.html", cat: "admin",
     title: ["Arbeta med flera kunder", "Work with several customers"],
@@ -45,10 +45,25 @@ module.exports = h => {
           p("Startmenyn visar alltid vilken kund som används, så att en inspelning hamnar rätt.", "The start menu always shows which customer is in use, so a recording ends up in the right place.")) +
         note("Avsluta inspelningen innan du byter kund. Ändringar som väntar i andra flikar sparas först.", "Finish the recording before you switch customer. Edits waiting in other tabs are saved first.")
       },
+      { id: "oversikt", title: ["Se alla kunder på en gång", "See every customer at once"], body:
+        soon("Kundvyn i Översikt kommer med nästa version av BC Process Studio.", "The customer view in Overview comes with the next version of BC Process Studio.") +
+        duo(txt(p("Har du mer än en kund visar <span class=\"ui\">Översikt</span> en rad för varje, så att du ser var du behövs utan att byta kund.", "If you have more than one customer, <span class=\"ui\">Overview</span> shows a row for each, so you see where you are needed without switching customer."),
+          steps([
+            ["<b>Klara för go-live</b>: hur många av kundens processer som är klara.", "<b>Ready for go-live</b>: how many of the customer's processes are ready."],
+            ["<b>Fel att rätta</b>, <b>Tester till dig</b> och <b>Att granska</b>: det som ska göras.", "<b>Errors to fix</b>, <b>Tests for you</b> and <b>To review</b>: what needs doing."],
+            ["<b>Siffrorna från</b>: hur färska siffrorna är. En kunds delade mapp hämtas först när du öppnar kunden.", "<b>Numbers from</b>: how fresh the numbers are. A customer's shared folder is fetched only when you open the customer."]
+          ]),
+          p("<span class=\"ui\">Öppna</span> byter till kunden.", "<span class=\"ui\">Open</span> switches to the customer.")),
+          fig("kunder-oversikt", `<div class="xp"><div class="xp-body">${t("1 kund har fel att rätta", "1 customer has errors to fix", "b", 'style="font-size:12.5px"')}
+            <div class="xtbl"><div>${t("Kund", "Customer", "span")}${t("Klara för go-live", "Ready for go-live", "span", 'style="white-space:normal"')}${t("Fel att rätta", "Errors to fix", "span", 'style="white-space:normal"')}</div>
+              <div>${t("Kund AB", "Contoso", "span")}${t("14 av 20", "14 of 20", "span")}<span class="xt bad">2</span></div>
+              <div>${t("Bygg & Montage", "Fabrikam", "span")}${t("6 av 8", "6 of 8", "span")}<span>0</span></div></div></div></div>`,
+            "En rad per kund.", "One row per customer."))
+      },
       { id: "team", title: ["Dela en kund med teamet", "Share a customer with the team"], body:
         txt(p("Synkmappen gäller bara kunden som används. Välj en egen delad mapp för varje kund, till exempel kundens projektmapp i OneDrive eller SharePoint, så ser kollegorna i projektet samma dokument och testsviter.",
           "The sync folder applies only to the customer in use. Choose a shared folder of its own for each customer, for example the customer's project folder in OneDrive or SharePoint, so colleagues on the project see the same documents and test suites."),
-          p("Hur du ställer in synkningen står i guiden <a href=\"guide-bibliotek.html#synka\">Dokumentbiblioteket</a>.", "How to set up syncing is in the guide <a href=\"guide-bibliotek.html#synka\">Document Library</a>."))
+          p("Hur du ansluter mappen och bjuder in de andra står i guiden <a href=\"guide-delad-mapp.html\">Testa tillsammans i en delad mapp</a>.", "How to connect the folder and invite the others is in the guide <a href=\"guide-delad-mapp.html\">Test together in a shared folder</a>."))
       },
       { id: "ta-bort", title: ["När uppdraget är slut", "When the engagement ends"], body:
         txt(p("Välj <span class=\"ui\">Ta bort</span> på kundens rad i inställningarna. Byt först till en annan kund om du står i den.",
@@ -66,6 +81,7 @@ module.exports = h => {
         a: ["Välj Ladda om sidan, så visas kunden som används nu.", "Choose Reload the page, and the customer in use is shown."] }
     ],
     next: [
+      ["guide-oversikt.html", "Översikt", "Overview", "Vad som väntar på dig och läget i projektet.", "What is waiting for you and where the project stands."],
       ["guide-bibliotek.html", "Dokumentbiblioteket", "Document Library", "Mappar, arkiv och synk med teamet.", "Folders, archive and sync with the team."],
       ["guide-mallar.html", "Dokumentmallar", "Document templates", "Samma logotyp och färg i alla kunders dokument.", "The same logo and colour in every customer's documents."]
     ]

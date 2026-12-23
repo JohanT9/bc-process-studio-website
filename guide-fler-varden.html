@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kör samma test med flera värden – BC Process Studio</title>
+<meta name="description" content="Guide: testa en process i Business Central med till exempel tre leverantörer i samma test, och få ett protokoll som visar vilka som fungerade.">
+<!-- seo -->
+<link rel="alternate" hreflang="sv" href="https://bc-process-studio.com/guide-fler-varden.html?lang=sv">
+<link rel="alternate" hreflang="en" href="https://bc-process-studio.com/guide-fler-varden.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://bc-process-studio.com/guide-fler-varden.html">
+<script>(function(){var l=new URLSearchParams(location.search).get("lang");var c=document.createElement("link");c.rel="canonical";c.href="https://bc-process-studio.com/guide-fler-varden.html"+(l==="sv"||l==="en"?"?lang="+l:"");document.head.appendChild(c);})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BC Process Studio">
+<meta property="og:title" content="Kör samma test med flera värden – BC Process Studio">
+<meta property="og:description" content="Guide: testa en process i Business Central med till exempel tre leverantörer i samma test, och få ett protokoll som visar vilka som fungerade.">
+<meta property="og:url" content="https://bc-process-studio.com/guide-fler-varden.html">
+<meta property="og:image" content="https://bc-process-studio.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect x='4' y='4' width='120' height='120' rx='26' fill='%2300838a'/%3E%3Ctext x='67' y='85' fill='%23fff' font-family='Segoe UI,Arial,sans-serif' font-size='64' font-weight='700' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="guide.css?v=5bfce6ae">
+<link rel="stylesheet" href="site-nav.css?v=61951788">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/20-fler-varden.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary class="on" data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html" aria-current="page"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="vanliga-fragor.html"><b data-i18n="nav_faq">FAQ</b><small data-i18n="nav_faq_d">Svar om licens, data, dokument och tester.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+          <a href="kontakt.html"><b data-i18n="nav_contact">Kontakt</b><small data-i18n="nav_contact_d">Boka en demo eller ställ en fråga.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="priser.html" data-i18n="nav_pricing">Priser</a>
+      <a class="nav-partner" href="partner.html" data-i18n="nav_partner">Bli partner</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k68">Guider</a><span aria-hidden="true">›</span><span data-i18n="k69">Testa</span></nav>
+    <p class="eyebrow" data-i18n="k70">Guide · Testa</p>
+    <h1 data-i18n="k71">Kör samma test med flera värden</h1>
+    <p class="lead" data-i18n="k72">En inköpsorder kan fungera för en leverantör men inte för en annan, till exempel för att valuta eller moms skiljer. Lägg in flera värden i testet i stället för att göra ett test för varje.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k73">ca 4 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k74">För testare, superanvändare och konsulter</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k75">Kräver: ett test av ett dokument, och en licens</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k76">Innehåll</p><a href="#valj" data-i18n="k46">Välj värden som skiljer sig åt</a><a href="#lagg-till" data-i18n="k47">Lägg till värdena</a><a href="#kor" data-i18n="k48">Kör testet</a><a href="#resultat" data-i18n="k49">Läs resultatet</a><a href="#igen" data-i18n="k50">Kör bara det som föll</a><a href="#flera-steg" data-i18n="k51">Ändra flera steg samtidigt</a><a href="#problem" data-i18n="k52">Fungerar det inte?</a></nav>
+    <div class="g-main">
+<div class="note soon"><span class="soon-tag" data-i18n="k77">Nästa version</span><p data-i18n="k78">Tester med flera värden kommer med nästa version av BC Process Studio.</p></div>
+
+<section id="valj" class="g-sec"><h2><span class="n">1</span><span data-i18n="k40">Välj värden som skiljer sig åt</span></h2><div class="txt"><p data-i18n="k1">Exemplet i guiden är en inköpsorder som spelades in med leverantör 10000 och ska testas med två leverantörer till. Välj värden som prövar olika fall:</p><ol class="do"><li data-i18n="k2"><b>10000</b>: den inhemska leverantören från inspelningen.</li><li data-i18n="k3"><b>20000</b>: en leverantör med annan valuta.</li><li data-i18n="k4"><b>30000</b>: en leverantör med andra momsregler.</li></ol><p data-i18n="k5">Samma sak fungerar för kunder, artiklar, speditörer och andra värden som anges i ett steg.</p></div></section>
+<section id="lagg-till" class="g-sec"><h2><span class="n">2</span><span data-i18n="k41">Lägg till värdena</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k6">Öppna testet och gå till steget där värdet anges, till exempel leverantören.</li><li data-i18n="k7">Öppna <span class="ui">Förväntat resultat, kommentar och data</span> och välj <span class="ui">Testa med fler värden</span>.</li><li data-i18n="k8">Skriv de andra värdena. <span class="ui">Lägg till värde</span> ger en rad till.</li></ol><p data-i18n="k9">Har du värdena i Excel? Kopiera kolumnen och klistra in den. Varje rad blir ett värde. Lämnar du ett värde tomt väljer testaren det under testet.</p></div><figure class="shot" data-shot="varden-lagg-till"><div class="mock" aria-hidden="true"><div class="xp"><div class="xd" style="margin:12px"><h4 data-i18n="k10">Värden för Leverantörsnr</h4>
+            <span class="xf"><span data-i18n="k11">Värde 1</span><i>10000</i></span><span class="xf"><span data-i18n="k12">Värde 2</span><i>20000</i></span><span class="xf"><span data-i18n="k13">Värde 3</span><i>30000</i></span>
+            <div class="xbtns" style="justify-content:flex-start"><span class="xb" data-i18n="k14">Lägg till värde</span></div></div></div></div><figcaption data-i18n="k15">Tre leverantörer i samma test.</figcaption></figure></div><div class="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><p data-i18n="k16">Lägg in värdena innan du börjar testa. De ändras i testets första körning, och ett värde som redan är testat kan inte tas bort.</p></div></section>
+<section id="kor" class="g-sec"><h2><span class="n">3</span><span data-i18n="k42">Kör testet</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k17">Välj <span class="ui">Kör bredvid Business Central</span>. Panelen börjar med det första värdet som inte är klart.</li><li data-i18n="k18">Gör stegen själv eller låt BC Process Studio Player spela upp dem. Panelen säger vilket värde som testas nu.</li><li data-i18n="k19">När ett värde är klart går panelen vidare till nästa av sig själv. Välj <span class="ui">Stanna på den här</span> om du vill titta på resultatet först.</li></ol><p data-i18n="k20">Underkänns ett steg stannar panelen, så att du kan beskriva felet innan du fortsätter.</p></div><figure class="shot" data-shot="varden-kor"><div class="mock" aria-hidden="true"><div class="rp"><div class="rp-h"><div class="rp-s"><i></i><span data-i18n="k21">Testet spelas in</span><em><span data-i18n="k22">3 av 7</span></em></div></div>
+            <div class="rp-b"><div class="rp-st last"><div class="rp-row"><span class="rp-n">3</span><div><div class="rp-t" data-i18n="k23">Ange <b>20000</b> i <b>Leverantörsnr</b>.</div><span class="xt info" data-i18n="k24">Nu: 20000 (2 av 3)</span></div><span></span></div></div></div></div></div><figcaption data-i18n="k25">Panelen byter värde åt dig.</figcaption></figure></div><div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><p data-i18n="k26">Varje värde är en egen körning. Testet skapar till exempel tre inköpsorder, så använd en testmiljö.</p></div></section>
+<section id="resultat" class="g-sec"><h2><span class="n">4</span><span data-i18n="k43">Läs resultatet</span></h2><div class="duo"><div class="txt"><p data-i18n="k27">Protokollet börjar med svaret och visar sedan värdena bredvid varandra i en tabell. Testet räknas som godkänt först när alla värden är godkända, även i testsviten och go-live-analysen.</p><p data-i18n="k28">Med fler än fem värden visar varje steg hur många som är godkända och vilka som föll. Välj <span class="ui">Skärmbilder för alla värden</span> för att ta med alla bilder.</p></div><figure class="shot" data-shot="varden-protokoll"><div class="mock" aria-hidden="true"><div class="doc"><h5 data-i18n="k29">Testprotokoll</h5><p style="font-weight:650" data-i18n="k30">2 av 3 godkända. 30000 föll på steg 6.</p>
+            <div class="xtbl"><div><span data-i18n="k31">Värde</span><span data-i18n="k32">Resultat</span><span></span></div><div><span>10000</span><span class="xt ok" data-i18n="k33">Godkänd</span><span></span></div><div><span>20000</span><span class="xt ok" data-i18n="k34">Godkänd</span><span></span></div><div><span>30000</span><span class="xt bad" data-i18n="k35">Föll</span><span data-i18n="k36">Steg 6</span></div></div></div></div><figcaption data-i18n="k37">Svaret står först.</figcaption></figure></div></section>
+<section id="igen" class="g-sec"><h2><span class="n">5</span><span data-i18n="k44">Kör bara det som föll</span></h2><div class="txt"><p data-i18n="k38">När felet är rättat behöver du inte testa allt igen. Välj <span class="ui">Kör igen</span> och sedan <span class="ui">Bara underkända värden</span>. Vill du köra hela testet väljer du <span class="ui">Alla värden</span>.</p></div></section>
+<section id="flera-steg" class="g-sec"><h2><span class="n">6</span><span data-i18n="k45">Ändra flera steg samtidigt</span></h2><div class="txt"><p data-i18n="k39">Ska leverantören och artikeln bytas tillsammans? Öppna tabellen under <span class="ui">Testdata</span>. Varje rad är en körning, och <span class="ui">Lägg till testdata</span> ger en kolumn till för ett annat steg. Ge raden ett namn, till exempel ”Annan valuta”, så blir protokollet lättare att läsa.</p></div></section>
+
+<section id="problem" class="g-sec"><h2><span data-i18n="k53">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k54">Testa med fler värden visas inte</summary><div><p data-i18n="k55">Valet finns bara vid steg där ett värde anges, inte vid steg där du väljer en knapp.</p></div></details><details><summary data-i18n="k56">Behöver jag spela in processen en gång per värde?</summary><div><p data-i18n="k57">Nej. En inspelning räcker. Skiljer sig stegen åt, till exempel för att ett extra fönster öppnas, är det bättre med ett eget dokument för det fallet.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k58">Nästa steg</span></h2><div class="next"><a href="guide-testa.html"><small data-i18n="k59">Guide</small><b data-i18n="k60">Testa en process</b><span data-i18n="k61">Grunderna: starta, spela upp och avsluta.</span></a><a href="guide-testsviter.html"><small data-i18n="k62">Guide</small><b data-i18n="k63">Testsviter efter en uppdatering</b><span data-i18n="k64">Samla flera tester i en omgång.</span></a><a href="guide-felrapport.html"><small data-i18n="k65">Guide</small><b data-i18n="k66">Skapa en felrapport</b><span data-i18n="k67">Rapportera värdet som inte fungerade.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k79">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k80">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kontakt.html?amne=question" data-i18n="k81">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k82">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k83">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Run the same test with several values – BC Process Studio","_desc":"Guide: test a process in Business Central with, for example, three vendors in the same test, and get a protocol that shows which ones worked.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"The example in this guide is a purchase order recorded with vendor 10000, to be tested with two more vendors. Choose values that try different cases:","k2":"\u003cb>10000\u003c/b>: the domestic vendor from the recording.","k3":"\u003cb>20000\u003c/b>: a vendor with another currency.","k4":"\u003cb>30000\u003c/b>: a vendor with other VAT rules.","k5":"The same works for customers, items, shipping agents and other values entered in a step.","k6":"Open the test and go to the step where the value is entered, for example the vendor.","k7":"Open \u003cspan class=\"ui\">Expected result, comment and data\u003c/span> and choose \u003cspan class=\"ui\">Test with more values\u003c/span>.","k8":"Type the other values. \u003cspan class=\"ui\">Add value\u003c/span> gives one more line.","k9":"Do you have the values in Excel? Copy the column and paste it. Each line becomes a value. If you leave a value empty, the tester chooses it during the test.","k10":"Values for Vendor No.","k11":"Value 1","k12":"Value 2","k13":"Value 3","k14":"Add value","k15":"Three vendors in the same test.","k16":"Add the values before you start testing. They are changed in the test's first run, and a value already tested cannot be removed.","k17":"Choose \u003cspan class=\"ui\">Run beside Business Central\u003c/span>. The panel starts with the first value that is not done.","k18":"Do the steps yourself or let BC Process Studio Player play them. The panel says which value is being tested now.","k19":"When a value is done, the panel moves on to the next by itself. Choose \u003cspan class=\"ui\">Stay on this one\u003c/span> if you want to look at the result first.","k20":"If a step fails, the panel stays, so you can describe the error before you go on.","k21":"The test is being recorded","k22":"3 of 7","k23":"Enter \u003cb>20000\u003c/b> in \u003cb>Vendor No.\u003c/b>","k24":"Now: 20000 (2 of 3)","k25":"The panel changes the value for you.","k26":"Each value is a run of its own. The test creates, for example, three purchase orders, so use a test environment.","k27":"The protocol starts with the answer and then shows the values side by side in a table. The test counts as passed only when every value has passed, also in the test suite and the go-live analysis.","k28":"With more than five values, each step shows how many passed and which failed. Choose \u003cspan class=\"ui\">Screenshots of every value\u003c/span> to include every picture.","k29":"Test protocol","k30":"2 of 3 passed. 30000 failed at step 6.","k31":"Value","k32":"Result","k33":"Passed","k34":"Passed","k35":"Failed","k36":"Step 6","k37":"The answer comes first.","k38":"When the error is fixed, you do not have to test everything again. Choose \u003cspan class=\"ui\">Run again\u003c/span> and then \u003cspan class=\"ui\">Only failed values\u003c/span>. To run the whole test, choose \u003cspan class=\"ui\">All values\u003c/span>.","k39":"Should the vendor and the item change together? Open the table under \u003cspan class=\"ui\">Test data\u003c/span>. Each row is a run, and \u003cspan class=\"ui\">Add test data\u003c/span> gives another column for another step. Give the row a name, for example “Other currency”, and the protocol is easier to read.","k40":"Choose values that differ","k41":"Add the values","k42":"Run the test","k43":"Read the result","k44":"Run only what failed","k45":"Change several steps at once","k46":"Choose values that differ","k47":"Add the values","k48":"Run the test","k49":"Read the result","k50":"Run only what failed","k51":"Change several steps at once","k52":"Not working?","k53":"Not working?","k54":"Test with more values is not shown","k55":"The choice is only there at steps where a value is entered, not at steps where you choose a button.","k56":"Do I need to record the process once for each value?","k57":"No. One recording is enough. If the steps differ, for example because an extra window opens, a document of its own for that case is better.","k58":"Next steps","k59":"Guide","k60":"Test a process","k61":"The basics: start, play and finish.","k62":"Guide","k63":"Test suites after an update","k64":"Gather several tests in one round.","k65":"Guide","k66":"Create a bug report","k67":"Report the value that did not work.","k68":"Guides","k69":"Test","k70":"Guide · Test","k71":"Run the same test with several values","k72":"A purchase order can work for one vendor but not for another, for example because the currency or VAT differs. Put several values in the test instead of making one test for each.","k73":"about 4 minutes to read","k74":"For testers, key users and consultants","k75":"Requires: a test of a document, and a license","k76":"Contents","k77":"Next version","k78":"Tests with several values come with the next version of BC Process Studio.","k79":"Stuck somewhere?","k80":"Write to us and we will help you on.","k81":"Contact us","k82":"To all guides","k83":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="guide.js?v=55e0ccc9"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>
