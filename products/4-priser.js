@@ -2,7 +2,10 @@
 // licensadministrationens prislista (services/licensing/prices.js i produktrepot).
 // Svenska i kronor, engelska i euro (1 € = 10 kr). Direkt av oss säljs bara månadsabonnemang;
 // årspriset (20 % lägre, 12 månader) finns bara via partner (beslut 2026-12-09).
-module.exports = () => ({
+const person = i => `<svg viewBox="0 0 24 30" style="--n:${i}" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M1 30c0-8 4.500-13 11-13s11 5 11 13z"/></svg>`;
+// Priserna som räknaren använder, i kronor per månad. Euro är en tiondel.
+const PRICE = { direct: 1800, directExtra: 600, partner: 1500, partnerExtra: 500 };
+module.exports = ({ t }) => ({
   file: "priser.html", cls: "p-doc", current: "pricing",
   title: ["Priser", "Pricing"],
   desc: ["Priser för BC Process Studio: en licens per Business Central-tenant med alla användare, månadsvis direkt eller per år via partner.",
@@ -11,7 +14,7 @@ module.exports = () => ({
   h1: ["Ett pris per företag, alla användare ingår", "One price per company, every user included"],
   lead: ["Licensen gäller hela er Business Central-tenant. Köper ni direkt av oss är det ett månadsabonnemang som betalas med kort och kan sägas upp varje månad. Köper ni via er Business Central-partner får ni årspriset, 20 % lägre. Alla priser är exklusive moms.",
     "The license covers your whole Business Central tenant. Bought directly from us, it is a monthly subscription paid by card that you can cancel every month. Bought through your Business Central partner, you get the yearly price, 20% lower. All prices exclude VAT."],
-  guide: ["#exempel", "Se ett räkneexempel", "See an example"],
+  guide: ["#exempel", "Räkna ut ert pris", "Work out your price"],
   blocks: [
     { type: "prices", items: [
       ["Kundlicens", "Customer license", "1 800 kr", "€180", "per månad med kort, direkt av oss", "per month by card, directly from us",
@@ -27,21 +30,38 @@ module.exports = () => ({
         "För konsulter som arbetar i flera kunders Business Central: spela in och dokumentera hos alla kunder. Tester körs med konsultlicensen i ert eget företags tenant; hos en kund krävs kundens egen licens eller provperiod. Partner får den gratis, se <a href=\"partner.html\">partnerprogrammet</a>.",
         "For consultants who work in several customers' Business Central: record and document at every customer. Tests run with the consultant license in your own company's tenant; at a customer, the customer's own license or trial is needed. Partners get it free, see <a href=\"partner.html\">the partner program</a>."]
     ] },
-    { type: "feats", alt: true, title: ["Det här ingår alltid", "Always included"], items: [
-      ["Alla användare", "Every user", "Ingen kostnad per användare. Alla i tenanten kan spela in, granska och testa.",
-        "No cost per user. Everyone in the tenant can record, review and test."],
-      ["Alla funktioner", "Every feature", "Processdokument, tester och testsviter, felrapporter och go-live-analys.",
-        "Process documents, tests and test suites, bug reports and go-live analysis."],
-      ["Sandlådor och nya versioner", "Sandboxes and new versions", "Sandlådor och testmiljöer ingår, och nya versioner av tillägget kommer automatiskt.",
-        "Sandboxes and test environments are included, and new versions of the extension arrive automatically."]
-    ] },
-    { type: "two", id: "exempel", title: ["Räkneexempel", "Example"], items: [
-      ["Ett land", "One country", "Ett företag med en produktionsmiljö betalar 1 800 kr per månad direkt av oss, eller 1 500 kr per månad (18 000 kr per år) via en partner.",
-        "A company with one production environment pays €180 per month directly from us, or €150 per month (€1,800 per year) through a partner."],
-      ["Två länder", "Two countries", "Med produktion i Sverige och Norge i samma tenant blir det 1 800 + 600 = 2 400 kr per månad direkt av oss, eller 1 500 + 500 = 2 000 kr per månad (24 000 kr per år) via en partner.",
-        "With production in Sweden and Norway in the same tenant it is €180 + €60 = €240 per month directly from us, or €150 + €50 = €200 per month (€2,400 per year) through a partner."]
-    ] },
-    { type: "two", alt: true, title: ["Vanliga frågor", "Common questions"], items: [
+    { type: "html", id: "licensen", alt: true, title: ["Det här täcker kundlicensen", "What the customer license covers"],
+      lead: ["Ingen kostnad per användare. Alla i tenanten kan spela in, granska och testa.", "No cost per user. Everyone in the tenant can record, review and test."],
+      html: `<div class="tenant" data-draw>
+        ${t("Er Business Central-tenant", "Your Business Central tenant", "p", 'class="tn-name"')}
+        <div class="tn-ppl">${Array.from({ length: 36 }, (_, i) => person(i)).join("")}</div>
+        <div class="tn-all">${t("Alla användare och företag", "Every user and company", "h3")}${t("Ingår", "Included", "span", 'class="st ok"')}</div>
+        <div class="tn-envs">
+          <div>${t("Första produktionsmiljön", "The first production environment", "h3")}${t("Ingår", "Included", "span", 'class="st ok"')}</div>
+          <div>${t("Sandlådor och testmiljöer", "Sandboxes and test environments", "h3")}${t("Ingår", "Included", "span", 'class="st ok"')}</div>
+          <div class="extra">${t("Extra produktionsmiljö", "Extra production environment", "h3")}${t("+ 600 kr per månad direkt av oss", "+ €60 per month directly from us", "span", 'class="st todo"')}</div>
+        </div>
+      </div>
+      <div class="tn-foot">
+        <p>${t("Alla funktioner.", "Every feature.", "b")} ${t("Processdokument, tester och testsviter, felrapporter och go-live-analys.", "Process documents, tests and test suites, bug reports and go-live analysis.")}</p>
+        <p>${t("Nya versioner.", "New versions.", "b")} ${t("Nya versioner av tillägget kommer automatiskt.", "New versions of the extension arrive automatically.")}</p>
+      </div>` },
+    { type: "html", id: "exempel", title: ["Räkna ut ert pris", "Work out your price"],
+      lead: ["Det enda som ändrar priset är hur många produktionsmiljöer ni har i tenanten.", "The only thing that changes the price is how many production environments you have in the tenant."],
+      html: `<div class="g-card calc" id="calc" data-prices='${JSON.stringify(PRICE)}'>
+        <div class="calc-in">
+          <div>${t("Produktionsmiljöer", "Production environments", "label", 'for="calc-envs"')}
+            <input id="calc-envs" type="range" min="1" max="8" value="2"><output for="calc-envs" data-envs></output></div>
+          <div>${t("Användare", "Users", "label", 'for="calc-users"')}
+            <input id="calc-users" type="range" min="5" max="500" step="5" value="50"><output for="calc-users" data-users></output></div>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <div>${t("Direkt av oss, månadsvis med kort", "Directly from us, monthly by card", "h3")}<p class="calc-sum" data-direct></p><span class="meter"><i data-direct-bar></i></span><p data-direct-how></p></div>
+          <div class="best">${t("Via partner, med 12 månaders licens", "Through a partner, with a 12-month license", "h3")}<p class="calc-sum" data-partner></p><span class="meter"><i data-partner-bar></i></span><p data-partner-how></p></div>
+        </div>
+      </div>
+      ${t("Priserna är exklusive moms. Sandlådor och testmiljöer räknas inte.", "Prices exclude VAT. Sandboxes and test environments do not count.", "p", 'class="g-cap"')}` },
+    { type: "faq", alt: true, title: ["Vanliga frågor", "Common questions"], items: [
       ["Direkt eller via partner?", "Direct or through a partner?", "Direkt av oss köper ni ett månadsabonnemang som dras från ert kort varje månad och kan sägas upp när som helst. Vill ni ha årspriset, 20 % lägre, köper ni licensen för 12 månader i taget via er Business Central-partner, som också hjälper er att komma igång. Har ni ingen partner, eller är er partner inte med ännu, <a href=\"kontakt.html?amne=license\">kontakta oss</a> så hjälper vi er.",
         "Directly from us you buy a monthly subscription that is charged to your card every month and can be cancelled at any time. For the yearly price, 20% lower, buy the license 12 months at a time through your Business Central partner, who also helps you get started. If you have no partner, or your partner is not on board yet, <a href=\"kontakt.html?amne=license\">contact us</a> and we will help."],
       ["Vad räknas som produktionsmiljö?", "What counts as a production environment?", "En miljö som Business Central anger som produktion. Sandlådor räknas inte. Har ni flera tenanter behöver varje tenant en egen licens.",
