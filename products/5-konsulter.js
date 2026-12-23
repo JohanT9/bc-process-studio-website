@@ -1,5 +1,5 @@
 // För vem: konsulter och partner. Bygger på guiderna Arbeta med flera kunder, Dokumentmallar och Ny version.
-module.exports = () => ({
+module.exports = ({ t, meter }) => ({
   file: "konsulter.html", cls: "p-doc", current: "who1",
   title: ["Konsulter och partner", "Consultants and partners"],
   desc: ["BC Process Studio för Business Central-konsulter och partner: dokumentation, tester och felrapporter till varje kund, i ett eget bibliotek per kund.",
@@ -9,6 +9,13 @@ module.exports = () => ({
   lead: ["Spela in processen när du ändå sätter upp den hos kunden. Varje kund får ett eget bibliotek med dokument, tester och felrapporter.",
     "Record the process while you set it up for the customer anyway. Every customer gets its own library with documents, tests and bug reports."],
   guide: ["guide-kunder.html", "Läs guiden om flera kunder", "Read the guide on several customers"],
+  exLabel: ["Exempel på översikten med tre kunder och hur många processer som är klara hos varje", "Example of the overview with three customers and how many processes are ready at each"],
+  example: `<h3>${t("1 kund har fel att rätta", "1 customer has errors to fix")}</h3>
+      <p class="sub">${t("Översikt · Kunder", "Overview · Customers")}</p>
+      <ul class="cust">${[["Demokund AB", 14, 16, 0, 2], ["Testbolaget AB", 6, 11, 2, 0], ["Exempelhandel AB", 9, 9, 0, 0]].map(([name, done, total, fix, mine]) =>
+        `<li><b>${name}</b><span class="rd">${t(`${done} av ${total} klara för go‑live`, `${done} of ${total} ready for go‑live`)}${meter(done, total)}</span><span class="tags">${
+          fix ? t(`${fix} fel att rätta`, `${fix} errors to fix`, "span", 'class="st no"') : ""}${mine ? t(`${mine} tester till dig`, `${mine} tests for you`, "span", 'class="st skip"') : ""}${
+          fix || mine ? "" : t("✓ Allt klart", "✓ All ready", "span", 'class="st ok"')}</span></li>`).join("")}</ul>`,
   blocks: [
     { type: "steps", title: ["Så passar det i uppdraget", "How it fits the assignment"], items: [
       ["Sätt upp och spela in", "Set up and record", "Arbeta i kundens Business Central som vanligt. Inspelningen blir ett dokument med steg och skärmbilder.",

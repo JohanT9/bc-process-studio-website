@@ -15,9 +15,14 @@ function helpers() {
     en[key] = eng;
     return `<${tag}${attrs ? " " + attrs : ""} data-i18n="${key}">${esc(sv)}</${tag}>`;
   };
+  // Ring med ett tal i mitten: value av total. Fylls när den syns (grafik.js).
+  const ring = (value, total) => `<div class="gring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" pathLength="100"/><circle class="v" cx="60" cy="60" r="52" pathLength="100" style="--v:${(100 * value / total).toFixed(1)}"/></svg><div><b data-count="${value}">${value}</b>${t(`av ${total}`, `of ${total}`)}</div></div>`;
+  const meter = (value, total) => `<span class="meter"><i style="--w:${(100 * value / total).toFixed(1)}%"></i></span>`;
+  // En ruta per sak: done fyllda, resten streckade.
+  const units = (done, total) => `<span class="unit" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i style="--n:${i}"${i < done ? "" : ' class="left"'}></i>`).join("")}</span>`;
   // [X] och liknande platshållare i exempelbilden.
   const ph = (sv = "[X]", eng = sv) => t(sv, eng, "span", 'class="ph"');
-  return { en, t, ph };
+  return { en, t, ph, ring, meter, units };
 }
 
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
@@ -188,6 +193,7 @@ function page(g, h) {
 <link rel="stylesheet" href="guide.css">
 <link rel="stylesheet" href="site-nav.css">
 <link rel="stylesheet" href="produkt.css">
+<link rel="stylesheet" href="grafik.css">
 </head>
 <body class="${g.cls}">
 <!-- Byggd av build-products.js från products/${g.src}. Ändra där och kör node build-products.js. -->
@@ -221,7 +227,7 @@ function page(g, h) {
 
 ${g.example ? `<div class="wrap p-shot">
   <figure class="p-frame" style="margin:0">
-    <div class="p-ex" role="img" data-i18n-attr="aria-label:ex_label" aria-label="${g.exLabel[0]}">
+    <div class="p-ex" data-draw role="img" data-i18n-attr="aria-label:ex_label" aria-label="${g.exLabel[0]}">
       ${t("Exempel", "Example", "span", 'class="ex"')}
       ${g.example}
     </div>
@@ -264,10 +270,11 @@ ${g.noFinal ? "" : `<section class="final" style="margin-top:0">
 window.GUIDE_EN = ${JSON.stringify(Object.assign({
     _title: g.title[1] + " – BC Process Studio", _desc: g.desc[1],
     nav_label: "Site", ex_label: g.exLabel ? g.exLabel[1] : ""
-  }, h.en), null, 0).replace(/</g, "\\u003c")};
+  }, g.strings, h.en), null, 0).replace(/</g, "\\u003c")};
 </script>
 <script src="guide.js"></script>
-<script src="site-menu.js"></script>${g.script ? `\n<script src="${g.script}"></script>` : ""}
+<script src="site-menu.js"></script>
+<script src="grafik.js"></script>${g.script ? `\n<script src="${g.script}"></script>` : ""}
 </body>
 </html>
 `;

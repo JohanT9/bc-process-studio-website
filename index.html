@@ -80,7 +80,7 @@ section{padding:92px 0}
 .trust li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal-400)}
 
 /* Mock BC window */
-.stage{position:relative;padding:10px 0 70px}
+.stage{position:relative;padding:10px 0 0}
 .bcwin{background:#fff;color:#1b1b1b;border-radius:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12);overflow:hidden;font-size:11.5px;line-height:1.35;transform:perspective(1600px) rotateY(-5deg) rotateX(2deg);transform-origin:left center}
 .bc-top{background:var(--teal-600);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px;font-weight:600}
 .bc-top i{width:14px;height:14px;display:grid;grid-template-columns:repeat(3,3px);gap:2px;flex:none}
@@ -93,9 +93,6 @@ section{padding:92px 0}
 .bc-tabs .on{color:var(--teal-600);border-color:var(--teal-600);font-weight:600}
 .bc-actions{display:flex;gap:6px;padding:8px 16px;background:#f8f8f8;border-bottom:1px solid #e9e9e9}
 .bc-actions span{padding:4px 9px;border-radius:4px;color:#333;position:relative}
-.bc-actions .hit{background:var(--teal-50);color:var(--teal-700);font-weight:600;box-shadow:0 0 0 2px var(--amber)}
-.bc-actions .hit::after{content:"";position:absolute;inset:-6px;border-radius:8px;border:2px solid var(--amber);animation:ping 2s ease-out infinite}
-@keyframes ping{0%{opacity:.9;transform:scale(.9)}80%,100%{opacity:0;transform:scale(1.35)}}
 .fast{margin:12px 16px 0;border-top:1px solid #dedede}
 .fast h4{margin:0;padding:8px 0 6px;font-size:12.5px;font-weight:600;color:#222}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px;padding-bottom:10px}
@@ -110,11 +107,8 @@ section{padding:92px 0}
 .rec-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:600}
 .rec-dot{width:9px;height:9px;border-radius:50%;background:#ff5a5f;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.25}}
-.rec-head time{margin-left:auto;font-family:var(--mono);font-weight:400;opacity:.7}
 .rec ol{list-style:none;margin:0;padding:8px 10px;display:grid;gap:6px}
-.rec li{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:7px;padding:7px 9px;opacity:0;animation:stepin 9s infinite}
-.rec li:nth-child(1){animation-delay:.3s}.rec li:nth-child(2){animation-delay:1.4s}.rec li:nth-child(3){animation-delay:2.5s}.rec li:nth-child(4){animation-delay:3.6s}
-@keyframes stepin{0%{opacity:0;transform:translateY(8px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.rec li{display:flex;gap:9px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:7px;padding:7px 9px}
 .rec li i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;background:var(--teal-400);color:#04282b;font-weight:700;font-size:10.5px;display:grid;place-items:center}
 .rec li small{display:block;color:rgba(255,255,255,.55);font-size:10.5px}
 .rec li div{flex:1;min-width:0}
@@ -190,7 +184,6 @@ footer p{max-width:70ch}
 .sec-head.center .lead{margin-inline:auto}
 .steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .steps3 li{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius);padding:28px 26px;display:grid;gap:10px;align-content:start}
-.steps3 .num{width:40px;height:40px;border-radius:12px;background:linear-gradient(150deg,var(--teal-400),var(--teal-600));color:#fff;font-weight:700;display:grid;place-items:center;margin-bottom:6px}
 .steps3 h3{font-size:1.2rem;font-weight:650}
 .steps3 p{color:var(--ink-2)}
 
@@ -233,10 +226,6 @@ footer p{max-width:70ch}
 .bf-err::before{content:"!";flex:none;width:12px;height:12px;border-radius:50%;background:#d13438;color:#fff;font-size:9px;display:grid;place-items:center}
 .ready{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;display:grid;gap:14px}
 .ready-k{font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
-.ready-big{font-size:1.08rem;color:var(--ink-2)}
-.ready-big b{font-size:2.6rem;font-weight:300;color:var(--ink);line-height:1;margin-right:4px}
-.ready-bar{height:10px;border-radius:99px;background:var(--line-2);overflow:hidden}
-.ready-bar span{display:block;height:100%;background:var(--green);border-radius:99px}
 .ready ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ready li{display:flex;justify-content:space-between;gap:12px;background:var(--bg);border-radius:9px;padding:10px 14px;font-size:.92rem}
 .ready li b{font-weight:650}
@@ -302,11 +291,9 @@ footer p{max-width:70ch}
   .wrap{width:calc(100% - 32px)}
   .top .wrap{gap:10px}.brand span{display:none}
   .fields{grid-template-columns:1fr}
-  .rec{position:relative;right:auto;bottom:auto;width:100%;margin-top:14px}
   .suite li{grid-template-columns:22px minmax(0,1fr) auto}
   .suite li small{display:none}
   .suite .chg{white-space:normal;text-align:right}
-  .stage{padding-bottom:80px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -315,6 +302,7 @@ footer p{max-width:70ch}
 }
 </style>
 <link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="grafik.css?v=9ee7268c">
 </head>
 <body>
 
@@ -383,17 +371,18 @@ footer p{max-width:70ch}
       </ul>
     </div>
 
-    <div class="stage" aria-hidden="true">
+    <div class="stage">
+      <div class="film" data-scene="rec" aria-hidden="true">
       <div class="bcwin">
         <div class="bc-top"><i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>Dynamics 365 Business Central<span class="pill" data-i18n="m_search">Sök</span></div>
         <div class="bc-crumb" data-i18n="m_crumb">Försäljningsorder</div>
-        <div class="bc-title">SO-1042 · Demokund AB</div>
+        <div class="bc-title">SO-1042</div>
         <div class="bc-tabs"><span data-i18n="m_tab1">Start</span><span class="on" data-i18n="m_tab2">Bokföring</span><span data-i18n="m_tab3">Förbered</span><span data-i18n="m_tab4">Order</span><span data-i18n="m_tab5">Fler alternativ</span></div>
         <div class="bc-actions"><span class="hit" data-i18n="m_a1">Bokför…</span><span data-i18n="m_a2">Bokför och skicka</span><span data-i18n="m_a3">Förhandsgranska</span></div>
         <div class="fast">
           <h4 data-i18n="m_f1">Allmänt</h4>
           <div class="fields">
-            <div><span data-i18n="m_l1">Kundnamn</span><b>Demokund AB</b></div>
+            <div><span data-i18n="m_l1">Kundnamn</span><b data-f="name">Demokund AB</b></div>
             <div><span data-i18n="m_l2">Bokföringsdatum</span><b>2026-11-11</b></div>
             <div><span data-i18n="m_l3">Externt dokumentnr</span><b>PO-7781</b></div>
             <div><span>Status</span><b data-i18n="m_v1">Öppen</b></div>
@@ -404,7 +393,7 @@ footer p{max-width:70ch}
           <table class="grid">
             <thead><tr><th data-i18n="m_c1">Nr</th><th data-i18n="m_c2">Beskrivning</th><th data-i18n="m_c3">Antal</th><th data-i18n="m_c4">Radbelopp</th></tr></thead>
             <tbody>
-              <tr><td>1000</td><td data-i18n="m_r1">Cykel, standard</td><td>12</td><td>47 880,00</td></tr>
+              <tr><td>1000</td><td data-i18n="m_r1">Cykel, standard</td><td data-f="qty">12</td><td data-f="sum">47 880,00</td></tr>
               <tr><td>1100</td><td data-i18n="m_r2">Framhjul</td><td>4</td><td>3 960,00</td></tr>
               <tr><td>1200</td><td data-i18n="m_r3">Bakhjul</td><td>4</td><td>4 720,00</td></tr>
             </tbody>
@@ -412,15 +401,38 @@ footer p{max-width:70ch}
         </div>
       </div>
       <div class="rec">
-        <div class="rec-head"><span class="rec-dot"></span><span data-i18n="m_rec">Spelar in en process</span><time>00:42</time></div>
+        <div class="rec-head"><span class="rec-dot"></span><span class="h-rec" data-i18n="m_rec">Spelar in en process</span><span class="h-test">BC Process Studio Player</span></div>
         <p class="rec-sec" data-i18n="m_sec">Skapa order</p>
         <ol>
           <li><i>1</i><div><span data-i18n="m_s1">Öppna sidan Försäljningsorder</span><small data-i18n="m_s1b">Försäljningsorder</small></div><b class="thumb"></b></li>
           <li><i>2</i><div><span data-i18n="m_s2">Ange Demokund AB i Kundnamn</span><small data-i18n="m_s1b">Försäljningsorder</small></div><b class="thumb"></b></li>
-          <li><i>3</i><div><span data-i18n="m_s3">Ange 12 i Antal</span><small data-i18n="m_s3b">Rader · steget skrevs om</small></div><b class="thumb"></b></li>
-          <li><i>4</i><div><span data-i18n="m_s4">Välj Bokför…</span><small data-i18n="m_s4b">Senaste steget · Ny sektion efter · Ta inte med</small></div><b class="thumb"></b></li>
+          <li><i>3</i><div><span data-i18n="m_s3">Ange 12 i Antal</span><small data-i18n="m_f2">Rader</small></div><b class="thumb"></b></li>
+          <li><i>4</i><div><span data-i18n="m_s4">Välj Bokför…</span><small data-i18n="m_s1b">Försäljningsorder</small></div><b class="thumb"></b></li>
         </ol>
-        <div class="rec-foot"><span data-i18n="m_stop">Avsluta och spara</span></div>
+        <div class="rec-foot"><span class="h-rec" data-i18n="m_stop">Avsluta och spara</span><span class="h-test" data-i18n="m_play">Spelar upp testet</span></div>
+      </div>
+        <div class="fdoc">
+          <header><b data-i18n="d_m_title">Skapa och bokföra försäljningsorder</b><small data-i18n="m_dmeta">Processdokument, version 1</small></header>
+          <ol><li class="on"><i>1</i><span data-i18n="m_d1">Öppna sidan <b>Försäljningsorder</b> och välj <b>Ny</b>.</span><b class="fpic" style="--y:14px"></b></li><li class="on"><i>2</i><span data-i18n="m_d2">Ange <b>Demokund AB</b> i fältet <b>Kundnamn</b>.</span><b class="fpic" style="--y:22px"></b></li><li class="on"><i>3</i><span data-i18n="m_d3">Ange <b>12</b> i <b>Antal</b> på raden.</span><b class="fpic" style="--y:44px"></b></li><li class="on"><i>4</i><span data-i18n="m_d4">Välj <b>Bokför…</b> och bekräfta.</span><b class="fpic" style="--y:14px"></b></li></ol>
+          <span class="stamp on" data-i18n="m_stamp">Granskad</span>
+        </div>
+        <div class="flive">
+          <p data-i18n="m_live">11 av 14 processer är redo för go‑live</p>
+          <div class="gring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" pathLength="100"/><circle class="v" cx="60" cy="60" r="52" pathLength="100" style="--v:78.6"/></svg><div><b data-count="11">11</b><span data-i18n="m_of14">av 14</span></div></div>
+          <ul>
+            <li><span data-i18n="g_m_1">Granskade</span><b>13 / 14</b><span class="meter"><i style="--w:92.9%"></i></span></li>
+            <li><span data-i18n="g_m_2">Testade och godkända</span><b>12 / 14</b><span class="meter"><i style="--w:85.7%"></i></span></li>
+            <li><span data-i18n="g_m_3">Öppna felrapporter</span><b>1</b></li>
+          </ul>
+        </div>
+        <span class="cursor"><svg viewBox="0 0 24 24"><path d="M4 2l15 11.500-6.800.9 3.900 7.200-3.200 1.700-3.800-7.300L4 20.500z" fill="#fff" stroke="#0e2326" stroke-width="1.500" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="film-nav" role="group" aria-label="Visa ett steg i exemplet" data-i18n-attr="aria-label:m_nav">
+        <button type="button" data-go="rec" aria-pressed="true" data-i18n="m_go1">Spela in</button>
+        <button type="button" data-go="doc" aria-pressed="false" data-i18n="m_go2">Dokumentera</button>
+        <button type="button" data-go="test" aria-pressed="false" data-i18n="m_go3">Testa</button>
+        <button type="button" data-go="live" aria-pressed="false" data-i18n="m_go4">Gå live</button>
+        <button type="button" class="film-pause" aria-label="Pausa"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
       </div>
     </div>
   </div>
@@ -433,10 +445,14 @@ footer p{max-width:70ch}
       <h2 data-i18n="f_title">Från inspelad process till go-live</h2>
       <p class="lead" data-i18n="f_lead">Tre steg som bygger på samma inspelning.</p>
     </div>
-    <ol class="steps3">
-      <li class="reveal"><span class="num">1</span><h3 data-i18n="f1_t">Spela in</h3><p data-i18n="f1_p">Arbeta som vanligt. Stegen skrivs med skärmbilder, och du granskar och delar dokumentet.</p></li>
-      <li class="reveal"><span class="num">2</span><h3 data-i18n="f2_t">Testa</h3><p data-i18n="f2_p">Låt Player spela upp processen i Business Central, eller gör stegen själv. Fel blir en färdig felrapport.</p></li>
-      <li class="reveal"><span class="num">3</span><h3 data-i18n="f3_t">Gå live</h3><p data-i18n="f3_p">Se vilka processer som är granskade, testade och utan öppna fel, och vad som återstår.</p></li>
+    <div class="flow" data-draw role="img" data-i18n-attr="aria-label:fl_alt" aria-label="Inspelningen blir ett dokument, dokumentet blir ett test. Ett fel blir en felrapport och testas igen när det är rättat. Godkända processer är redo för go-live, och testas igen när Business Central uppdateras.">
+      <svg class="f-wide" viewBox="0 0 1080 350" aria-hidden="true"><g transform="translate(0 108)"><g class="nd" style="--d:0s"><rect x="0" y="0" width="130" height="100" rx="7" fill="#fff" stroke="#c4d4d6"/><path d="M0 17V7a7 7 0 0 1 7-7h116a7 7 0 0 1 7 7v10z" fill="#006f75"/><rect x="12" y="30" width="40" height="6" rx="3" fill="#d5e0e1"/><rect x="12" y="46" width="30" height="6" rx="3" fill="#d5e0e1"/><rect x="12" y="62" width="36" height="6" rx="3" fill="#d5e0e1"/><rect x="62" y="26" width="56" height="13" rx="3" fill="none" stroke="#f2a900" stroke-width="2.500"/><rect x="62" y="52" width="60" height="42" rx="6" fill="#0d1b2a"/><circle cx="72" cy="62" r="4" fill="#ff5a5f"/><rect x="80" y="59" width="34" height="6" rx="3" fill="#fff"/><rect x="68" y="72" width="46" height="6" rx="3" fill="#4d6474"/><rect x="68" y="82" width="38" height="6" rx="3" fill="#4d6474"/></g></g><text class="nt" x="65" y="236" text-anchor="middle" style="--d:0s" data-i18n="fl_rec">Inspelning</text><g transform="translate(196 108)"><g class="nd" style="--d:0.4s"><rect x="22" y="0" width="86" height="100" rx="6" fill="#fff" stroke="#c4d4d6"/><rect x="32" y="12" width="52" height="8" rx="3" fill="#0e2326"/><rect x="32" y="26" width="66" height="3" fill="#00838a"/><circle cx="37" cy="42" r="5" fill="#8dd6d6"/><circle cx="37" cy="62" r="5" fill="#8dd6d6"/><circle cx="37" cy="82" r="5" fill="#8dd6d6"/><rect x="46" y="39" width="20" height="6" rx="3" fill="#d5e0e1"/><rect x="46" y="59" width="16" height="6" rx="3" fill="#d5e0e1"/><rect x="46" y="79" width="20" height="6" rx="3" fill="#d5e0e1"/><rect x="74" y="34" width="24" height="15" rx="2" fill="#eef8f8" stroke="#c4d4d6"/><rect x="77" y="39" width="12" height="6" rx="1.500" fill="none" stroke="#e8434f" stroke-width="1.800"/><rect x="74" y="54" width="24" height="15" rx="2" fill="#eef8f8" stroke="#c4d4d6"/><rect x="83" y="59" width="12" height="6" rx="1.500" fill="none" stroke="#e8434f" stroke-width="1.800"/><rect x="74" y="74" width="24" height="15" rx="2" fill="#eef8f8" stroke="#c4d4d6"/><rect x="78" y="79" width="12" height="6" rx="1.500" fill="none" stroke="#e8434f" stroke-width="1.800"/></g></g><text class="nt" x="261" y="236" text-anchor="middle" style="--d:0.4s" data-i18n="fl_doc">Dokument</text><g transform="translate(385 108)"><g class="nd" style="--d:0.8s"><rect x="8" y="0" width="114" height="100" rx="9" fill="#0d1b2a"/><rect x="20" y="12" width="62" height="6" rx="3" fill="#fff"/><rect x="18" y="28" width="94" height="18" rx="5" fill="#25384a"/><circle cx="29" cy="37" r="6" fill="#5fd38d"/><path d="M26 37l2.300 2.300 4-4.500" fill="none" stroke="#0d1b2a" stroke-width="1.800"/><rect x="18" y="50" width="94" height="18" rx="5" fill="#25384a"/><circle cx="29" cy="59" r="6" fill="#5fd38d"/><path d="M26 59l2.300 2.300 4-4.500" fill="none" stroke="#0d1b2a" stroke-width="1.800"/><rect x="18" y="72" width="94" height="18" rx="5" fill="#25384a"/><circle cx="29" cy="81" r="6" fill="#5fd38d"/><path d="M26 81l2.300 2.300 4-4.500" fill="none" stroke="#0d1b2a" stroke-width="1.800"/><rect x="42" y="34" width="56" height="6" rx="3" fill="#8fa3b3"/><rect x="42" y="56" width="44" height="6" rx="3" fill="#8fa3b3"/><rect x="42" y="78" width="50" height="6" rx="3" fill="#8fa3b3"/></g></g><text class="nt" x="450" y="236" text-anchor="middle" style="--d:0.8s" data-i18n="fl_test">Test</text><g transform="translate(612 108)"><g class="nd" style="--d:1.6s"><rect x="0" y="0" width="130" height="100" rx="7" fill="#fff" stroke="#c4d4d6"/><path d="M0 17V7a7 7 0 0 1 7-7h116a7 7 0 0 1 7 7v10z" fill="#006f75"/><rect x="14" y="28" width="102" height="60" rx="6" fill="#fdecee" stroke="#c4314b" stroke-width="2"/><circle cx="32" cy="47" r="9" fill="#c4314b"/><path d="M32 42v6M32 51.500v.5" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><rect x="48" y="39" width="56" height="6" rx="3" fill="#d98a98"/><rect x="48" y="50" width="42" height="6" rx="3" fill="#d98a98"/><rect x="80" y="68" width="28" height="12" rx="3" fill="#c4314b"/></g></g><text class="nt" x="677" y="236" text-anchor="middle" style="--d:1.6s" data-i18n="fl_bug">Felrapport</text><g transform="translate(866 108)"><g class="nd" style="--d:2.4s"><circle cx="65" cy="50" r="46" fill="#fff" stroke="#d7efef" stroke-width="12"/><circle cx="65" cy="50" r="46" fill="none" stroke="#00838a" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="79 100" transform="rotate(-90 65 50)"/><path d="M47 51l13 13 24-27" fill="none" stroke="#00838a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g><text class="nt" x="931" y="236" text-anchor="middle" style="--d:2.4s" data-i18n="fl_live">Go-live</text><path class="ln" pathLength="1" d="M140 158H196" style="--d:0.2s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(206 158) rotate(0)" style="--d:0.2s"/><path class="ln" pathLength="1" d="M316 158H372" style="--d:0.6s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(383 158) rotate(0)" style="--d:0.6s"/><path class="ln err" pathLength="1" d="M518 140H598" style="--d:1.3s"/><path class="ah err" d="M0 0L-11 -6.500V6.500Z" transform="translate(608 140) rotate(0)" style="--d:1.3s"/><path class="ln" pathLength="1" d="M602 178H524" style="--d:1.9s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(514 178) rotate(180)" style="--d:1.9s"/><path class="ln" pathLength="1" d="M450 96C450 22 520 22 640 22H760C880 22 931 34 931 82" style="--d:2.1s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(931 94) rotate(90)" style="--d:2.1s"/><path class="ln" pathLength="1" d="M931 250C931 312 880 312 760 312H600C500 312 450 312 450 256" style="--d:2.9s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(450 246) rotate(-90)" style="--d:2.9s"/><text class="lt" x="563" y="128" text-anchor="middle" style="--d:1.3s" data-i18n="fl_l1">Fel</text><text class="lt" x="563" y="199" text-anchor="middle" style="--d:1.9s" data-i18n="fl_l2">Rättat</text><text class="lt" x="700" y="12" text-anchor="middle" style="--d:2.1s" data-i18n="fl_l3">Godkänt</text><text class="lt" x="690" y="336" text-anchor="middle" style="--d:2.9s" data-i18n="fl_l4">Business Central uppdateras: testa igen</text></svg>
+      <svg class="f-tall" viewBox="0 0 360 620" aria-hidden="true"><g transform="translate(0 8)"><g class="nd" style="--d:0s"><rect x="0" y="0" width="130" height="100" rx="7" fill="#fff" stroke="#c4d4d6"/><path d="M0 17V7a7 7 0 0 1 7-7h116a7 7 0 0 1 7 7v10z" fill="#006f75"/><rect x="12" y="30" width="40" height="6" rx="3" fill="#d5e0e1"/><rect x="12" y="46" width="30" height="6" rx="3" fill="#d5e0e1"/><rect x="12" y="62" width="36" height="6" rx="3" fill="#d5e0e1"/><rect x="62" y="26" width="56" height="13" rx="3" fill="none" stroke="#f2a900" stroke-width="2.500"/><rect x="62" y="52" width="60" height="42" rx="6" fill="#0d1b2a"/><circle cx="72" cy="62" r="4" fill="#ff5a5f"/><rect x="80" y="59" width="34" height="6" rx="3" fill="#fff"/><rect x="68" y="72" width="46" height="6" rx="3" fill="#4d6474"/><rect x="68" y="82" width="38" height="6" rx="3" fill="#4d6474"/></g></g><text class="nt" x="65" y="136" text-anchor="middle" style="--d:0s" data-i18n="fl_rec">Inspelning</text><g transform="translate(230 8)"><g class="nd" style="--d:0.4s"><rect x="22" y="0" width="86" height="100" rx="6" fill="#fff" stroke="#c4d4d6"/><rect x="32" y="12" width="52" height="8" rx="3" fill="#0e2326"/><rect x="32" y="26" width="66" height="3" fill="#00838a"/><circle cx="37" cy="42" r="5" fill="#8dd6d6"/><circle cx="37" cy="62" r="5" fill="#8dd6d6"/><circle cx="37" cy="82" r="5" fill="#8dd6d6"/><rect x="46" y="39" width="20" height="6" rx="3" fill="#d5e0e1"/><rect x="46" y="59" width="16" height="6" rx="3" fill="#d5e0e1"/><rect x="46" y="79" width="20" height="6" rx="3" fill="#d5e0e1"/><rect x="74" y="34" width="24" height="15" rx="2" fill="#eef8f8" stroke="#c4d4d6"/><rect x="77" y="39" width="12" height="6" rx="1.500" fill="none" stroke="#e8434f" stroke-width="1.800"/><rect x="74" y="54" width="24" height="15" rx="2" fill="#eef8f8" stroke="#c4d4d6"/><rect x="83" y="59" width="12" height="6" rx="1.500" fill="none" stroke="#e8434f" stroke-width="1.800"/><rect x="74" y="74" width="24" height="15" rx="2" fill="#eef8f8" stroke="#c4d4d6"/><rect x="78" y="79" width="12" height="6" rx="1.500" fill="none" stroke="#e8434f" stroke-width="1.800"/></g></g><text class="nt" x="295" y="136" text-anchor="middle" style="--d:0.4s" data-i18n="fl_doc">Dokument</text><g transform="translate(0 216)"><g class="nd" style="--d:0.8s"><rect x="8" y="0" width="114" height="100" rx="9" fill="#0d1b2a"/><rect x="20" y="12" width="62" height="6" rx="3" fill="#fff"/><rect x="18" y="28" width="94" height="18" rx="5" fill="#25384a"/><circle cx="29" cy="37" r="6" fill="#5fd38d"/><path d="M26 37l2.300 2.300 4-4.500" fill="none" stroke="#0d1b2a" stroke-width="1.800"/><rect x="18" y="50" width="94" height="18" rx="5" fill="#25384a"/><circle cx="29" cy="59" r="6" fill="#5fd38d"/><path d="M26 59l2.300 2.300 4-4.500" fill="none" stroke="#0d1b2a" stroke-width="1.800"/><rect x="18" y="72" width="94" height="18" rx="5" fill="#25384a"/><circle cx="29" cy="81" r="6" fill="#5fd38d"/><path d="M26 81l2.300 2.300 4-4.500" fill="none" stroke="#0d1b2a" stroke-width="1.800"/><rect x="42" y="34" width="56" height="6" rx="3" fill="#8fa3b3"/><rect x="42" y="56" width="44" height="6" rx="3" fill="#8fa3b3"/><rect x="42" y="78" width="50" height="6" rx="3" fill="#8fa3b3"/></g></g><text class="nt" x="65" y="344" text-anchor="middle" style="--d:0.8s" data-i18n="fl_test">Test</text><g transform="translate(230 216)"><g class="nd" style="--d:1.6s"><rect x="0" y="0" width="130" height="100" rx="7" fill="#fff" stroke="#c4d4d6"/><path d="M0 17V7a7 7 0 0 1 7-7h116a7 7 0 0 1 7 7v10z" fill="#006f75"/><rect x="14" y="28" width="102" height="60" rx="6" fill="#fdecee" stroke="#c4314b" stroke-width="2"/><circle cx="32" cy="47" r="9" fill="#c4314b"/><path d="M32 42v6M32 51.500v.5" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><rect x="48" y="39" width="56" height="6" rx="3" fill="#d98a98"/><rect x="48" y="50" width="42" height="6" rx="3" fill="#d98a98"/><rect x="80" y="68" width="28" height="12" rx="3" fill="#c4314b"/></g></g><text class="nt" x="295" y="344" text-anchor="middle" style="--d:1.6s" data-i18n="fl_bug">Felrapport</text><g transform="translate(0 452)"><g class="nd" style="--d:2.4s"><circle cx="65" cy="50" r="46" fill="#fff" stroke="#d7efef" stroke-width="12"/><circle cx="65" cy="50" r="46" fill="none" stroke="#00838a" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="79 100" transform="rotate(-90 65 50)"/><path d="M47 51l13 13 24-27" fill="none" stroke="#00838a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></g><text class="nt" x="65" y="580" text-anchor="middle" style="--d:2.4s" data-i18n="fl_live">Go-live</text><path class="ln" pathLength="1" d="M140 58H238" style="--d:0.2s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(249 58) rotate(0)" style="--d:0.2s"/><path class="ln" pathLength="1" d="M295 146C295 186 65 160 65 200" style="--d:0.6s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(65 212) rotate(90)" style="--d:0.6s"/><path class="ln err" pathLength="1" d="M132 250H216" style="--d:1.3s"/><path class="ah err" d="M0 0L-11 -6.500V6.500Z" transform="translate(226 250) rotate(0)" style="--d:1.3s"/><path class="ln" pathLength="1" d="M220 286H138" style="--d:1.9s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(128 286) rotate(180)" style="--d:1.9s"/><path class="ln" pathLength="1" d="M50 356V432" style="--d:2.1s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(50 443) rotate(90)" style="--d:2.1s"/><path class="ln" pathLength="1" d="M128 502C200 502 200 390 88 362" style="--d:2.9s"/><path class="ah" d="M0 0L-11 -6.500V6.500Z" transform="translate(80 360) rotate(195)" style="--d:2.9s"/><text class="lt" x="178" y="238" text-anchor="middle" style="--d:1.3s" data-i18n="fl_l1">Fel</text><text class="lt" x="178" y="308" text-anchor="middle" style="--d:1.9s" data-i18n="fl_l2">Rättat</text><text class="lt" x="58" y="400" text-anchor="start" style="--d:2.1s" data-i18n="fl_l3">Godkänt</text><text class="lt" x="196" y="440" text-anchor="start" style="--d:2.9s" data-i18n="fl_l5">Business Central</text><text class="lt" x="196" y="460" text-anchor="start" style="--d:2.9s" data-i18n="fl_l6">uppdateras: testa igen</text></svg>
+    </div>
+    <ol class="steps3 plain">
+      <li class="reveal"><h3 data-i18n="f1_t">Spela in</h3><p data-i18n="f1_p">Arbeta som vanligt. Stegen skrivs med skärmbilder, och du granskar och delar dokumentet.</p></li>
+      <li class="reveal"><h3 data-i18n="f2_t">Testa</h3><p data-i18n="f2_p">Låt Player spela upp processen i Business Central, eller gör stegen själv. Fel blir en färdig felrapport.</p></li>
+      <li class="reveal"><h3 data-i18n="f3_t">Gå live</h3><p data-i18n="f3_p">Se vilka processer som är granskade, testade och utan öppna fel, och vad som återstår.</p></li>
     </ol>
     <p class="sec-more center reveal"><a class="more" href="guider.html" data-i18n="gd_all">Se hur du gör i guiderna →</a></p>
   </div>
@@ -549,10 +565,9 @@ footer p{max-width:70ch}
         <a class="more" href="go-live.html" data-i18n="g_more">Läs mer om go-live →</a>
       </div>
       <div class="prod-art" aria-hidden="true">
-        <div class="ready">
+        <div class="ready" data-draw>
           <p class="ready-k" data-i18n="g_m_k">Go-live-analys</p>
-          <p class="ready-big"><b>9</b> <span data-i18n="g_m_of">av 14 processer är redo för go-live</span></p>
-          <div class="ready-bar"><span style="width:64%"></span></div>
+          <div class="ready-top"><div class="gring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" pathLength="100"/><circle class="v" cx="60" cy="60" r="52" pathLength="100" style="--v:64.3"/></svg><div><b data-count="9">9</b><span data-i18n="m_of14">av 14</span></div></div><p class="ready-big" data-i18n="g_m_of">9 av 14 processer är redo för go‑live</p></div>
           <ul>
             <li><span data-i18n="g_m_1">Granskade</span><b>12 / 14</b></li>
             <li><span data-i18n="g_m_2">Testade och godkända</span><b>10 / 14</b></li>
@@ -744,11 +759,35 @@ const EN = {
   m_s1b: "Sales Order",
   m_s2: "Enter Demokund AB in Customer Name",
   m_s3: "Enter 12 in Quantity",
-  m_s3b: "Lines · step rewritten",
   m_s4: "Choose Post…",
-  m_s4b: "Latest step · New section after · Leave out",
   foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365 and Business Central are trademarks of the Microsoft group of companies.",
   m_stop: "Finish and save",
+  m_play: "Playing the test",
+  m_dmeta: "Process document, version 1",
+  m_stamp: "Reviewed",
+  m_live: "11 of 14 processes are ready for go‑live",
+  m_of14: "of 14",
+  m_d1: "Open the <b>Sales Order</b> page and choose <b>New</b>.",
+  m_d2: "Enter <b>Demokund AB</b> in the <b>Customer Name</b> field.",
+  m_d3: "Enter <b>12</b> in <b>Quantity</b> on the line.",
+  m_d4: "Choose <b>Post…</b> and confirm.",
+  m_nav: "Show a step in the example",
+  m_go1: "Record",
+  m_go2: "Document",
+  m_go3: "Test",
+  m_go4: "Go live",
+  fl_rec: "Recording",
+  fl_doc: "Document",
+  fl_test: "Test",
+  fl_bug: "Bug report",
+  fl_live: "Go-live",
+  fl_l1: "Error",
+  fl_l2: "Fixed",
+  fl_l3: "Passed",
+  fl_l4: "Business Central is updated: test again",
+  fl_l5: "Business Central",
+  fl_l6: "is updated: test again",
+  fl_alt: "The recording becomes a document, and the document becomes a test. An error becomes a bug report and is tested again once fixed. Passed processes are ready for go-live, and are tested again when Business Central is updated.",
   f_eyebrow: "How it works",
   f_title: "From recorded process to go-live",
   f_lead: "Three steps, all from the same recording.",
@@ -825,7 +864,7 @@ const EN = {
   g_lead: "See what is waiting for you, what you are waiting for from others and how many processes are ready. Share a report that starts with the answer.",
   g_more: "Read more about go-live →",
   g_m_k: "Go-live analysis",
-  g_m_of: "of 14 processes are ready for go-live",
+  g_m_of: "9 of 14 processes are ready for go‑live",
   g_m_1: "Reviewed",
   g_m_2: "Tested and passed",
   g_m_3: "Open bug reports",
@@ -964,5 +1003,6 @@ if ("IntersectionObserver" in window) {
 } else reveals.forEach(el => el.classList.add("in"));
 </script>
 <script src="site-menu.js?v=a1637243"></script>
+<script src="grafik.js?v=1713b5da"></script>
 </body>
 </html>

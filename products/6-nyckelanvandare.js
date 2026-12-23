@@ -1,5 +1,5 @@
 // För vem: nyckelanvändare. Bygger på guiderna Guidning i Business Central, Dela, Bibliotek och Språk.
-module.exports = () => ({
+module.exports = ({ t }) => ({
   file: "nyckelanvandare.html", cls: "p-doc", current: "who2",
   title: ["Nyckelanvändare", "Key users"],
   desc: ["BC Process Studio för nyckelanvändare i Business Central: dokumentera hur ni arbetar och låt dokumentet guida kollegor steg för steg.",
@@ -9,6 +9,19 @@ module.exports = () => ({
   lead: ["Dokumentera hur ni faktiskt arbetar i Business Central och låt dokumentet visa kollegan vägen, steg för steg.",
     "Document how you actually work in Business Central and let the document show a colleague the way, step by step."],
   guide: ["guide-visa-mig.html", "Läs guiden om guidning", "Read the guide on guidance"],
+  exLabel: ["Exempel på guidning: fältet Kundnamn är inringat i Business Central och en ruta säger vad du ska göra", "Example of guidance: the Customer Name field is circled in Business Central and a box says what to do"],
+  example: `<div class="lead-bc"><div class="bf">
+        <div class="bf-bar">Dynamics 365 Business Central</div>
+        <div class="bf-body">
+          <p class="bf-title">${t("Försäljningsorder · Ny", "Sales Order · New")}</p>
+          <div class="bf-acts"><span>${t("Bokför", "Post")}</span><span>${t("Släpp", "Release")}</span><span>${t("Fler alternativ", "More options")}</span></div>
+          <p class="bf-sec">${t("Allmänt", "General")}</p>
+          <div class="bf-f"><span>${t("Kundnr", "Customer No.")}</span><i></i></div>
+          <div class="bf-f ringed"><span>${t("Kundnamn", "Customer Name")}</span><i></i></div>
+          <div class="bf-f"><span>${t("Orderdatum", "Order Date")}</span><i>2026-12-09</i></div>
+        </div></div>
+        <div class="lead-tip"><small>${t("Steg 2 av 4", "Step 2 of 4")}</small><span>${t("Ange kunden i fältet <b>Kundnamn</b>.", "Enter the customer in the <b>Customer Name</b> field.")}</span><div class="lead-dots"><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+      </div>`,
   blocks: [
     { type: "steps", title: ["Från ert arbetssätt till en guide", "From the way you work to a guide"], items: [
       ["Spela in hur ni gör", "Record how you do it", "Gör processen en gång i Business Central. Stegen skrivs med skärmbilder medan du arbetar.",

@@ -39,6 +39,7 @@ jobs:
             update-news-gate.js
             .news-source/**
             build-products.js
+            products-art.js
             products/**
             site-nav.js
             serve.js
