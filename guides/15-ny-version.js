@@ -54,7 +54,7 @@ module.exports = h => {
             <span class="xf">${t("Granskad av", "Reviewed by")}<i>Anna Berg</i></span>
             <span class="xf"><i>☐ ${t("Större ändring – ge ut som 2.0", "Major change – publish as 2.0")}</i></span>
             <div class="xbtns">${t("Avbryt", "Cancel", "span", 'class="xb"')}${t("Ge ut version 1.1", "Publish version 1.1", "span", 'class="xb pri"')}</div></div></div>`,
-            "Det du skriver hamnar i dokumentets versionshistorik.", "What you write goes into the document's version history."))
+            "Det du skriver hamnar i dokumentets versionshistorik. Nästa version börjar också med en tabell över vad som är nytt sedan den förra.", "What you write goes into the document's version history. The next version also starts with a table of what is new since the previous one."))
       },
       { id: "dela", title: ["Ge kollegorna den nya versionen", "Give colleagues the new version"], body:
         txt(p("Har du delat dokumentet med en länk visar knappen <span class=\"ui\">Delad · uppdatera</span>. Välj den, så får länken den nya versionen. Skickade du en Word-fil skickar du den nya filen.",
