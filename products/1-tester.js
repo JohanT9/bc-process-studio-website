@@ -63,7 +63,18 @@ module.exports = ({ t, ph }) => {
           "Save the test as a Page Scripting test and play it back in Business Central, for example where Player cannot be installed."],
         ["Vidare till go-live", "On to go-live", "Testresultaten visas i go-live-analysen tillsammans med granskning och felrapporter.",
           "The test results show in the go-live analysis together with reviews and bug reports."]
-      ] }
+      ] },
+      { type: "two", id: "page-scripting", title: ["Varför inte bara Page Scripting?", "Why not just Page Scripting?"],
+        lead: ["Page Scripting är Microsofts eget verktyg i Business Central. Det spelar in steg och spelar upp dem igen. Med BC Process Studio ger samma inspelning även dokumentet, testprotokollet och felrapporten.",
+          "Page Scripting is Microsoft's own tool in Business Central. It records steps and replays them. With BC Process Studio the same recording also gives you the document, the test protocol and the bug report."],
+        items: [
+          ["Page Scripting räcker", "Page Scripting is enough",
+            "När ni bara vill spela upp steg igen, eller köra tester obemannat i en pipeline. Resultatet visar vilka steg som gick bra och vilka som stoppade.",
+            "When you only want to replay steps, or run tests unattended in a pipeline. The result shows which steps worked and which stopped."],
+          ["Välj BC Process Studio", "Choose BC Process Studio",
+            "När ni också behöver instruktioner med skärmbilder, tester att tilldela kollegor, protokoll att skriva under, felrapporter och svar på om ni är redo för go-live. Testerna kan ni ändå <a href=\"guide-page-scripting.html\">spara till Page Scripting</a>.",
+            "When you also need instructions with screenshots, tests to assign to colleagues, protocols to sign, bug reports and an answer to whether you are ready for go-live. You can still <a href=\"guide-page-scripting.html\">save the tests to Page Scripting</a>."]
+        ] }
     ],
     next: { title: ["Hittade testet ett fel?", "Did the test find a bug?"],
       text: ["Skapa en felrapport med felmeddelande, tekniska detaljer och skärmbilder.", "Create a bug report with the error message, technical details and screenshots."],
