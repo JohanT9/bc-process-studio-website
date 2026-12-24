@@ -1,11 +1,34 @@
 # Visa vår egen sida när en adress inte finns.
 ErrorDocument 404 /404.html
 
-# Skicka alla besökare till https://bc-process-studio.com (utan www),
-# samma adress som canonical, hreflang och sitemap.xml använder.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Skicka alla besökare till https://bc-process-studio.com (utan www),
+  # samma adress som canonical, hreflang och sitemap.xml använder.
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://bc-process-studio.com%{REQUEST_URI} [L,R=301]
+
+  # Engelska sidor ligger i /en/. Gamla länkar med ?lang=en (och andra språk än svenska) skickas dit.
+  # privacy, admin-consent och 404 har en enda adress och byter språk själva.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{QUERY_STRING} ^lang=(?!sv)[a-z]{2}$ [NC]
+  RewriteRule ^(?!privacy|admin-consent|404)([a-z0-9-]+\.html)?$ /en/$1? [L,R=301]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{QUERY_STRING} ^(?:(.+)&)?lang=(?!sv)[a-z]{2}(?:&(.+))?$ [NC]
+  RewriteRule ^(?!privacy|admin-consent|404)([a-z0-9-]+\.html)?$ /en/$1?%1&%2 [L,R=301]
+
+  # Första besöket med en webbläsare på annat språk än svenska: visa engelska.
+  # Gäller inte den som klickar sig vidare på sajten, kommer från en sökmotor, har valt språk
+  # i adressen (?lang=sv) eller är en sökrobot. De får sidan de bad om.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{HTTP:Accept-Language} ^(?!sv)[a-z] [NC]
+  RewriteCond %{QUERY_STRING} !(^|&)lang= [NC]
+  RewriteCond %{HTTP_REFERER} !^https?://([^/]+\.)?(bc-process-studio\.com|google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|yahoo\.com)(/|$) [NC]
+  RewriteCond %{HTTP_USER_AGENT} !(bot|crawl|spider|google|bing|facebookexternalhit|preview) [NC]
+  RewriteRule ^(?!privacy|admin-consent|404)([a-z0-9-]+\.html)?$ /en/$1 [L,R=302]
 </IfModule>

@@ -4,6 +4,7 @@ module.exports = h => {
   const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-felrapport.html", cat: "bug",
+    seo: ["Skapa en felrapport från Business Central", "Create a bug report from Business Central"],
     title: ["Skapa en felrapport", "Create a bug report"],
     desc: ["Guide: rapportera ett problem i Business Central, få en felrapport med steg, felmeddelande och möjlig orsak, och skicka den som PDF eller i Teams.",
       "Guide: report a problem in Business Central, get a bug report with steps, error message and possible cause, and send it as a PDF or in Teams."],

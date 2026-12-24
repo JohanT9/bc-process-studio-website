@@ -1,6 +1,7 @@
 // För vem: nyckelanvändare. Bygger på guiderna Guidning i Business Central, Dela, Bibliotek och Språk.
 module.exports = ({ t }) => ({
   file: "nyckelanvandare.html", cls: "p-doc", current: "who2",
+  seo: ["För nyckelanvändare i Business Central", "For Business Central key users"],
   title: ["Nyckelanvändare", "Key users"],
   desc: ["BC Process Studio för nyckelanvändare i Business Central: dokumentera hur ni arbetar och låt dokumentet guida kollegor steg för steg.",
     "BC Process Studio for Business Central key users: document how you work and let the document guide colleagues step by step."],

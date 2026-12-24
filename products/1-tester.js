@@ -5,10 +5,11 @@ module.exports = ({ t }) => {
   const play = t("Vid uppspelningen", "In playback", "small", 'class="ex-how"');
   return {
     file: "tester.html", cls: "p-test", current: "tests",
+    seo: ["Testa Business Central: acceptanstest och regressionstest", "Business Central testing: UAT and regression tests"],
     title: ["Tester", "Tests"],
-    desc: ["Gör processdokumenten i Business Central till tester. Kör dem bredvid Business Central efter varje uppgradering och få ett testprotokoll.",
-      "Turn your Business Central process documents into tests. Run them beside Business Central after every upgrade and get a test protocol."],
-    eyebrow: ["Tester", "Tests"],
+    desc: ["Testa Business Central före go-live och efter varje uppdatering. Gör processdokument till acceptanstest och regressionstest som spelas upp åt dig, med testprotokoll.",
+      "Test Business Central before go-live and after every update. Turn process documents into acceptance and regression tests that are played for you, with a test protocol."],
+    eyebrow: ["Testa Business Central", "Business Central testing"],
     h1: ["Testa processerna ni redan har dokumenterat", "Test the processes you have already documented"],
     lead: ["Gör ett processdokument till ett test med ett klick och låt BC Process Studio Player spela upp det åt dig i Business Central. Kör det igen efter varje uppgradering och få ett testprotokoll.",
       "Turn a process document into a test with one click and let BC Process Studio Player play it for you in Business Central. Run it again after every upgrade and get a test protocol."],

@@ -155,6 +155,7 @@ const failKind = error === "access_denied" || aadsts === "AADSTS65004" ? "cancel
 function setLang(lang) {
   if (lang !== "sv") lang = "en";
   document.documentElement.lang = lang;
+  document.querySelectorAll(".brand, .back").forEach(a => { a.href = lang === "sv" ? "index.html" : "en/index.html"; });
   document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset[lang]; });
   document.querySelectorAll("[data-html-en]").forEach(el => { el.innerHTML = el.dataset["html" + lang[0].toUpperCase() + lang.slice(1)]; });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));

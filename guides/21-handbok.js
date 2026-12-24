@@ -4,6 +4,7 @@ module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-handbok.html", cat: "doc",
+    seo: ["Handbok eller lathund för Business Central?", "Handbook or quick card for Business Central?"],
     title: ["Handbok, guide eller lathund?", "Handbook, guide or quick card?"],
     desc: ["Guide: välj rätt format för dina processer i Business Central, och samla flera processer i en handbok med innehållsförteckning.",
       "Guide: choose the right format for your Business Central processes, and gather several processes in a handbook with a table of contents."],

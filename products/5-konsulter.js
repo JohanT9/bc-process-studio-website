@@ -1,6 +1,7 @@
 // För vem: konsulter och partner. Bygger på guiderna Arbeta med flera kunder, Dokumentmallar och Ny version.
 module.exports = ({ t, meter }) => ({
   file: "konsulter.html", cls: "p-doc", current: "who1",
+  seo: ["För Business Central-konsulter och partner", "For Business Central consultants and partners"],
   title: ["Konsulter och partner", "Consultants and partners"],
   desc: ["BC Process Studio för Business Central-konsulter och partner: dokumentation, tester och felrapporter till varje kund, i ett eget bibliotek per kund.",
     "BC Process Studio for Business Central consultants and partners: documentation, tests and bug reports for every customer, in a separate library per customer."],

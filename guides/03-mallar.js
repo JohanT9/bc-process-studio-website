@@ -3,6 +3,7 @@ module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-mallar.html", cat: "doc",
+    seo: ["Dokumentmallar för processdokumentation", "Process document templates"],
     title: ["Dokumentmallar", "Document templates"],
     desc: ["Guide: ge dokumenten från BC Process Studio er logotyp, färg, typsnitt, sidfot och avsnitt med dokumentmallar.",
       "Guide: give BC Process Studio documents your logo, colour, font, footer and sections with document templates."],

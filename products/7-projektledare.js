@@ -1,6 +1,7 @@
 // För vem: test- och projektledare. Bygger på guiderna Testsviter, Testa en process och Förbered go-live.
 module.exports = ({ t, ring, units }) => ({
   file: "projektledare.html", cls: "p-doc", current: "who3",
+  seo: ["Testledning i Business Central-projekt", "Test management for Business Central projects"],
   title: ["Test- och projektledare", "Test and project managers"],
   desc: ["BC Process Studio för test- och projektledare i Business Central-projekt: testsviter, testomgångar, testprotokoll och go-live-analys.",
     "BC Process Studio for test and project managers in Business Central projects: test suites, test rounds, test protocols and go-live analysis."],

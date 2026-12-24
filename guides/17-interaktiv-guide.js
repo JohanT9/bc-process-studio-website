@@ -4,6 +4,7 @@ module.exports = h => {
   const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-interaktiv.html", cat: "doc",
+    seo: ["Interaktiv guide och lathund för Business Central", "Interactive guides and quick cards for Business Central"],
     title: ["Interaktiv guide och lathund", "Interactive guide and quick card"],
     desc: ["Guide: gör ett dokument från BC Process Studio till en interaktiv guide att klicka och öva i, eller en lathund på en A4-sida.",
       "Guide: turn a BC Process Studio document into an interactive guide to click through and practise in, or a quick card on one A4 page."],
