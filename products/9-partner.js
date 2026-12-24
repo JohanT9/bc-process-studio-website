@@ -8,6 +8,7 @@ const MAX = 15;
 const rate = n => LEVELS.filter(([from]) => n >= from).pop()[1];
 module.exports = ({ t }) => ({
   file: "partner.html", cls: "p-doc", current: "partner", noFinal: true, script: "partner.js",
+  seo: ["Partnerprogram för Business Central-konsulter", "Partner program for Business Central consultants"],
   title: ["Partnerprogram", "Partner program"],
   desc: ["Partnerprogrammet för Business Central-konsulter som säljer BC Process Studio vidare: gratis konsultlicens och partnerrabatt på kundernas licenser.",
     "The partner program for Business Central consultants who resell BC Process Studio: a free consultant license and a partner discount on your customers' licenses."],

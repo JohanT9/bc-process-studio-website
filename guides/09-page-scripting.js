@@ -3,6 +3,7 @@ module.exports = h => {
   const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-page-scripting.html", cat: "test",
+    seo: ["Page Scripting-test i Business Central", "Page Scripting tests in Business Central"],
     title: ["Page Scripting-test", "Page Scripting test"],
     desc: ["Guide: gör en inspelning i BC Process Studio till ett test som Business Central kan spela upp med Page Scripting.",
       "Guide: turn a BC Process Studio recording into a test that Business Central can replay with Page Scripting."],

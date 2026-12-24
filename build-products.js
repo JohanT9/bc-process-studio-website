@@ -187,7 +187,7 @@ function page(g, h) {
 <head>
 <meta charset="utf-8">${g.base ? `\n<base href="${g.base}">` : ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${g.title[0]} – BC Process Studio</title>
+<title>${(g.seo || g.title)[0]} – BC Process Studio</title>
 <meta name="description" content="${g.desc[0]}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
@@ -269,10 +269,11 @@ ${g.noFinal ? "" : `<section class="final" style="margin-top:0">
 
 <script>
 window.GUIDE_EN = ${JSON.stringify(Object.assign({
-    _title: g.title[1] + " – BC Process Studio", _desc: g.desc[1],
+    _title: (g.seo || g.title)[1] + " – BC Process Studio", _desc: g.desc[1],
     nav_label: "Site", ex_label: g.exLabel ? g.exLabel[1] : ""
   }, g.strings, h.en), null, 0).replace(/</g, "\\u003c")};
 </script>
+<script src="sprak.js"></script>
 <script src="guide.js"></script>
 <script src="site-menu.js"></script>
 <script src="grafik.js"></script>${g.script ? `\n<script src="${g.script}"></script>` : ""}

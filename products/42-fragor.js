@@ -2,6 +2,7 @@
 // ändras ett sådant svar här ska det ändras i index.html också.
 module.exports = () => ({
   file: "vanliga-fragor.html", cls: "p-doc", current: "faq", noFinal: true, script: "kontakt.js",
+  seo: ["FAQ: vanliga frågor och svar", "FAQ: questions and answers"],
   title: ["FAQ", "FAQ"],
   desc: ["Svar på vanliga frågor om BC Process Studio: licens, inloggning, var data sparas, dokumentmallar, gemensamt bibliotek och tester.",
     "Answers to common questions about BC Process Studio: licensing, sign-in, where data is stored, document templates, shared library and tests."],

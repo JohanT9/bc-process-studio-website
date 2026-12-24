@@ -124,6 +124,7 @@ window.GUIDE_EN = ${JSON.stringify(Object.assign({
   foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."
 }, en), null, 0).replace(/</g, "\\u003c")};
 </script>
+<script src="sprak.js"></script>
 <script src="guide.js"></script>
 <script src="site-menu.js"></script>
 </body>

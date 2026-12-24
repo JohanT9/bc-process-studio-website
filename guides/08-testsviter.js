@@ -3,6 +3,7 @@ module.exports = h => {
   const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-testsviter.html", cat: "test",
+    seo: ["Testa efter en uppdatering av Business Central", "Test after a Business Central update"],
     title: ["Testsviter efter en uppdatering", "Test suites after an update"],
     desc: ["Guide: samla tester i en testsvit, fördela dem till kollegor och se vad som slutade fungera efter en uppdatering av Business Central.",
       "Guide: collect tests in a test suite, assign them to colleagues and see what stopped working after a Business Central update."],

@@ -6,10 +6,11 @@ module.exports = ({ t }) => {
     `<li><span class="n">${n}</span>${t(sv, en)}</li>`;
   return {
     file: "processdokument.html", cls: "p-doc", current: "doc",
+    seo: ["Processdokumentation i Business Central", "Business Central process documentation"],
     title: ["Processdokument", "Process documents"],
-    desc: ["Spela in en process i Business Central och få ett färdigt dokument med steg, skärmbilder och markeringar. Granska, exportera till Word, PDF, interaktiv guide eller lathund, eller dela som länk.",
+    desc: ["Dokumentera processer i Business Central medan du arbetar. Få en instruktion med steg och skärmbilder som Word, PDF, interaktiv guide eller lathund.",
       "Record a process in Business Central and get a finished document with steps, screenshots and highlights. Review it, export it to Word, PDF, an interactive guide or a quick card, or share it as a link."],
-    eyebrow: ["Processdokument", "Process documents"],
+    eyebrow: ["Processdokumentation i Business Central", "Business Central process documentation"],
     h1: ["Färdiga processdokument medan du arbetar", "Finished process documents while you work"],
     lead: ["Spela in en process i Business Central. Du får steg, skärmbilder och markeringar, redo att granska och dela.",
       "Record a process in Business Central. You get steps, screenshots and highlights, ready to review and share."],

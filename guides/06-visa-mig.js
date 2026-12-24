@@ -3,6 +3,7 @@ module.exports = h => {
   const { p, steps, note, txt, fig } = h;
   return {
     file: "guide-visa-mig.html", cat: "doc",
+    seo: ["Guidning steg för steg i Business Central", "Step-by-step walkthrough in Business Central"],
     title: ["Guidning i Business Central", "Walkthrough in Business Central"],
     desc: ["Guide: låt ett dokument från BC Process Studio guida dig eller en kollega steg för steg inne i Business Central.",
       "Guide: let a BC Process Studio document guide you or a colleague step by step inside Business Central."],

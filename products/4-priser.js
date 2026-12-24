@@ -7,6 +7,7 @@ const person = i => `<svg viewBox="0 0 24 30" style="--n:${i}" aria-hidden="true
 const PRICE = { direct: 1800, directExtra: 600, partner: 1500, partnerExtra: 500 };
 module.exports = ({ t }) => ({
   file: "priser.html", cls: "p-doc", current: "pricing",
+  seo: ["Priser och licens", "Pricing and license"],
   title: ["Priser", "Pricing"],
   desc: ["Priser för BC Process Studio: en licens per Business Central-tenant med alla användare, månadsvis direkt eller per år via partner.",
     "BC Process Studio pricing: one license per Business Central tenant with every user included, monthly direct or yearly through a partner."],

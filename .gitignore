@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 Thumbs.db
+# Byggs av build-en.js vid publicering och av serve.js.
+/en/

@@ -5,6 +5,7 @@ module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-dokumentera.html", cat: "doc",
+    seo: ["Dokumentera en process i Business Central, steg för steg", "How to document a process in Business Central"],
     title: ["Dokumentera en process", "Document a process"],
     desc: ["Guide: från en process i Business Central till ett färdigt Word-dokument med BC Process Studio, på ungefär en kvart.",
       "Guide: from a process in Business Central to a finished Word document with BC Process Studio, in about fifteen minutes."],

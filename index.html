@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BC Process Studio – Spela in en gång. Dokumentera, testa och gå live.</title>
+<title>Dokumentera och testa Business Central – BC Process Studio</title>
 <meta name="description" content="Arbeta i Microsoft Dynamics 365 Business Central som vanligt. Inspelningen blir ett färdigt dokument och ett test som spelas upp åt dig, inför go-live och efter varje uppdatering.">
 <!-- seo -->
-<link rel="alternate" hreflang="sv" href="https://bc-process-studio.com/?lang=sv">
-<link rel="alternate" hreflang="en" href="https://bc-process-studio.com/?lang=en">
-<link rel="alternate" hreflang="x-default" href="https://bc-process-studio.com/">
-<script>(function(){var l=new URLSearchParams(location.search).get("lang");var c=document.createElement("link");c.rel="canonical";c.href="https://bc-process-studio.com/"+(l==="sv"||l==="en"?"?lang="+l:"");document.head.appendChild(c);})();</script>
+<link rel="canonical" href="https://bc-process-studio.com/">
+<link rel="alternate" hreflang="sv" href="https://bc-process-studio.com/">
+<link rel="alternate" hreflang="en" href="https://bc-process-studio.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://bc-process-studio.com/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BC Process Studio">
-<meta property="og:title" content="BC Process Studio – Spela in en gång. Dokumentera, testa och gå live.">
+<meta property="og:title" content="Dokumentera och testa Business Central – BC Process Studio">
 <meta property="og:description" content="Arbeta i Microsoft Dynamics 365 Business Central som vanligt. Inspelningen blir ett färdigt dokument och ett test som spelas upp åt dig, inför go-live och efter varje uppdatering.">
 <meta property="og:url" content="https://bc-process-studio.com/">
 <meta property="og:image" content="https://bc-process-studio.com/og-image.png">
@@ -21,6 +21,7 @@
 <meta property="og:locale" content="sv_SE">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bc-process-studio.com/#website","name":"BC Process Studio","alternateName":["BCPS","bc-process-studio.com"],"url":"https://bc-process-studio.com/","inLanguage":["sv","en"],"publisher":{"@id":"https://bc-process-studio.com/#org"}},{"@type":"Organization","@id":"https://bc-process-studio.com/#org","name":"BC Process Studio","url":"https://bc-process-studio.com/","email":"info@bc-process-studio.com"}]}</script>
 <!-- /seo -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
@@ -63,8 +64,8 @@ section{padding:92px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:650;color:#fff;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
 .brand svg{width:30px;height:30px;flex:none}
 .lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:7px;overflow:hidden;flex:none}
-.lang button{font:inherit;font-size:.8rem;font-weight:650;padding:5px 10px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer}
-.lang button[aria-pressed="true"]{background:#fff;color:var(--teal-800)}
+.lang button,.lang a{text-decoration:none;font:inherit;font-size:.8rem;font-weight:650;padding:5px 10px;background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer}
+.lang button[aria-pressed="true"],.lang a[aria-current]{background:#fff;color:var(--teal-800)}
 .top .btn{padding:8px 14px;font-size:.88rem;flex:none}
 
 /* Hero */
@@ -347,8 +348,8 @@ footer p{max-width:70ch}
       <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
     </nav>
     <div class="lang" role="group" aria-label="Språk / Language">
-      <button type="button" data-lang="sv" aria-pressed="true">SV</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <a href="index.html" hreflang="sv" lang="sv" data-lang="sv" aria-current="true">SV</a>
+      <a href="en/index.html" hreflang="en" lang="en" data-lang="en">EN</a>
     </div>
   </div>
 </header>
@@ -674,7 +675,7 @@ footer p{max-width:70ch}
       </div>
       <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a></div>
       <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
-      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html" data-i18n="ft_policy">Integritetspolicy</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="kontakt.html" data-i18n="ft_contact">Kontakt</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="kontakt.html" data-i18n="ft_contact">Kontakt</a></div>
     </div>
     <div class="foot-legal">
       <span>© <span id="yr">2026</span> Thinknine · BC Process Studio</span>
@@ -685,8 +686,8 @@ footer p{max-width:70ch}
 
 <script>
 // Toppmenyns engelska text är en kopia av NAV_EN i site-nav.js.
-const EN = {
-  _title: "BC Process Studio – Record once. Document, test and go live.",
+window.GUIDE_EN = {
+  _title: "Document and test Business Central – BC Process Studio",
   _desc: "Work in Microsoft Dynamics 365 Business Central as usual. The recording becomes a finished document and a test that is played for you, before go-live and after every update.",
   nav_open: "Menu",
   nav_label: "Site",
@@ -922,44 +923,10 @@ const EN = {
   ft_policy: "Privacy policy",
   ft_contact: "Contact",
 };
-
+</script>
+<script src="sprak.js?v=acd6b3b5"></script>
+<script>
 document.documentElement.classList.add("js");
-const nodes = [...document.querySelectorAll("[data-i18n]")];
-const attrNodes = [...document.querySelectorAll("[data-i18n-attr]")];
-const pairs = el => el.dataset.i18nAttr.split(";").map(p => p.split(":"));
-const SV = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content };
-for (const el of nodes) if (!(el.dataset.i18n in SV)) SV[el.dataset.i18n] = el.innerHTML;
-for (const el of attrNodes) for (const [attr, key] of pairs(el)) if (!(key in SV)) SV[key] = el.getAttribute(attr);
-
-function setLang(lang, remember) {
-  const dict = lang === "en" ? EN : SV;
-  const text = key => (dict[key] != null ? dict[key] : SV[key]);
-  for (const el of nodes) el.innerHTML = text(el.dataset.i18n);
-  for (const el of attrNodes) for (const [attr, key] of pairs(el)) el.setAttribute(attr, text(key));
-  document.documentElement.lang = lang;
-  document.title = text("_title");
-  document.querySelector('meta[name="description"]').content = text("_desc");
-  for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-  // Länkar till undersidorna behåller språket.
-  for (const a of document.querySelectorAll("a[href]")) {
-    const href = a.getAttribute("href");
-    if (!/^[a-z0-9-]+\.html/i.test(href)) continue;
-    const [path, hash] = href.split("#");
-    const [file, query] = path.split("?");
-    const params = new URLSearchParams(query || "");
-    params.set("lang", lang);
-    a.setAttribute("href", file + "?" + params + (hash ? "#" + hash : ""));
-  }
-  if (remember) { try { localStorage.setItem("bcps-lang", lang); } catch { /* Språkvalet gäller ändå för sidvisningen. */ } }
-}
-
-let start = new URLSearchParams(location.search).get("lang");
-if (start !== "sv" && start !== "en") {
-  try { start = localStorage.getItem("bcps-lang"); } catch { start = null; }
-}
-if (start !== "sv" && start !== "en") start = (navigator.language || "sv").toLowerCase().startsWith("sv") ? "sv" : "en";
-setLang(start, false);
-for (const b of document.querySelectorAll("[data-lang]")) b.addEventListener("click", () => setLang(b.dataset.lang, true));
 
 // För vem: flikar per roll. Menyns länkar (#konsulter och så vidare) väljer fliken.
 const tabs = [...document.querySelectorAll('.role-tabs [role="tab"]')];
@@ -1004,6 +971,6 @@ if ("IntersectionObserver" in window) {
 } else reveals.forEach(el => el.classList.add("in"));
 </script>
 <script src="site-menu.js?v=a1637243"></script>
-<script src="grafik.js?v=d74e06d4"></script>
+<script src="grafik.js?v=4f361787"></script>
 </body>
 </html>

@@ -6,10 +6,11 @@ module.exports = ({ t, ring, meter, units }) => {
     `<li><span>${t(title, ten, "b")}${t(chk, cen, "small")}</span>${t(act, aen, "span", 'class="ex-act"')}</li>`;
   return {
     file: "go-live.html", cls: "p-live", current: "golive",
+    seo: ["Go-live i Business Central: är ni redo?", "Business Central go-live: are you ready?"],
     title: ["Go-live", "Go-live"], strings: { pace_alt: "Line chart: 12 of 20 processes have passed today, and a dashed line shows the pace towards go-live." },
     desc: ["Go-live-analysen i BC Process Studio visar vilka processer i Business Central som är granskade, testade och utan öppna felrapporter.",
       "The go-live analysis in BC Process Studio shows which Business Central processes are reviewed, tested and free of open bug reports."],
-    eyebrow: ["Go-live-analys", "Go-live analysis"],
+    eyebrow: ["Go-live i Business Central", "Business Central go-live"],
     h1: ["Se vilka processer som är redo för go-live", "See which processes are ready for go-live"],
     lead: ["Granskning, tester och felrapporter samlade i ett svar. Du ser vad som återstår och vad du gör härnäst.",
       "Reviews, tests and bug reports gathered in one answer. You see what is left and what to do next."],

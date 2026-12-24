@@ -3,6 +3,7 @@ module.exports = h => {
   const { p, steps, note, txt, duo, fig, soon } = h;
   return {
     file: "guide-go-live.html", cat: "test",
+    seo: ["Förbered go-live i Business Central", "Prepare for go-live in Business Central"],
     title: ["Förbered go-live", "Prepare for go-live"],
     desc: ["Guide: se vilka processer som är granskade, testade och utan öppna felrapporter inför go-live, och få en go-live-analys att visa styrgruppen.",
       "Guide: see which processes are reviewed, tested and free of open bug reports before go-live, and get a go-live analysis to show the steering group."],

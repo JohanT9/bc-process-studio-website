@@ -4,6 +4,7 @@ module.exports = h => {
   const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-fler-varden.html", cat: "test",
+    seo: ["Testa Business Central med flera värden", "Test Business Central with several values"],
     title: ["Kör samma test med flera värden", "Run the same test with several values"],
     desc: ["Guide: testa en process i Business Central med till exempel tre leverantörer i samma test, och få ett protokoll som visar vilka som fungerade.",
       "Guide: test a process in Business Central with, for example, three vendors in the same test, and get a protocol that shows which ones worked."],

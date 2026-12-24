@@ -1,10 +1,11 @@
 // Produktsidan Felrapporter. Knappnamn som i tillägget (se guides/10-felrapport.js).
 module.exports = ({ t }) => ({
   file: "felrapporter.html", cls: "p-bug", current: "bugs",
+  seo: ["Felrapporter från Business Central", "Business Central bug reports"],
   title: ["Felrapporter", "Bug reports"],
   desc: ["Felrapporter från Business Central med steg, felmeddelande, tekniska detaljer och skärmbilder. Skicka som PDF via Outlook eller dela i Teams.",
     "Bug reports from Business Central with steps, the error message, technical details and screenshots. Send as PDF through Outlook or share in Teams."],
-  eyebrow: ["Felrapporter", "Bug reports"],
+  eyebrow: ["Felrapporter från Business Central", "Business Central bug reports"],
   h1: ["Felrapporter som går att agera på direkt", "Bug reports someone can act on right away"],
   lead: ["Visa felet en gång i Business Central. Rapporten får stegen, felmeddelandet, tekniska detaljer och skärmbilder.",
     "Show the error once in Business Central. The report gets the steps, the error message, technical details and screenshots."],

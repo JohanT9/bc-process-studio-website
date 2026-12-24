@@ -3,6 +3,7 @@ module.exports = h => {
   const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-testa.html", cat: "test",
+    seo: ["Testa en process i Business Central, steg för steg", "How to test a process in Business Central"],
     title: ["Testa en process", "Test a process"],
     desc: ["Guide: testa en process i Business Central med BC Process Studio, få resultat per steg och ett testprotokoll.",
       "Guide: test a process in Business Central with BC Process Studio, get results per step and a test protocol."],

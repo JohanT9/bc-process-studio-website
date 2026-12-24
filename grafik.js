@@ -4,8 +4,6 @@
   "use strict";
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const T = (sv, en) => document.documentElement.lang === "en" ? en : sv;
-  const onLang = [];
-  new MutationObserver(() => onLang.forEach(f => f())).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   // --- Grafik som ritas en gång, när den syns.
   function whenSeen(el, run) {
@@ -111,7 +109,7 @@
       pauseLabel();
     }
     const pauseLabel = () => pause.setAttribute("aria-label", stopped ? T("Spela upp", "Play") : T("Pausa", "Pause"));
-    onLang.push(pauseLabel);
+    pauseLabel();
     for (const s of Object.values(scenes)) s.at.sort((a, b) => a[0] - b[0]);
     film.classList.add("js");
     buttons.forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
@@ -183,8 +181,7 @@
       }
     }
     draw();
-    onLang.push(draw);
-    roundsEl.addEventListener("click", e => {
+        roundsEl.addEventListener("click", e => {
       const b = e.target.closest(".round");
       if (b) { roundsEl.classList.add("set"); chosen = Number(b.dataset.r); detail(); }
     });
@@ -230,8 +227,7 @@
       input.setAttribute("aria-valuetext", label.textContent);
     }
     input.addEventListener("input", draw);
-    onLang.push(draw);
-    new ResizeObserver(draw).observe(svg);
+        new ResizeObserver(draw).observe(svg);
     draw();
   }
 
@@ -264,7 +260,7 @@
       $("[data-partner-how]").textContent = how(p.partner, p.partnerExtra) + T(`${money(partner * 12)} per år, ${money((direct - partner) * 12)} lägre än månadsvis.`, `${money(partner * 12)} per year, ${money((direct - partner) * 12)} less than monthly.`);
     }
     envs.addEventListener("input", draw); users.addEventListener("input", draw);
-    onLang.push(draw); draw();
+    draw();
   }
 
   // --- Partnersidan: nivå och rabatt efter antal betalande kunder.
@@ -284,6 +280,6 @@
       input.setAttribute("aria-valuetext", levels.querySelector("[data-what]").textContent);
     }
     input.addEventListener("input", draw);
-    onLang.push(draw); draw();
+    draw();
   }
 })();
