@@ -242,22 +242,12 @@
     const p = JSON.parse(calc.dataset.prices), $ = s => calc.querySelector(s);
     const envs = $("#calc-envs"), users = $("#calc-users"), max = p.direct + p.directExtra * (envs.max - 1);
     const sum = (el, kr) => { el.textContent = money(kr) + " "; const small = document.createElement("small"); small.textContent = T("per månad", "per month"); el.append(small); };
-    // Det totala priset delat med antalet användare. Licensen gäller per miljö, så det här är bara en jämförelse.
-    const perUser = (el, kr) => {
-      const each = kr / T(1, 10) / Number(users.value), digits = each < T(10, 1000) && each % 1 ? 2 : 0;
-      const shown = each.toLocaleString(T("sv-SE", "en-IE"), { minimumFractionDigits: digits, maximumFractionDigits: digits });
-      const exact = Math.abs(each - Number(each.toFixed(digits))) < 1e-9;
-      const b = document.createElement("b");
-      b.textContent = T(shown + "\u00a0kr", "€" + shown);
-      el.replaceChildren(T(exact ? "Motsvarar " : "Motsvarar ca ", exact ? "Equals " : "Equals about "), b, T(" per användare och månad", " per user and month"));
-    };
     function draw() {
       const n = Number(envs.value), direct = p.direct + p.directExtra * (n - 1), partner = p.partner + p.partnerExtra * (n - 1);
       const how = (base, extra) => n === 1 ? "" : `${money(base)} + ${n - 1} × ${money(extra)}. `;
       $("[data-envs]").textContent = n;
-      $("[data-users]").textContent = users.value + T(", samma totalpris", ", same total");
+      $("[data-users]").textContent = users.value + T(", samma pris", ", same price");
       sum($("[data-direct]"), direct); sum($("[data-partner]"), partner);
-      perUser($("[data-direct-per]"), direct); perUser($("[data-partner-per]"), partner);
       $("[data-direct-bar]").style.setProperty("--w", 100 * direct / max + "%");
       $("[data-partner-bar]").style.setProperty("--w", 100 * partner / max + "%");
       $("[data-direct-how]").textContent = how(p.direct, p.directExtra) + T("Kan sägas upp varje månad.", "Can be cancelled every month.");

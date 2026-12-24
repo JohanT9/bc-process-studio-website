@@ -284,8 +284,6 @@
 .calc-out h3{font-size:1.02rem;font-weight:600;color:var(--ink-2)}
 .calc-sum{font-size:clamp(1.9rem,4.4vw,2.8rem);font-weight:650;letter-spacing:-.03em;line-height:1.15;margin:8px 0 12px;font-variant-numeric:tabular-nums}
 .calc-sum small{font-size:1rem;font-weight:400;letter-spacing:0;color:var(--ink-2);white-space:nowrap}
-.calc-per{color:var(--ink-2);margin:0 0 14px;font-variant-numeric:tabular-nums}
-.calc-per b{color:var(--ink);font-weight:650}
 .calc-out .meter{height:14px;background:var(--line)}
 .calc-out .meter i{transition-duration:.35s}
 .calc-out div > p:last-child{color:var(--ink-2);margin-top:12px}
