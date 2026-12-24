@@ -19,13 +19,7 @@ module.exports = h => {
             ["I granskningen och dokumentvyn: exportknappen. Den skapar det format du valde senast; pilen bredvid visar alla, bland annat Word.", "In the review and the document view: the export button. It makes the format you chose last; the arrow beside it shows them all, Word among them."],
             ["I Dokumentbiblioteket: dokumentets meny <b>⋯</b> och <span class=\"ui\">Exportera Word</span>. Markerar du flera dokument blir det en Word-fil per dokument.", "In the Document Library: the document's <b>⋯</b> menu and <span class=\"ui\">Export Word</span>. If you select several documents, you get one Word file per document."]
           ])),
-          fig("word-dokument", `<div class="doc"><div class="hd"><span class="logo"></span>${t("Skapa och släppa inköpsorder · Sida 2", "Create and release a purchase order · Page 2")}</div>
-            ${t("Arbetsgång", "Workflow", "h6")}
-            <div class="st"><b>1</b>${t("Öppna listan <strong>Inköpsorder</strong>.", "Open the <strong>Purchase Orders</strong> list.")}</div>
-            <div class="st"><b>2</b>${t("Välj <strong>Ny</strong>.", "Choose <strong>New</strong>.")}</div>
-            <div class="ximg big" style="height:96px"><span class="box" style="left:50%;top:22px;width:34%;height:16px"></span></div>
-            <div class="st"><b>3</b>${t("Ange <strong>10000</strong> i <strong>Leverantörsnr</strong>.", "Enter <strong>10000</strong> in <strong>Vendor No.</strong>")}</div>
-            <div class="ft">${t("Skapad med BC Process Studio", "Made with BC Process Studio")}<span>2</span></div></div>`,
+          fig("word-dokument",
             "Word-filen har stegen, skärmbilderna och markeringarna från granskningen.", "The Word file has the steps, screenshots and highlights from the review.")) +
         note("Dokumentet öppnar med titel, syfte och uppgifter, och stegen börjar på första sidan. Text och skärmbild står bredvid varandra; en bild av hela fönstret ligger under texten i full bredd. Ett dokument du exporterat tidigare får den här layouten nästa gång du exporterar det. Mallarna Minimal och Corporate har kvar försättsbladet.", "The document opens with its title, purpose and details, and the steps start on the first page. Text and screenshot are side by side; a picture of the whole window goes below the text at full width. A document you exported earlier gets this layout the next time you export it. The Minimal and Corporate templates keep their cover page.")
       },
@@ -58,11 +52,7 @@ module.exports = h => {
             ["Välj språk under <span class=\"ui\">Dokumentspråk</span>.", "Choose a language under <span class=\"ui\">Document language</span>."],
             ["Stegen skrivs om. Fält, åtgärder och sidor får de namn Business Central visar på det språket. <span class=\"ui\">Ångra</span> tar tillbaka det.", "The steps are rewritten. Fields, actions and pages get the names Business Central shows in that language. <span class=\"ui\">Undo</span> takes it back."]
           ])),
-          fig("word-sprak", `<div class="xp"><div class="xp-body">
-            <span class="xf">${t("Dokumentspråk", "Document language")}<i>English (United States) ▾</i></span>
-            <div class="xs ok">${t("Dokumentspråk: English (United States). Stegen har skrivits om. Text du har skrivit själv är oförändrad.", "Document language: English (United States). The steps have been rewritten. Text you wrote yourself is unchanged.")}<u style="margin-left:auto">${t("Ångra", "Undo")}</u></div>
-            <div class="xstep"><span class="n">3</span><div class="tx">${t("Enter <b>10000</b> in <b>Vendor No.</b>", "Enter <b>10000</b> in <b>Vendor No.</b>")}</div><span class="ximg"></span></div>
-            <div class="xstep"><span class="n">4</span><div class="tx">${t("Enter <b>5</b> in <b>Quantity</b>.", "Enter <b>5</b> in <b>Quantity</b>.")}</div><span class="ximg"></span></div></div></div>`,
+          fig("word-sprak",
             "Efter bytet heter fälten som i den engelska Business Central-klienten.", "After the switch, the fields are named as in the English Business Central client."))
       },
       { id: "vad-andras", title: ["Vad ändras, och vad ändras inte?", "What changes, and what does not?"], body:

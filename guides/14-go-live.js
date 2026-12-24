@@ -1,7 +1,6 @@
-// Förbered go-live. Etiketter från goLive.*, suite.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.0.1).
+// Förbered go-live. Etiketter från goLive.*, suite.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.1.0).
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig, soon } = h;
-  const tile = (n, sv, en) => `<div class="xs info" style="flex:1;flex-direction:column;gap:2px">${t(n, n.replace(" av ", " of "), "b", 'style="font-size:15px"')}${t(sv, en, "span")}</div>`;
+  const { p, steps, note, txt, duo, fig, soon } = h;
   return {
     file: "guide-go-live.html", cat: "test",
     title: ["Förbered go-live", "Prepare for go-live"],
@@ -33,12 +32,8 @@ module.exports = h => {
             ["Under <span class=\"ui\">Bedöm mot</span> väljer du vilka tester som räknas: ett projekt, testsviterna för en miljö och version, eller <span class=\"ui\">Senaste testet, oavsett version</span>.", "Under <span class=\"ui\">Assess against</span> you choose which tests count: a project, the test suites for an environment and version, or <span class=\"ui\">Latest test, any version</span>."],
             ["Under <span class=\"ui\">Omfattning</span> väljer du vilka processer som bedöms: <span class=\"ui\">Hela biblioteket</span>, <span class=\"ui\">Processerna i testsviterna</span> eller ett område, alltså en av bibliotekets mappar.", "Under <span class=\"ui\">Scope</span> you choose which processes are assessed: <span class=\"ui\">The whole library</span>, <span class=\"ui\">The processes in the test suites</span> or an area, that is, one of the library's folders."]
           ])),
-          fig("golive-svar", `<div class="xp"><div class="xp-body">
-            <span class="xf">${t("Bedöm mot", "Assess against")}<i>${t("Projektet Go-live Kund AB", "Project Go-live Contoso")} ▾</i></span>
-            <div class="xs warn"><b>${t("14 av 20 processer är klara för go-live", "14 of 20 processes are ready for go-live")}</b></div>
-            <div style="display:flex;gap:6px">${tile("18 av 20", "Granskade", "Reviewed")}${tile("15 av 20", "Testade och godkända", "Tested and passed")}${tile("2", "Öppna felrapporter", "Open bug reports")}</div>
-            </div></div>`,
-            "Svaret högst upp, och rutor som visar var det brister.", "The answer at the top, and tiles that show where it falls short.")) +
+          fig("golive-svar",
+            "Svaret högst upp, rutor som visar var det brister och läget för varje område.", "The answer at the top, tiles that show where it falls short and the status of each area.")) +
         soon("Översikt kommer med nästa version av BC Process Studio. I version 5.0.4 öppnar du i stället <span class=\"ui\">Tester</span> högst upp i biblioteket; fliken <span class=\"ui\">Go-live-analys</span> öppnas först.",
           "Overview comes with the next version of BC Process Studio. In version 5.0.4, open <span class=\"ui\">Tests</span> at the top of the library instead; the <span class=\"ui\">Go-live analysis</span> tab opens first.") +
         note("I Översikt kan du också sätta datum för go-live och påminna den ni väntar på. Se guiden <a href=\"guide-oversikt.html\">Översikt</a>.",
@@ -64,13 +59,7 @@ module.exports = h => {
             ["<b>Testa klart</b>: <span class=\"ui\">Fortsätt test</span> där testaren slutade.", "<b>Finish testing</b>: <span class=\"ui\">Continue test</span> where the tester stopped."],
             ["<b>Rätta fel</b>: <span class=\"ui\">Öppna felrapport</span>. När felet är åtgärdat sätter du rapportens status till Löst och testar igen.", "<b>Fix failures</b>: <span class=\"ui\">Open bug report</span>. When the problem is fixed, set the report's status to Resolved and test again."]
           ])),
-          fig("golive-aterstar", `<div class="xp"><div class="xp-body">
-            ${t("Det här återstår", "What is left", "b", 'style="font-size:12px"')}
-            <div class="xtbl"><div>${t("Process", "Process", "span")}${t("Återstår", "Left", "span")}<span></span></div>
-              <div>${t("Bokför inköpsfaktura", "Post purchase invoice", "span")}${t("Underkänd", "Failed", "span", 'class="xt bad"')}${t("Öppna felrapport", "Open bug report", "span", 'class="xt info"')}</div>
-              <div>${t("Plocka lagerorder", "Pick warehouse order", "span")}${t("Inte testad", "Not tested", "span", 'class="xt"')}${t("Kör test", "Run test", "span", 'class="xt info"')}</div>
-              <div>${t("Skapa kreditnota", "Create credit memo", "span")}${t("Inte granskad", "Not reviewed", "span", 'class="xt warn"')}${t("Öppna dokumentet", "Open document", "span", 'class="xt info"')}</div></div>
-            </div></div>`,
+          fig("golive-aterstar",
             "Varje rad säger vad som saknas och har knappen dit.", "Each line says what is missing and has the button to get there.")) +
         note("Är processerna ordnade i mappar i biblioteket, till exempel Inköp och Lager, visar <span class=\"ui\">Per område</span> hur långt varje område har kommit. Välj ett område för att se bara det.",
           "If the processes are arranged in folders in the library, for example Purchasing and Warehouse, <span class=\"ui\">By area</span> shows how far each area has come. Choose an area to see only that one.")

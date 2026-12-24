@@ -47,7 +47,7 @@ module.exports = ({ t }) => ({
         <p>${t("Nya versioner.", "New versions.", "b")} ${t("Nya versioner av tillägget kommer automatiskt.", "New versions of the extension arrive automatically.")}</p>
       </div>` },
     { type: "html", id: "exempel", title: ["Räkna ut ert pris", "Work out your price"],
-      lead: ["Det enda som ändrar priset är hur många produktionsmiljöer ni har i tenanten.", "The only thing that changes the price is how many production environments you have in the tenant."],
+      lead: ["Det enda som ändrar priset är hur många produktionsmiljöer ni har i tenanten. Ju fler som använder programmet, desto mindre kostar det per person.", "The only thing that changes the price is how many production environments you have in the tenant. The more people use it, the less it costs per person."],
       html: `<div class="g-card calc" id="calc" data-prices='${JSON.stringify(PRICE)}'>
         <div class="calc-in">
           <div>${t("Produktionsmiljöer", "Production environments", "label", 'for="calc-envs"')}
@@ -56,11 +56,11 @@ module.exports = ({ t }) => ({
             <input id="calc-users" type="range" min="5" max="500" step="5" value="50"><output for="calc-users" data-users></output></div>
         </div>
         <div class="calc-out" aria-live="polite">
-          <div>${t("Direkt av oss, månadsvis med kort", "Directly from us, monthly by card", "h3")}<p class="calc-sum" data-direct></p><span class="meter"><i data-direct-bar></i></span><p data-direct-how></p></div>
-          <div class="best">${t("Via partner, med 12 månaders licens", "Through a partner, with a 12-month license", "h3")}<p class="calc-sum" data-partner></p><span class="meter"><i data-partner-bar></i></span><p data-partner-how></p></div>
+          <div>${t("Direkt av oss, månadsvis med kort", "Directly from us, monthly by card", "h3")}<p class="calc-sum" data-direct></p><p class="calc-per" data-direct-per></p><span class="meter"><i data-direct-bar></i></span><p data-direct-how></p></div>
+          <div class="best">${t("Via partner, med 12 månaders licens", "Through a partner, with a 12-month license", "h3")}<p class="calc-sum" data-partner></p><p class="calc-per" data-partner-per></p><span class="meter"><i data-partner-bar></i></span><p data-partner-how></p></div>
         </div>
       </div>
-      ${t("Priserna är exklusive moms. Sandlådor och testmiljöer räknas inte.", "Prices exclude VAT. Sandboxes and test environments do not count.", "p", 'class="g-cap"')}` },
+      ${t("Ni betalar per produktionsmiljö, inte per användare. Kostnaden per användare är månadspriset delat med antalet användare. Priserna är exklusive moms. Sandlådor och testmiljöer räknas inte.", "You pay per production environment, not per user. The cost per user is the monthly price divided by the number of users. Prices exclude VAT. Sandboxes and test environments do not count.", "p", 'class="g-cap"')}` },
     { type: "faq", alt: true, title: ["Vanliga frågor", "Common questions"], items: [
       ["Direkt eller via partner?", "Direct or through a partner?", "Direkt av oss köper ni ett månadsabonnemang som dras från ert kort varje månad och kan sägas upp när som helst. Vill ni ha årspriset, 300 kr lägre per månad för kundlicensen, köper ni licensen för 12 månader i taget via er Business Central-partner, som också hjälper er att komma igång. Har ni ingen partner, eller är er partner inte med ännu, <a href=\"kontakt.html?amne=license\">kontakta oss</a> så hjälper vi er.",
         "Directly from us you buy a monthly subscription that is charged to your card every month and can be cancelled at any time. For the yearly price, €30 lower per month for the customer license, buy the license 12 months at a time through your Business Central partner, who also helps you get started. If you have no partner, or your partner is not on board yet, <a href=\"kontakt.html?amne=license\">contact us</a> and we will help."],

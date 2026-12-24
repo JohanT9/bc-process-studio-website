@@ -1,7 +1,6 @@
 // Guidning (hette Visa mig till 2026-11-23). Etiketter från guide.* i src/ui/i18n.js, beteende enligt docs/SHOW_ME_GUIDE.md.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
-  const panel = (inner) => `<div class="rp"><div class="rp-h"><div class="rp-s ok"><i></i>${t("Guidning", "Walkthrough")}<em>${t("Steg 3 av 7", "Step 3 of 7")}</em></div></div>${inner}</div>`;
+  const { p, steps, note, txt, fig } = h;
   return {
     file: "guide-visa-mig.html", cat: "doc",
     title: ["Guidning i Business Central", "Walkthrough in Business Central"],
@@ -21,14 +20,7 @@ module.exports = h => {
         ]))
       },
       { id: "folj", title: ["Följ stegen", "Follow the steps"], body:
-        fig("visa-mig-ring", `${h.chrome()}<div class="split">
-          <div class="bc"><div class="bar"><i></i>Dynamics 365 Business Central</div>
-            <div class="ttl"><small>${t("Inköpsorder", "Purchase Order")}</small><b>106002</b><div class="acts"><span>${t("Släpp", "Release")}</span><span>${t("Bokför", "Post")}</span></div></div>
-            <div class="fields"><div class="f ring">${t("Leverantörsnr", "Vendor No.", "span")}<b></b></div><div class="f">${t("Leverantörsnamn", "Vendor Name", "span")}<b></b></div><div class="f">${t("Bokföringsdatum", "Posting Date", "span")}<b>2026-11-22</b></div><div class="f"><span>Status</span>${t("Öppen", "Open", "b")}</div></div></div>
-          ${panel(`<div class="rp-b"><div class="rp-st last"><div class="rp-row"><span class="rp-n">3</span><div>${t("Ange <b>10000</b> i <b>Leverantörsnr</b>.", "Enter <b>10000</b> in <b>Vendor No.</b>", "div", 'class="rp-t"')}</div><span></span></div></div>
-            <div class="rp-wait" style="border-style:solid;background:#fffaeb;border-color:#f1d78f;color:#7a5b00">${t("Fältet är inringat i Business Central. Fyll i det, så går guiden vidare.", "The field is outlined in Business Central. Fill it in, and the guide moves on.")}</div>
-            <u style="font-size:11px;color:#005f65">${t("Visa skärmbilden från dokumentet", "Show the screenshot from the document")}</u></div>
-            <div class="rp-f"><div class="rp-btns">${t("Föregående", "Previous", "span", 'class="rp-btn"')}${t("Jag har gjort det", "I've done it", "span", 'class="rp-btn"')}</div></div>`)}</div>`,
+        fig("visa-mig-ring",
           "Fältet ringas in i Business Central. Panelen säger vad du ska göra.", "The field is outlined in Business Central. The panel says what to do.") +
         txt(steps([
           ["<b>Fält:</b> fyll i det inringade fältet. Steget räknas när du lämnar fältet, trycker <kbd>Enter</kbd> eller väljer ett värde i listan.", "<b>Field:</b> fill in the outlined field. The step counts when you leave the field, press <kbd>Enter</kbd> or choose a value in the list."],

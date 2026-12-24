@@ -13,20 +13,11 @@ module.exports = h => {
     sections: [
       { id: "skapa", title: ["Gör en egen mall", "Make your own template"], body:
         duo(txt(steps([
-            ["Öppna Dokumentbiblioteket och välj <b>Inställningar</b>.", "Open the Document Library and choose <b>Settings</b>."],
+            ["Öppna Dokumentbiblioteket och välj <b>Inställningar</b> och sedan <b>Dokument</b>.", "Open the Document Library and choose <b>Settings</b>, then <b>Document</b>."],
             ["Under <b>Dokumentmallar</b>: välj en inbyggd mall och sedan <span class=\"ui\">Kopiera och redigera</span>. Inbyggda mallar kan inte ändras.", "Under <b>Document templates</b>: choose a built-in template, then <span class=\"ui\">Copy and edit</span>. Built-in templates cannot be changed."],
             ["Ge mallen ett namn, till exempel ert företagsnamn.", "Give the template a name, for example your company name."]
           ]), p("Mallen BC Process Studio, och mallar som bygger på den, börjar med titeln och visar text och skärmbild bredvid varandra. Minimal och Corporate har försättsblad och skärmbilder i full bredd.", "The BC Process Studio template, and templates made from it, start with the title and show text and screenshot side by side. Minimal and Corporate have a cover page and screenshots at full width."), p("Allt sparas medan du arbetar. Förhandsvisningen visar direkt hur dokumentet börjar i Word.", "Everything is saved as you work. The preview shows right away how the document starts in Word.")),
-          fig("mallar-redigera", `<div class="xp"><div class="xp-top">${t("← Alla mallar", "← All templates", "small")}<span class="sp"></span>${t("Gör till standard", "Make default", "span", 'class="xb pin" data-pin="3"')}</div>
-            <div class="xp-body" style="grid-template-columns:1fr 1fr">
-              <div style="display:grid;gap:8px;align-content:start">
-                <span class="xf">${t("Mallens namn", "Template name")}<i>Contoso</i></span>
-                <span class="xf">${t("Logotyp", "Logo")}<i>${t("Välj logotyp…", "Choose logo…")}</i></span>
-                <span class="xf pin" data-pin="1">${t("Färg", "Colour")}<span class="sw"><i style="background:#008489"></i><i class="on" style="background:#6d28d9"></i><i style="background:#0f6cbd"></i><i style="background:#b42318"></i></span></span>
-                <span class="xf">${t("Sidfot", "Footer")}<i>{dokument} · {datum} · {sida}</i></span>
-              </div>
-              <div class="doc pin" data-pin="2" style="--doc:#6d28d9;padding:10px 12px"><div class="hd"><span class="logo"></span>Contoso</div>${t("Skapa inköpsorder", "Create purchase order", "h5")}${t("Syfte", "Purpose", "h6")}<p style="height:30px;background:repeating-linear-gradient(#e2e8ee 0 2px,transparent 2px 8px)"></p><div class="ft"><span>Contoso</span><span>1</span></div></div>
-            </div></div>`,
+          fig("mallar-redigera",
             "Färg (1) syns direkt i förhandsvisningen (2). Gör till standard (3) ger nya dokument mallen.", "The colour (1) shows right away in the preview (2). Make default (3) gives new documents the template."))
       },
       { id: "utseende", title: ["Utseende", "Look"], body:
@@ -45,14 +36,7 @@ module.exports = h => {
             "A section you remove only disappears from the document. What it contains is kept and shown again if you select the section."),
           p("<b>Standardtext för Syfte</b> och <b>Förväntat resultat</b> används i dokument som saknar egen text.",
             "<b>Default text for Purpose</b> and <b>Expected result</b> are used in documents that have no text of their own.")),
-          fig("mallar-avsnitt", `<div class="xp"><div class="xp-body">${t("Avsnitt i dokumentet", "Sections in the document", "b")}
-            <span class="xc"><i class="y">✓</i>${t("Titel eller försättsblad", "Title or cover page")}</span>
-            <span class="xc"><i class="y">✓</i>${t("Innehållsförteckning", "Table of contents")}</span>
-            <span class="xc"><i class="y">✓</i>${t("Syfte", "Purpose")}</span>
-            <span class="xc"><i></i>${t("Förutsättningar", "Prerequisites")}</span>
-            <span class="xc"><i class="y">✓</i>${t("Arbetsgång (alltid med)", "Workflow (always included)")}</span>
-            <span class="xc"><i class="y">✓</i>${t("Förväntat resultat", "Expected result")}</span>
-            <span class="xc"><i></i>${t("Versionshistorik", "Revision history")}</span></div></div>`,
+          fig("mallar-avsnitt",
             "Avsnitt utan bock visas inte i dokumentet.", "Sections without a tick are not shown in the document."))
       },
       { id: "anvand", title: ["Använd mallen", "Use the template"], body:

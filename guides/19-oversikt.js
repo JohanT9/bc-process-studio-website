@@ -1,7 +1,7 @@
 // Översikt. Etiketter från overview.* och goLive.* i src/ui/i18n.js, beteende enligt src/ui/overview.js och
 // src/document/overview-model.js. Kommer med versionen efter 5.0.4.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-oversikt.html", cat: "test",
     title: ["Översikt: vad som väntar och hur långt ni har kommit", "Overview: what is waiting and how far you have come"],
@@ -29,10 +29,7 @@ module.exports = h => {
             ["<b>Tester som väntar på dig</b>: tester som är tilldelade dig.", "<b>Tests waiting for you</b>: tests assigned to you."],
             ["<b>Att granska</b>: dokument där granskningen inte är klar.", "<b>To review</b>: documents whose review is not finished."]
           ])),
-          fig("oversikt-vantar", `<div class="xp"><div class="xp-body">${t("3 saker väntar på dig", "3 things are waiting for you", "b", 'style="font-size:13px"')}
-            <div class="xs info" style="flex-direction:column;gap:5px">${t("Fortsätt där du slutade", "Continue where you left off", "small")}<b>${t("Skapa inköpsorder", "Create purchase order")}</b><div class="xprog" style="align-self:stretch"><i style="width:57%"></i></div>${t("4 av 7 steg är testade. Nästa steg är 5: Välj Släpp.", "4 of 7 steps are tested. The next step is 5: Choose Release.")}${t("Fortsätt test", "Continue test", "span", 'class="xb pri" style="justify-self:start;align-self:flex-start"')}</div>
-            <div class="xtbl"><div>${t("Tester som väntar på dig (1)", "Tests waiting for you (1)", "span", 'style="grid-column:1/-1"')}</div><div>${t("Bokför inköpsfaktura", "Post purchase invoice", "span")}${t("9 steg", "9 steps", "span")}${t("Kör test", "Run test", "span", 'class="xt info"')}</div></div>
-            <div class="xtbl"><div>${t("Att granska (1)", "To review (1)", "span")}<span></span><span></span></div><div>${t("Skapa kreditnota", "Create credit memo", "span")}${t("2 av 6 steg", "2 of 6 steps", "span")}${t("Öppna", "Open", "span", 'class="xt info"')}</div></div></div></div>`,
+          fig("oversikt-vantar",
             "Det du höll på med senast står först.", "What you worked on last comes first.")) +
         note("Logga in med ditt Microsoft-konto i BC Process Studio, så att tester som är tilldelade dig visas.", "Sign in to BC Process Studio with your Microsoft account, so tests assigned to you are shown.")
       },
@@ -52,10 +49,8 @@ module.exports = h => {
           ]),
           p("Översikt jämför hur många processer som har godkänts den senaste tiden, högst två veckor, med hur många som är kvar att testa. Räcker inte takten säger den till. Under projektets första fem dagar säger den ingenting om takten.",
             "Overview compares how many processes have passed lately, over at most two weeks, with how many are left to test. If the pace is not enough, it tells you. During the project's first five days it says nothing about the pace.")),
-          fig("oversikt-datum", `<div class="xp"><div class="xp-body">${t("14 av 20 processer är klara för go-live", "14 of 20 processes are ready for go-live", "b", 'style="font-size:13px"')}<div class="xprog"><i style="width:70%"></i></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px">${t("Go-live 1 mars, 9 dagar kvar", "Go-live March 1, 9 days left")}${t("Ändra datum", "Change date", "span", 'class="xb"')}</div>
-            <div class="xs warn">${t("I den här takten hinner ni inte testa allt före go-live. Godkända i test de senaste 14 dagarna: 5. Kvar att testa: 5.", "At this pace, not everything will be tested before go-live. Passed in the last 14 days: 5. Left to test: 5.")}</div></div></div>`,
-            "Datumet delas med alla som har projektets testsviter.", "The date is shared with everyone who has the project's test suites."))
+          fig("oversikt-datum",
+            "Ringen visar vad som är klart, kurvan om ni hinner och rutorna vad som är kvar. Datumet delas med alla som har projektets testsviter.", "The ring shows what is ready, the curve whether you will make it and the tiles what is left. The date is shared with everyone who has the project's test suites."))
       },
       { id: "paminn", title: ["Påminn den ni väntar på", "Remind the person you are waiting for"], body:
         txt(p("<b>Vi väntar på</b> visar vilka som har tester kvar och hur många tester som inte är tilldelade någon.", "<b>We are waiting for</b> shows who has tests left and how many tests are not assigned to anyone."),

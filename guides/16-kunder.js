@@ -1,4 +1,4 @@
-// Arbeta med flera kunder. Etiketter från customer.* i src/ui/i18n.js (BC Process Studio 5.0.1).
+// Arbeta med flera kunder. Etiketter från customer.* i src/ui/i18n.js (BC Process Studio 5.1.0).
 module.exports = h => {
   const { t, p, steps, note, txt, duo, fig, soon } = h;
   return {
@@ -26,13 +26,7 @@ module.exports = h => {
             ["Skriv kundens namn och välj <span class=\"ui\">Lägg till kund</span>.", "Type the customer's name and choose <span class=\"ui\">Add customer</span>."],
             ["Välj <span class=\"ui\">Byt till</span> när du vill arbeta med kunden. Biblioteket är tomt tills du spelar in eller importerar något.", "Choose <span class=\"ui\">Switch to</span> when you want to work with the customer. The library is empty until you record or import something."]
           ])),
-          fig("kunder-lista", `<div class="xp"><div class="xp-body">
-            ${t("Dina kunder", "Your customers", "b", 'style="font-size:12px"')}
-            <div class="xtbl"><div>${t("Kund", "Customer", "span")}<span></span><span></span></div>
-              <div>${t("Kund AB", "Contoso", "span")}${t("Används nu", "In use", "span", 'class="xt ok"')}${t("Byt namn", "Rename", "span", 'class="xt"')}</div>
-              <div>${t("Bygg & Montage", "Fabrikam", "span")}${t("Byt till", "Switch to", "span", 'class="xt info"')}${t("Ta bort", "Remove", "span", 'class="xt"')}</div>
-              <div>${t("Mitt bibliotek", "My library", "span")}${t("Byt till", "Switch to", "span", 'class="xt info"')}${t("Byt namn", "Rename", "span", 'class="xt"')}</div></div>
-            </div></div>`,
+          fig("kunder-lista",
             "Kunden som används nu är markerad.", "The customer in use is marked."))
       },
       { id: "byt", title: ["Byt kund", "Switch customer"], body:
@@ -54,10 +48,7 @@ module.exports = h => {
             ["<b>Siffrorna från</b>: hur färska siffrorna är. En kunds delade mapp hämtas först när du öppnar kunden.", "<b>Numbers from</b>: how fresh the numbers are. A customer's shared folder is fetched only when you open the customer."]
           ]),
           p("<span class=\"ui\">Öppna</span> byter till kunden.", "<span class=\"ui\">Open</span> switches to the customer.")),
-          fig("kunder-oversikt", `<div class="xp"><div class="xp-body">${t("1 kund har fel att rätta", "1 customer has errors to fix", "b", 'style="font-size:12.5px"')}
-            <div class="xtbl"><div>${t("Kund", "Customer", "span")}${t("Klara för go-live", "Ready for go-live", "span", 'style="white-space:normal"')}${t("Fel att rätta", "Errors to fix", "span", 'style="white-space:normal"')}</div>
-              <div>${t("Kund AB", "Contoso", "span")}${t("14 av 20", "14 of 20", "span")}<span class="xt bad">2</span></div>
-              <div>${t("Bygg & Montage", "Fabrikam", "span")}${t("6 av 8", "6 of 8", "span")}<span>0</span></div></div></div></div>`,
+          fig("kunder-oversikt",
             "En rad per kund.", "One row per customer."))
       },
       { id: "team", title: ["Dela en kund med teamet", "Share a customer with the team"], body:

@@ -1,5 +1,5 @@
 // Uppdatera ett dokument och ge ut en ny version. Etiketter från version.*, granskningens verktygsfält
-// och regenereringen i src/ui/dashboard.html och src/ui/i18n.js (BC Process Studio 5.0.1).
+// och regenereringen i src/ui/dashboard.html och src/ui/i18n.js (BC Process Studio 5.1.0).
 module.exports = h => {
   const { t, p, steps, note, txt, duo, fig, soon } = h;
   // "Uppdatera skärmbilder" är inte provad i riktiga Business Central (2026-12-23). Sätt true när den är det.
@@ -62,11 +62,7 @@ module.exports = h => {
             ["Fyll i <span class=\"ui\">Granskad av</span>. Är det en större ändring, bocka i <span class=\"ui\">Större ändring – ge ut som 2.0</span>.", "Fill in <span class=\"ui\">Reviewed by</span>. If it is a major change, tick <span class=\"ui\">Major change – publish as 2.0</span>."],
             ["Välj <span class=\"ui\">Ge ut version 1.1</span> och sedan <span class=\"ui\">Exportera Word</span> i samma dialog. Filen får det nya versionsnumret och en rad i versionshistoriken.", "Choose <span class=\"ui\">Publish version 1.1</span> and then <span class=\"ui\">Export Word</span> in the same dialog. The file gets the new version number and a line in the version history."]
           ])),
-          fig("version-ge-ut", `<div class="xp"><div class="xd" style="margin:12px">${t("Ge ut version", "Publish version", "h4")}
-            <span class="xf">${t("Vad har ändrats?", "What has changed?")}<i>${t("Nytt godkännandesteg före släpp", "New approval step before release")}</i></span>
-            <span class="xf">${t("Granskad av", "Reviewed by")}<i>Anna Berg</i></span>
-            <span class="xf"><i>☐ ${t("Större ändring – ge ut som 2.0", "Major change – publish as 2.0")}</i></span>
-            <div class="xbtns">${t("Avbryt", "Cancel", "span", 'class="xb"')}${t("Ge ut version 1.1", "Publish version 1.1", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("version-ge-ut",
             "Det du skriver hamnar i dokumentets versionshistorik.", "What you write goes into the document's version history."))
       },
       { id: "nytt", title: ["Nytt sedan förra versionen", "New since the previous version"], body:
@@ -75,8 +71,7 @@ module.exports = h => {
             "From the second published version, the document starts with a table of what is new: steps that are new, changed, moved or removed. What you wrote under <span class=\"ui\">What has changed?</span> stands above it. The reader sees the difference right away and does not have to read everything again."),
           p("Tabellen finns i Word, PDF och delningslänken. Vill ni inte ha den stänger du av avsnittet <span class=\"ui\">Nytt sedan förra versionen</span> i dokumentmallen.",
             "The table is in Word, PDF and the share link. If you do not want it, turn off the section <span class=\"ui\">New since the previous version</span> in the document template.")),
-          fig("version-nytt", `<div class="doc">${t("Nytt sedan förra versionen", "New since the previous version", "h5")}${t("Nytt godkännandesteg före släpp", "New approval step before release")}
-            <div class="xtbl"><div>${t("Steg", "Step", "span")}${t("Ändring", "Change", "span")}<span></span></div><div><span>5</span>${t("Nytt", "New", "span", 'class="xt ok"')}<span></span></div><div><span>6</span>${t("Ändrat", "Changed", "span", 'class="xt info"')}<span></span></div></div></div>`,
+          fig("version-nytt",
             "Läsaren ser vilka steg som skiljer.", "The reader sees which steps differ.")) +
         note("Versioner som gavs ut med 5.0.4 eller tidigare har inga steg att jämföra med. För dem visas tabellen först i versionen efter nästa.",
           "Versions published with 5.0.4 or earlier have no steps to compare with. For them, the table first appears in the version after the next one.")

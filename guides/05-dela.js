@@ -1,6 +1,6 @@
 // Dela ett dokument som länk. Etiketter från share.* i src/ui/i18n.js, flöde enligt docs/DOCUMENT_SHARING.md.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-dela.html", cat: "doc",
     title: ["Dela ett dokument", "Share a document"],
@@ -19,17 +19,13 @@ module.exports = h => {
             ["Första gången frågar Microsoft om BC Process Studio får spara filer i din OneDrive. Godkänn det.", "The first time, Microsoft asks whether BC Process Studio may save files in your OneDrive. Approve it."],
             ["Länken kopieras. Klistra in den i ett mejl, i Teams eller i ett ärende.", "The link is copied. Paste it into an email, Teams or a ticket."]
           ])),
-          fig("dela-dialog", `<div class="xp"><div class="xd" style="margin:12px">${t("Dokumentet är delat", "The document is shared", "h4")}
-            ${t("Word-dokumentet ligger i din OneDrive, i mappen BC Process Studio. Personer i din organisation kan öppna och läsa det i webbläsaren. De kan inte ändra något.", "The Word document is in your OneDrive, in the BC Process Studio folder. People in your organization can open and read it in the browser. They cannot change anything.", "p")}
-            <span class="xf">${t("Länk", "Link")}<i>https://contoso-my.sharepoint.com/:w:/g/…</i></span>
-            <div class="xs ok">${t("Länken är kopierad.", "The link is copied.")}</div>
-            <div class="xbtns">${t("Sluta dela", "Stop sharing", "span", 'class="xb ghost"')}${t("Öppna", "Open", "span", 'class="xb"')}${t("Kopiera länk", "Copy link", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("dela-dialog",
             "Länken fungerar för personer i din organisation och ger bara läsrätt.", "The link works for people in your organization and only gives read access."))
       },
       { id: "uppdatera", title: ["Uppdatera det delade dokumentet", "Update the shared document"], body:
         duo(txt(p("Ändrar du dokumentet efter att det delats visar biblioteket <b>Delad · ändrad</b>. Välj det och sedan <span class=\"ui\">Uppdatera</span>. Länken är densamma, så de som redan har den ser den nya versionen.",
             "If you change the document after sharing it, the library shows <b>Shared · changed</b>. Choose it, then <span class=\"ui\">Update</span>. The link stays the same, so everyone who already has it sees the new version.")),
-          fig("dela-uppdatera", `<div class="xp"><div class="xp-body"><div class="xr"><span class="ic">${h.icon.doc}</span><span>${t("Skapa och släppa inköpsorder", "Create and release a purchase order", "b")}${t("Processdokumentation · ändrad i dag", "Process documentation · changed today", "small")}</span><span class="r">${t("Delad · ändrad", "Shared · changed", "span", 'class="xt warn pin" data-pin="1"')}</span></div></div></div>`,
+          fig("dela-uppdatera",
             "Märket (1) säger att länken visar en äldre version.", "The marker (1) says the link shows an older version."))
       },
       { id: "sluta", title: ["Sluta dela", "Stop sharing"], body:

@@ -37,9 +37,7 @@ module.exports = h => {
             ["Belopp, namn, e-postadresser och id:n ersätts i stegen. Belopp, namn och kontaktuppgifter täcks i skärmbilderna.", "Amounts, names, email addresses and IDs are replaced in the steps. Amounts, names and contact details are covered in the screenshots."],
             ["Välj <span class=\"ui\">Justera maskering</span> för att se vad som täcks. Dra över bilden för att täcka mer, eller välj ett område för att visa det igen.", "Choose <span class=\"ui\">Adjust masking</span> to see what is covered. Drag over the image to cover more, or choose a region to show it again."]
           ]), p("Maskeringen gäller i rapporten, PDF:en, mejlet och sammanfattningen. Lösenord maskeras alltid.", "The masking applies in the report, the PDF, the email and the summary. Passwords are always masked.")),
-          fig("integritet-maskera", `<div class="xp"><div class="xp-top">${t("Justera maskering", "Adjust masking", "b")}<span class="sp"></span>${t("Klar", "Done", "span", 'class="xb pri"')}</div>
-            <div class="xp-body"><div class="ximg big"><span class="fld" style="left:8%;top:44px;width:30%"></span><span class="mask" style="left:52%;top:40px;width:32%;height:16px"></span><span class="fld" style="left:8%;top:68px;width:30%"></span><span class="mask" style="left:52%;top:64px;width:22%;height:16px"></span><span class="mask" style="left:8%;top:92px;width:40%;height:16px"></span></div>
-            <div class="xbtns" style="justify-content:flex-start">${t("Lägg till område", "Add region", "span", 'class="xb"')}${t("Återställ automatiska områden", "Restore automatic regions", "span", 'class="xb ghost"')}</div></div></div>`,
+          fig("integritet-maskera",
             "Täckta områden är mörka. Du ser exakt vad mottagaren inte får se.", "Covered regions are dark. You see exactly what the recipient will not see.")) +
         note("Felmeddelandet från Business Central maskeras inte, eftersom det är det mottagaren behöver. Läs det innan du skickar.", "The error message from Business Central is not masked, because it is what the recipient needs. Read it before you send.", true)
       },

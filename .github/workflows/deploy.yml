@@ -34,6 +34,8 @@ jobs:
             .github/**
             guides/**
             build-guides.js
+            guide-ui.js
+            guide-shots.js
             build-news.js
             news-gate.json
             update-news-gate.js

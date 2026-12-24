@@ -3,7 +3,6 @@
 // Detaljerna finns i guide-spela-in.html, guide-granska.html och guide-word.html; den här guiden länkar dit.
 module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
-  const step = (n, sv, en, sel, extra = "") => `<div class="xstep${sel ? " sel" : ""}"><span class="n">${n}</span><div class="tx">${t(sv, en)}${extra}</div><span class="ximg"></span></div>`;
   return {
     file: "guide-dokumentera.html", cat: "doc",
     title: ["Dokumentera en process", "Document a process"],
@@ -40,12 +39,7 @@ module.exports = h => {
             ["Första gången godkänner du villkoren och loggar in med ditt Microsoft-arbetskonto. Sedan startar inspelningen, och panelen öppnas bredvid Business Central.",
               "The first time, you accept the terms and sign in with your Microsoft work account. Then the recording starts and the panel opens beside Business Central."]
           ])),
-          fig("dokumentera-starta", `<div class="pop-stage">${h.chrome(undefined, h.extIcon(1))}
-            <div class="pop"><div class="ph"><small>Record once. Document, test and go live.</small><b>BC Process Studio</b></div>
-            <div class="pb">${t("Inte aktiv", "Not active", "div", 'class="st"')}
-              <div class="opt hot pin" data-pin="2">${t("Dokumentera en process", "Document a process", "b")}${t("Spela in och skapa steg-för-steg-dokumentation.", "Record a workflow as step-by-step documentation.")}</div>
-              <div class="opt bug">${t("Rapportera ett problem", "Report a problem", "b")}${t("Syns problemet i Business Central nu?", "Is the problem showing in Business Central now?")}</div>
-              ${t("Öppna Dokumentbibliotek", "Open Document Library", "div", 'class="lib"')}</div></div></div>`,
+          fig("dokumentera-starta",
             "Knappen i verktygsfältet (1) öppnar menyn. Välj Dokumentera en process (2).", "The toolbar button (1) opens the menu. Choose Document a process (2)."))
       },
       { id: "arbeta", title: ["Gör processen som vanligt", "Do the process as usual"], body:
@@ -71,11 +65,7 @@ module.exports = h => {
             ["Välj <span class=\"ui\">Spara och stoppa</span>. Ångrade du dig? <span class=\"ui\">Fortsätt spela in</span> tar dig tillbaka utan att spara.",
               "Choose <span class=\"ui\">Save and stop</span>. Changed your mind? <span class=\"ui\">Continue recording</span> takes you back without saving."]
           ])),
-          fig("dokumentera-spara", `<div class="rp"><div class="rp-h"><div class="rp-s"><i></i>${t("Spelar in en process", "Recording a process")}<em>04:37</em></div></div>
-            <div class="rp-form">${t("Spara inspelningen", "Save the recording", "h4")}
-              <label><span style="border:0;padding:0;font-weight:600">${t("Namn", "Name")}</span>${t("Skapa försäljningsorder", "Create sales order")}</label>
-              <label><span style="border:0;padding:0;font-weight:600">${t("Dokumentspråk", "Document language")}</span>${t("Svenska ▾", "English ▾")}</label>
-              <div class="rp-btns">${t("Fortsätt spela in", "Continue recording", "span", 'class="rp-btn"')}${t("Spara och stoppa", "Save and stop", "span", 'class="rp-btn pri hot"')}</div></div></div>`,
+          fig("dokumentera-spara",
             "Namn och dokumentspråk, sedan Spara och stoppa.", "Name and document language, then Save and stop."))
       },
       { id: "granska", title: ["Granska dokumentet", "Review the document"], body:
@@ -90,11 +80,7 @@ module.exports = h => {
           ].map(([sv, en]) => t(sv, en, "li")).join("")}</ul>`,
           p("Allt kan ångras med <span class=\"ui\">Ångra</span>. När alla steg är godkända väljer du <span class=\"ui\">Slutför granskning</span>.",
             "Everything can be undone with <span class=\"ui\">Undo</span>. When every step is approved, choose <span class=\"ui\">Complete review</span>.")),
-          fig("dokumentera-granska", `<div class="xp"><div class="xp-top">${t("Skapa försäljningsorder", "Create sales order", "b")}<span class="sp"></span>${t("6 steg · 4 återstår att godkänna", "6 steps · 4 awaiting approval", "small")}</div>
-            <div class="xp-body">
-              ${step(1, "Öppna listan <b>Försäljningsorder</b>.", "Open the <b>Sales Orders</b> list.", false, t("Godkänt", "Approved", "span", 'class="xt ok"'))}
-              ${step(2, "Välj <b>Ny</b>.", "Choose <b>New</b>.", true, `<span class="acts">${t("Godkänn och nästa", "Approve and next", "span", 'class="xb pri hot pin" data-pin="1"')}${t("Ej granskat", "Not reviewed", "span", 'class="xt"')}</span>`)}
-            </div></div>`,
+          fig("dokumentera-granska",
             "Godkänn och nästa (1) tar dig till nästa steg.", "Approve and next (1) takes you to the next step.")) +
         note("Att godkänna ett steg betyder att texten och bilden stämmer. Det säger inget om att själva processen i Business Central gick rätt.",
           "Approving a step means the text and image are right. It does not prove that the process itself succeeded in Business Central.")

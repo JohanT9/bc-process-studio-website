@@ -1,7 +1,6 @@
 // Dokumentbiblioteket. Etiketter från library.*, folder.*, transfer.* och sync.* i src/ui/i18n.js.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig, icon, soon } = h;
-  const row = (ic, sv, en, msv, men, tag, sel) => `<div class="xr${sel ? " sel" : ""}"><span class="ic${ic === "bug" ? " bug" : ""}">${icon[ic]}</span><span>${t(sv, en, "b")}${t(msv, men, "small")}</span><span class="r">${tag || ""}<span class="xdots">⋯</span></span></div>`;
+  const { p, steps, note, txt, duo, fig, soon } = h;
   return {
     file: "guide-bibliotek.html", cat: "doc",
     title: ["Dokumentbiblioteket", "The Document Library"],
@@ -13,17 +12,11 @@ module.exports = h => {
     who: ["För alla som har fler än några dokument", "For everyone with more than a few documents"],
     sections: [
       { id: "oppna", title: ["Öppna biblioteket", "Open the library"], body:
-        duo(txt(p("Klicka på BC Process Studio-knappen i verktygsfältet och välj <span class=\"ui\">Öppna Dokumentbibliotek</span>. Biblioteket öppnas i en egen flik.",
-            "Click the BC Process Studio button in the toolbar and choose <span class=\"ui\">Open Document Library</span>. The library opens in a tab of its own."),
+        duo(txt(p("Klicka på BC Process Studio-knappen i verktygsfältet och välj <span class=\"ui\">Öppna BC Process Studio</span>" + (h.released ? "" : " (i version 5.0.4 heter valet Öppna Dokumentbibliotek)") + ". Biblioteket öppnas i en egen flik, under <span class=\"ui\">Dokument</span>.",
+            "Click the BC Process Studio button in the toolbar and choose <span class=\"ui\">Open BC Process Studio</span>" + (h.released ? "" : " (in version 5.0.4 the choice is called Open Document Library)") + ". The library opens in a tab of its own, under <span class=\"ui\">Documents</span>."),
           p("Varje dokument har en meny <b>⋯</b> med allt du kan göra med just det dokumentet: granska, exportera, dela, testa och mer.",
             "Every document has a <b>⋯</b> menu with everything you can do with that document: review, export, share, test and more.")),
-          fig("bibliotek-lista", `<div class="xp"><div class="xp-top">${t("Dokumentbibliotek", "Document Library", "b")}<span class="sp"></span>${t("Överför ▾", "Transfer ▾", "span", 'class="xb"')}</div>
-            <div class="xp-bar"><span class="xf" style="flex:1"><i>${t("Titel, tagg eller arbetsflöde", "Title, tag or workflow", "span", 'style="color:#8392a5"')}</i></span>${t("Filter", "Filters", "span", 'class="xb"')}</div>
-            <div class="xp-body">
-              ${row("folder", "Inköp", "Purchasing", "4 dokument", "4 documents")}
-              ${row("doc", "Skapa och släppa inköpsorder", "Create and release a purchase order", "Processdokumentation · i dag", "Process documentation · today", t("Delad", "Shared", "span", 'class="xt info"'))}
-              ${row("bug", "Bokföring stoppas av bokföringsdatum", "Posting stopped by the posting date", "Felrapport · i går", "Bug report · yesterday", t("Öppet fel", "Open bug", "span", 'class="xt bad"'))}
-            </div></div>`,
+          fig("bibliotek-lista",
             "Mappar, dokument och felrapporter i samma lista. Märkena visar om ett dokument är delat eller ett fel är öppet.", "Folders, documents and bug reports in one list. The markers show whether a document is shared or a bug is open."))
       },
       { id: "hitta", title: ["Hitta rätt dokument", "Find the right document"], body:
@@ -48,11 +41,7 @@ module.exports = h => {
             ["<span class=\"ui\">Flytta till mapp</span>, eller exportera till Word, PDF, <a href=\"guide-interaktiv.html\">interaktiv guide eller lathund</a>. <span class=\"ui\">Processhandbok…</span> i samma meny gör dem till kapitel i en fil. Testsviter gör du under <span class=\"ui\">Tester</span>.", "<span class=\"ui\">Move to folder</span>, or export to Word, PDF, <a href=\"guide-interaktiv.html\">interactive guide or quick card</a>. <span class=\"ui\">Process handbook…</span> in the same menu makes them chapters of one file. Test suites are made under <span class=\"ui\">Tests</span>."],
             ["<span class=\"ui\">Arkivera</span> döljer dokument du inte använder längre. Du hittar dem under Arkiverade, och det kan ångras: välj <span class=\"ui\">Återställ från arkivet</span>.", "<span class=\"ui\">Archive</span> hides documents you no longer use. You find them under Archived documents, and it can be undone: choose <span class=\"ui\">Restore from archive</span>."]
           ])),
-          fig("bibliotek-val", `<div class="xp"><div class="xp-bar">${t("2 dokument valda", "2 documents selected", "b", 'style="font-size:12px;align-self:center"')}<span class="sp" style="flex:1"></span>${t("Ändra taggar, mall och författare", "Change tags, template and author", "span", 'class="xb hot"')}${t("Flytta till mapp", "Move to folder", "span", 'class="xb"')}</div>
-            <div class="xd" style="margin:10px">${t("Ändra taggar, mall och författare", "Change tags, template and author", "h4")}${t("Valda dokument: 2. Det du lämnar tomt ändras inte.", "Selected documents: 2. Anything you leave empty stays as it is.", "p")}
-              <span class="xf">${t("Lägg till taggar", "Add tags")}<i>UAT, ${t("Inköp", "Purchasing")}</i>${t("Skilj flera taggar åt med kommatecken.", "Separate several tags with commas.", "small")}</span>
-              <span class="xf">${t("Mall", "Template")}<i>${t("Behåll nuvarande mall", "Keep current template")} ▾</i></span>
-              <div class="xbtns">${t("Avbryt", "Cancel", "span", 'class="xb"')}${t("Tillämpa", "Apply", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("bibliotek-val",
             "Taggar och mall för flera dokument på en gång.", "Tags and template for several documents at once.")) +
         note("<b>Ta bort permanent</b> tar bort dokumentet med inspelning, skärmbilder och testkörningar, och går inte att ångra. Arkivera i stället om du är osäker.", "<b>Delete permanently</b> deletes the document with its recording, screenshots and test runs, and cannot be undone. Archive instead if you are unsure.", true)
       },
@@ -64,11 +53,7 @@ module.exports = h => {
             ["Skicka inbjudan som guiden ger dig till de andra. De väljer <span class=\"ui\">Jag har fått en inbjudan</span>, klistrar in den och väljer samma mapp. Dokumentmallar och testsviter följer med.", "Send the others the invitation the guide gives you. They choose <span class=\"ui\">I have received an invitation</span>, paste it and choose the same folder. Document templates and test suites come along."],
             ["Välj <span class=\"ui\">Synka nu</span> när du vill hämta och lämna ändringar. Den körs också av sig själv när biblioteket öppnas och när ett test blir klart. Synken kan ångras efteråt.", "Choose <span class=\"ui\">Sync now</span> when you want to fetch and hand over changes. It also runs by itself when the library opens and when a test is done. The sync can be undone afterwards."]
           ])),
-          fig("bibliotek-synka", `<div class="xp"><div class="xd" style="margin:12px">${t("Synka mellan datorer", "Sync between computers", "h4")}
-            ${t("Välj en mapp som redan synkas mellan dina datorer, till exempel en tom mapp i OneDrive.", "Choose a folder that is already synced between your computers, for example an empty folder in OneDrive.", "p")}
-            <div class="xs info">${t("Mapp: BC Process Studio-biblioteket. Senast synkad i dag 09:14.", "Folder: BC Process Studio library. Last synced today 09:14.")}</div>
-            <div class="xs warn">${t("Ändrade både här och på en annan dator: 1", "Changed both here and on another computer: 1")}</div>
-            <div class="xbtns">${t("Koppla från", "Disconnect", "span", 'class="xb ghost"')}${t("Synka nu", "Sync now", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("bibliotek-synka",
             "Har samma dokument ändrats på två datorer väljer du vilken version som gäller. Allas tester behålls.", "If the same document was changed on two computers, you choose which version applies. Everyone's tests are kept.")) +
         soon("Guiden, inbjudan och synken som körs av sig själv när ett test blir klart kommer med nästa version av BC Process Studio. I version 5.0.4 väljer du <span class=\"ui\">Välj mapp…</span> direkt under <span class=\"ui\">Synka</span>, samma mapp på varje dator.",
           "The guide, the invitation and the sync that runs by itself when a test is done come with the next version of BC Process Studio. In version 5.0.4, choose <span class=\"ui\">Choose folder…</span> directly under <span class=\"ui\">Sync</span>, the same folder on every computer.") +

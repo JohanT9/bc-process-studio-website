@@ -110,18 +110,19 @@ aside.side{position:sticky;top:132px;display:grid;gap:16px}
 .box.warn{background:#fff8e6;border-color:#f1d78f}
 
 /* Popup mock */
-.popup{background:#f4f4f4;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(6,59,64,.55);border:1px solid #ddd;font-size:12.5px}
-.popup .ph{background:#141c2b;color:#fff;padding:12px 14px}
-.popup .ph small{display:block;font-size:9.5px;letter-spacing:.14em;opacity:.65}
-.popup .ph b{font-size:15px}
+.popup{background:#edf0f1;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(6,59,64,.55),0 0 0 1px #d3d9de;font-size:12.5px;color:#1b1f23}
+.popup .ph{background:#fff;border-bottom:1px solid #d3d9de;padding:12px 14px}
+.popup .ph b{display:block;font-size:15px}
+.popup .ph small{color:#5c6b78;font-size:11px}
 .popup .pb{padding:12px;display:grid;gap:8px}
-.popup .st{background:#e4e6e8;border-radius:6px;padding:7px 10px;font-weight:600;color:#333}
-.popup .opt{background:#fff;border:1px solid #d6d6d6;border-radius:6px;padding:9px 11px}
-.popup .opt b{display:block;font-size:12.5px}
-.popup .opt span{color:#555;font-size:11.5px}
-.popup .opt.bug{background:#0f6cbd;border-color:#0f6cbd;color:#fff}
-.popup .opt.bug span{color:rgba(255,255,255,.85)}
-.popup .lib{text-align:center;border:1px solid #cfcfcf;background:#fff;border-radius:6px;padding:7px}
+.popup .st{font-weight:600}
+.popup .st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#8392a5;margin-right:7px}
+.popup .opt{background:#fff;border:1px solid #d3d9de;border-radius:8px;padding:9px 12px}
+.popup .opt b{display:block;font-size:13.5px}
+.popup .opt span{color:#5c6b78;font-size:11.5px}
+.popup .opt.pri{background:#007f84;border-color:#007f84;color:#fff}
+.popup .opt.pri span{color:#e3f4f4}
+.popup .opt i{display:block;margin-top:6px;border:1px solid #d3d9de;border-radius:6px;padding:4px 10px;text-align:center;font-style:normal;font-weight:550}
 
 /* Consent mock */
 .consent{background:#fff;border-radius:10px;border:1px solid #d9d9d9;box-shadow:0 18px 40px -20px rgba(0,0,0,.45);padding:18px 18px 14px;font-size:12.5px;display:grid;gap:10px}
@@ -310,12 +311,12 @@ footer p{max-width:70ch}
 
       <aside class="side">
         <div class="popup" aria-hidden="true">
-          <div class="ph"><small>BC PROCESS STUDIO</small><b data-i18n="m_title">BC Process Studio</b></div>
+          <div class="ph"><b data-i18n="m_title">BC Process Studio</b><small>Record once. Document, test and go live.</small></div>
           <div class="pb">
             <div class="st" data-i18n="m_state">Inte aktiv</div>
-            <div class="opt"><b data-i18n="m_doc">Dokumentera en process</b><span data-i18n="m_doc2">Spela in och skapa steg-för-steg-dokumentation.</span></div>
-            <div class="opt bug"><b data-i18n="m_bug">Rapportera ett problem</b><span data-i18n="m_bug2">Syns problemet i Business Central nu?</span></div>
-            <div class="lib" data-i18n="m_lib">Öppna Dokumentbibliotek</div>
+            <div class="opt pri"><b data-i18n="m_doc">Dokumentera en process</b><span data-i18n="m_doc2">Spela in och skapa steg-för-steg-dokumentation.</span></div>
+            <div class="opt"><b data-i18n="m_bug">Rapportera ett problem</b><span data-i18n="m_bug2">Syns problemet i Business Central nu?</span><i data-i18n="m_yes">Ja, rapportera det nu</i><i data-i18n="m_no">Nej, spela in stegen</i></div>
+            <div class="opt"><b data-i18n="m_lib">Öppna BC Process Studio</b><span data-i18n="m_lib2">Se vad som väntar på dig, dina dokument och tester.</span></div>
           </div>
         </div>
         <div class="box tip">
@@ -541,7 +542,7 @@ const EN = {
   u8_t: "Share with the team <span class=\"req opt\">Optional</span>", u8_p: "The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Choose <strong>Transfer</strong> › <strong>Sync</strong> in the library and select the folder on each computer. Document templates and test suites come along.",
   m_title: "BC Process Studio", m_state: "Not active",
   m_doc: "Document a process", m_doc2: "Record a workflow as step-by-step documentation.",
-  m_bug: "Report a problem", m_bug2: "Is the problem showing in Business Central now?", m_lib: "Open Document Library",
+  m_bug: "Report a problem", m_bug2: "Is the problem showing in Business Central now?", m_yes: "Yes, report it now", m_no: "No, record the steps", m_lib: "Open BC Process Studio", m_lib2: "See what is waiting for you, your documents and tests.",
   t_title: "Tips while recording",
   t_a: "Name the sections while you record – the names become the document's headings.", t_b: "Click a step's thumbnail to choose which screenshot the document shows.", t_c: "Under <strong>Change…</strong> you can change earlier steps too.", t_d: "A step left out stays in the list, struck through, and can be included again.",
   t_e: "Work at a calm pace and wait until the page has finished loading before the next click.",

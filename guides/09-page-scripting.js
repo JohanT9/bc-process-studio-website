@@ -1,6 +1,6 @@
 // Page Scripting-test. Etiketter från pageScript.* och recPanel.script* i src/ui/i18n.js, flöde enligt docs/PAGE_SCRIPTING.md.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig } = h;
   return {
     file: "guide-page-scripting.html", cat: "test",
     title: ["Page Scripting-test", "Page Scripting test"],
@@ -18,9 +18,7 @@ module.exports = h => {
             ["Välj <span class=\"ui\">Spara som Page Scripting-test</span> i dokumentets meny <b>⋯</b> i biblioteket. På testsidan finns det också under <span class=\"ui\">Exportera</span>.", "Choose <span class=\"ui\">Save as Page Scripting test</span> in the document's <b>⋯</b> menu in the library. On the test page it is also under <span class=\"ui\">Export</span>."],
             ["Filen hamnar bland dina nedladdningar och har dokumentets namn. Meddelandet säger hur många steg testet har.", "The file goes to your downloads and has the document's name. The message says how many steps the test has."]
           ])),
-          fig("ps-spara", `<div class="xp"><div class="xp-body"><div class="xr"><span class="ic">${h.icon.doc}</span><span>${t("Skapa och släppa inköpsorder", "Create and release a purchase order", "b")}${t("Processdokumentation", "Process documentation", "small")}</span><span class="r"><span class="xdots hot">⋯</span></span></div>
-            <div class="xm">${t("Granska", "Review")}${t("Exportera Word", "Export Word")}${t("Dela länk", "Share link")}<hr>${t("Kör test", "Run test")}${t("Spara som Page Scripting-test", "Save as Page Scripting test", "span", 'class="on"')}</div>
-            <div class="xs ok">${t("Page Scripting-testet ”Skapa och släppa inköpsorder.yml” med 7 steg lämnades till dina nedladdningar.", "The Page Scripting test “Create and release a purchase order.yml” with 7 steps was handed to your downloads.")}</div></div></div>`,
+          fig("ps-spara",
             "Testet sparas från dokumentets meny.", "The test is saved from the document's menu."))
       },
       { id: "spela", title: ["Spela upp i Business Central", "Replay in Business Central"], body:

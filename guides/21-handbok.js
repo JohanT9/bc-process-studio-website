@@ -32,14 +32,7 @@ module.exports = h => {
             ["Ordna kapitlen med pilarna. Du kan skriva en egen text före varje kapitel, till exempel vem som gör arbetet och när.", "Arrange the chapters with the arrows. You can write a text of your own before each chapter, for example who does the work and when."],
             ["Välj språk och <span class=\"ui\">Format</span>: Word, PDF eller interaktiv guide. Välj sedan <span class=\"ui\">Skapa processhandbok</span>.", "Choose the language and <span class=\"ui\">Format</span>: Word, PDF or interactive guide. Then choose <span class=\"ui\">Create process handbook</span>."]
           ])),
-          fig("handbok-skapa", `<div class="xp"><div class="xd" style="margin:12px">${t("Processhandbok", "Process handbook", "h4")}
-            <span class="xf">${t("Titel", "Title")}<i>${t("Handbok för inköp", "Purchasing handbook")}</i></span>
-            <div class="xtbl"><div>${t("Kapitel", "Chapters", "span")}<span></span><span></span></div>
-              <div>${t("1. Skapa inköpsorder", "1. Create purchase order", "span")}<span></span><span>↑ ↓</span></div>
-              <div>${t("2. Ta emot varor", "2. Receive goods", "span")}<span></span><span>↑ ↓</span></div>
-              <div>${t("3. Bokför inköpsfaktura", "3. Post purchase invoice", "span")}<span></span><span>↑ ↓</span></div></div>
-            <span class="xf">${t("Format", "Format")}<i>PDF ▾</i></span>
-            <div class="xbtns">${t("Skapa processhandbok", "Create process handbook", "span", 'class="xb pri"')}</div></div></div>`,
+          fig("handbok-skapa",
             "Processerna blir kapitel, i den ordning du väljer.", "The processes become chapters, in the order you choose.")) +
         note("Handboken får innehållsförteckning och utseende från det första kapitlets mall. En handbok kan ha högst 40 kapitel.", "The handbook gets a table of contents, and its look from the first chapter's template. A handbook can have at most 40 chapters.")
       },

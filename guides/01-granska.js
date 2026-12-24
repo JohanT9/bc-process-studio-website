@@ -1,8 +1,6 @@
 // Granska och redigera. Etiketter från granskningsvyn i src/ui/i18n.js.
 module.exports = h => {
   const { t, p, steps, note, txt, duo, fig } = h;
-  const top = (title) => `<div class="xp-top">${t(title[0], title[1], "b")}<span class="sp"></span>${t("7 steg · 3 återstår att godkänna", "7 steps · 3 awaiting approval", "small")}</div>`;
-  const step = (n, sv, en, sel, extra = "") => `<div class="xstep${sel ? " sel" : ""}"><span class="n">${n}</span><div class="tx">${t(sv, en)}${extra}</div><span class="ximg"></span></div>`;
   return {
     file: "guide-granska.html", cat: "doc",
     title: ["Granska och redigera", "Review and edit"],
@@ -26,13 +24,7 @@ module.exports = h => {
           ]),
           p("Överst ser du hur många steg dokumentet har och hur många som återstår att godkänna. Allt du ändrar sparas automatiskt.",
             "At the top you see how many steps the document has and how many are still awaiting approval. Everything you change is saved automatically.")),
-          fig("granska-oversikt", `<div class="xp">${top(["Skapa och släppa inköpsorder", "Create and release a purchase order"])}
-            <div class="xp-bar">${t("Ångra", "Undo", "span", 'class="xb"')}${t("Slå samman", "Merge", "span", 'class="xb"')}${t("Dela", "Split", "span", 'class="xb"')}${t("Lägg till steg", "Add step", "span", 'class="xb"')}${t("Exportera Word", "Export Word", "span", 'class="xb pri"')}</div>
-            <div class="xp-body">
-              ${step(1, "Öppna listan <b>Inköpsorder</b>.", "Open the <b>Purchase Orders</b> list.", false, t("Godkänt", "Approved", "span", 'class="xt ok"'))}
-              ${step(2, "Välj <b>Ny</b>.", "Choose <b>New</b>.", false, t("Godkänt", "Approved", "span", 'class="xt ok"'))}
-              ${step(3, "Ange <b>10000</b> i <b>Leverantörsnr</b>.", "Enter <b>10000</b> in <b>Vendor No.</b>", true, `<span class="acts">${t("Godkänn och nästa", "Approve and next", "span", 'class="xb pri hot pin" data-pin="1"')}${t("Ej granskat", "Not reviewed", "span", 'class="xt"')}</span>`)}
-            </div></div>`,
+          fig("granska-oversikt",
             "Godkända steg är gröna. Godkänn och nästa (1) tar dig vidare.", "Approved steps are green. Approve and next (1) takes you on."))
       },
       { id: "godkann", title: ["Gå igenom stegen", "Go through the steps"], body:
@@ -49,14 +41,12 @@ module.exports = h => {
             ["Skriv som du vill att läsaren ska se det. Namnen från Business Central kan du behålla eller ändra.", "Write it the way you want the reader to see it. You can keep or change the names from Business Central."],
             ["Spara med <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. Ändringen sparas automatiskt.", "Save with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. The change is saved automatically."]
           ]), p("Vill du tillbaka till den skrivna texten väljer du <b>Återställ text</b> i stegets meny <b>⋯</b>.", "To go back to the generated text, choose <b>Reset text</b> in the step's <b>⋯</b> menu.")),
-          fig("granska-text", `<div class="xp"><div class="xp-body">
-            <div class="xstep sel"><span class="n">4</span><div class="tx"><span class="xf"><i>${t("Ange antalet i <b>Antal</b>, till exempel 5.", "Enter the number in <b>Quantity</b>, for example 5.")}</i></span>${t("Ctrl+Enter sparar", "Ctrl+Enter saves", "small")}</div><span class="ximg"></span></div>
-            <div class="xs ok">${t("Ändringen sparas automatiskt.", "The change is saved automatically.")}</div></div></div>`,
+          fig("granska-text",
             "Texten redigeras direkt i steget och sparas automatiskt.", "The text is edited right in the step and saved automatically."))
       },
       { id: "struktur", title: ["Ändra strukturen", "Change the structure"], body:
-        txt(p("Markera ett eller flera steg (<kbd>Ctrl</kbd> för flera, <kbd>Shift</kbd> för ett intervall) och använd verktygsfältet:",
-          "Select one or more steps (<kbd>Ctrl</kbd> for several, <kbd>Shift</kbd> for a range) and use the toolbar:")) +
+        txt(p("Markera ett eller flera steg (<kbd>Ctrl</kbd> för flera, <kbd>Shift</kbd> för ett intervall) så visas valen för stegen i verktygsfältet. <b>Lägg till steg</b> och <b>Återställ struktur</b> finns under <b>Fler åtgärder</b>.",
+          "Select one or more steps (<kbd>Ctrl</kbd> for several, <kbd>Shift</kbd> for a range) and the toolbar shows what you can do with them. <b>Add step</b> and <b>Reset structure</b> are under <b>More actions</b>.")) +
         `<div class="tips">
           <div>${t("Slå samman", "Merge", "h3")}${p("Gör två steg som hör ihop till ett, till exempel två fält som fylls i efter varandra.", "Turns two steps that belong together into one, for example two fields filled in one after the other.")}</div>
           <div>${t("Dela", "Split", "h3")}${p("Placera markören i texten och välj Dela vid markören, så blir det två steg.", "Place the cursor in the text and choose Split at cursor, and it becomes two steps.")}</div>
@@ -74,10 +64,7 @@ module.exports = h => {
             ["<b>Redigera bild:</b> välj <span class=\"ui\">Rektangel</span> eller <span class=\"ui\">Pil</span> och dra på bilden. Markera en ram för att flytta den, eller tryck <kbd>Delete</kbd> för att ta bort den.", "<b>Edit image:</b> choose <span class=\"ui\">Rectangle</span> or <span class=\"ui\">Arrow</span> and drag on the image. Select a frame to move it, or press <kbd>Delete</kbd> to remove it."],
             ["<b>Zoom i dokumentet:</b> välj <span class=\"ui\">Hela bilden</span> eller <span class=\"ui\">Eget utsnitt</span> och dra runt den del som ska synas.", "<b>Zoom in the document:</b> choose <span class=\"ui\">Whole image</span> or <span class=\"ui\">Own selection</span> and drag around the part that should show."]
           ])),
-          fig("granska-bild", `<div class="xp"><div class="xp-top">${t("Redigera bild", "Edit image", "b")}<span class="sp"></span>${t("Klar", "Done", "span", 'class="xb pri"')}</div>
-            <div class="xp-bar">${t("Rektangel", "Rectangle", "span", 'class="xb on pin" data-pin="1"')}${t("Pil", "Arrow", "span", 'class="xb"')}${t("Hela bilden", "Whole image", "span", 'class="xb"')}${t("Eget utsnitt", "Own selection", "span", 'class="xb"')}</div>
-            <div class="xp-body"><div class="ximg big"><span class="fld" style="left:8%;top:44px;width:30%"></span><span class="fld" style="left:52%;top:44px;width:30%"></span><span class="fld" style="left:8%;top:68px;width:30%"></span><span class="box" style="left:49%;top:36px;width:36%;height:22px"></span><span class="arw" style="left:30%;top:104px;width:20%;transform:rotate(-38deg)"></span><span class="crop pin" data-pin="2" style="left:4%;top:24px;width:88%;height:96px"></span></div>
-            ${t("Markera viktiga områden utan att ändra originalbilden.", "Highlight important areas without changing the original image.", "p", 'style="font-size:11px;color:#526273"')}</div></div>`,
+          fig("granska-bild",
             "En röd ram och en pil (1). Den streckade rutan (2) är delen som visas i dokumentet.", "A red frame and an arrow (1). The dashed box (2) is the part shown in the document."))
       },
       { id: "resultat", title: ["Förväntat resultat", "Expected result"], body:
