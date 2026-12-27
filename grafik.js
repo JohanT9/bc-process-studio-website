@@ -32,12 +32,12 @@
     const nav = document.querySelector(".film-nav");
     const $ = s => film.querySelector(s), $$ = s => [...film.querySelectorAll(s)];
     const buttons = [...nav.querySelectorAll("[data-go]")], pause = nav.querySelector(".film-pause");
-    const cursor = $(".cursor"), steps = $$(".rec li"), lines = $$(".fdoc li");
+    const cursor = $(".cursor"), steps = $$(".rec li"), panel = $(".play"), tests = $$(".play li"), lines = $$(".fdoc li");
     const field = name => film.querySelector(`[data-f="${name}"]`);
     const full = { name: "Demokund AB", qty: "12", sum: "47 880,00" };
     const unlit = () => $$(".lit").forEach(n => n.classList.remove("lit"));
     // På mobil visas inte knappraden i panelen, så den sista rörelsen hoppas över där.
-    const box = name => name === "post" ? $(".hit") : name === "stop" ? $(".rec-foot .h-rec") : name === "name" ? field("name").parentNode : field(name);
+    const box = name => name === "post" ? $(".hit") : name === "stop" ? $(".rec-foot span") : name === "name" ? field("name").parentNode : field(name);
     function move(name) {
       const a = film.getBoundingClientRect(), b = box(name).getBoundingClientRect();
       cursor.style.transform = `translate(${b.left - a.left + b.width * (name === "name" ? .72 : .5)}px,${b.top - a.top + b.height * .55}px)`;
@@ -51,21 +51,22 @@
       field(name).textContent = full[name].slice(0, i + 1);
       field(name).classList.toggle("caret", i + 1 < full[name].length);
     }]);
-    const record = i => () => steps[i].classList.add("on");
-    const play = i => () => { steps.forEach((s, k) => s.classList.toggle("now", k === i)); };
-    const pass = i => () => { steps[i].classList.remove("now"); steps[i].classList.add("pass"); };
+    const record = i => () => steps.forEach((s, k) => { if (k <= i) s.classList.add("on"); s.classList.toggle("last", k === i); });
+    // Testet visar ett steg i taget, som panelen i appen.
+    const play = i => () => { panel.classList.remove("ok", "end"); tests.forEach((s, k) => { s.classList.toggle("now", k === i); s.classList.remove("pass"); }); $(".p-n").textContent = i + 1; };
+    const pass = i => () => { tests[i].classList.add("pass"); panel.classList.add("ok"); };
     const scenes = {
-      rec: { ms: 9400, start() { fill(false); steps.forEach(s => s.classList.remove("on", "pass", "now")); }, at: [
+      rec: { ms: 9400, start() { fill(false); steps.forEach(s => s.classList.remove("on", "last")); }, at: [
         [400, record(0)], [700, () => move("name")], [1500, () => press("name")], ...type(1800, "name"), [2700, record(1)],
         [3200, () => move("qty")], [4000, () => press("qty")], ...type(4300, "qty"), [4600, () => { field("sum").textContent = full.sum; }], [4900, record(2)],
         [5400, () => move("post")], [6200, () => press("post")], [6600, record(3)],
         [7300, () => { if (box("stop").offsetWidth) move("stop"); }], [8200, () => { if (!box("stop").offsetWidth) return; press("stop"); unlit(); box("stop").classList.add("hot"); }]] },
       doc: { ms: 6600, start() { fill(true); lines.forEach(l => l.classList.remove("on")); $(".stamp").classList.remove("on"); }, at: [
         ...lines.map((l, i) => [500 + i * 650, () => l.classList.add("on")]), [3900, () => $(".stamp").classList.add("on")]] },
-      test: { ms: 8200, start() { fill(false); steps.forEach(s => { s.classList.add("on"); s.classList.remove("pass", "now"); }); }, at: [
-        [500, play(0)], [1200, pass(0)], [1300, play(1)], [1400, () => move("name")], [2200, () => press("name")], ...type(2350, "name"), [3100, pass(1)],
+      test: { ms: 8200, start() { fill(false); play(0)(); }, at: [
+        [900, pass(0)], [1300, play(1)], [1400, () => move("name")], [2200, () => press("name")], ...type(2350, "name"), [3100, pass(1)],
         [3200, play(2)], [3300, () => move("qty")], [4100, () => press("qty")], ...type(4250, "qty"), [4500, () => { field("sum").textContent = full.sum; }], [4800, pass(2)],
-        [4900, play(3)], [5000, () => move("post")], [5800, () => press("post")], [6500, pass(3)], [6600, unlit]] },
+        [4900, play(3)], [5000, () => move("post")], [5800, () => press("post")], [6500, pass(3)], [6600, unlit], [7000, () => panel.classList.add("end")]] },
       live: { ms: 6200, start() { fill(true); $(".flive").classList.add("wait"); }, at: [
         [450, () => { $(".flive").classList.remove("wait"); if (!calm) $$(".flive [data-count]").forEach(countUp); }]] }
     };

@@ -3,7 +3,8 @@
 .p-doc{--acc:#00838a;--acc-2:#005a60;--acc-soft:#d7efef;--acc-tint:#eef8f8;--acc-hero:#8dd6d6}
 .p-test{--acc:#107c41;--acc-2:#0b6534;--acc-soft:#e7f5ec;--acc-tint:#f1faf4;--acc-hero:#86e0a9}
 .p-bug{--acc:#b45309;--acc-2:#92400e;--acc-soft:#fdf0dc;--acc-tint:#fffaf1;--acc-hero:#fcd38a}
-.p-live{--acc:#6d28d9;--acc-2:#5b21b6;--acc-soft:#ede9fe;--acc-tint:#f7f5ff;--acc-hero:#c9b8fd}
+/* Go-live har samma turkos som ringen och kurvan i appen (--colorChartReady). */
+.p-live{--acc:#008489;--acc-2:#006f73;--acc-soft:#d3eeee;--acc-tint:#eef8f8;--acc-hero:#8dd6d6}
 
 /* Hero, centrerad */
 .p-hero{text-align:center;padding:84px 0 150px}
@@ -42,7 +43,7 @@
 .bf-dlg .bf-err{font-weight:500}
 .bf-ok{justify-self:end;background:#00616e;color:#fff;border-radius:3px;padding:1px 10px;font-weight:600}
 .bf{border-radius:8px;border:1px solid var(--line);background:#fff;overflow:hidden;font-size:11px;line-height:1.3;color:#212121;box-shadow:0 6px 16px -10px rgba(4,40,43,.35)}
-.bf-bar{display:flex;align-items:center;gap:7px;background:#00796b;background:linear-gradient(90deg,#005a60,#00838a);color:#fff;padding:5px 9px;font-weight:600;font-size:10.5px}
+.bf-bar{display:flex;align-items:center;gap:7px;background:#00404f;color:#fff;padding:5px 9px;font-weight:600;font-size:10.5px}
 .bf-bar::before{content:"";width:9px;height:9px;flex:none;background:radial-gradient(circle,#fff 1px,transparent 1.4px) 0 0/3px 3px;opacity:.9}
 .bf-body{padding:9px 12px 12px;display:grid;gap:7px}
 .bf-title{font-size:13px;font-weight:650;margin:0}
