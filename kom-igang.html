@@ -378,7 +378,7 @@ footer p{max-width:70ch}
         </li>
         <li class="step">
           <h3 data-i18n="i2_t">Ge samtycke för organisationen <span class="req must" data-i18n="must">Krävs</span></h3>
-          <p data-i18n="i2_p">Alla användare behöver få logga in i BC Process Studio. Får användarna godkänna appar själva räcker det ofta för inloggningen, men inte för allt: med Microsofts standardinställning måste en administratör godkänna utkast i Outlook (<code>Mail.ReadWrite</code>) och förslag på mottagare (<code>People.Read</code>). Vi rekommenderar därför att en administratör godkänner en gång för hela organisationen.</p>
+          <p data-i18n="i2_p">En administratör behöver godkänna BC Process Studio en gång för hela organisationen. Microsoft låter i regel inte användarna godkänna inloggningen själva. Detsamma gäller utkast i Outlook (<code>Mail.ReadWrite</code>) och förslag på mottagare (<code>People.Read</code>). Godkänn innan ni rullar ut tillägget, så blir ingen stoppad.</p>
           <p data-i18n="i2_p2">Enklast är länkarna på <a href="admin-consent.html?lang=sv">sidan för administratörsgodkännande</a>. Tillägget behöver inte vara installerat. Du behöver rollen Global administratör, Cloud Application Administrator eller Application Administrator.</p>
           <ul>
             <li data-i18n="i2_a"><strong>Godkänn BC Process Studio</strong> täcker inloggningen och licensen. Den behöver alla.</li>
@@ -595,7 +595,7 @@ window.GUIDE_EN = {
   must: "Required", opt: "Optional",
   i1_p3: "The optional Graph permissions are requested only when the user uses the feature. If they are denied the extension still works: the bug report can be saved as a file, and an email about assigned tests can be opened in the user's own email program.",
   i2_t: "Grant consent for the organization <span class=\"req must\">Required</span>",
-  i2_p: "Every user needs to be able to sign in to BC Process Studio. If users may consent to apps themselves, that is often enough for the sign-in, but not for everything: with Microsoft's default setting an administrator must approve Outlook drafts (<code>Mail.ReadWrite</code>) and suggested recipients (<code>People.Read</code>). We therefore recommend that an administrator approves once for the whole organization.",
+  i2_p: "An administrator needs to approve BC Process Studio once for the whole organization. Microsoft does not generally let users approve the sign-in themselves. The same goes for Outlook drafts (<code>Mail.ReadWrite</code>) and suggested recipients (<code>People.Read</code>). Approve before you roll out the extension, and no one is stopped.",
   i2_p2: "The links on the <a href=\"admin-consent.html\">admin consent page</a> are the easiest way. The extension does not have to be installed. You need the Global Administrator, Cloud Application Administrator or Application Administrator role.",
   i2_a: "<strong>Approve BC Process Studio</strong> covers the sign-in and the license. Everyone needs it.",
   i2_b: "<strong>Approve Outlook, OneDrive and Teams</strong> covers the optional permissions in the table above. You can also approve one service at a time.",
