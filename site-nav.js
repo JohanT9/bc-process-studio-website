@@ -10,7 +10,8 @@ const MENUS = [
     ["doc", "processdokument.html", "nav_doc", "Processdokument", "nav_doc_d", "Spela in en gång, få ett färdigt dokument med skärmbilder."],
     ["tests", "tester.html", "nav_tests", "Tester", "nav_tests_d", "Gör dokument till tester, testsviter och testprotokoll."],
     ["bugs", "felrapporter.html", "nav_bugs", "Felrapporter", "nav_bugs_d", "Felmeddelande, tekniska detaljer och skärmbilder i en rapport."],
-    ["golive", "go-live.html", "nav_golive", "Go-live-analys", "nav_golive_d", "Se vilka processer som är granskade, testade och klara."]
+    ["golive", "go-live.html", "nav_golive", "Go-live-analys", "nav_golive_d", "Se vilka processer som är granskade, testade och klara."],
+    ["training", "utbildning.html", "nav_training", "Utbildning", "nav_training_d", "Nya medarbetare lär sig era processer i egen takt."]
   ]],
   ["nav_who", "För vem", [
     ["who1", "konsulter.html", "nav_who1", "Konsulter och partner", "nav_who1_d", "Dokumentation och tester till varje kund."],
@@ -33,6 +34,7 @@ const NAV_EN = {
   nav_tests: "Tests", nav_tests_d: "Turn documents into tests, test suites and test protocols.",
   nav_bugs: "Bug reports", nav_bugs_d: "Error message, technical details and screenshots in one report.",
   nav_golive: "Go-live analysis", nav_golive_d: "See which processes are reviewed, tested and ready.",
+  nav_training: "Training", nav_training_d: "New employees learn your processes at their own pace.",
   nav_who1: "Consultants and partners", nav_who1_d: "Documentation and tests for every customer.",
   nav_who2: "Key users", nav_who2_d: "Teach colleagues your own processes step by step.",
   nav_who3: "Test and project managers", nav_who3_d: "Follow test status and see when you are ready for go-live.",

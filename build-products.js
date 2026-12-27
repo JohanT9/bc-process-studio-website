@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const root = __dirname;
 const nav = require("./site-nav");
+const { coming: comingReleased } = require("./guides/lib/release");
 
 function helpers() {
   let n = 0;
@@ -218,6 +219,7 @@ function page(g, h) {
     ${t(g.eyebrow[0], g.eyebrow[1], "p", 'class="eyebrow"')}
     ${t(g.h1[0], g.h1[1], "h1")}
     ${t(g.lead[0], g.lead[1], "p", 'class="lead"')}
+    ${g.coming && !comingReleased ? `<p class="coming-line">${t("Kommande version", "Upcoming version", "span", 'class="soon-tag coming"')}${t("Finns snart i BC Process Studio.", "Soon in BC Process Studio.")}</p>` : ""}
     ${g.guide ? `<div class="row">
       ${g.primary ? t(g.primary[1], g.primary[2], "a", `class="btn btn-primary" href="${g.primary[0]}"`)
         : t("Prova gratis", "Try it free", "a", 'class="btn btn-primary" href="kom-igang.html"')}

@@ -10,20 +10,19 @@ const nav = require("./site-nav");
 
 // Det som hör till versionen efter 5.0.4 märks med "Nästa version" (soon) tills Edge Add-ons har den
 // (storeVersion i news-gate.json). Vid nästa bygge efter det försvinner märkningen av sig själv.
-const SOON_AFTER = [5, 0, 4];
-const store = String(require("./news-gate.json").storeVersion || "0.0.0").split(".").map(Number);
-const diff = store.map((v, k) => v - SOON_AFTER[k]).find(v => v) || 0;
-const released = diff > 0;
+// Det som kom efter 5.1.0 märks på samma sätt med "Kommande version" (coming). Gränserna står i guides/lib/release.js.
+const { next: released, coming: comingReleased } = require("./guides/lib/release");
 
 const CATS = {
   doc: ["Dokumentera", "Document"],
   test: ["Testa", "Test"],
+  train: ["Utbilda", "Train"],
   bug: ["Rapportera fel", "Report issues"],
   admin: ["Inställningar och IT", "Settings and IT"]
 };
 
 // Bilder som visar en hel sida i programmet får hela spaltens bredd.
-const WIDE = new Set(["granska-oversikt", "granska-bild", "mallar-redigera", "bibliotek-lista", "sviter-oversikt", "golive-svar", "kunder-oversikt", "oversikt-vantar", "oversikt-datum", "interaktiv-steg", "visa-mig-ring", "testa-panel", "varden-kor", "spela-in-arbeta"]);
+const WIDE = new Set(["granska-oversikt", "granska-bild", "mallar-redigera", "bibliotek-lista", "sviter-oversikt", "golive-svar", "kunder-oversikt", "oversikt-vantar", "oversikt-datum", "interaktiv-steg", "visa-mig-ring", "testa-panel", "varden-kor", "spela-in-arbeta", "utbildning-folj", "utbildning-din", "utbildning-visa"]);
 const used = new Set();
 function mock(h, shot) {
   h.shots = h.shots || require("./guide-shots")(h);
@@ -50,6 +49,7 @@ function helpers(prefix = "k") {
       ? '<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>'
       : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'}${t(sv, eng, "p")}</div>`,
     soon: (sv, eng) => released ? "" : `<div class="note soon">${t("Nästa version", "Next version", "span", 'class="soon-tag"')}${t(sv, eng, "p")}</div>`,
+    coming: (sv, eng) => comingReleased ? "" : `<div class="note soon">${t("Kommande version", "Upcoming version", "span", 'class="soon-tag coming"')}${t(sv, eng, "p")}</div>`,
     txt: (...parts) => `<div class="txt">${parts.join("")}</div>`,
     duo: (a, b) => `<div class="duo">${a}${b}</div>`,
     // Bilden själv ritas i guide-shots.js.
@@ -147,7 +147,7 @@ function page(g, h) {
   <div class="g-layout">
     <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label">${t("Innehåll", "Contents", "p")}${toc}</nav>
     <div class="g-main">
-${g.soon ? h.soon(...g.soon) : ""}
+${g.soon ? h.soon(...g.soon) : ""}${g.coming ? h.coming(...g.coming) : ""}
 ${learn}
 ${sections}
 ${tips}
@@ -214,10 +214,13 @@ for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort()) {
 }
 const unused = Object.keys(require("./guide-shots")(helpers())).filter(shot => !used.has(shot));
 if (unused.length) console.warn("Bilder som ingen guide använder: " + unused.join(", "));
-if (released) {
-  // Märkningen på korten i guider.html.
-  const index = path.join(root, "guider.html");
-  fs.writeFileSync(index, fs.readFileSync(index, "utf8").replace(/<span class="soon-tag"[^>]*>[^<]*<\/span>/g, ""), "utf8");
+// Märkningen på korten i guider.html och på startsidan.
+for (const [done, cls] of [[released, "soon-tag"], [comingReleased, "soon-tag coming"]]) {
+  if (!done) continue;
+  for (const file of ["guider.html", "index.html"]) {
+    const index = path.join(root, file);
+    fs.writeFileSync(index, fs.readFileSync(index, "utf8").replace(new RegExp(`<span class="${cls}"[^>]*>[^<]*</span>`, "g"), ""), "utf8");
+  }
 }
 console.log("Byggde " + built.length + " guider: " + built.join(", "));
 

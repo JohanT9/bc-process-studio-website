@@ -233,6 +233,17 @@ footer p{max-width:70ch}
 .ready li b{font-weight:650}
 .ready li.bad{background:#fdf1f3}.ready li.bad b{color:var(--red)}
 
+.soon-tag{display:inline-block;font-size:.74rem;font-weight:650;letter-spacing:0;text-transform:none;line-height:1.3;padding:3px 9px;margin-left:6px;border-radius:999px;background:var(--teal-600);color:#fff;white-space:nowrap}
+.learn ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ready.learn li{justify-content:flex-start}
+.learn li{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:9px;padding:10px 14px}
+.learn li i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-weight:700;font-size:.82rem;color:var(--ink-2)}
+.learn li.done i{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
+.learn li.now{background:var(--teal-50);box-shadow:inset 0 0 0 1px var(--teal-400)}
+.learn li b{margin-left:auto;background:var(--teal-600);color:#fff;border-radius:7px;padding:4px 14px;font-size:.85rem}
+.learn-bar{height:8px;border-radius:99px;background:var(--line-2);overflow:hidden}.learn-bar i{display:block;height:100%;width:25%;background:var(--teal-600);border-radius:99px}
+.learn small{color:var(--ink-3)}
+
 /* För vem */
 .roles-sec{background:#fff;border-block:1px solid var(--line);scroll-margin-top:0}
 .roles{max-width:980px;margin-inline:auto}
@@ -323,6 +334,7 @@ footer p{max-width:70ch}
           <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
           <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
           <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+          <a href="utbildning.html"><b data-i18n="nav_training">Utbildning</b><small data-i18n="nav_training_d">Nya medarbetare lär sig era processer i egen takt.</small></a>
         </div>
       </details>
       <details class="menu">
@@ -579,6 +591,28 @@ footer p{max-width:70ch}
       </div>
     </article>
 
+    <article id="utbildning" class="prod reveal">
+      <div class="prod-text">
+        <p class="eyebrow"><span data-i18n="u_eyebrow">Utbildning</span> <span class="soon-tag coming" data-i18n="coming">Kommande version</span></p>
+        <h2 data-i18n="u_title">Nya medarbetare lär sig era processer</h2>
+        <p class="lead" data-i18n="u_lead">Samma dokument blir en utbildning. Den nya medarbetaren ser processen, övar i bilderna och gör den sedan själv i ett testföretag.</p>
+        <a class="more" href="utbildning.html" data-i18n="u_more">Läs mer om utbildning →</a>
+      </div>
+      <div class="prod-art" aria-hidden="true">
+        <div class="ready learn">
+          <p class="ready-k" data-i18n="u_m_k">Din utbildning · Inköpare</p>
+          <p class="ready-big" data-i18n="u_m_t">Ta emot varor</p>
+          <ol>
+            <li class="done"><i>✓</i><span data-i18n="u_m_1">Visa mig</span></li>
+            <li class="now"><i>2</i><span data-i18n="u_m_2">Låt mig öva</span><b data-i18n="u_m_b">Öva</b></li>
+            <li><i>3</i><span data-i18n="u_m_3">Visa att jag kan</span></li>
+          </ol>
+          <div class="learn-bar"><i></i></div>
+          <small data-i18n="u_m_n">Du kan 1 av 4 processer</small>
+        </div>
+      </div>
+    </article>
+
   </div>
 </section>
 
@@ -608,7 +642,7 @@ footer p{max-width:70ch}
           <p data-i18n="p2_p">Dokumentera hur ni faktiskt arbetar och låt dokumentet leda en kollega steg för steg genom processen, direkt i Business Central.</p>
           <a class="more" href="nyckelanvandare.html" data-i18n="p2_more">Läs mer för nyckelanvändare →</a>
         </div>
-        <ul class="ticks"><li data-i18n="p2_a">Guidning i Business Central</li><li data-i18n="p2_b">Dokument på åtta språk</li><li data-i18n="p2_c">Interaktiv guide och lathund</li></ul>
+        <ul class="ticks"><li data-i18n="p2_a">Guidning i Business Central</li><li data-i18n="p2_b">Utbildning för nya medarbetare</li><li data-i18n="p2_c">Interaktiv guide och lathund</li></ul>
       </div>
       <div class="role" id="projektledare" role="tabpanel" aria-labelledby="tab-projektledare" hidden>
         <div>
@@ -673,7 +707,7 @@ footer p{max-width:70ch}
         <b>BC Process Studio</b>
         <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
       </div>
-      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a></div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a></div>
       <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
       <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="kontakt.html" data-i18n="ft_contact">Kontakt</a></div>
     </div>
@@ -700,6 +734,7 @@ window.GUIDE_EN = {
   nav_bugs_d: "Error message, technical details and screenshots in one report.",
   nav_golive: "Go-live analysis",
   nav_golive_d: "See which processes are reviewed, tested and ready.",
+  nav_training: "Training", nav_training_d: "New employees learn your processes at their own pace.",
   nav_who: "Who it's for",
   nav_who1: "Consultants and partners",
   nav_who1_d: "Documentation and tests for every customer.",
@@ -861,6 +896,18 @@ window.GUIDE_EN = {
   r_2b: "Change Quantity to 12 on line 1000",
   r_2c: "Choose Post… and confirm",
   r_3: "AL call stack",
+  coming: "Upcoming version",
+  u_eyebrow: "Training",
+  u_title: "New employees learn your processes",
+  u_lead: "The same document becomes a training. The new employee sees the process, practises in the pictures and then does it in a test company.",
+  u_more: "Read more about training →",
+  u_m_k: "Your training · Purchaser",
+  u_m_t: "Receive goods",
+  u_m_1: "Show me",
+  u_m_2: "Let me practice",
+  u_m_3: "Show that I can",
+  u_m_b: "Practice",
+  u_m_n: "You know 1 of 4 processes",
   g_eyebrow: "Go-live analysis",
   g_title: "Know when you are ready",
   g_lead: "See what is waiting for you, what you are waiting for from others and how many processes are ready. Share a report that starts with the answer.",
@@ -886,7 +933,7 @@ window.GUIDE_EN = {
   p2_p: "Document how you actually work and let the document lead a colleague step by step through the process, right in Business Central.",
   p2_more: "More for key users →",
   p2_a: "Guidance in Business Central",
-  p2_b: "Documents in eight languages",
+  p2_b: "Training for new employees",
   p2_c: "Interactive guide and quick card",
   p3_t: "Follow test status all the way to go-live",
   p3_p: "Gather tests in suites and rounds, assign them to colleagues and see which processes are done.",

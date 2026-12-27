@@ -192,6 +192,7 @@ footer p{max-width:70ch}
           <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
           <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
           <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+          <a href="utbildning.html"><b data-i18n="nav_training">Utbildning</b><small data-i18n="nav_training_d">Nya medarbetare lär sig era processer i egen takt.</small></a>
         </div>
       </details>
       <details class="menu">
@@ -441,6 +442,11 @@ footer p{max-width:70ch}
           </table></div>
           <p data-i18n="i6_p3">Kontrollera resultatet på <code>edge://policy</code> (välj Läs in principer igen). Ändringen gäller direkt, utan omstart, och inget skickas till BC Process Studio.</p>
         </li>
+        <li class="step">
+          <h3 data-i18n="i7_t">Ge användarna roller <span class="req opt">Kommande version</span></h3>
+          <p data-i18n="i7_p">Varje användare av er licens får en roll: Administratör, Redaktör, Användare eller Avstängd. Den som startar provperioden blir den första administratören. Se <a href="guide-anvandare.html">Användare och roller</a>.</p>
+          <p data-i18n="i7_p2">Rollerna styr vad BC Process Studio visar. Vem som kan öppna filerna i en delad mapp bestämmer ni i SharePoint eller Teams.</p>
+        </li>
       </ol>
 
       <aside class="side">
@@ -458,7 +464,7 @@ footer p{max-width:70ch}
         <div class="box">
           <h3 data-i18n="d_title">Vad lämnar datorn?</h3>
           <ul>
-            <li data-i18n="d_a">Till licenstjänsten: tenant-ID, tilläggets version, namn, typ (produktion eller sandlåda) och land för tenantens Business Central-miljöer, ett slumpat installations-ID och den inloggade användarens Entra-identitet.</li>
+            <li data-i18n="d_a">Till licenstjänsten: tenant-ID, tilläggets version, namn, typ (produktion eller sandlåda) och land för tenantens Business Central-miljöer, ett slumpat installations-ID, den inloggade användarens Entra-identitet och användarens roll i licensen.</li>
             <li data-i18n="d_b">Statistik: dokumenttyp, tidpunkt, ett hashvärde av dokumentets ID och miljön det spelades in i, och att ett test har körts. Inga titlar, steg eller bilder.</li>
             <li data-i18n="d_g">Bara när användaren väljer det, via Microsoft Graph: e-post med felrapporter och testuppdrag, inlägg i en Teams-kanal och dokument som delas från användarens egen OneDrive.</li>
             <li data-i18n="d_p">BC Process Studio Player skickar ingenting. Den sparar bara vilka tillägg som får spela upp tester.</li>
@@ -516,7 +522,7 @@ footer p{max-width:70ch}
 
 window.GUIDE_EN = {
   // Toppmenyn (kopia av NAV_EN i site-nav.js).
-  "nav_label": "Site", "nav_open": "Menu", "nav_product": "Product", "nav_who": "Who it's for", "nav_res": "Resources", "nav_cta": "Get started", "nav_doc": "Process documents", "nav_doc_d": "Record once, get a finished document with screenshots.", "nav_tests": "Tests", "nav_tests_d": "Turn documents into tests, test suites and test protocols.", "nav_bugs": "Bug reports", "nav_bugs_d": "Error message, technical details and screenshots in one report.", "nav_golive": "Go-live analysis", "nav_golive_d": "See which processes are reviewed, tested and ready.", "nav_who1": "Consultants and partners", "nav_who1_d": "Documentation and tests for every customer.", "nav_who2": "Key users", "nav_who2_d": "Teach colleagues your own processes step by step.", "nav_who3": "Test and project managers", "nav_who3_d": "Follow test status and see when you are ready for go-live.", "nav_start": "Get started", "nav_start_d": "Install and make your first recording.", "nav_guides": "Guides", "nav_guides_d": "Step by step for every feature.", "nav_faq": "FAQ", "nav_faq_d": "Answers about licensing, data, documents and tests.", "nav_news": "What's new", "nav_news_d": "What is new in each version.", "nav_privacy": "Privacy", "nav_privacy_d": "Where your data is stored and when it leaves your computer.", "nav_pricing": "Pricing", "nav_contact": "Contact", "nav_contact_d": "Book a demo or ask a question.", "nav_partner": "Become a partner",
+  "nav_label": "Site", "nav_open": "Menu", "nav_product": "Product", "nav_who": "Who it's for", "nav_res": "Resources", "nav_cta": "Get started", "nav_doc": "Process documents", "nav_doc_d": "Record once, get a finished document with screenshots.", "nav_tests": "Tests", "nav_tests_d": "Turn documents into tests, test suites and test protocols.", "nav_bugs": "Bug reports", "nav_bugs_d": "Error message, technical details and screenshots in one report.", "nav_golive": "Go-live analysis", "nav_golive_d": "See which processes are reviewed, tested and ready.", "nav_training": "Training", "nav_training_d": "New employees learn your processes at their own pace.", "nav_who1": "Consultants and partners", "nav_who1_d": "Documentation and tests for every customer.", "nav_who2": "Key users", "nav_who2_d": "Teach colleagues your own processes step by step.", "nav_who3": "Test and project managers", "nav_who3_d": "Follow test status and see when you are ready for go-live.", "nav_start": "Get started", "nav_start_d": "Install and make your first recording.", "nav_guides": "Guides", "nav_guides_d": "Step by step for every feature.", "nav_faq": "FAQ", "nav_faq_d": "Answers about licensing, data, documents and tests.", "nav_news": "What's new", "nav_news_d": "What is new in each version.", "nav_privacy": "Privacy", "nav_privacy_d": "Where your data is stored and when it leaves your computer.", "nav_pricing": "Pricing", "nav_contact": "Contact", "nav_contact_d": "Book a demo or ask a question.", "nav_partner": "Become a partner",
   _title: "Get started: install and record – BC Process Studio",
   _desc: "Get started with BC Process Studio: a quick guide for users and a guide for IT and Microsoft Entra.",
   back: "← Back to home", guides: "All guides",
@@ -574,12 +580,15 @@ window.GUIDE_EN = {
   i6_t: "Manage settings centrally <span class=\"req opt\">Optional</span>",
   i6_p: "Technical diagnostic tools can be turned on or off for everyone with the policy <code>technicalDiagnosticsEnabled</code>. The Teams channel for bug reports can be set for everyone with <code>teamsChannelLink</code> (the link from Get link to channel in Teams), <code>teamsTeamName</code> and <code>teamsChannelLocked</code>, which locks the channel. The policies are set through Edge policy for the extension, with Intune or Group Policy.",
   i6_p2: "From version 5.0.4 you can also lock ordinary settings for every user, in the same place. A locked setting is greyed out with the text “Set by your organization.” What you leave out, each user decides.",
+  i7_t: "Give the users roles <span class=\"req opt\">Upcoming version</span>",
+  i7_p: "Each user of your license gets a role: Administrator, Editor, User or No access. Whoever starts the trial becomes the first administrator. See <a href=\"guide-anvandare.html\">Users and roles</a>.",
+  i7_p2: "The roles decide what BC Process Studio shows. Who can open the files in a shared folder is decided in SharePoint or Teams.",
   i6_p3: "Check the result on <code>edge://policy</code> (choose Reload policies). The change applies at once, without a restart, and nothing is sent to BC Process Studio.",
   th_pol: "Policy", th_pdo: "Decides", pl1: "Language of new documents: sv-SE, en-US, fr-FR, de-DE, es-ES, da-DK, fi-FI or nb-NO", pl2: "File name of exported documents, for example {process} - {environment} - {date}", pl3: "Expected result in documents that have none of their own", pl4: "Screenshots: important (important steps), all or none", pl5: "Click highlight while recording, outlined control in the screenshot and zoom, 0 or 1", pl6: "Maximum number of events in a recording, 100 to 50000", pl7: "Recipient, copy and blind copy for bug reports. Separate several copies with semicolons", pl8: "Data protection: whether the value is masked in documents and bug reports, 0 or 1",
   c_title: "Permissions requested", c_a: "Sign you in and read your profile", c_b: "Maintain access to data you have given it access to", c_c: "Check the license for BC Process Studio",
   c_chk: "Consent on behalf of your organization", c_no: "Cancel", c_yes: "Accept",
   d_title: "What leaves the computer?",
-  d_a: "To the license service: tenant ID, the extension version, the name, type (production or sandbox) and country of the tenant's Business Central environments, a random installation ID and the signed-in user's Entra identity.",
+  d_a: "To the license service: tenant ID, the extension version, the name, type (production or sandbox) and country of the tenant's Business Central environments, a random installation ID, the signed-in user's Entra identity and the user's role in the license.",
   d_b: "Statistics: document type, time, a hash of the document's ID and the environment it was recorded in, and that a test was run. No titles, steps or images.",
   d_g: "Only when the user chooses it, through Microsoft Graph: email with bug reports and test assignments, posts in a Teams channel and documents shared from the user's own OneDrive.",
   d_p: "BC Process Studio Player sends nothing. It only stores which extensions may play tests.",

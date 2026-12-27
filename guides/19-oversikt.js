@@ -1,7 +1,7 @@
 // Översikt. Etiketter från overview.* och goLive.* i src/ui/i18n.js, beteende enligt src/ui/overview.js och
 // src/document/overview-model.js. Kommer med versionen efter 5.0.4.
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig, coming } = h;
   return {
     file: "guide-oversikt.html", cat: "test",
     title: ["Översikt: vad som väntar och hur långt ni har kommit", "Overview: what is waiting and how far you have come"],
@@ -31,7 +31,8 @@ module.exports = h => {
           ])),
           fig("oversikt-vantar",
             "Det du höll på med senast står först.", "What you worked on last comes first.")) +
-        note("Logga in med ditt Microsoft-konto i BC Process Studio, så att tester som är tilldelade dig visas.", "Sign in to BC Process Studio with your Microsoft account, so tests assigned to you are shown.")
+        note("Logga in med ditt Microsoft-konto i BC Process Studio, så att tester som är tilldelade dig visas.", "Sign in to BC Process Studio with your Microsoft account, so tests assigned to you are shown.") +
+        coming("Går du en <a href=\"guide-utbildning-ga.html\">utbildning</a> visas också din nästa process här. Är du ansvarig för en ser du vem som kan behöva din hjälp.", "If you are taking a <a href=\"guide-utbildning-ga.html\">training</a>, your next process shows here too. If you are responsible for one, you see who may need your help.")
       },
       { id: "laget", title: ["Läget i projektet", "Where the project stands"], body:
         txt(p("Den här delen visas när det finns en testsvit eller ett påbörjat test. Den säger hur många processer som är klara för go-live, alltså granskade, testade och utan öppna felrapporter.",

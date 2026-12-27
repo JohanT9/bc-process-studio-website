@@ -1,5 +1,6 @@
 // FAQ. Startsidan visar fyra av dem (vad som behövs, var data sparas, anpassningar och licensen):
 // ändras ett sådant svar här ska det ändras i index.html också.
+const { coming: released } = require("../guides/lib/release"); // Utbildning och roller, se guides/lib/release.js.
 module.exports = () => ({
   file: "vanliga-fragor.html", cls: "p-doc", current: "faq", noFinal: true, script: "kontakt.js",
   seo: ["FAQ: vanliga frågor och svar", "FAQ: questions and answers"],
@@ -48,6 +49,14 @@ module.exports = () => ({
         "Can the team share one library?",
         "Ja. Biblioteket kan synkas via en delad mapp, till exempel i OneDrive eller i en Teams-kanals filer. Dokumentmallar och testsviter följer med, så alla ser samma sak.",
         "Yes. The library can be synchronized through a shared folder, for example in OneDrive or in the files of a Teams channel. Document templates and test suites come along, so everyone sees the same thing."],
+      ["Kan vi använda det för att utbilda nyanställda?",
+        "Can we use it to train new employees?",
+        "Ja. Redan nu kan en ny kollega öva i en <a href=\"guide-interaktiv.html\">interaktiv guide</a> eller få stegen visade inne i Business Central. " + (released ? "Eller så samlar du processerna" : "I en kommande version samlar du processerna") + " i en <a href=\"utbildning.html\">utbildning</a> för rollen och ser hur långt var och en har kommit.",
+        "Yes. A new colleague can already practise in an <a href=\"guide-interaktiv.html\">interactive guide</a> or have the steps shown inside Business Central. " + (released ? "Or gather the processes" : "In an upcoming version you gather the processes") + " in a <a href=\"utbildning.html\">training</a> for the role and see how far each person has come."],
+      ["Kan vi styra vem som får göra vad?",
+        "Can we control who may do what?",
+        (released ? "Ja" : "Ja, i en kommande version") + ". Varje användare får en roll: Administratör, Redaktör, Användare eller Avstängd. Rollen styr vad BC Process Studio visar, medan SharePoint eller Teams avgör vem som kan öppna filerna i er delade mapp. Se <a href=\"guide-anvandare.html\">Användare och roller</a>.",
+        (released ? "Yes" : "Yes, in an upcoming version") + ". Each user gets a role: Administrator, Editor, User or No access. The role decides what BC Process Studio shows, while SharePoint or Teams decides who can open the files in your shared folder. See <a href=\"guide-anvandare.html\">Users and roles</a>."],
       ["Kan testerna köras automatiskt?",
         "Can the tests run automatically?",
         "Ja. Med tillägget BC Process Studio Player spelar BC Process Studio upp testet åt dig i Business Central, ett steg i taget eller alla i följd. Player fyller i fält, klickar på knappar och väntar tills Business Central är klart innan nästa steg. Varje steg får ett resultat och en skärmbild, och ett steg där Business Central visar ett fel underkänns med felmeddelandet. Före bokföring, släpp och borttagning stannar uppspelningen om du vill, och steg den inte kan göra lämnar den till dig. Som alternativ kan du spara testet som ett Page Scripting-test och spela upp det med Business Central Page Scripting, till exempel där Player inte kan installeras.",

@@ -1,4 +1,5 @@
 // För vem: konsulter och partner. Bygger på guiderna Arbeta med flera kunder, Dokumentmallar och Ny version.
+const { coming: released } = require("../guides/lib/release"); // Utbildning och roller, se guides/lib/release.js.
 module.exports = ({ t, meter }) => ({
   file: "konsulter.html", cls: "p-doc", current: "who1",
   seo: ["För Business Central-konsulter och partner", "For Business Central consultants and partners"],
@@ -35,6 +36,8 @@ module.exports = ({ t, meter }) => ({
         "See how many processes are ready for go-live at each customer, what needs fixing and what is waiting for you."],
       ["Handbok till kunden", "A handbook for the customer", "Samla flera processer i en fil med innehållsförteckning och egen inledning, som Word, PDF eller interaktiv guide.",
         "Gather several processes in one file with a table of contents and your own introduction, as Word, PDF or an interactive guide."],
+      ["Utbildning till kunden", "Training for the customer", "Lämna över en färdig utbildning per roll, byggd på dokumenten från projektet." + (released ? "" : " Kommer i en kommande version.") + " <a href=\"utbildning.html\">Läs om utbildning</a>.",
+        "Hand over a finished training for each role, built on the documents from the project." + (released ? "" : " Comes in an upcoming version.") + " <a href=\"utbildning.html\">Read about training</a>."],
       ["Felrapporter till leverantören", "Bug reports to the vendor", "Felmeddelande, tekniska detaljer och steg följer med, så att leverantören slipper fråga efter dem.",
         "The error message, technical details and steps come along, so the vendor doesn't have to ask for them."],
       ["Dokument på kundens språk", "Documents in the customer's language", "Skriv om dokumentet på ett annat språk, med de namn Business Central själv använder.",

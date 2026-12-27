@@ -44,6 +44,7 @@
           <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
           <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
           <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+          <a href="utbildning.html"><b data-i18n="nav_training">Utbildning</b><small data-i18n="nav_training_d">Nya medarbetare lär sig era processer i egen takt.</small></a>
         </div>
       </details>
       <details class="menu">
@@ -109,6 +110,7 @@
     <button type="button" data-filter="all" aria-pressed="true" data-i18n="fl_all">Alla</button>
     <button type="button" data-filter="doc" aria-pressed="false" data-i18n="c_doc">Dokumentera</button>
     <button type="button" data-filter="test" aria-pressed="false" data-i18n="c_test">Testa</button>
+    <button type="button" data-filter="train" aria-pressed="false" data-i18n="c_train">Utbilda</button>
     <button type="button" data-filter="bug" aria-pressed="false" data-i18n="c_bug">Rapportera fel</button>
     <button type="button" data-filter="admin" aria-pressed="false" data-i18n="c_admin">Inställningar och IT</button>
   </div>
@@ -233,6 +235,24 @@
     </div>
   </section>
 
+  <section class="cat" aria-labelledby="cat-train">
+    <div class="cat-head"><h2 id="cat-train" data-i18n="c_train">Utbilda</h2><p data-i18n="c_train_p">Lär nya medarbetare era processer</p></div>
+    <div class="cards">
+      <a class="card" href="guide-utbildning-skapa.html" data-cat="train" data-words="utbildning training ny medarbetare nyanställd onboarding introduktion new employee ansvarig">
+        <span class="ic"><svg viewBox="0 0 32 32"><path d="M3 13l13-6 13 6-13 6z"/><path d="M9 16v6c4 3 10 3 14 0v-6"/></svg></span>
+        <h3 data-i18n="g_tra_t">Skapa en utbildning och följ hur det går</h3>
+        <p data-i18n="g_tra_p">Välj processer för en roll, lägg till personer och se vem som behöver hjälp.</p>
+        <span class="meta"><span class="soon-tag coming" data-i18n="coming">Kommande version</span><span data-i18n="g_tra_m">ca 5 min</span><span class="go" data-i18n="read">Läs guiden →</span></span>
+      </a>
+      <a class="card" href="guide-utbildning-ga.html" data-cat="train" data-words="utbildning training öva practice visa att jag kan ny medarbetare new employee">
+        <span class="ic"><svg viewBox="0 0 32 32"><path d="M8 5h16v22H8z"/><path d="M13 11l7 5-7 5z"/></svg></span>
+        <h3 data-i18n="g_trl_t">Gå en utbildning</h3>
+        <p data-i18n="g_trl_p">För dig som är ny: se processen, öva och gör den sedan själv i ett testföretag.</p>
+        <span class="meta"><span class="soon-tag coming" data-i18n="coming">Kommande version</span><span data-i18n="g_trl_m">ca 3 min</span><span class="go" data-i18n="read">Läs guiden →</span></span>
+      </a>
+    </div>
+  </section>
+
   <section class="cat" aria-labelledby="cat-bug">
     <div class="cat-head"><h2 id="cat-bug" data-i18n="c_bug">Rapportera fel</h2><p data-i18n="c_bug_p">Från ”det funkar inte” till en rapport som går att agera på</p></div>
     <div class="cards">
@@ -271,6 +291,12 @@
         <h3 data-i18n="g_prv_t">Integritet och maskering</h3>
         <p data-i18n="g_prv_p">Vad som stannar på datorn, vad som lämnar den och hur du döljer känsliga värden.</p>
         <span class="meta"><span data-i18n="g_prv_m">ca 4 min</span><span class="go" data-i18n="read">Läs guiden →</span></span>
+      </a>
+      <a class="card" href="guide-anvandare.html" data-cat="admin" data-words="användare users roll role administratör administrator redaktör editor behörighet access avstängd slutat">
+        <span class="ic"><svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="4.500"/><path d="M4 26c1-5 4-7 8-7 2 0 4 .5 5.500 2"/><path d="M19 23l3 3 6-7"/></svg></span>
+        <h3 data-i18n="g_usr_t">Användare och roller</h3>
+        <p data-i18n="g_usr_p">Bestäm vad var och en får göra, och stäng av den som har slutat.</p>
+        <span class="meta"><span class="soon-tag coming" data-i18n="coming">Kommande version</span><span data-i18n="g_usr_m">ca 3 min</span><span class="go" data-i18n="read">Läs guiden →</span></span>
       </a>
       <a class="card" href="kom-igang.html#it" data-cat="admin" data-words="it entra samtycke consent intune utrullning rollout nätverk network">
         <span class="ic"><svg viewBox="0 0 32 32"><path d="M16 4l10 4v7c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13V8z"/><path d="M11.5 16l3.2 3.2 6-6.4"/></svg></span>
@@ -318,6 +344,7 @@ window.GUIDE_EN = {
   fl_label: "Show guides for", fl_all: "All",
   c_doc: "Document", c_doc_p: "From recording to finished document",
   c_test: "Test", c_test_p: "Do the same steps again and see what stopped working",
+  c_train: "Train", c_train_p: "Teach new employees your processes",
   c_bug: "Report issues", c_bug_p: "From “it doesn’t work” to a report someone can act on",
   c_admin: "Settings and IT", c_admin_p: "Language, privacy and rollout",
   g_dok_t: "Document a process", g_dok_p: "From a process in Business Central to a finished Word document: record, review and download the file.", g_dok_m: "about 15 min",
@@ -335,7 +362,10 @@ window.GUIDE_EN = {
   g_val_t: "Run the same test with several values", g_val_p: "Test with, for example, three vendors in one test, and see which ones worked.", g_val_m: "about 4 min",
   g_fol_t: "Test together in a shared folder", g_fol_p: "Connect the folder, invite a tester and follow the result.", g_fol_m: "about 6 min",
   g_ov_t: "Overview", g_ov_p: "See what is waiting for you, set a go-live date and remind the person you are waiting for.", g_ov_m: "about 4 min",
-  soon: "Next version",
+  soon: "Next version", coming: "Upcoming version",
+  g_tra_t: "Create a training and follow the progress", g_tra_p: "Choose processes for a role, add people and see who needs help.", g_tra_m: "about 5 min",
+  g_trl_t: "Take a training", g_trl_p: "For you who are new: see the process, practise and then do it yourself in a test company.", g_trl_m: "about 3 min",
+  g_usr_t: "Users and roles", g_usr_p: "Decide what each person may do, and close the access of someone who has left.", g_usr_m: "about 3 min",
   g_ver_t: "Update and publish a new version", g_ver_p: "Change the document when the process changes and publish a new version with a version history.", g_ver_m: "about 4 min",
   g_cus_t: "Work with several customers", g_cus_p: "Give each customer a library of its own and switch between them with one choice.", g_cus_m: "about 3 min",
   g_sui_t: "Test suites after an update", g_sui_p: "Collect tests in a suite, assign them to colleagues and see what stopped working.", g_sui_m: "about 6 min",
@@ -352,7 +382,7 @@ window.GUIDE_EN = {
 };
 </script>
 <script src="sprak.js?v=acd6b3b5"></script>
-<script src="guide.js?v=173b8150"></script>
+<script src="guide.js?v=ca07a0f6"></script>
 <script src="site-menu.js?v=a1637243"></script>
 </body>
 </html>

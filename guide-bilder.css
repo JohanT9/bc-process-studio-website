@@ -336,3 +336,12 @@
 }
 @media (max-width:620px){.mock{padding:16px 12px;border-radius:14px}}
 @media (prefers-reduced-motion:reduce){.mock .cur::before{display:none}}
+
+/* Utbildning */
+.mock .lrn{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;border-top:1px solid #eceff1;padding-top:9px}.mock .lrn small{display:block}
+.mock .mp .chg{background:#fff4eb;border-color:#e8a75a}.mock .mp .chg small{color:#7a3006}
+.mock .mp .prc{background:var(--brs);border-color:#9ccfd1}
+.mock .prt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.mock .prt>div{border:1px solid var(--ln);border-radius:8px;padding:10px;display:grid;gap:6px;align-content:start;justify-items:start}
+.mock .prt .on{border-color:var(--br);box-shadow:0 0 0 1px var(--br);background:#f2fafa}.mock .prt .y b{color:#0b5c0b}
+@container (max-width:480px){.mock .lrn{grid-template-columns:minmax(0,1fr)}.mock .prt{grid-template-columns:minmax(0,1fr)}}
