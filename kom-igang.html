@@ -378,14 +378,13 @@ footer p{max-width:70ch}
         </li>
         <li class="step">
           <h3 data-i18n="i2_t">Ge samtycke för organisationen <span class="req must" data-i18n="must">Krävs</span></h3>
-          <p data-i18n="i2_p">Om användare i er organisation får godkänna appar själva behöver ni inte göra något. Annars ser användaren ett meddelande om att administratörens godkännande krävs.</p>
-          <p data-i18n="i2_p2">Så här ger ni samtycke en gång för alla:</p>
+          <p data-i18n="i2_p">Alla användare behöver få logga in i BC Process Studio. Får användarna godkänna appar själva räcker det ofta för inloggningen, men inte för allt: med Microsofts standardinställning måste en administratör godkänna utkast i Outlook (<code>Mail.ReadWrite</code>) och förslag på mottagare (<code>People.Read</code>). Vi rekommenderar därför att en administratör godkänner en gång för hela organisationen.</p>
+          <p data-i18n="i2_p2">Enklast är länkarna på <a href="admin-consent.html?lang=sv">sidan för administratörsgodkännande</a>. Tillägget behöver inte vara installerat. Du behöver rollen Global administratör, Cloud Application Administrator eller Application Administrator.</p>
           <ul>
-            <li data-i18n="i2_a">Installera tillägget i Edge och öppna Business Central.</li>
-            <li data-i18n="i2_b">Logga in i tillägget med ett konto som har rollen Global administratör, Cloud Application Administrator eller Application Administrator.</li>
-            <li data-i18n="i2_c">Markera <strong>Godkänn för organisationens räkning</strong> i godkännandedialogen och välj <strong>Godkänn</strong>.</li>
+            <li data-i18n="i2_a"><strong>Godkänn BC Process Studio</strong> täcker inloggningen och licensen. Den behöver alla.</li>
+            <li data-i18n="i2_b"><strong>Godkänn Outlook, OneDrive och Teams</strong> täcker de valfria behörigheterna i tabellen ovan. Ni kan också godkänna en tjänst i taget.</li>
           </ul>
-          <p data-i18n="i2_p4">Utan att installera tillägget: öppna <a href="admin-consent.html?lang=sv">sidan för administratörsgodkännande</a> och välj <strong>Godkänn BC Process Studio</strong>. Det fungerar också när en användare redan har fått meddelandet att organisationen måste godkänna BC Process Studio.</p>
+          <p data-i18n="i2_p4">Du kan också godkänna i tillägget: logga in med administratörskontot, markera <strong>Godkänn för organisationens räkning</strong> i godkännandedialogen och välj <strong>Godkänn</strong>. Det gäller bara de behörigheter som visas i dialogen.</p>
           <p data-i18n="i2_p3">Efteråt finns <strong>BC Process Studio Edge Client</strong> under <strong>Företagsprogram</strong> i Entra administrationscenter. Där kan ni begränsa vilka användare som får logga in.</p>
         </li>
         <li class="step">
@@ -403,6 +402,19 @@ footer p{max-width:70ch}
   }
 }</pre>
 <p data-i18n="i3_p3">Det första id:t är BC Process Studio och det andra BC Process Studio Player.</p>
+          <p data-i18n="i3_p4">BC Process Studio använder de här behörigheterna i Edge. Spärrar ni någon av dem med <code>blocked_permissions</code> behövs ett undantag:</p>
+          <div class="tbl pol"><table>
+            <thead><tr><th data-i18n="th_perm">Behörighet</th><th data-i18n="th_use">Används till</th></tr></thead>
+            <tbody>
+              <tr><td><code>activeTab</code>, <code>tabs</code>, <code>scripting</code>, <code>webNavigation</code></td><td data-i18n="x1">Spela in i Business Central-fliken, med dess ramar, och ta skärmbilder</td></tr>
+              <tr><td><code>sidePanel</code></td><td data-i18n="x2">Visa panelen bredvid Business Central</td></tr>
+              <tr><td><code>storage</code>, <code>unlimitedStorage</code></td><td data-i18n="x3">Spara inspelningar, skärmbilder och dokument i webbläsaren</td></tr>
+              <tr><td><code>downloads</code></td><td data-i18n="x4">Spara exporterade filer på datorn</td></tr>
+              <tr><td><code>identity</code></td><td data-i18n="x5">Logga in med Microsoft</td></tr>
+              <tr><td><code>alarms</code></td><td data-i18n="x6">Skicka statistik igen när nätverket har varit nere</td></tr>
+            </tbody>
+          </table></div>
+          <p data-i18n="i3_p5">Player behöver <code>debugger</code>, <code>storage</code> och <code>tabs</code>. BC Process Studio har åtkomst till Business Central, <code>login.microsoftonline.com</code> och licenstjänsten. Åtkomst till <code>graph.microsoft.com</code> frågar tillägget om först när någon använder Outlook, OneDrive eller Teams. Spärra inte adresserna med <code>runtime_blocked_hosts</code>.</p>
         </li>
         <li class="step">
           <h3 data-i18n="i4_t">Öppna nätverket</h3>
@@ -412,11 +424,23 @@ footer p{max-width:70ch}
             <tbody>
               <tr><td><code>businesscentral.dynamics.com</code> <span data-i18n="n1s">och underdomäner</span></td><td data-i18n="n1">Business Central, där inspelningen sker</td></tr>
               <tr><td><code>login.microsoftonline.com</code></td><td data-i18n="n2">Inloggning med Microsoft Entra</td></tr>
-              <tr><td><code>thinknine-bc-license-…azurewebsites.net</code></td><td data-i18n="n3">Licenskontroll (Azure, Sverige)</td></tr>
-              <tr><td><code>license.bc-process-studio.com</code></td><td data-i18n="n3b">Licenskontroll, kommande adress. Öppna den redan nu, så påverkas ni inte när tjänsten flyttar dit</td></tr>
+              <tr><td><code>thinknine-bc-license-…azurewebsites.net</code></td><td data-i18n="n3">Licenskontroll, och länkarna i mejl om tester (Azure, Sverige)</td></tr>
+              <tr><td><code>license.bc-process-studio.com</code></td><td data-i18n="n3b">Samma tjänst, kommande adress. Öppna den redan nu, så påverkas ni inte när tjänsten flyttar dit</td></tr>
               <tr><td><code>graph.microsoft.com</code></td><td data-i18n="n4">E-post via Outlook, inlägg i Teams och delning via OneDrive, om det används</td></tr>
             </tbody>
           </table></div>
+        </li>
+        <li class="step">
+          <h3 data-i18n="i8_t">Förbered en delad mapp <span class="req opt" data-i18n="opt">Valfri</span></h3>
+          <p data-i18n="i8_p">Ska flera dela dokument, tester och resultat gör de det i en mapp i SharePoint eller Teams. BC Process Studio läser och skriver i mappen på datorn, och OneDrive flyttar filerna. Därför behövs inga behörigheter i Entra, men det här:</p>
+          <ul>
+            <li data-i18n="i8_a"><strong>Rätt att redigera</strong> i mappen för alla som ska vara med. Mappen innehåller skärmbilder från Business Central, så ge bara rätt personer tillgång.</li>
+            <li data-i18n="i8_b"><strong>OneDrive på datorn</strong>, inloggat, och tillåtet att synka mappar från SharePoint.</li>
+            <li data-i18n="i8_c"><strong>Gäståtkomst</strong> om någon utanför organisationen ska vara med, till exempel en konsult. Kräver ni multifaktorinloggning av gäster kan synken vara spärrad. Ge personen ett eget konto hos er då.</li>
+            <li data-i18n="i8_d"><strong>Skrivning till filer i Edge.</strong> Har ni satt <code>DefaultFileSystemWriteGuardSetting</code> till 2 stoppas synken. Lägg då till BC Process Studio i <code>FileSystemWriteAskForUrls</code>, och i <code>FileSystemReadAskForUrls</code> om ni också spärrar läsning:</li>
+          </ul>
+<pre>chrome-extension://<b>gleepkenpegagbbmabbffgncpclomape</b></pre>
+          <p data-i18n="i8_p2">Så ansluter användarna mappen: <a href="guide-delad-mapp.html">Testa tillsammans i en delad mapp</a>.</p>
         </li>
         <li class="step">
           <h3 data-i18n="i6_t">Styr inställningar centralt <span class="req opt" data-i18n="opt">Valfri</span></h3>
@@ -444,8 +468,13 @@ footer p{max-width:70ch}
         </li>
         <li class="step">
           <h3 data-i18n="i7_t">Ge användarna roller <span class="req opt">Kommande version</span></h3>
-          <p data-i18n="i7_p">Varje användare av er licens får en roll: Administratör, Redaktör, Användare eller Avstängd. Den som startar provperioden blir den första administratören. Se <a href="guide-anvandare.html">Användare och roller</a>.</p>
+          <p data-i18n="i7_p">Varje användare av er licens får en roll: Administratör, Redaktör, Användare eller Avstängd. Den som startar provperioden blir den första administratören. Hade ni redan en licens är det den första från ert företag som loggade in. Se <a href="guide-anvandare.html">Användare och roller</a>.</p>
           <p data-i18n="i7_p2">Rollerna styr vad BC Process Studio visar. Vem som kan öppna filerna i en delad mapp bestämmer ni i SharePoint eller Teams.</p>
+        </li>
+        <li class="step">
+          <h3 data-i18n="i9_t">Ge tillgång till ett testföretag <span class="req opt">Kommande version</span></h3>
+          <p data-i18n="i9_p">I en utbildning visar nya medarbetare i Business Central att de kan en process. Ge dem tillgång till ett testföretag eller en sandlåda, med de behörigheter i Business Central som processen kräver. BC Process Studio ger ingen egen åtkomst: var och en ser och gör bara det som kontot får.</p>
+          <p data-i18n="i9_p2">Länkarna i mejl om utbildningar går via licensadressen i steg 4. Används en delad mapp finns deltagarnas namn, e-postadress och framsteg i den. Se <a href="guide-utbildning-skapa.html">guiden om utbildningar</a>.</p>
         </li>
       </ol>
 
@@ -490,7 +519,8 @@ footer p{max-width:70ch}
         <tr><td data-i18n="f1_s">”Administratörens godkännande krävs”</td><td data-i18n="f1_f">Ge samtycke för organisationen enligt steg 2.</td></tr>
         <tr><td data-i18n="f2_s">Inloggningsfönstret stängs utan resultat</td><td data-i18n="f2_f">Kontrollera att popup-fönster inte blockeras och att <code>login.microsoftonline.com</code> går att nå.</td></tr>
         <tr><td data-i18n="f3_s">”Licensen kunde inte kontrolleras”</td><td data-i18n="f3_f">Kontrollera att licenstjänsten går att nå genom brandväggen. Befintliga dokument fungerar under tiden.</td></tr>
-        <tr><td data-i18n="f4_s">Outlook-knappen fungerar inte</td><td data-i18n="f4_f">Graph-behörigheten kan vara nekad av en policy. Spara rapporten som fil i stället, eller godkänn <code>Mail.ReadWrite</code>.</td></tr>
+        <tr><td data-i18n="f4_s">Outlook-knappen fungerar inte</td><td data-i18n="f4_f">Behörigheten kan behöva godkännas av en administratör. Godkänn Outlook på <a href="admin-consent.html?lang=sv#valfria">sidan för administratörsgodkännande</a>. Rapporten kan sparas som fil under tiden.</td></tr>
+        <tr><td data-i18n="f7_s">Synken svarar ”Åtkomst till mappen nekades”</td><td data-i18n="f7_f">Användaren kan ha valt att neka: välj Synka igen och tillåt. Händer det direkt, utan fråga, stoppar en Edge-policy skrivning till filer. Se steg 5.</td></tr>
         <tr><td data-i18n="f6_s">”Uppspelningen görs av tillägget BC Process Studio Player, som inte är installerat”</td><td data-i18n="f6_f">Installera BC Process Studio Player från Edge Add-ons eller med policyn i steg 3. Är <code>debugger</code> spärrad måste Player undantas. Användaren kan alltid göra stegen själv.</td></tr>
         <tr><td data-i18n="f5_s">Tillägget har fel version</td><td data-i18n="f5_f">Avsluta pågående inspelning, stäng alla Edge-fönster och öppna Edge igen.</td></tr>
       </tbody>
@@ -565,23 +595,22 @@ window.GUIDE_EN = {
   must: "Required", opt: "Optional",
   i1_p3: "The optional Graph permissions are requested only when the user uses the feature. If they are denied the extension still works: the bug report can be saved as a file, and an email about assigned tests can be opened in the user's own email program.",
   i2_t: "Grant consent for the organization <span class=\"req must\">Required</span>",
-  i2_p: "If users in your organization are allowed to consent to apps themselves, you do not need to do anything. Otherwise the user sees a message that administrator approval is required.",
-  i2_p2: "Grant consent once for everyone:",
-  i2_a: "Install the extension in Edge and open Business Central.",
-  i2_b: "Sign in to the extension with an account that has the Global Administrator, Cloud Application Administrator or Application Administrator role.",
-  i2_c: "Select <strong>Consent on behalf of your organization</strong> in the consent dialog and choose <strong>Accept</strong>.",
-  i2_p4: "Without installing the extension: open the <a href=\"admin-consent.html\">admin consent page</a> and choose <strong>Approve BC Process Studio</strong>. It also works when a user has already been told that the organization must approve BC Process Studio.",
+  i2_p: "Every user needs to be able to sign in to BC Process Studio. If users may consent to apps themselves, that is often enough for the sign-in, but not for everything: with Microsoft's default setting an administrator must approve Outlook drafts (<code>Mail.ReadWrite</code>) and suggested recipients (<code>People.Read</code>). We therefore recommend that an administrator approves once for the whole organization.",
+  i2_p2: "The links on the <a href=\"admin-consent.html\">admin consent page</a> are the easiest way. The extension does not have to be installed. You need the Global Administrator, Cloud Application Administrator or Application Administrator role.",
+  i2_a: "<strong>Approve BC Process Studio</strong> covers the sign-in and the license. Everyone needs it.",
+  i2_b: "<strong>Approve Outlook, OneDrive and Teams</strong> covers the optional permissions in the table above. You can also approve one service at a time.",
+  i2_p4: "You can also approve in the extension: sign in with the administrator account, select <strong>Consent on behalf of your organization</strong> in the consent dialog and choose <strong>Accept</strong>. It covers only the permissions shown in the dialog.",
   i2_p3: "Afterwards <strong>BC Process Studio Edge Client</strong> is listed under <strong>Enterprise applications</strong> in the Entra admin center. There you can restrict which users are allowed to sign in.",
   i3_t: "Roll out the extension", i3_p: "Either each user installs it from Edge Add-ons, or you force the installation with the Edge policy <code>ExtensionSettings</code> through Intune or Group Policy. Edge handles updates in both cases.",
   i3_p2: "If tests should be played for users, also install <strong>BC Process Studio Player</strong>, a separate extension needed only for that. Player uses Edge's <code>debugger</code> permission to click and type in the Business Central tab while a test plays, and Edge shows a bar about it meanwhile. It acts only on Business Central pages and only for BC Process Studio, which the user approves in Player the first time. If you block <code>debugger</code> with <code>blocked_permissions</code>, Player needs an exception.",
   i3_p3: "The first ID is BC Process Studio and the second BC Process Studio Player.",
   i4_t: "Open the network", i4_p: "The extension needs to reach the following addresses over HTTPS:", th_addr: "Address",
-  n1: "Business Central, where recording happens", n1s: "and subdomains", n2: "Sign-in with Microsoft Entra", n3: "License check (Azure, Sweden)", n3b: "License check, future address. Allow it now, and nothing changes for you when the service moves there", n4: "Email through Outlook, posts in Teams and sharing through OneDrive, if used",
+  n1: "Business Central, where recording happens", n1s: "and subdomains", n2: "Sign-in with Microsoft Entra", n3: "License check, and the links in emails about tests (Azure, Sweden)", n3b: "The same service, future address. Allow it now, and nothing changes for you when the service moves there", n4: "Email through Outlook, posts in Teams and sharing through OneDrive, if used",
   i6_t: "Manage settings centrally <span class=\"req opt\">Optional</span>",
   i6_p: "Technical diagnostic tools can be turned on or off for everyone with the policy <code>technicalDiagnosticsEnabled</code>. The Teams channel for bug reports can be set for everyone with <code>teamsChannelLink</code> (the link from Get link to channel in Teams), <code>teamsTeamName</code> and <code>teamsChannelLocked</code>, which locks the channel. The policies are set through Edge policy for the extension, with Intune or Group Policy.",
   i6_p2: "From version 5.0.4 you can also lock ordinary settings for every user, in the same place. A locked setting is greyed out with the text “Set by your organization.” What you leave out, each user decides.",
   i7_t: "Give the users roles <span class=\"req opt\">Upcoming version</span>",
-  i7_p: "Each user of your license gets a role: Administrator, Editor, User or No access. Whoever starts the trial becomes the first administrator. See <a href=\"guide-anvandare.html\">Users and roles</a>.",
+  i7_p: "Each user of your license gets a role: Administrator, Editor, User or No access. Whoever starts the trial becomes the first administrator. If you already had a license, it is the first person from your company who signed in. See <a href=\"guide-anvandare.html\">Users and roles</a>.",
   i7_p2: "The roles decide what BC Process Studio shows. Who can open the files in a shared folder is decided in SharePoint or Teams.",
   i6_p3: "Check the result on <code>edge://policy</code> (choose Reload policies). The change applies at once, without a restart, and nothing is sent to BC Process Studio.",
   th_pol: "Policy", th_pdo: "Decides", pl1: "Language of new documents: sv-SE, en-US, fr-FR, de-DE, es-ES, da-DK, fi-FI or nb-NO", pl2: "File name of exported documents, for example {process} - {environment} - {date}", pl3: "Expected result in documents that have none of their own", pl4: "Screenshots: important (important steps), all or none", pl5: "Click highlight while recording, outlined control in the screenshot and zoom, 0 or 1", pl6: "Maximum number of events in a recording, 100 to 50000", pl7: "Recipient, copy and blind copy for bug reports. Separate several copies with semicolons", pl8: "Data protection: whether the value is masked in documents and bug reports, 0 or 1",
@@ -598,9 +627,29 @@ window.GUIDE_EN = {
   f1_s: "“Administrator approval required”", f1_f: "Grant consent for the organization as described in step 2.",
   f2_s: "The sign-in window closes without a result", f2_f: "Check that pop-up windows are not blocked and that <code>login.microsoftonline.com</code> can be reached.",
   f3_s: "“The license could not be checked”", f3_f: "Check that the license service can be reached through the firewall. Existing documents keep working meanwhile.",
-  f4_s: "The Outlook button does not work", f4_f: "The Graph permission may be denied by a policy. Save the report as a file instead, or approve <code>Mail.ReadWrite</code>.",
+  f4_s: "The Outlook button does not work", f4_f: "The permission may need an administrator's approval. Approve Outlook on the <a href=\"admin-consent.html#optional\">admin consent page</a>. The report can be saved as a file meanwhile.",
   f5_s: "The extension has the wrong version", f5_f: "Finish any ongoing recording, close all Edge windows and open Edge again.",
   f6_s: "“Playback is done by the extension BC Process Studio Player, which is not installed”", f6_f: "Install BC Process Studio Player from Edge Add-ons or with the policy in step 3. If <code>debugger</code> is blocked, Player must be exempted. The user can always do the steps themselves.",
+  i3_p4: "BC Process Studio uses these permissions in Edge. If you block any of them with <code>blocked_permissions</code>, an exception is needed:",
+  x1: "Record in the Business Central tab, with its frames, and take screenshots",
+  x2: "Show the panel beside Business Central",
+  x3: "Keep recordings, screenshots and documents in the browser",
+  x4: "Save exported files on the computer",
+  x5: "Sign in with Microsoft",
+  x6: "Send statistics again after the network has been down",
+  i3_p5: "Player needs <code>debugger</code>, <code>storage</code> and <code>tabs</code>. BC Process Studio has access to Business Central, <code>login.microsoftonline.com</code> and the license service. It asks for access to <code>graph.microsoft.com</code> only when someone uses Outlook, OneDrive or Teams. Do not block the addresses with <code>runtime_blocked_hosts</code>.",
+  i8_p: "If several people are to share documents, tests and results, they do it in a folder in SharePoint or Teams. BC Process Studio reads and writes in the folder on the computer, and OneDrive moves the files. No Entra permissions are needed for it, but these are:",
+  i8_a: "<strong>Permission to edit</strong> the folder for everyone taking part. The folder holds screenshots from Business Central, so give access only to the right people.",
+  i8_b: "<strong>OneDrive on the computer</strong>, signed in, and allowed to sync folders from SharePoint.",
+  i8_c: "<strong>Guest access</strong> if someone outside the organization is to take part, such as a consultant. If you require multifactor sign-in of guests, the sync may be blocked. Then give the person an account of their own with you.",
+  i8_d: "<strong>Writing to files in Edge.</strong> If you have set <code>DefaultFileSystemWriteGuardSetting</code> to 2, the sync is stopped. Then add BC Process Studio to <code>FileSystemWriteAskForUrls</code>, and to <code>FileSystemReadAskForUrls</code> if you also block reading:",
+  i8_p2: "How users connect the folder: <a href=\"guide-delad-mapp.html\">Test together in a shared folder</a>.",
+  i8_t: "Prepare a shared folder <span class=\"req opt\">Optional</span>",
+  i9_t: "Give access to a test company <span class=\"req opt\">Upcoming version</span>",
+  i9_p: "In a training, new employees show in Business Central that they know a process. Give them access to a test company or a sandbox, with the Business Central permissions the process needs. BC Process Studio gives no access of its own: each person sees and does only what their account allows.",
+  i9_p2: "The links in emails about trainings go through the license address in step 4. If a shared folder is used, it holds the participants' names, email addresses and progress. See <a href=\"guide-utbildning-skapa.html\">the guide to trainings</a>.",
+  f7_s: "Sync says “Access to the folder was denied”",
+  f7_f: "The user may have chosen to deny: choose Sync again and allow. If it happens at once, without a question, an Edge policy stops writing to files. See step 5.",
   e_title: "Stuck somewhere?", e_lead: "Get in touch and we will help you get started.", e_cta: "Contact us", e_guides: "See all guides", e_back: "Read more about the product",
   foot: "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."
 };
