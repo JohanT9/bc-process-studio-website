@@ -26,6 +26,33 @@ function helpers() {
   return { en, t, ph, ring, meter, units };
 }
 
+const art = require("./products-art");
+// Linjeikoner till funktionskorten, efter kortets engelska rubrik.
+const LINES = {
+  doc: "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5", list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01", folder: "M3 6h6l2 2h10v11H3z",
+  globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18", keep: "M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 8v4l3 2",
+  play: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM10 8.500v7l6-3.500z", panel: "M3 5h18v14H3zM15 5v14", layers: "M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5",
+  sliders: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4", code: "M8 7l-5 5 5 5M16 7l5 5-5 5", flag: "M5 21V4h13l-3 4 3 4H5", star: "M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", gap: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v5M12 16v.5", share: "M12 15V3M8 7l4-4 4 4M5 12v8h14v-8", check: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.500l3 3 5-6",
+  person: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-8 16-8 16 0", people: "M9 5a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7zM2.500 20c0-7 13-7 13 0M16 5.500a3.500 3.500 0 0 1 0 6.500M18 14.500c2.500.8 3.500 2.700 3.500 5.500",
+  lock: "M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3", swap: "M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4", book: "M12 6c-2-2-5-2-9-1.500V19c4-.5 7-.5 9 1.500 2-2 5-2 9-1.500V4.500C17 4 14 4 12 6zM12 6v14", cap: "M12 4L2 9l10 5 10-5zM6 11.500V17c3 2.500 9 2.500 12 0v-5.500",
+  bug: "M12 4l9.500 16h-19zM12 10v4.500M12 17v.5", link: "M9 12h6M10 8H7.500a4 4 0 0 0 0 8H10M14 8h2.500a4 4 0 0 1 0 8H14", cursor: "M6 3l13 10-6.500.8 3.500 6.200-2.700 1.500-3.500-6.300L6 19z",
+  card: "M4 4h16v16H4zM4 12h16M12 4v16", calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", mail: "M3 6h18v13H3zM3 7l9 7 9-7", key: "M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 12l8-8M16 7l3 3", percent: "M6 18L18 6M7.500 5a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM16.500 14a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"
+};
+const ICON = {
+  "New since the previous version": "list", "Document library": "folder", "Eight languages": "globe", "The original is kept": "keep",
+  "Playback with BC Process Studio Player": "play", "Run beside Business Central": "panel", "Test suites and test rounds": "layers", "Prerequisites and test data": "sliders", "Page Scripting as an alternative": "code", "On to go-live": "flag",
+  "What is left": "list", "By area": "grid", "Critical processes first": "star", "Gaps in the testing": "gap", "A report to share": "share", "An honest answer": "check",
+  "Nothing new to record": "doc", "See who needs help": "person", "When the process changes": "keep", "Safe to ask for help": "lock", "Easy to hand over": "swap", "Every user is included": "people",
+  "One library per customer": "folder", "Share with the project": "people", "Every customer in one overview": "grid", "A handbook for the customer": "book", "Training for the customer": "cap", "Bug reports to the vendor": "bug", "Documents in the customer's language": "globe", "New versions": "layers", "Consultant license": "key",
+  "Training for new employees": "cap", "Guidance in Business Central": "panel", "Interactive guide to practise in": "cursor", "Quick card to print": "card", "Share as a link": "link", "Shared library": "folder", "Bug reports": "bug", "Roles": "lock",
+  "Test rounds": "layers", "Test protocols": "doc", "A go-live date": "calendar", "Reminders": "mail", "The whole team in one folder": "people", "Go-live report": "share",
+  "Free consultant license": "key", "Partner discount on your customers' licenses": "percent", "Nothing for the customer to enter": "check"
+};
+const icon = title => {
+  if (!ICON[title]) throw new Error(`Ikon saknas för "${title}" (ICON i build-products.js)`);
+  return `<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="${LINES[ICON[title]]}"/></svg>`;
+};
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 
 // Frågeformuläret på vanliga-fragor.html: samma skript och mottagare som kontaktformuläret, men bara det som behövs för ett svar.
@@ -147,12 +174,15 @@ function block(b, h) {
   const head = b.title ? `<div class="head">${t(b.title[0], b.title[1], "h2")}${b.lead ? t(b.lead[0], b.lead[1], "p") : ""}</div>` : "";
   let inner = "";
   if (b.type === "steps") {
-    inner = `<ol class="p-steps">${b.items.map(([tSv, tEn, pSv, pEn], i) =>
-      `<li><span class="n" aria-hidden="true">${b.check ? CHECK : i + 1}</span>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</li>`).join("")}</ol>`;
+    inner = `<ol class="p-steps">${b.items.map(([tSv, tEn, pSv, pEn, pic], i) =>
+      `<li${pic ? ' class="has-art"' : ""}>${pic ? art[pic] : ""}<span class="n" aria-hidden="true">${b.check ? CHECK : i + 1}</span>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</li>`).join("")}</ol>`;
   } else if (b.type === "two") {
-    inner = `<div class="p-two">${b.items.map(([tSv, tEn, pSv, pEn]) => `<div>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</div>`).join("")}</div>`;
+    inner = `<div class="p-two">${b.items.map(([tSv, tEn, pSv, pEn, pic]) => `<div>${pic ? art[pic] : ""}${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</div>`).join("")}</div>`;
+  } else if (b.type === "feats" && b.items.every(item => item[4])) {
+    // Varje funktion har en egen bild.
+    inner = `<div class="forms">${b.items.map(([tSv, tEn, pSv, pEn, pic]) => `<figure>${art[pic]}<figcaption>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</figcaption></figure>`).join("")}</div>`;
   } else if (b.type === "feats") {
-    inner = `<div class="p-feats">${b.items.map(([tSv, tEn, pSv, pEn]) => `<div>${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</div>`).join("")}</div>`;
+    inner = `<div class="p-feats">${b.items.map(([tSv, tEn, pSv, pEn]) => `<div>${icon(tEn)}${t(tSv, tEn, "h3")}${t(pSv, pEn, "p")}</div>`).join("")}</div>`;
   } else if (b.type === "faq") {
     inner = `<div class="p-faq">${b.items.map(([qSv, qEn, aSv, aEn]) =>
       `<details>${t(qSv, qEn, "summary")}${t(aSv, aEn, "p")}</details>`).join("")}</div>`;
@@ -240,7 +270,7 @@ ${g.example ? `<div class="wrap p-shot">
 
 ${g.blocks.map(b => block(b, h)).join("\n\n")}
 
-${g.next ? `<section class="p-sec" style="padding-top:0">
+${g.next ? `<section class="p-sec p-last">
   <div class="wrap">
     <div class="p-next">
       <div>${t(g.next.title[0], g.next.title[1], "h2")}${t(g.next.text[0], g.next.text[1], "p")}</div>

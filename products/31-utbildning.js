@@ -30,9 +30,9 @@ module.exports = ({ t }) => {
     blocks: [
       { type: "steps", title: ["Tre delar för varje process", "Three parts for every process"],
         lead: ["Den nya medarbetaren tar en process i taget, i sin egen takt.", "The new employee takes one process at a time, at their own pace."], items: [
-        ["Visa mig", "Show me", "Se hela processen i bilder, steg för steg.", "See the whole process in pictures, step by step."],
-        ["Låt mig öva", "Let me practice", "Klicka och skriv själv i bilderna. Inget händer i Business Central.", "Click and type in the pictures yourself. Nothing happens in Business Central."],
-        ["Visa att jag kan", "Show that I can", "Gör processen själv i ett testföretag. Stegen bockas av när de är gjorda.", "Do the process yourself in a test company. The steps are ticked off as they are done."]
+        ["Visa mig", "Show me", "Se hela processen i bilder, steg för steg.", "See the whole process in pictures, step by step.", "showme"],
+        ["Låt mig öva", "Let me practice", "Klicka och skriv själv i bilderna. Inget händer i Business Central.", "Click and type in the pictures yourself. Nothing happens in Business Central.", "guide"],
+        ["Visa att jag kan", "Show that I can", "Gör processen själv i ett testföretag. Stegen bockas av när de är gjorda.", "Do the process yourself in a test company. The steps are ticked off as they are done.", "prove"]
       ] },
       { type: "html", alt: true, title: ["Själv, men inte ensam", "On your own, but not alone"],
         lead: ["En panel bredvid Business Central visar uppgiften, men inte hur man gör. Hjälpen finns ett klick bort.", "A panel beside Business Central shows the task, but not how to do it. Help is one click away."],

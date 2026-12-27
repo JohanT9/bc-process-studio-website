@@ -27,11 +27,11 @@ module.exports = ({ t }) => ({
   blocks: [
     { type: "steps", title: ["Från ert arbetssätt till en guide", "From the way you work to a guide"], items: [
       ["Spela in hur ni gör", "Record how you do it", "Gör processen en gång i Business Central. Stegen skrivs med skärmbilder medan du arbetar.",
-        "Do the process once in Business Central. The steps are written with screenshots while you work."],
+        "Do the process once in Business Central. The steps are written with screenshots while you work.", "record"],
       ["Granska och godkänn", "Review and approve", "Skriv om det som behövs, rita på skärmbilderna och godkänn varje steg.",
-        "Rewrite what is needed, draw on the screenshots and approve each step."],
+        "Rewrite what is needed, draw on the screenshots and approve each step.", "review"],
       ["Visa vägen", "Show the way", "Starta guidningen. Fältet eller knappen för varje steg ringas in, och guiden går vidare när steget är gjort.",
-        "Start the guidance. The field or button for each step is circled, and the guide moves on when the step is done."]
+        "Start the guidance. The field or button for each step is circled, and the guide moves on when the step is done.", "lead"]
     ] },
     { type: "feats", alt: true, title: ["Allt för att lära upp kollegor", "Everything for training colleagues"], items: [
       ["Utbildning för nya medarbetare", "Training for new employees", "Samla processerna en roll ska kunna. Den nya ser dem, övar och gör dem sedan själv i ett testföretag." + (released ? "" : " Kommer i en kommande version.") + " <a href=\"utbildning.html\">Läs om utbildning</a>.",

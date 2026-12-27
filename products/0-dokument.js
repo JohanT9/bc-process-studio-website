@@ -48,11 +48,11 @@ module.exports = ({ t }) => {
     blocks: [
       { type: "steps", title: ["Från inspelning till färdigt dokument", "From recording to finished document"], items: [
         ["Spela in", "Record", "Välj Dokumentera en process och arbeta som vanligt. Stegen visas i panelen bredvid medan du spelar in.",
-          "Choose Document a process and work as usual. The steps show in the panel beside it while you record."],
+          "Choose Document a process and work as usual. The steps show in the panel beside it while you record.", "record"],
         ["Granska", "Review", "Skriv om, slå ihop och flytta steg, byt skärmbild och rita på bilderna. Godkänn varje steg.",
-          "Rewrite, merge and move steps, change screenshots and draw on the images. Approve each step."],
+          "Rewrite, merge and move steps, change screenshots and draw on the images. Approve each step.", "review"],
         ["Dela", "Share", "Exportera till Word eller PDF med er mall, dela som länk eller låt dokumentet guida en kollega i Business Central.",
-          "Export to Word or PDF with your template, share it as a link or let the document guide a colleague in Business Central."]
+          "Export to Word or PDF with your template, share it as a link or let the document guide a colleague in Business Central.", "share"]
       ] },
       { type: "html", id: "former", alt: true, title: ["En inspelning, sex sätt att använda den", "One recording, six ways to use it"],
         lead: ["Du granskar dokumentet en gång och väljer sedan formen som passar läsaren.", "You review the document once and then choose the form that suits the reader."],

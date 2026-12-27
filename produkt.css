@@ -83,7 +83,7 @@
 .ex-vt th,.ex-vt td{text-align:left;padding:10px 8px;border-top:1px solid var(--line)}
 .ex-vt th{border-top:0;font-size:.8rem;color:var(--ink-3)}
 .ex-vt td b{color:var(--ink);font-weight:650}
-@media (max-width:620px){.ex-vt th,.ex-vt td{padding:8px 4px}.ex-vt .st{font-size:.7rem;padding:2px 6px}.ex-vt table{font-size:.82rem}}
+@media (max-width:620px){.ex-vt th,.ex-vt td{padding:8px 4px}.ex-vt .st{font-size:.8rem;padding:2px 6px;width:25px;overflow:hidden;white-space:nowrap}.ex-vt table{font-size:.82rem}}
 
 /* Exempel: interaktiv guide */
 .ex-guide{max-width:900px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
@@ -126,6 +126,8 @@
 /* Avsnitt */
 .p-sec{padding:96px 0}
 .p-sec.alt{background:#fff;border-block:1px solid var(--line)}
+/* Två avsnitt med samma bakgrund i rad: ett mellanrum, inte två. */
+.p-sec:not(.alt) + .p-sec:not(.alt){padding-top:0}
 .p-sec .head{text-align:center;max-width:720px;margin:0 auto 48px}
 .p-sec .head h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:650}
 .p-sec .head p{color:var(--ink-2);font-size:1.1rem;margin-top:12px}
@@ -136,6 +138,13 @@
 .p-steps .n svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .p-steps h3{font-size:1.3rem;font-weight:650;margin:18px 0 8px}
 .p-steps p{color:var(--ink-2)}
+
+/* Bild till varje steg, och siffran i bildens hörn */
+.has-art{position:relative}
+.has-art > svg,.p-two svg{display:block;width:100%;height:auto;border-radius:16px;background:var(--acc-soft)}
+.has-art .n{position:absolute;left:10px;top:10px;width:30px;height:30px;font-size:.9rem;background:var(--acc);color:#fff;box-shadow:0 0 0 3px #fff}
+.p-two svg{border-radius:12px;margin-bottom:22px}
+.p-two text{font-family:var(--font)}
 
 /* Två sätt */
 .p-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -148,7 +157,7 @@
 .p-feats > div{background:var(--bg);border-radius:var(--radius);padding:26px}
 .p-sec:not(.alt) .p-feats > div{background:#fff;border:1px solid var(--line)}
 .p-feats h3{font-size:1.12rem;font-weight:650;margin-bottom:8px;display:flex;gap:10px;align-items:center}
-.p-feats h3::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;background:var(--acc)}
+.fi{display:block;width:40px;height:40px;padding:9px;margin-bottom:14px;border-radius:10px;background:var(--acc-soft);fill:none;stroke:var(--acc-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .p-feats p{color:var(--ink-2);font-size:.97rem}
 
 .p-quote{text-align:center;font-size:clamp(1.2rem,2.4vw,1.5rem);color:var(--ink);max-width:36em;margin:0 auto;padding:0 0 8px}
@@ -161,6 +170,12 @@
 .btn-line{background:#fff;color:var(--teal-800);border-color:var(--line)}
 .btn-line:hover{border-color:var(--teal-400)}
 
+@media (max-width:620px){
+  .p-sec{padding:60px 0}.p-sec .head{margin-bottom:30px}
+  .p-feats > div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;padding:18px}
+  .p-feats .fi{grid-row:1/3;margin:0}.p-feats h3{min-height:0;margin-bottom:4px}
+  .p-two > div{padding:20px}
+}
 @media (max-width:860px){
   .p-steps,.p-feats,.p-two{grid-template-columns:1fr}
   .ex-cols{grid-template-columns:1fr}

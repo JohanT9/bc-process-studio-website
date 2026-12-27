@@ -28,11 +28,11 @@ module.exports = ({ t }) => {
     blocks: [
       { type: "steps", title: ["Från dokument till testprotokoll", "From document to test protocol"], items: [
         ["Skapa testet", "Create the test", "Välj Kör test på ett dokument. Stegen och förväntat resultat följer med.",
-          "Choose Run test on a document. The steps and the expected result come along."],
+          "Choose Run test on a document. The steps and the expected result come along.", "maketest"],
         ["Spela upp testet", "Play the test", "Player gör stegen i Business Central och ger varje steg ett resultat och en skärmbild. Steg du gör själv markerar du som godkända, underkända eller överhoppade.",
-          "Player does the steps in Business Central and gives each step a result and a screenshot. Steps you do yourself you mark as passed, failed or skipped."],
+          "Player does the steps in Business Central and gives each step a result and a screenshot. Steps you do yourself you mark as passed, failed or skipped.", "play"],
         ["Få protokollet", "Get the protocol", "Protokollet börjar med svaret: hur det gick, vad som inte fungerade och plats för underskrift. Skriv ut det, spara som PDF eller exportera till Excel eller Markdown.",
-          "The protocol starts with the answer: how it went, what did not work and room for signatures. Print it, save it as PDF or export it to Excel or Markdown."]
+          "The protocol starts with the answer: how it went, what did not work and room for signatures. Print it, save it as PDF or export it to Excel or Markdown.", "protocol"]
       ] },
       { type: "html", id: "omgangar", alt: true, title: ["Se direkt vad en uppdatering ändrade", "See at once what an update changed"],
         lead: ["Kör sviten igen och jämför med förra omgången. Välj en omgång för att se vad som är nytt fel och vad som är åtgärdat.",
