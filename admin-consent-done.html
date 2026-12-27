@@ -100,6 +100,21 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
      data-html-sv='BC Process Studio Edge Client och BC Process Studio License API finns nu under &lt;strong&gt;Företagsprogram&lt;/strong&gt; (Enterprise applications) i Microsoft Entra administrationscenter. &lt;a href="kom-igang.html?lang=sv#it"&gt;Guiden för IT&lt;/a&gt; beskriver behörigheter, utrullning och nätverk.'></p>
 </article>
 
+<article id="ok-optional" hidden>
+  <div class="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#00838a"/><path d="M14 24.5l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h2 data-en="Done! The Microsoft 365 functions are approved" data-sv="Klart! Funktionerna i Microsoft 365 är godkända">Done! The Microsoft 365 functions are approved</h2>
+      <p data-en="Users in your organization can now use the functions you approved without approving them themselves." data-sv="Användarna i er organisation kan nu använda funktionerna du godkände utan att godkänna dem själva.">Users in your organization can now use the functions you approved without approving them themselves.</p>
+    </div>
+  </div>
+  <h2 data-en="What happens now" data-sv="Så här går ni vidare">What happens now</h2>
+  <ul>
+    <li data-en="Ask users who were stopped to try again. It can take a few minutes before the approval reaches all Microsoft services." data-sv="Be användare som blev stoppade att försöka igen. Det kan ta några minuter innan godkännandet når alla Microsofts tjänster.">Ask users who were stopped to try again. It can take a few minutes before the approval reaches all Microsoft services.</li>
+    <li data-en="The first time, Edge asks each user to let BC Process Studio reach graph.microsoft.com. They choose Allow." data-sv="Första gången frågar Edge varje användare om BC Process Studio får nå graph.microsoft.com. De väljer Tillåt.">The first time, Edge asks each user to let BC Process Studio reach graph.microsoft.com. They choose Allow.</li>
+    <li data-en="Has the sign-in itself not been approved yet? Do that on the approval page too." data-sv="Är själva inloggningen inte godkänd ännu? Gör det också på sidan för godkännande.">Has the sign-in itself not been approved yet? Do that on the approval page too.</li>
+  </ul>
+</article>
+
 <article id="fail" hidden>
   <div class="status"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#c0392b"/><path d="M24 13v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="34" r="2.6" fill="#fff"/></svg>
     <div>
@@ -136,19 +151,22 @@ footer{background:#031d20;color:rgba(255,255,255,.65);font-size:.84rem;padding:2
 
 <script>
 // Microsoft returns: admin_consent=True&tenant=…&state=…  or  error=…&error_description=…&state=…
-// state is the page language set by the link on admin-consent.html ("en" or "sv").
+// state is the page language set by the link on admin-consent.html ("en" or "sv"), with "-optional"
+// after it for the link to the Outlook, OneDrive and Teams permissions.
 const q = new URLSearchParams(location.search);
 const error = q.get("error");
 const desc = q.get("error_description") || "";
-const view = error ? "fail" : (q.get("admin_consent") || "").toLowerCase() === "true" ? "ok" : "none";
+const [stateLang, stateKind] = (q.get("state") || q.get("lang") || "").toLowerCase().split("-");
+const optional = stateKind === "optional";
+const view = error ? "fail" : (q.get("admin_consent") || "").toLowerCase() !== "true" ? "none" : optional ? "ok-optional" : "ok";
 const aadsts = (desc.match(/AADSTS\d+/) || [])[0] || "";
 const FAIL = {
   cancelled: {
     en: ["The approval was not completed", "The permissions were not accepted, so nothing was changed in your organization."],
     sv: ["Godkännandet slutfördes inte", "Behörigheterna godkändes inte, så inget ändrades i er organisation."] },
   other: {
-    en: ["The approval did not go through", "Microsoft returned an error, so BC Process Studio is not approved yet."],
-    sv: ["Godkännandet gick inte igenom", "Microsoft returnerade ett fel, så BC Process Studio är inte godkänt ännu."] }
+    en: ["The approval did not go through", optional ? "Microsoft returned an error, so the Microsoft 365 functions are not approved yet." : "Microsoft returned an error, so BC Process Studio is not approved yet."],
+    sv: ["Godkännandet gick inte igenom", optional ? "Microsoft returnerade ett fel, så funktionerna i Microsoft 365 är inte godkända ännu." : "Microsoft returnerade ett fel, så BC Process Studio är inte godkänt ännu."] }
 };
 const failKind = error === "access_denied" || aadsts === "AADSTS65004" ? "cancelled" : "other";
 
@@ -165,8 +183,8 @@ function setLang(lang) {
   const back = lang === "sv" ? "admin-consent.html?lang=sv" : "admin-consent.html";
   document.getElementById("retry").href = back;
   document.getElementById("start").href = back;
-  document.getElementById("ok").lang = document.getElementById("fail").lang = document.getElementById("none").lang = lang;
-  document.title = view === "ok"
+  document.getElementById("ok").lang = document.getElementById("ok-optional").lang = document.getElementById("fail").lang = document.getElementById("none").lang = lang;
+  document.title = view.startsWith("ok")
     ? (lang === "sv" ? "Klart! BC Process Studio är godkänt" : "Done! BC Process Studio is approved")
     : view === "fail"
       ? (lang === "sv" ? "Godkännandet gick inte igenom – BC Process Studio" : "Approval did not go through – BC Process Studio")
@@ -181,7 +199,6 @@ if (error) {
   detail.hidden = false;
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-const stateLang = (q.get("state") || q.get("lang") || "").toLowerCase();
 setLang(stateLang === "sv" || stateLang === "en" ? stateLang : (navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : "en");
 </script>
 </body>

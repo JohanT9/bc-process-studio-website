@@ -101,6 +101,8 @@ module.exports = h => {
         a: ["Be den som skapade sviten att välja Synka i biblioteket, och låt sidan vara öppen.", "Ask the person who created the suite to choose Sync in the library, and leave the page open."] },
       { q: ["Resultatet skickades inte", "The result was not sent"], says: ["Sidan visar: ”Webbläsaren behöver ditt tillstånd för den delade mappen.”", "The page shows: “The browser needs your permission for the shared folder.”"],
         a: ["Välj Tillåt och skicka. Resultatet är sparat på datorn under tiden.", "Choose Allow and send. The result is saved on the computer in the meantime."] },
+      { q: ["Åtkomst till mappen nekas direkt, utan fråga", "Access to the folder is denied at once, without a question"],
+        a: ["Företagets inställningar för Edge kan stoppa skrivning till filer. Visa IT-avdelningen avsnittet om delad mapp i <a href=\"kom-igang.html#it\">guiden för IT</a>.", "The company's Edge settings may stop writing to files. Show the IT department the section on shared folders in <a href=\"kom-igang.html#it\">the guide for IT</a>."] },
       { q: ["Samma dokument har ändrats på två datorer", "The same document was changed on two computers"],
         a: ["Välj Synka i biblioteket och bestäm vilken version som ska gälla. Testerna behålls oavsett vad du väljer, och synken kan ångras.", "Choose Sync in the library and decide which version applies. The tests are kept whichever you choose, and the sync can be undone."] },
       { q: ["Testaren kan inte starta testet", "The tester cannot start the test"],
