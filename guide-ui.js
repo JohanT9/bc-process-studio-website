@@ -75,7 +75,7 @@ module.exports = h => {
   const TABS = [["ov", "Översikt", "Overview"], ["doc", "Dokument", "Documents"], ["test", "Tester", "Tests"], ["set", "Inställningar", "Settings"]];
   // Flikarna som kom efter 5.1.0 visas bara i bilderna som handlar om dem.
   const MORE = { train: ["train", "Utbildning", "Training"], users: ["users", "Användare", "Users"] };
-  const bar = (on, cust) => `<div class="ab">${logo}<b class="an">BC Process Studio</b>${cust ? `<span class="cu">${t("Kund", "Customer")}<span class="in sel">${cust}</span></span>` : ""}<span class="tb">${(MORE[on] ? [...TABS.slice(0, 3), MORE[on], TABS[3]] : TABS).map(([k, sv, en]) => t(sv, en, "span", k === on ? 'class="on"' : "")).join("")}</span></div>`;
+  const bar = (on, cust) => `<div class="ab">${logo}<b class="an">BC Process Studio</b>${cust ? `<span class="cu">${t("Kund", "Customer")}<span class="in sel">${cust}</span></span>` : ""}<span class="tb${on === "users" ? " end" : ""}">${(on === "users" ? [...TABS, MORE.users] : on === "train" ? [...TABS.slice(0, 3), MORE.train, TABS[3]] : TABS).map(([k, sv, en]) => t(sv, en, "span", k === on ? 'class="on"' : "")).join("")}</span></div>`;
   const app = (on, body, { cust, cls = "" } = {}) => win(bar(on, cust) + `<div class="cv">${body}</div>`, cls);
   // Dialog över en nedtonad sida. side: stegen till vänster i guiden för den delade mappen.
   const dlg = (on, body, { side } = {}) => win(`<div class="dim">${bar(on)}<div class="sk"><i></i><i></i><i></i><i></i></div></div><div class="dl${side ? " two" : ""}" ${a(1)}>${side ? `<div class="ds">${side}</div>` : ""}<div class="db">${body}</div></div>`, "dlw");
@@ -101,18 +101,20 @@ module.exports = h => {
   const optLib = () => opt("Öppna BC Process Studio", "Open BC Process Studio", "Se vad som väntar på dig, dina dokument och tester.", "See what is waiting for you, your documents and tests.");
 
   // Panelen bredvid Business Central. state: "rec", "bug" (rött band) eller "" (utan band).
-  const panel = (state, time, body, ft = "") => `<div class="pn">${state ? `<div class="bn ${state}"><i></i>${state === "saved" ? t("Inspelningen är sparad", "The recording is saved") : state === "bug" ? t("Spelar in ett fel", "Recording an error") : t("Spelar in en process", "Recording a process")}<em>${time}</em></div>` : ""}${state === "rec" || state === "bug" ? `<div class="mt">Sandbox · CRONUS<br>${t("Händelser: 31 · Skärmbilder: 5", "Events: 31 · Screenshots: 5")}</div>` : ""}<div class="bd">${body}</div>${ft ? `<div class="pf">${ft}</div>` : ""}</div>`;
+  const panel = (state, time, body, ft = "", cls = "") => `<div class="pn ${state || "plain"} ${cls}">${state ? `<div class="bn ${state}"><i></i>${state === "bug" ? t("Spelar in ett fel", "Recording an error") : t("Spelar in en process", "Recording a process")}<em>${time}</em></div>` : ""}${state ? `<div class="mt">Sandbox · CRONUS<br>${t("Händelser: 31 · Skärmbilder: 5", "Events: 31 · Screenshots: 5")}</div>` : ""}<div class="bd">${body}</div>${ft ? `<div class="pf">${ft}</div>` : ""}</div>`;
   const sec = (sv, en, links = "") => `<div class="se">${t(sv, en, "b")}<span class="sp"></span>${links}</div>`;
-  const live = (n, key, { last, off, count, tools, i = 0, more = "", pin, tpin } = {}) => `<div class="ls${last ? " last" : ""}${off ? " off" : ""}${pin ? " pin" : ""}"${pin ? ` data-pin="${pin}"` : ""} ${a(i)}><span class="no">${off ? "–" : n}</span><div class="lx">${say(key, "p")}${t("Inköpsorder", key === "create" || key === "open" ? "Purchase Orders" : "Purchase Order", "small")}</div><span class="th${tpin ? " pin sel" : ""}"${tpin ? ` data-pin="${tpin}"` : ""}>${pic(key, { crop: 200 })}${count ? `<em>${count}</em>` : ""}</span>${tools ? `<div class="to">${tools}</div>` : ""}${more}</div>`;
-  const chips = (hit) => `${btn("Ny sektion efter", "New section after", "sm", { hit })}${btn("Ta inte med", "Leave out", "sm")}`;
+  const live = (n, key, { last, off, count, tools, i = 0, more = "", pin, tpin, pick } = {}) => `<div class="ls${last ? " last" : ""}${off ? " off" : ""}${pin ? " pin" : ""}"${pin ? ` data-pin="${pin}"` : ""} ${a(i)}><span class="no">${off ? "–" : n}</span><div class="lx">${say(key, "p")}${t("Inköpsorder", key === "create" || key === "open" ? "Purchase Orders" : "Purchase Order", "small")}</div><span class="th${tpin ? " pin sel" : ""}"${tpin ? ` data-pin="${tpin}"` : ""}>${pic(key, { crop: 200 })}${count ? `<em>${count}</em>` : ""}</span>${tools ? `<div class="to">${tools}</div>` : off || pick ? "" : `<div class="to">${btn("Ändra…", "Change…", "lnk sm")}</div>`}${more}</div>`;
+  const glyph = d => `<svg class="gl2" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+  const LINES = glyph("M4 6h16M4 12h16M4 18h9"), HIDE = glyph("M4 4l16 16M9 6.500A9 9 0 0 1 21 12a13 13 0 0 1-2.500 3.300M6 8.500A13 13 0 0 0 3 12a9 9 0 0 0 12 5.500");
+  const chips = (hit, pin) => `${btn(`${LINES}Ny sektion efter`, `${LINES}New section after`, "sm", { hit, pin })}${btn(`${HIDE}Ta inte med`, `${HIDE}Leave out`, "sm")}`;
   const waiting = pin => `<div class="wt${pin ? " pin" : ""}"${pin ? ` data-pin="${pin}"` : ""}><i></i><i></i><i></i>${t("Fortsätt i Business Central – nästa steg visas här.", "Continue in Business Central – the next step appears here.")}</div>`;
   // Panelen med Business Central bakom.
   const beside = (pnl, page = "card", hot = "", opts = {}) => win(h.chrome() + `<div class="bs"><div class="bl">${bc(page, hot, Object.assign({ tall: 1 }, opts))}</div>${pnl}</div>`);
 
   // Papper: dokument, protokoll och lathund.
   const paper = (inner, { stack = true, acc } = {}) => `<div class="ps${stack ? " stack" : ""}"${acc ? ` style="--doc:${acc}"` : ""}><div class="pr">${inner}</div></div>`;
-  const dstep = (n, key, i = n) => `<div class="dr" ${a(i)}><span class="no">${n}</span>${say(key, "p")}<div class="im">${pic(key)}</div></div>`;
-  const radios = (on, sv = ["Godkänd", "Underkänd", "Överhoppad", "Ej testad"], en = ["Passed", "Failed", "Skipped", "Not tested"], hit) => `<div class="ra">${sv.map((s, k) => `<span class="${k === on ? "on" : ""}${hit === k ? " tap" : ""}">${t(s, en[k])}${hit === k ? cur : ""}</span>`).join("")}</div>`;
+  const dstep = (n, key, i = n) => `<div class="dr" ${a(i)}><div>${t(`Steg ${n}`, `Step ${n}`, "b", 'class="sn1"')}${say(key, "p")}</div><div class="im">${pic(key)}</div></div>`;
+  const radios = (on, sv = ["Godkänd", "Underkänd", "Överhoppad", "Ej testad"], en = ["Passed", "Failed", "Skipped", "Not run"], hit) => `<div class="ra">${sv.map((s, k) => `<span class="${k === on ? "on" : ""}${hit === k ? " tap" : ""}">${t(s, en[k])}${hit === k ? cur : ""}</span>`).join("")}</div>`;
 
   return { a, cur, logo, doc, bug, btn, chip, field, check, bc, say, pic, win, bar, app, dlg, foot, h1, card, review, stepCard, stepList, popup, idle, opt, optDoc, optBug, optLib, panel, sec, live, chips, waiting, beside, paper, dstep, radios };
 };
