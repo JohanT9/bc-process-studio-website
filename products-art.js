@@ -2,7 +2,7 @@
 // Ritade utan text, så att de fungerar på båda språken.
 const bar = (x, y, w, c = "#d5e0e1", h = 5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${c}"/>`;
 // En liten skärmbild med det klickade fältet markerat.
-const shot = (x, y, w, h, mx, my) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="3" fill="#fff" stroke="#b9cdcf"/><path d="M0 ${h * .2}V3a3 3 0 0 1 3-3h${w - 6}a3 3 0 0 1 3 3v${h * .2 - 3}z" fill="#006f75"/>${bar(w * .1, h * .36, w * .34, "#d5e0e1", h * .08)}${bar(w * .1, h * .56, w * .28, "#d5e0e1", h * .08)}${bar(w * .1, h * .76, w * .34, "#d5e0e1", h * .08)}<rect x="${w * mx}" y="${h * my}" width="${w * .4}" height="${h * .2}" rx="2" fill="#fdecee" stroke="#e8434f" stroke-width="1.8"/></g>`;
+const shot = (x, y, w, h, mx, my) => `<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="3" fill="#fff" stroke="#b9cdcf"/><path d="M0 ${h * .2}V3a3 3 0 0 1 3-3h${w - 6}a3 3 0 0 1 3 3v${h * .2 - 3}z" fill="#00404f"/>${bar(w * .1, h * .36, w * .34, "#d5e0e1", h * .08)}${bar(w * .1, h * .56, w * .28, "#d5e0e1", h * .08)}${bar(w * .1, h * .76, w * .34, "#d5e0e1", h * .08)}<rect x="${w * mx}" y="${h * my}" width="${w * .4}" height="${h * .2}" rx="2" fill="#fdecee" stroke="#e8434f" stroke-width="1.8"/></g>`;
 const num = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#00838a"/>`;
 const sheet = (x, y, w, h, extra = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#fff" ${extra}/>`;
 const svg = body => `<svg viewBox="0 0 340 220" aria-hidden="true">${body}</svg>`;
@@ -23,8 +23,11 @@ module.exports = {
     ${bar(66, 50, 62, "#0e2326", 8)}${[74, 94, 114, 134, 154].map((y, i) => bar(66, y, [58, 48, 64, 42, 54][i]) + bar(146, y, 10, "#00838a")).join("")}
     ${bar(188, 50, 72, "#00838a", 8)}${bar(188, 70, 84)}${bar(188, 82, 70)}${shot(188, 98, 88, 54, .5, .42)}${bar(188, 162, 76)}
     <path d="M262 26v30l7-6 7 6V27z" fill="#f2a900"/>`),
-  lead: svg(`<g ${shade}><rect x="34" y="24" width="250" height="160" rx="9" fill="#fff"/><path d="M34 48V33a9 9 0 0 1 9-9h232a9 9 0 0 1 9 9v15z" fill="#006f75"/></g>
-    ${bar(52, 62, 84, "#0e2326", 9)}${[90, 116, 142].map(y => bar(52, y, 54) + `<rect x="136" y="${y - 6}" width="112" height="16" rx="3" fill="#fff" stroke="#c4d4d6"/>`).join("")}
-    <rect x="128" y="102" width="128" height="32" rx="9" fill="none" stroke="#f2a900" stroke-width="4"/>
-    <g ${shade}><rect x="196" y="148" width="122" height="52" rx="9" fill="#0d1b2a"/></g>${num(213, 166, 8)}${bar(228, 160, 74, "#fff")}${bar(228, 171, 54, "#7f93a3")}<rect x="208" y="186" width="24" height="4" rx="2" fill="#8dd6d6"/><rect x="236" y="186" width="24" height="4" rx="2" fill="#8dd6d6"/><rect x="264" y="186" width="24" height="4" rx="2" fill="#4d6474"/>`)
+  // Guidningen: fältet ringas in i Business Central och steget står i panelen bredvid.
+  lead: svg(`<g ${shade}><rect x="24" y="24" width="292" height="172" rx="9" fill="#fff"/></g><path d="M214 48h102v139a9 9 0 0 1-9 9h-93z" fill="#eef1f2"/><path d="M214 48v148" stroke="#c9d1d3"/><path d="M24 48V33a9 9 0 0 1 9-9h274a9 9 0 0 1 9 9v15z" fill="#00404f"/>
+    ${bar(40, 62, 84, "#0e2326", 9)}${[92, 122, 152].map(y => bar(40, y, 42) + `<rect x="100" y="${y - 6}" width="92" height="16" rx="3" fill="#fff" stroke="#c4d4d6"/>`).join("")}
+    <rect x="93" y="109" width="106" height="30" rx="7" fill="none" stroke="#e8590c" stroke-width="4"/>
+    ${bar(226, 62, 58, "#0e2326", 7)}<rect x="226" y="78" width="78" height="6" rx="3" fill="#d3dadc"/><rect x="226" y="78" width="40" height="6" rx="3" fill="#008489"/>
+    <rect x="224" y="96" width="82" height="58" rx="6" fill="#fff" stroke="#c9d1d3"/>${num(238, 111, 8)}${bar(252, 105, 44, "#5b6473")}${bar(252, 116, 32, "#a9b8ba")}${bar(234, 132, 60, "#d5e0e1")}
+    <rect x="224" y="164" width="46" height="18" rx="4" fill="#008489"/>${bar(233, 170.500, 28, "#fff")}`)
 };
