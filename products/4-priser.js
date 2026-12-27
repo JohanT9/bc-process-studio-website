@@ -5,6 +5,7 @@
 const person = i => `<svg viewBox="0 0 24 30" style="--n:${i}" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M1 30c0-8 4.500-13 11-13s11 5 11 13z"/></svg>`;
 // Priserna som räknaren använder, i kronor per månad. Euro är en tiondel.
 const PRICE = { direct: 1800, directExtra: 600, partner: 1500, partnerExtra: 500 };
+const { coming: released } = require("../guides/lib/release"); // Utbildning och roller, se guides/lib/release.js.
 module.exports = ({ t }) => ({
   file: "priser.html", cls: "p-doc", current: "pricing",
   seo: ["Priser och licens", "Pricing and license"],
@@ -44,7 +45,7 @@ module.exports = ({ t }) => ({
         </div>
       </div>
       <div class="tn-foot">
-        <p>${t("Alla funktioner.", "Every feature.", "b")} ${t("Processdokument, tester och testsviter, felrapporter och go-live-analys.", "Process documents, tests and test suites, bug reports and go-live analysis.")}</p>
+        <p>${t("Alla funktioner.", "Every feature.", "b")} ${t("Processdokument, tester och testsviter, felrapporter och go-live-analys." + (released ? " Utbildning och roller ingår." : " Utbildning och roller ingår när de kommer."), "Process documents, tests and test suites, bug reports and go-live analysis." + (released ? " Training and roles are included." : " Training and roles are included when they arrive."))}</p>
         <p>${t("Nya versioner.", "New versions.", "b")} ${t("Nya versioner av tillägget kommer automatiskt.", "New versions of the extension arrive automatically.")}</p>
       </div>` },
     { type: "html", id: "exempel", title: ["Räkna ut ert pris", "Work out your price"],

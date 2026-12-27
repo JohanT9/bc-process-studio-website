@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Användare och roller i BC Process Studio – BC Process Studio</title>
+<meta name="description" content="Guide: ge varje användare en roll i BC Process Studio, bestäm vad nya personer får göra och stäng av den som har slutat.">
+<!-- seo -->
+<link rel="canonical" href="https://bc-process-studio.com/guide-anvandare.html">
+<link rel="alternate" hreflang="sv" href="https://bc-process-studio.com/guide-anvandare.html">
+<link rel="alternate" hreflang="en" href="https://bc-process-studio.com/en/guide-anvandare.html">
+<link rel="alternate" hreflang="x-default" href="https://bc-process-studio.com/en/guide-anvandare.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BC Process Studio">
+<meta property="og:title" content="Användare och roller i BC Process Studio – BC Process Studio">
+<meta property="og:description" content="Guide: ge varje användare en roll i BC Process Studio, bestäm vad nya personer får göra och stäng av den som har slutat.">
+<meta property="og:url" content="https://bc-process-studio.com/guide-anvandare.html">
+<meta property="og:image" content="https://bc-process-studio.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Guider","item":"https://bc-process-studio.com/guider.html"},{"@type":"ListItem","position":2,"name":"Användare och roller"}]}]}</script>
+<!-- /seo -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
+<link rel="stylesheet" href="guide.css?v=6cb7975c">
+<link rel="stylesheet" href="guide-bilder.css?v=4b8a0b7a">
+<link rel="stylesheet" href="site-nav.css?v=61951788">
+</head>
+<body>
+<!-- Byggd av build-guides.js från guides/24-anvandare.js. Ändra där och kör node build-guides.js. -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="BC Process Studio">
+      <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="lg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#00a6a6"/><stop offset="1" stop-color="#006b70"/></linearGradient></defs><rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lg)"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" text-anchor="middle">B</text></svg>
+      <span>BC Process Studio</span>
+    </a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav_open" aria-label="Meny"><span></span><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Webbplats" data-i18n-attr="aria-label:nav_label">
+      <details class="menu">
+        <summary data-i18n="nav_product">Produkt</summary>
+        <div class="menu-panel">
+          <a href="processdokument.html"><b data-i18n="nav_doc">Processdokument</b><small data-i18n="nav_doc_d">Spela in en gång, få ett färdigt dokument med skärmbilder.</small></a>
+          <a href="tester.html"><b data-i18n="nav_tests">Tester</b><small data-i18n="nav_tests_d">Gör dokument till tester, testsviter och testprotokoll.</small></a>
+          <a href="felrapporter.html"><b data-i18n="nav_bugs">Felrapporter</b><small data-i18n="nav_bugs_d">Felmeddelande, tekniska detaljer och skärmbilder i en rapport.</small></a>
+          <a href="go-live.html"><b data-i18n="nav_golive">Go-live-analys</b><small data-i18n="nav_golive_d">Se vilka processer som är granskade, testade och klara.</small></a>
+          <a href="utbildning.html"><b data-i18n="nav_training">Utbildning</b><small data-i18n="nav_training_d">Nya medarbetare lär sig era processer i egen takt.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary data-i18n="nav_who">För vem</summary>
+        <div class="menu-panel">
+          <a href="konsulter.html"><b data-i18n="nav_who1">Konsulter och partner</b><small data-i18n="nav_who1_d">Dokumentation och tester till varje kund.</small></a>
+          <a href="nyckelanvandare.html"><b data-i18n="nav_who2">Nyckelanvändare</b><small data-i18n="nav_who2_d">Lär kollegor era egna processer steg för steg.</small></a>
+          <a href="projektledare.html"><b data-i18n="nav_who3">Test- och projektledare</b><small data-i18n="nav_who3_d">Följ testläget och se när ni är redo för go-live.</small></a>
+        </div>
+      </details>
+      <details class="menu">
+        <summary class="on" data-i18n="nav_res">Resurser</summary>
+        <div class="menu-panel">
+          <a href="guider.html" aria-current="page"><b data-i18n="nav_guides">Guider</b><small data-i18n="nav_guides_d">Steg för steg för varje funktion.</small></a>
+          <a href="vanliga-fragor.html"><b data-i18n="nav_faq">FAQ</b><small data-i18n="nav_faq_d">Svar om licens, data, dokument och tester.</small></a>
+          <a href="nyheter.html"><b data-i18n="nav_news">Nyheter</b><small data-i18n="nav_news_d">Vad som är nytt i varje version.</small></a>
+          <a href="guide-integritet.html"><b data-i18n="nav_privacy">Integritet</b><small data-i18n="nav_privacy_d">Var dina data sparas och när de lämnar datorn.</small></a>
+          <a href="kontakt.html"><b data-i18n="nav_contact">Kontakt</b><small data-i18n="nav_contact_d">Boka en demo eller ställ en fråga.</small></a>
+        </div>
+      </details>
+      <a class="nav-link" href="priser.html" data-i18n="nav_pricing">Priser</a>
+      <a class="nav-partner" href="partner.html" data-i18n="nav_partner">Bli partner</a>
+      <a class="nav-cta" href="kom-igang.html" data-i18n="nav_cta">Kom igång</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Språk / Language">
+      <a href="guide-anvandare.html" hreflang="sv" lang="sv" data-lang="sv" aria-current="true">SV</a>
+      <a href="en/guide-anvandare.html" hreflang="en" lang="en" data-lang="en">EN</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Du är här" data-i18n-attr="aria-label:cr_label"><a href="guider.html" data-i18n="k53">Guider</a><span aria-hidden="true">›</span><span data-i18n="k54">Inställningar och IT</span></nav>
+    <p class="eyebrow" data-i18n="k55">Guide · Inställningar och IT</p>
+    <h1 data-i18n="k56">Användare och roller</h1>
+    <p class="lead" data-i18n="k57">Alla som loggar in med ert företags licens får en roll. Rollen avgör vilka delar av BC Process Studio personen ser.</p>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="k58">ca 3 minuter att läsa</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg><span data-i18n="k59">För administratörer</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span data-i18n="k60">Kräver: en licens eller provperiod och rollen Administratör</span></span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap g-body">
+  <div class="g-layout">
+    <nav class="toc" aria-label="Innehåll" data-i18n-attr="aria-label:toc_label"><p data-i18n="k61">Innehåll</p><a href="#roller" data-i18n="k36">Fyra roller</a><a href="#andra" data-i18n="k37">Ändra en roll</a><a href="#admin" data-i18n="k38">Vem är administratör?</a><a href="#filer" data-i18n="k39">Rollen skyddar inte filerna</a><a href="#problem" data-i18n="k40">Fungerar det inte?</a></nav>
+    <div class="g-main">
+<div class="note soon"><span class="soon-tag coming" data-i18n="k62">Kommande version</span><p data-i18n="k63">Sidan Användare kommer med en kommande version av BC Process Studio. Alla i företaget behöver den versionen för att rollerna ska märkas; en äldre version visar allt.</p></div>
+
+<section id="roller" class="g-sec"><h2><span class="n">1</span><span data-i18n="k32">Fyra roller</span></h2><div class="tips">
+          <div><h3 data-i18n="k1">Administratör</h3><p data-i18n="k2">Allt som en redaktör får göra, och dessutom hantera användare och se licensen.</p></div>
+          <div><h3 data-i18n="k3">Redaktör</h3><p data-i18n="k4">Spelar in, ändrar och delar dokument, tilldelar tester och följer upp utbildningar.</p></div>
+          <div><h3 data-i18n="k5">Användare</h3><p data-i18n="k6">Läser dokument, gör sina egna tester och utbildningar och rapporterar problem.</p></div>
+          <div><h3 data-i18n="k7">Avstängd</h3><p data-i18n="k8">Kan inte använda er licens. Passar för den som har slutat.</p></div>
+        </div></section>
+<section id="andra" class="g-sec"><h2><span class="n">2</span><span data-i18n="k33">Ändra en roll</span></h2><div class="duo"><div class="txt"><ol class="do"><li data-i18n="k9">Öppna biblioteket och välj <span class="ui">Användare</span>. Alla som har loggat in med er licens finns i listan.</li><li data-i18n="k10">Välj en roll bredvid namnet. Den gäller nästa gång personen öppnar BC Process Studio.</li><li data-i18n="k11">Under <span class="ui">Nya personer börjar som</span> bestämmer du vilken roll nästa person som loggar in får.</li></ol></div><figure class="shot" data-shot="anvandare-roller"><div class="mock" aria-hidden="true"><div class="win slim"><div class="ab"><svg class="lg" viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="26" fill="#00838a"/><text x="67" y="85" fill="#fff" font-family="Segoe UI,Arial" font-size="64" font-weight="700" text-anchor="middle">B</text></svg><b class="an">BC Process Studio</b><span class="tb"><span data-i18n="k22">Översikt</span><span data-i18n="k23">Dokument</span><span data-i18n="k24">Tester</span><span class="on" data-i18n="k25">Användare</span><span data-i18n="k26">Inställningar</span></span></div><div class="cv"><div class="hd1"><h4 data-i18n="k14">Användare</h4></div><div class="cd"><div class="rw " data-a style="--i:1"><span class="av a2">AB</span><div class="gr"><b>Anna Berg</b></div><span class="in sel"><span data-i18n="k15">Administratör</span></span></div><div class="rw " data-a style="--i:2"><span class="av a3">EL</span><div class="gr"><b>Erik Lund</b></div><span class="in sel"><span data-i18n="k16">Redaktör</span></span></div><div class="rw " data-a style="--i:3"><span class="av a4">SH</span><div class="gr"><b>Sara Holm</b></div><span class="in sel"><span data-i18n="k17">Användare</span></span></div><div class="rw " data-a style="--i:4"><span class="av a1">MK</span><div class="gr"><b>Mia Kask</b><span class="chip2 gray" data-i18n="k18">Extern</span></div><span class="in sel"><span data-i18n="k19">Redaktör</span></span></div></div>
+      <div class="fl"><b data-i18n="k21">Nya personer börjar som</b><span class="in sel"><span data-i18n="k20">Användare</span></span></div></div></div></div><figcaption data-i18n="k27">Rollen väljs bredvid namnet. Personer från andra företag är märkta Extern.</figcaption></figure></div></section>
+<section id="admin" class="g-sec"><h2><span class="n">3</span><span data-i18n="k34">Vem är administratör?</span></h2><div class="txt"><p data-i18n="k28">Den som startar provperioden blir den första administratören. Hade ni redan en licens är det den första från ert företag som loggade in.</p><p data-i18n="k29">Det finns alltid minst en administratör: den sista kan inte få en annan roll. Utse gärna en till, så att ni kan hantera användare även om någon slutar.</p><p data-i18n="k30">Personer från ett annat företag, till exempel en konsult, kan inte vara administratörer. Den som har en egen konsultlicens behåller en redaktörs rättigheter.</p></div></section>
+<section id="filer" class="g-sec"><h2><span class="n">4</span><span data-i18n="k35">Rollen skyddar inte filerna</span></h2><div class="note warn"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><p data-i18n="k31">Rollerna styr vad BC Process Studio visar. Vem som kan öppna filerna i er delade mapp bestämmer ni i SharePoint eller Teams. Ta bort den som slutar där också.</p></div></section>
+
+<section id="problem" class="g-sec"><h2><span data-i18n="k41">Fungerar det inte?</span></h2><div class="faq"><details><summary data-i18n="k42">Sidan Användare visas inte</summary><div><p data-i18n="k43">Den visas bara för administratörer. Logga in med ditt arbetskonto, eller fråga den som startade er provperiod.</p></div></details><details><summary data-i18n="k44">En kollega kan inte spela in</summary><div><p data-i18n="k45">Med rollen Användare går det inte att dokumentera processer. Ge kollegan rollen Redaktör.</p></div></details></div></section>
+<section class="g-sec"><h2><span data-i18n="k46">Nästa steg</span></h2><div class="next"><a href="guide-integritet.html"><small data-i18n="k47">Guide</small><b data-i18n="k48">Integritet och maskering</b><span data-i18n="k49">Vad som stannar på datorn och vad som lämnar den.</span></a><a href="kom-igang.html#it"><small data-i18n="k50">Guide</small><b data-i18n="k51">För IT och Entra</b><span data-i18n="k52">Samtycke, utrullning och nätverk.</span></a></div></section>
+    </div>
+  </div>
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2 data-i18n="k64">Fastnade du någonstans?</h2>
+    <p class="lead" data-i18n="k65">Skriv till oss, så hjälper vi dig vidare.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="kontakt.html?amne=question" data-i18n="k66">Kontakta oss</a>
+      <a class="btn btn-ghost" href="guider.html" data-i18n="k67">Till alla guider</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="k68">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <p>© <span id="yr"></span> BC Process Studio</p>
+  </div>
+</footer>
+
+<script>
+window.GUIDE_EN = {"_title":"Users and roles in BC Process Studio – BC Process Studio","_desc":"Guide: give each user a role in BC Process Studio, decide what new people may do and close the access of someone who has left.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Administrator","k2":"Everything an editor can do, and also manages users and sees the license.","k3":"Editor","k4":"Records, changes and shares documents, assigns tests and follows up trainings.","k5":"User","k6":"Reads documents, does their own tests and trainings and reports problems.","k7":"No access","k8":"Cannot use your license. For someone who has left.","k9":"Open the library and choose \u003cspan class=\"ui\">Users\u003c/span>. Everyone who has signed in with your license is in the list.","k10":"Choose a role beside the name. It applies the next time the person opens BC Process Studio.","k11":"Under \u003cspan class=\"ui\">New people start as\u003c/span> you decide which role the next person who signs in gets.","k12":"Not active","k13":"English","k14":"Users","k15":"Administrator","k16":"Editor","k17":"User","k18":"External","k19":"Editor","k20":"User","k21":"New people start as","k22":"Overview","k23":"Documents","k24":"Tests","k25":"Users","k26":"Settings","k27":"The role is chosen beside the name. People from other companies are marked External.","k28":"Whoever starts the trial becomes the first administrator. If you already had a license, it is the first person from your company who signed in.","k29":"There is always at least one administrator: the last one cannot be given another role. Choose one more, so that you can manage users even if someone leaves.","k30":"People from another company, such as a consultant, cannot be administrators. Someone with a consultant license of their own keeps an editor's rights.","k31":"The roles decide what BC Process Studio shows. Who can open the files in your shared folder is decided in SharePoint or Teams. Remove someone who leaves there as well.","k32":"Four roles","k33":"Change a role","k34":"Who is the administrator?","k35":"The role does not protect the files","k36":"Four roles","k37":"Change a role","k38":"Who is the administrator?","k39":"The role does not protect the files","k40":"Not working?","k41":"Not working?","k42":"The page Users is not shown","k43":"It is shown to administrators only. Sign in with your work account, or ask whoever started your trial.","k44":"A colleague cannot record","k45":"With the role User it is not possible to document processes. Give the colleague the role Editor.","k46":"Next steps","k47":"Guide","k48":"Privacy and masking","k49":"What stays on the computer and what leaves it.","k50":"Guide","k51":"For IT and Entra","k52":"Consent, rollout and network.","k53":"Guides","k54":"Settings and IT","k55":"Guide · Settings and IT","k56":"Users and roles","k57":"Everyone who signs in with your company's license gets a role. The role decides which parts of BC Process Studio the person sees.","k58":"about 3 minutes to read","k59":"For administrators","k60":"Requires: a license or trial and the role Administrator","k61":"Contents","k62":"Upcoming version","k63":"The page Users comes with an upcoming version of BC Process Studio. Everyone in the company needs that version for the roles to show; an older version shows everything.","k64":"Stuck somewhere?","k65":"Write to us and we will help you on.","k66":"Contact us","k67":"To all guides","k68":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
+</script>
+<script src="sprak.js?v=acd6b3b5"></script>
+<script src="guide.js?v=ca07a0f6"></script>
+<script src="site-menu.js?v=a1637243"></script>
+</body>
+</html>

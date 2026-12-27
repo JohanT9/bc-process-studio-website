@@ -1,6 +1,6 @@
 // Testa en process. Etiketter från test.*, player.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.1.0).
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig, coming } = h;
   return {
     file: "guide-testa.html", cat: "test",
     seo: ["Testa en process i Business Central, steg för steg", "How to test a process in Business Central"],
@@ -76,7 +76,8 @@ module.exports = h => {
           p("Välj <span class=\"ui\">Skriv ut eller spara som PDF</span> och sedan Spara som PDF i utskriftsdialogen. Resultaten kan också exporteras till Excel (CSV) eller Markdown.",
             "Choose <span class=\"ui\">Print or save as PDF</span>, then Save as PDF in the print dialog. The results can also be exported to Excel (CSV) or Markdown.")),
           fig("testa-protokoll",
-            "Protokollet går att skriva ut eller spara som PDF.", "The protocol can be printed or saved as PDF."))
+            "Protokollet går att skriva ut eller spara som PDF.", "The protocol can be printed or saved as PDF.")) +
+        coming("Svaret högst upp visar också varje steg som en ruta i rad, så att du direkt ser hur långt testet kom och var det gick fel. Det gäller test med upp till 30 steg.", "The answer at the top also shows every step as a box in a row, so you see at once how far the test got and where it went wrong. This applies to tests with up to 30 steps.")
       },
       { id: "testdata", title: ["Förutsättningar och testdata", "Prerequisites and test data"], body:
         txt(p("I testet kan du skriva <b>Förutsättningar</b>, till exempel en öppen order eller behörigheter, och <b>Testdata</b> med namngivna värden. Skriv namnet inom klamrar i ett förväntat resultat, så visas värdet där.",

@@ -1,4 +1,5 @@
 // För vem: nyckelanvändare. Bygger på guiderna Guidning i Business Central, Dela, Bibliotek och Språk.
+const { coming: released } = require("../guides/lib/release"); // Utbildning och roller, se guides/lib/release.js.
 module.exports = ({ t }) => ({
   file: "nyckelanvandare.html", cls: "p-doc", current: "who2",
   seo: ["För nyckelanvändare i Business Central", "For Business Central key users"],
@@ -33,6 +34,8 @@ module.exports = ({ t }) => ({
         "Start the guidance. The field or button for each step is circled, and the guide moves on when the step is done."]
     ] },
     { type: "feats", alt: true, title: ["Allt för att lära upp kollegor", "Everything for training colleagues"], items: [
+      ["Utbildning för nya medarbetare", "Training for new employees", "Samla processerna en roll ska kunna. Den nya ser dem, övar och gör dem sedan själv i ett testföretag." + (released ? "" : " Kommer i en kommande version.") + " <a href=\"utbildning.html\">Läs om utbildning</a>.",
+        "Gather the processes a role should know. The new employee sees them, practises and then does them in a test company." + (released ? "" : " Comes in an upcoming version.") + " <a href=\"utbildning.html\">Read about training</a>."],
       ["Guidning i Business Central", "Guidance in Business Central", "Dokumentet leder kollegan genom processen inne i Business Central.",
         "The document leads a colleague through the process inside Business Central."],
       ["Interaktiv guide att öva i", "Interactive guide to practise in", "Kollegan klickar och skriver i skärmbilderna och ser hur det gick, utan att röra Business Central.",
@@ -48,7 +51,9 @@ module.exports = ({ t }) => ({
       ["Nya versioner", "New versions", "När processen ändras ger du ut en ny version, så vet alla vilken som gäller.",
         "When the process changes you publish a new version, so everyone knows which one applies."],
       ["Felrapporter", "Bug reports", "Visa felet en gång och skicka en rapport med felmeddelande och steg till den som ska rätta det.",
-        "Show the error once and send a report with the error message and steps to whoever will fix it."]
+        "Show the error once and send a report with the error message and steps to whoever will fix it."],
+      ["Roller", "Roles", "Bestäm vem som får ändra dokument och vem som bara läser, testar och utbildas." + (released ? "" : " Kommer i en kommande version.") + " <a href=\"guide-anvandare.html\">Läs om roller</a>.",
+        "Decide who may change documents and who only reads, tests and learns." + (released ? "" : " Comes in an upcoming version.") + " <a href=\"guide-anvandare.html\">Read about roles</a>."]
     ] }
   ],
   next: { title: ["Testa efter uppdateringen", "Test after the update"],

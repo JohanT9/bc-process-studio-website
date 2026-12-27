@@ -65,6 +65,7 @@ module.exports = h => {
         a: ["Nej. <a href=\"guide-visa-mig.html\">Guidningen</a> visar vägen inne i Business Central och kräver BC Process Studio. Den interaktiva guiden är en fristående fil med skärmbilder som vem som helst kan öppna.", "No. The <a href=\"guide-visa-mig.html\">walkthrough</a> shows the way inside Business Central and needs BC Process Studio. The interactive guide is a separate file with screenshots that anyone can open."] }
     ],
     next: [
+      ["guide-utbildning-skapa.html", "Skapa en utbildning och följ hur det går", "Create a training and follow the progress", "Samla flera processer för en roll och se hur långt alla har kommit.", "Gather several processes for a role and see how far everyone has come."],
       ["guide-handbok.html", "Handbok, guide eller lathund?", "Handbook, guide or quick card?", "Välj rätt format, och samla flera processer i en handbok.", "Choose the right format, and gather several processes in a handbook."],
       ["guide-visa-mig.html", "Guidning i Business Central", "Walkthrough in Business Central", "Låt dokumentet visa vägen inne i Business Central.", "Let the document show the way inside Business Central."],
       ["guide-word.html", "Word, PDF och dokumentspråk", "Word, PDF and document language", "Dokumentet att redigera, läsa och skriva ut.", "The document to edit, read and print."],

@@ -73,7 +73,9 @@ module.exports = h => {
   // ---- Fönster och sidor
   const win = (inner, cls = "") => `<div class="win ${cls}">${inner}</div>`;
   const TABS = [["ov", "Översikt", "Overview"], ["doc", "Dokument", "Documents"], ["test", "Tester", "Tests"], ["set", "Inställningar", "Settings"]];
-  const bar = (on, cust) => `<div class="ab">${logo}<b class="an">BC Process Studio</b>${cust ? `<span class="cu">${t("Kund", "Customer")}<span class="in sel">${cust}</span></span>` : ""}<span class="tb">${TABS.map(([k, sv, en]) => t(sv, en, "span", k === on ? 'class="on"' : "")).join("")}</span></div>`;
+  // Flikarna som kom efter 5.1.0 visas bara i bilderna som handlar om dem.
+  const MORE = { train: ["train", "Utbildning", "Training"], users: ["users", "Användare", "Users"] };
+  const bar = (on, cust) => `<div class="ab">${logo}<b class="an">BC Process Studio</b>${cust ? `<span class="cu">${t("Kund", "Customer")}<span class="in sel">${cust}</span></span>` : ""}<span class="tb">${(MORE[on] ? [...TABS.slice(0, 3), MORE[on], TABS[3]] : TABS).map(([k, sv, en]) => t(sv, en, "span", k === on ? 'class="on"' : "")).join("")}</span></div>`;
   const app = (on, body, { cust, cls = "" } = {}) => win(bar(on, cust) + `<div class="cv">${body}</div>`, cls);
   // Dialog över en nedtonad sida. side: stegen till vänster i guiden för den delade mappen.
   const dlg = (on, body, { side } = {}) => win(`<div class="dim">${bar(on)}<div class="sk"><i></i><i></i><i></i><i></i></div></div><div class="dl${side ? " two" : ""}" ${a(1)}>${side ? `<div class="ds">${side}</div>` : ""}<div class="db">${body}</div></div>`, "dlw");

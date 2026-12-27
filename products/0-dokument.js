@@ -86,7 +86,8 @@ module.exports = ({ t }) => {
             </div>
           </div>
         </div>
-        <p class="ex-more">${t("Läs mer om interaktiv guide och lathund →", "Read more about the interactive guide and quick card →", "a", 'class="more" href="guide-interaktiv.html"')}</p>` },
+        <p class="ex-more">${t("Läs mer om interaktiv guide och lathund →", "Read more about the interactive guide and quick card →", "a", 'class="more" href="guide-interaktiv.html"')}</p>
+        <p class="ex-more">${t("Ska någon lära sig flera processer i ordning? Se Utbildning →", "Should someone learn several processes in order? See Training →", "a", 'class="more" href="utbildning.html"')}</p>` },
       { type: "feats", alt: true, title: ["Dokumentation som går att hålla aktuell", "Documentation you can keep up to date"], items: [
         ["Nytt sedan förra versionen", "New since the previous version", "En ny version börjar med en tabell över steg som är nya, ändrade, flyttade eller borttagna.",
           "A new version starts with a table of steps that are new, changed, moved or removed."],
