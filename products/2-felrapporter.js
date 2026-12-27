@@ -41,14 +41,14 @@ module.exports = ({ t }) => ({
       </div>` },
     { type: "two", title: ["Två sätt att rapportera", "Two ways to report"], items: [
       ["Spela in felet", "Record the bug", "Välj Rapportera ett problem och gör om det som gick fel. Inspelningen startar direkt och rapporten öppnas när du stoppar. Det fungerar även när Business Central inte visar något felmeddelande.",
-        "Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message."],
+        "Choose Report a problem and do again what went wrong. The recording starts right away and the report opens when you stop. It works even when Business Central shows no error message.", "recordbug"],
       ["Rapportera felet som visas nu", "Report the error showing now", "Är felmeddelandet redan öppet? Rapportera det med ett klick, med meddelande, detaljer och skärmbild. Stegen skriver du själv.",
-        "Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself."]
+        "Is the error message already open? Report it with one click, with the message, details and a screenshot. You write the steps yourself.", "bugnow"]
     ] },
     { type: "two", alt: true, title: ["Skicka den dit ni redan arbetar", "Send it where you already work"], items: [
       ["PDF via Outlook eller Teams", "PDF through Outlook or Teams", "PDF:en börjar med vad som gick fel och skärmbilden på det. Skicka den via Outlook, dela i Teams eller exportera.",
-        "The PDF starts with what went wrong and the screenshot of it. Send it through Outlook, share it in Teams or export it."],
-      ["Sparas automatiskt", "Saved automatically", "Utkastet sparas medan du skriver, i din webbläsare.", "The draft is saved while you write, in your browser."]
+        "The PDF starts with what went wrong and the screenshot of it. Send it through Outlook, share it in Teams or export it.", "sendpdf"],
+      ["Sparas automatiskt", "Saved automatically", "Utkastet sparas medan du skriver, i din webbläsare.", "The draft is saved while you write, in your browser.", "autosave"]
     ] }
   ],
   next: { title: ["Se felen i helheten", "See the bugs in the big picture"],

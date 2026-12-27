@@ -21,11 +21,11 @@ module.exports = ({ t, meter }) => ({
   blocks: [
     { type: "steps", title: ["Så passar det i uppdraget", "How it fits the assignment"], items: [
       ["Sätt upp och spela in", "Set up and record", "Arbeta i kundens Business Central som vanligt. Inspelningen blir ett dokument med steg och skärmbilder.",
-        "Work in the customer's Business Central as usual. The recording becomes a document with steps and screenshots."],
+        "Work in the customer's Business Central as usual. The recording becomes a document with steps and screenshots.", "record"],
       ["Leverera dokumentationen", "Deliver the documentation", "Exportera till Word eller PDF med en dokumentmall med logotyp, färg och sidfot, eller dela dokumentet som länk.",
-        "Export to Word or PDF with a document template with logo, colour and footer, or share the document as a link."],
+        "Export to Word or PDF with a document template with logo, colour and footer, or share the document as a link.", "share"],
       ["Testa inför go-live", "Test before go-live", "Gör dokumenten till tester, samla dem i en testsvit och lämna över testprotokollet.",
-        "Turn the documents into tests, gather them in a test suite and hand over the test protocol."]
+        "Turn the documents into tests, gather them in a test suite and hand over the test protocol.", "protocol"]
     ] },
     { type: "feats", alt: true, title: ["Byggt för flera kunder samtidigt", "Built for several customers at once"], items: [
       ["Ett bibliotek per kund", "One library per customer", "Dokument, inspelningar, tester, testsviter, felrapporter och synkmapp hålls isär. Byt kund med ett val.",

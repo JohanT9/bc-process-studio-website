@@ -21,11 +21,11 @@ module.exports = ({ t, ring, units }) => ({
   blocks: [
     { type: "steps", title: ["Från testsvit till go-live", "From test suite to go-live"], items: [
       ["Skapa en testsvit", "Create a test suite", "Ett test skapas för varje valt dokument, med miljön och versionen som testas.",
-        "A test is created for each chosen document, with the environment and version being tested."],
+        "A test is created for each chosen document, with the environment and version being tested.", "suite"],
       ["Fördela testerna", "Assign the tests", "Välj tester och person. Kollegan får ett mejl med länk till sina tester.",
-        "Choose the tests and the person. The colleague gets an email with a link to their tests."],
+        "Choose the tests and the person. The colleague gets an email with a link to their tests.", "assign"],
       ["Följ läget till go-live", "Follow status to go-live", "Översikten visar hur många processer som är klara och vem ni väntar på. Därifrån gör du en rapport att skicka till styrgruppen.",
-        "Overview shows how many processes are ready and who you are waiting for. From there you make a report to send to the steering group."]
+        "Overview shows how many processes are ready and who you are waiting for. From there you make a report to send to the steering group.", "follow"]
     ] },
     { type: "feats", alt: true, title: ["Allt för acceptanstest och go-live", "Everything for acceptance testing and go-live"], items: [
       ["Testomgångar", "Test rounds", "Kör en ny omgång efter varje uppdatering och se vad som är nytt fel och vad som är åtgärdat.",

@@ -74,9 +74,9 @@ module.exports = ({ t, ring, meter, units }) => {
       ] },
       { type: "feats", title: ["Översikten håller ihop projektet", "Overview keeps the project together"],
         lead: ["Den första sidan i biblioteket säger vad som väntar på dig och hur långt ni har kommit.", "The first page of the library says what is waiting for you and how far you have come."], items: [
-        ["Det som väntar på dig", "What is waiting for you", "Testet du höll på med, tester som är tilldelade dig och dokument att granska, med en knapp till varje.", "The test you were working on, tests assigned to you and documents to review, with a button for each."],
-        ["Datum för go-live", "A go-live date", "Ange datumet och se hur många dagar som är kvar. Översikten säger till om ni inte hinner testa allt i den takt ni har.", "Set the date and see how many days are left. Overview tells you if you will not have time to test everything at your current pace."],
-        ["Påminn den ni väntar på", "Remind the person you are waiting for", "Översikten visar vem ni väntar på. Påminn öppnar ett färdigt mejl med personens tester, som du skickar själv.", "Overview shows who you are waiting for. Remind opens a finished email with that person's tests, which you send yourself."]
+        ["Det som väntar på dig", "What is waiting for you", "Testet du höll på med, tester som är tilldelade dig och dokument att granska, med en knapp till varje.", "The test you were working on, tests assigned to you and documents to review, with a button for each.", "waiting"],
+        ["Datum för go-live", "A go-live date", "Ange datumet och se hur många dagar som är kvar. Översikten säger till om ni inte hinner testa allt i den takt ni har.", "Set the date and see how many days are left. Overview tells you if you will not have time to test everything at your current pace.", "date"],
+        ["Påminn den ni väntar på", "Remind the person you are waiting for", "Översikten visar vem ni väntar på. Påminn öppnar ett färdigt mejl med personens tester, som du skickar själv.", "Overview shows who you are waiting for. Remind opens a finished email with that person's tests, which you send yourself.", "remind"]
       ] },
       { type: "quote", text: ["Analysen visar läget. Beslutet att gå live fattar ni.", "The analysis shows where you stand. The decision to go live is yours."] }
     ],
