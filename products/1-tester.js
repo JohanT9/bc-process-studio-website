@@ -22,7 +22,7 @@ module.exports = ({ t }) => {
         ${step(1, "ok", "Godkänt", "Passed", "Öppna sidan <b>Försäljningsorder</b> och välj <b>Ny</b>.", "Open the <b>Sales Orders</b> page and choose <b>New</b>.", play)}
         ${step(2, "ok", "Godkänt", "Passed", "Ange kunden i fältet <b>Kundnamn</b>.", "Enter the customer in the <b>Customer Name</b> field.", play)}
         ${step(3, "ok", "Godkänt", "Passed", "Ange <b>Artikelnr</b> och <b>Antal</b> på raden.", "Enter the <b>Item No.</b> and <b>Quantity</b> on the line.", play)}
-        ${step(4, "no", "Underkänt", "Failed", "Välj <b>Bokför…</b> och sedan <b>Leverera och fakturera</b>.", "Choose <b>Post…</b> and then <b>Ship and Invoice</b>.", play, t("Business Central: Lokationskod måste ha ett värde i Försäljningsrad.", "Business Central: Location Code must have a value in Sales Line.", "small", 'class="ex-note"'))}
+        ${step(4, "no", "Underkänt", "Failed", "Välj <b>Bokför…</b> och sedan <b>Leverera och fakturera</b>.", "Choose <b>Post…</b> and then <b>Ship and Invoice</b>.", play, t("Business Central: Lagerställekod måste ha ett värde i Försäljningsrad.", "Business Central: Location Code must have a value in Sales Line.", "small", 'class="ex-note"'))}
         ${step(5, "todo", "Ej testat", "Not run", "Öppna den bokförda fakturan och kontrollera beloppet.", "Open the posted invoice and check the amount.")}
       </ol>`,
     blocks: [

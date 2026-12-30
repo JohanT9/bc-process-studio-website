@@ -13,13 +13,13 @@ module.exports = ({ t }) => ({
   exLabel: ["Exempel på en felrapport med felmeddelande, steg och skärmbilder", "Example of a bug report with the error message, steps and screenshots"],
   example: `<h3>${t("Bokföring av försäljningsorder 1043 stoppas", "Posting sales order 1043 stops")}</h3>
       <p class="sub">${t("Försäljningsorder", "Sales Order")} · Testbolaget AB · UAT · Business Central 28.0 · 2026-12-09</p>
-      <div class="ex-err">${t("Felmeddelande", "Error message", "b")}${t("Lokationskod måste ha ett värde i Försäljningsrad: Dokumenttyp=Order, Dokumentnr=1043, Radnr=10000. Det får inte vara noll eller tomt.", "Location Code must have a value in Sales Line: Document Type=Order, Document No.=1043, Line No.=10000. It cannot be zero or empty.")}</div>
+      <div class="ex-err">${t("Felmeddelande", "Error message", "b")}${t("Lagerställekod måste ha ett värde i Försäljningsrad: Dokumenttyp=Order, Dokumentnr=1043, Radnr=10000. Det får inte vara noll eller tomt.", "Location Code must have a value in Sales Line: Document Type=Order, Document No.=1043, Line No.=10000. It cannot be zero or empty.")}</div>
       <div class="ex-cols">
         <div>${t("Steg för att återskapa", "Steps to reproduce", "h4")}<ol><li>${t("Öppna försäljningsorder 1043.", "Open sales order 1043.")}</li><li>${t("Välj <b>Bokför…</b> i åtgärdsfältet.", "Choose <b>Post…</b> in the action bar.")}</li><li>${t("Välj <b>Leverera och fakturera</b> och <b>OK</b>.", "Choose <b>Ship and Invoice</b> and <b>OK</b>.")}</li></ol>
           ${t("Tekniska detaljer", "Technical details", "h4", 'class="ex-h4b"')}<p class="ex-tech">${t("Sida 42 Försäljningsorder · Användare TESTARE1 · 10:42", "Page 42 Sales Order · User TESTER1 · 10:42")}</p></div>
         <div>${t("Skärmbilder", "Screenshots", "h4")}<div class="ex-pics" aria-hidden="true">
           <div class="bf"><div class="bf-bar">${t("Försäljningsorder", "Sales Order")}</div><div class="bf-body"><p class="bf-title">1043 · Demokund AB</p><div class="bf-acts"><span class="bf-hitbtn">${t("Bokför…", "Post…")}</span><span>${t("Släpp", "Release")}</span></div><div class="bf-f"><span>${t("Kundnamn", "Customer Name")}</span><i>Demokund AB</i></div><div class="bf-f"><span>Status</span><i>${t("Släppt", "Released")}</i></div></div></div>
-          <div class="bf"><div class="bf-bar">${t("Försäljningsorder", "Sales Order")}</div><div class="bf-body"><p class="bf-title">1043 · Demokund AB</p><div class="bf-dlg"><div class="bf-err bf-hitbtn">${t("Lokationskod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line.")}</div><span class="bf-ok">OK</span></div></div></div>
+          <div class="bf"><div class="bf-bar">${t("Försäljningsorder", "Sales Order")}</div><div class="bf-body"><p class="bf-title">1043 · Demokund AB</p><div class="bf-dlg"><div class="bf-err bf-hitbtn">${t("Lagerställekod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line.")}</div><span class="bf-ok">OK</span></div></div></div>
         </div></div>
       </div>`,
   blocks: [
@@ -28,7 +28,7 @@ module.exports = ({ t }) => ({
       html: `<div class="trace" data-draw>
         <div class="trace-src" aria-hidden="true"><div class="bf"><div class="bf-bar">Dynamics 365 Business Central</div><div class="bf-body">
           <p class="bf-title">1043 · Demokund AB</p><div class="bf-acts"><span>${t("Bokför…", "Post…")}</span><span>${t("Släpp", "Release")}</span></div>
-          <div class="bf-dlg"><div class="bf-err bf-hitbtn">${t("Lokationskod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line.")}</div><span class="bf-ok">OK</span></div>
+          <div class="bf-dlg"><div class="bf-err bf-hitbtn">${t("Lagerställekod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line.")}</div><span class="bf-ok">OK</span></div>
         </div></div></div>
         <svg viewBox="0 0 90 500" preserveAspectRatio="none" aria-hidden="true">${[50, 150, 250, 350, 450].map(y => `<path d="M0 250C50 250 40 ${y} 90 ${y}"/>`).join("")}</svg>
         <ul>${[

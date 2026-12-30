@@ -182,7 +182,7 @@
         [[T("Uppdatera och testa igen", "Update and test again"), "", () => play(true)]]);
     } else {
       phase("fail", T("Underkänt på steg 4", "Failed at step 4"));
-      message(T("Lokationskod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line."), T("Med ett klick blir det en felrapport med felmeddelande och skärmbild.", "One click turns it into a bug report with the error message and a screenshot."));
+      message(T("Lagerställekod måste ha ett värde i Försäljningsrad.", "Location Code must have a value in Sales Line."), T("Med ett klick blir det en felrapport med felmeddelande och skärmbild.", "One click turns it into a bug report with the error message and a screenshot."));
       coach(T("Player hittade felet innan dina användare gjorde det.", "Player found the error before your users did."), T("Prova med era egna processer i 14 dagar.", "Try it with your own processes for 14 days."),
         [[T("Kom igång", "Get started"), "", "kom-igang.html"], [T("Börja om", "Start over"), "quiet", start]]);
     }
