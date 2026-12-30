@@ -1,6 +1,6 @@
 // Förbered go-live. Etiketter från goLive.*, suite.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.1.0).
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig, soon } = h;
+  const { p, steps, note, txt, duo, fig, soon, coming } = h;
   return {
     file: "guide-go-live.html", cat: "test",
     seo: ["Förbered go-live i Business Central", "Prepare for go-live in Business Central"],
@@ -41,8 +41,8 @@ module.exports = h => {
           "In Overview you can also set a go-live date and remind the person you are waiting for. See the guide <a href=\"guide-oversikt.html\">Overview</a>.")
       },
       { id: "prioritet", title: ["Markera det som är kritiskt", "Mark what is critical"], body:
-        txt(p("Alla processer är inte lika viktiga på dag ett. Ge varje process en <span class=\"ui\">Prioritet för go-live</span>:",
-            "Not every process matters as much on day one. Give each process a <span class=\"ui\">Priority for go-live</span>:"),
+        txt(p("Alla processer är inte lika viktiga på dag ett. Öppna <b>Tester</b> och fliken <b>Processer</b>, markera processerna och välj <span class=\"ui\">Prioritet för go-live</span>:",
+            "Not every process matters as much on day one. Open <b>Tests</b> and the <b>Processes</b> tab, select the processes and choose <span class=\"ui\">Priority for go-live</span>:"),
           steps([
             ["<span class=\"ui\">Kritisk</span>: måste fungera. Kritiska processer visas först, och svaret säger när alla kritiska är klara.", "<span class=\"ui\">Critical</span>: must work. Critical processes are shown first, and the answer says when all critical ones are ready."],
             ["<span class=\"ui\">Normal</span>: ska vara klar, men stoppar inte go-live.", "<span class=\"ui\">Normal</span>: should be ready, but does not stop go-live."],
@@ -69,7 +69,8 @@ module.exports = h => {
         txt(p("Välj <span class=\"ui\">Skapa go-live-analys</span>. Rapporten öppnas i en ny flik och börjar med svaret: hur många processer som är klara och hur många som återstår att rätta, testa eller granska. En tabell säger under <b>Att göra</b> vad som ska göras för varje process som inte är klar, och sist står vad svaret bygger på. Välj Skriv ut, eller Spara som PDF i utskriftsdialogen, och skicka den till styrgruppen.",
           "Choose <span class=\"ui\">Create go-live analysis</span>. The report opens in a new tab and starts with the answer: how many processes are ready and how many are left to fix, test or review. A table says under <b>What to do</b> what each process that is not ready needs, and last comes what the answer rests on. Choose Print, or Save as PDF in the print dialog, and send it to the steering group."),
           p("Skapa en ny analys inför varje avstämning. Den räknas fram från testerna och felrapporterna som de ser ut just då.",
-            "Create a new analysis before each check-in. It is counted from the tests and bug reports as they are at that moment."))
+            "Create a new analysis before each check-in. It is counted from the tests and bug reports as they are at that moment.")) +
+        coming("Första sidan visar också ringen och kurvan från Översikt, med vart den nuvarande takten leder. Varje område får en stapel som visar hur mycket som är klart, påbörjat, inte testat eller ska rättas.", "The first page also shows the ring and the curve from Overview, with where the present pace leads. Each area gets a bar showing how much is ready, begun, not tested or to be fixed.")
       }
     ],
     tips: [

@@ -1,7 +1,7 @@
 // Testa tillsammans i en delad mapp. Etiketter från folderGuide.*, suite.*, test.sync* och overview.* i src/ui/i18n.js,
 // flöde enligt src/ui/folder-guide.js och src/ui/test-done.js. Kommer med versionen efter 5.0.4.
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig, older } = h;
   return {
     file: "guide-delad-mapp.html", cat: "test",
     title: ["Testa tillsammans i en delad mapp", "Test together in a shared folder"],
@@ -30,7 +30,7 @@ module.exports = h => {
       },
       { id: "anslut", title: ["Anslut mappen", "Connect the folder"], body:
         duo(txt(steps([
-            ["Öppna biblioteket. Första gången du går till <span class=\"ui\">Översikt</span> öppnas guiden av sig själv. Annars väljer du <span class=\"ui\">Överför</span> och <span class=\"ui\">Synka</span>.", "Open the library. The first time you go to <span class=\"ui\">Overview</span>, the guide opens by itself. Otherwise choose <span class=\"ui\">Transfer</span> and <span class=\"ui\">Sync</span>."],
+            ["Öppna biblioteket. Första gången du går till <span class=\"ui\">Översikt</span> öppnas guiden av sig själv. Annars väljer du <span class=\"ui\">Överför</span> och <span class=\"ui\">Anslut en delad mapp</span>" + older(" (Synka i version 5.1.0)") + ".", "Open the library. The first time you go to <span class=\"ui\">Overview</span>, the guide opens by itself. Otherwise choose <span class=\"ui\">Transfer</span> and <span class=\"ui\">Connect a shared folder</span>" + older(" (Sync in version 5.1.0)") + "."],
             ["Välj <span class=\"ui\">Jag startar ett projekt med andra</span> och <span class=\"ui\">Fortsätt</span>.", "Choose <span class=\"ui\">I am starting a project with others</span> and <span class=\"ui\">Continue</span>."],
             ["Välj mappen. Den ligger under OneDrive eller organisationens namn i Utforskaren.", "Choose the folder. It is under OneDrive or the organization's name in File Explorer."],
             ["Guiden visar vad som finns i mappen. Stämmer det väljer du <span class=\"ui\">Anslut och synka</span>.", "The guide shows what is in the folder. If it is right, choose <span class=\"ui\">Connect and sync</span>."]
@@ -52,7 +52,7 @@ module.exports = h => {
         txt(p("Det här gör testaren, en gång, med BC Process Studio installerat i Edge:", "The tester does this, once, with BC Process Studio installed in Edge:"),
           steps([
             ["Öppna mappen med länken i inbjudan och välj <b>Lägg till genväg till OneDrive</b>.", "Open the folder with the link in the invitation and choose <b>Add shortcut to OneDrive</b>."],
-            ["Öppna biblioteket i BC Process Studio, välj <span class=\"ui\">Överför</span> och <span class=\"ui\">Synka</span>, och sedan <span class=\"ui\">Jag har fått en inbjudan</span>.", "Open the library in BC Process Studio, choose <span class=\"ui\">Transfer</span> and <span class=\"ui\">Sync</span>, and then <span class=\"ui\">I have received an invitation</span>."],
+            ["Öppna biblioteket i BC Process Studio, välj <span class=\"ui\">Överför</span> och <span class=\"ui\">Anslut en delad mapp</span>" + older(" (Synka i version 5.1.0)") + ", och sedan <span class=\"ui\">Jag har fått en inbjudan</span>. Är en mapp redan ansluten heter valet <span class=\"ui\">Synka</span>.", "Open the library in BC Process Studio, choose <span class=\"ui\">Transfer</span> and <span class=\"ui\">Connect a shared folder</span>" + older(" (Sync in version 5.1.0)") + ", and then <span class=\"ui\">I have received an invitation</span>. If a folder is already connected, the choice is called <span class=\"ui\">Sync</span>."],
             ["Klistra in hela meddelandet och välj mappen som guiden namnger. Är det fel mapp säger guiden till, innan något hämtas eller sparas.", "Paste the whole message and choose the folder the guide names. If it is the wrong folder, the guide says so before anything is fetched or saved."]
           ])) +
         note("Är testaren gäst i kundens organisation? Bocka i <span class=\"ui\">Jag är gäst i den organisation som har mappen</span>, så visar guiden rätt steg. Kräver kunden multifaktorinloggning av gäster kan synken vara spärrad. Då behövs ett eget konto hos kunden.",

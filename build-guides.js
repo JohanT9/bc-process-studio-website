@@ -22,7 +22,7 @@ const CATS = {
 };
 
 // Bilder som visar en hel sida i programmet får hela spaltens bredd.
-const WIDE = new Set(["granska-oversikt", "granska-bild", "mallar-redigera", "bibliotek-lista", "sviter-oversikt", "golive-svar", "kunder-oversikt", "oversikt-vantar", "oversikt-datum", "interaktiv-steg", "visa-mig-ring", "testa-panel", "varden-kor", "spela-in-arbeta", "utbildning-folj", "utbildning-din", "utbildning-visa"]);
+const WIDE = new Set(["granska-oversikt", "granska-bild", "mallar-redigera", "bibliotek-lista", "sviter-oversikt", "golive-svar", "kunder-oversikt", "oversikt-vantar", "oversikt-datum", "interaktiv-steg", "interaktiv-meny", "visa-mig-ring", "testa-panel", "varden-kor", "spela-in-arbeta", "utbildning-folj", "utbildning-din", "utbildning-visa"]);
 const used = new Set();
 function mock(h, shot) {
   h.shots = h.shots || require("./guide-shots")(h);
@@ -50,6 +50,8 @@ function helpers(prefix = "k") {
       : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'}${t(sv, eng, "p")}</div>`,
     soon: (sv, eng) => released ? "" : `<div class="note soon">${t("Nästa version", "Next version", "span", 'class="soon-tag"')}${t(sv, eng, "p")}</div>`,
     coming: (sv, eng) => comingReleased ? "" : `<div class="note soon">${t("Kommande version", "Upcoming version", "span", 'class="soon-tag coming"')}${t(sv, eng, "p")}</div>`,
+    // Hur det heter i 5.1.0 och äldre. Försvinner tillsammans med märkningen "Kommande version".
+    older: text => comingReleased ? "" : text,
     txt: (...parts) => `<div class="txt">${parts.join("")}</div>`,
     duo: (a, b) => `<div class="duo">${a}${b}</div>`,
     // Bilden själv ritas i guide-shots.js.

@@ -39,8 +39,11 @@ module.exports = h => {
           "This part appears once there is a test suite or a started test. It says how many processes are ready for go-live, that is, reviewed, tested and free of open bug reports."),
           p("Under <b>Viktigast nu</b> står de tre saker som är viktigast att göra. Kritiska processer kommer först, och det någon annan redan tar hand om är inte med.",
           "Under <b>Most important now</b> are the three most important things to do. Critical processes come first, and what someone else is already taking care of is left out."),
+          p("Ringen visar hur många processer som är klara, och kurvan hur många som har godkänts dag för dag. Peka på kurvan för att se antalet en viss dag. Under <b>Alla processer</b> har varje process en ruta i sitt område; välj en för att öppna dess test eller dokument.",
+          "The ring shows how many processes are ready, and the curve how many have passed day by day. Point at the curve to see the number for a day. Under <b>All processes</b>, each process has a tile in its area; choose one to open its test or document."),
           p("<span class=\"ui\">Visa hela analysen</span> öppnar resten, med alla processer och rapporten till styrgruppen. Den beskrivs i guiden <a href=\"guide-go-live.html\">Förbered go-live</a>.",
-          "<span class=\"ui\">Show the whole analysis</span> opens the rest, with every process and the report for the steering group. It is described in the guide <a href=\"guide-go-live.html\">Prepare for go-live</a>."))
+          "<span class=\"ui\">Show the whole analysis</span> opens the rest, with every process and the report for the steering group. It is described in the guide <a href=\"guide-go-live.html\">Prepare for go-live</a>.")) +
+        coming("Ringen, kurvan och rutorna kommer med en kommande version av BC Process Studio. De räknas från testerna ni redan har, så inget nytt behöver fyllas i.", "The ring, the curve and the tiles come with an upcoming version of BC Process Studio. They are counted from the tests you already have, so there is nothing new to fill in.")
       },
       { id: "datum", title: ["Sätt datum för go-live", "Set a go-live date"], body:
         duo(txt(steps([

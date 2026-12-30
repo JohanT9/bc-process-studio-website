@@ -27,11 +27,14 @@ module.exports = h => {
           fig("utbildning-skapa", "Rollens namn, processerna i ordning och en egen uppgift.", "The role's name, the processes in order and a task of your own."))
       },
       { id: "bjud-in", title: ["Lägg till personer", "Add people"], body:
-        txt(steps([
-          ["Välj <span class=\"ui\">Lägg till person</span> och skriv e-postadressen som personen loggar in med på jobbet.", "Choose <span class=\"ui\">Add a person</span> and write the email address the person signs in with at work."],
-          ["Välj <span class=\"ui\">Öppna mejlet</span>. Ditt e-postprogram öppnas med ett färdigt mejl och länken till utbildningen.", "Choose <span class=\"ui\">Open the email</span>. Your email program opens with a finished email and the link to the training."],
-          ["Läs igenom mejlet och skicka det själv.", "Read the email through and send it yourself."]
-        ])) +
+        duo(txt(steps([
+            ["Välj <span class=\"ui\">Lägg till person</span> och bocka för dem som ska gå utbildningen, en eller flera på en gång. Listan visar dem i företaget som har loggat in i BC Process Studio.", "Choose <span class=\"ui\">Add a person</span> and tick those who will take the training, one or several at a time. The list shows those in the company who have signed in to BC Process Studio."],
+            ["Är personen helt ny? Öppna <span class=\"ui\">Någon som inte finns i listan</span> och skriv e-postadressen som personen loggar in med på jobbet.", "Is the person brand new? Open <span class=\"ui\">Someone who is not in the list</span> and write the email address the person signs in with at work."],
+            ["Låt <span class=\"ui\">Mejla personerna direkt</span> vara ikryssad, så får var och en ett mejl med länken, skickat från ditt Outlook.", "Leave <span class=\"ui\">Email the people right away</span> ticked, and each person gets an email with the link, sent from your Outlook."],
+            ["Välj <span class=\"ui\">Lägg till</span>.", "Choose <span class=\"ui\">Add</span>."]
+          ]),
+          p("Går ett mejl inte att skicka kan du försöka igen eller öppna det i ditt e-postprogram.", "If an email cannot be sent, you can try again or open it in your email program.")),
+          fig("utbildning-person", "Välj personerna i listan. Mejlet går iväg när du lägger till dem.", "Choose the people in the list. The email is sent when you add them.")) +
         note("Utbildningen når personen genom den delade mappen. Bjud in personen till den också, se <a href=\"guide-delad-mapp.html\">guiden om delad mapp</a>. Utan mapp syns utbildningen bara på din dator.",
           "The training reaches the person through the shared folder. Invite the person to it as well, see <a href=\"guide-delad-mapp.html\">the guide on the shared folder</a>. Without a folder the training shows on your computer only.")
       },
@@ -65,8 +68,12 @@ module.exports = h => {
       { q: ["Knappen Ny utbildning saknas", "The New training button is missing"],
         a: ["Kontrollera att du är inloggad. Har du rollen Användare ser du bara din egen utbildning; be en administratör om rollen Redaktör. Se <a href=\"guide-anvandare.html\">Användare och roller</a>.",
           "Check that you are signed in. With the role User you see only your own training; ask an administrator for the role Editor. See <a href=\"guide-anvandare.html\">Users and roles</a>."] },
+      { q: ["Mejla personerna direkt går inte att välja", "Email the people right away cannot be chosen"],
+        a: ["Anslut en delad mapp först, så att utbildningen finns där när personen öppnar länken.", "Connect a shared folder first, so that the training is there when the person opens the link."] },
+      { q: ["Det är oklart om mejlet skickades", "It is unclear whether the email was sent"],
+        a: ["Titta i Skickat i Outlook innan du försöker igen, så får personen inte två mejl.", "Check Sent Items in Outlook before you try again, so the person does not get two emails."] },
       { q: ["Personen ser inte utbildningen", "The person does not see the training"],
-        a: ["Personen behöver vara inbjuden till den delade mappen och inloggad med samma e-postadress som du skrev.", "The person needs to be invited to the shared folder and signed in with the same email address as you wrote."] }
+        a: ["Personen behöver vara inbjuden till den delade mappen och inloggad med samma e-postadress som i utbildningen.", "The person needs to be invited to the shared folder and signed in with the same email address as in the training."] }
     ],
     next: [
       ["guide-utbildning-ga.html", "Gå en utbildning", "Take a training", "Så ser det ut för den nya medarbetaren.", "What it looks like for the new employee."],

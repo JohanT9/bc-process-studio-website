@@ -1,6 +1,6 @@
 // Dela ett dokument som länk. Etiketter från share.* i src/ui/i18n.js, flöde enligt docs/DOCUMENT_SHARING.md.
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig, older } = h;
   return {
     file: "guide-dela.html", cat: "doc",
     title: ["Dela ett dokument", "Share a document"],
@@ -14,7 +14,7 @@ module.exports = h => {
     sections: [
       { id: "dela", title: ["Dela dokumentet", "Share the document"], body:
         duo(txt(steps([
-            ["Välj <span class=\"ui\">Dela länk</span>. Den finns i inspelningspanelen när du har sparat, under pilen bredvid exportknappen i granskningen och dokumentvyn, och i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Share link</span>. It is in the recording panel after you save, under the arrow beside the export button in the review and the document view, and in the document's <b>⋯</b> menu in the library."],
+            ["Välj <span class=\"ui\">Dela länk</span>. Den finns i inspelningspanelen när du har sparat, och i dokumentets steg <span class=\"ui\">Dela</span>, sist bredvid dokumentet. Från biblioteket kommer du dit med <span class=\"ui\">Exportera och dela…</span> i dokumentets meny <b>⋯</b>." + older(" I version 5.1.0 och äldre finns Dela länk under pilen bredvid exportknappen och direkt i menyn.") + "", "Choose <span class=\"ui\">Share link</span>. It is in the recording panel after you save, and in the document's step <span class=\"ui\">Share</span>, last beside the document. From the library, <span class=\"ui\">Export and share…</span> in the document's <b>⋯</b> menu takes you there." + older(" In version 5.1.0 and earlier, Share link is under the arrow beside the export button and directly in the menu.") + ""],
             ["Läs var filen hamnar och vem som kan läsa den, och välj <span class=\"ui\">Dela</span>.", "Read where the file goes and who can read it, and choose <span class=\"ui\">Share</span>."],
             ["Första gången frågar Microsoft om BC Process Studio får spara filer i din OneDrive. Godkänn det.", "The first time, Microsoft asks whether BC Process Studio may save files in your OneDrive. Approve it."],
             ["Länken kopieras. Klistra in den i ett mejl, i Teams eller i ett ärende.", "The link is copied. Paste it into an email, Teams or a ticket."]
@@ -31,12 +31,12 @@ module.exports = h => {
       { id: "sluta", title: ["Sluta dela", "Stop sharing"], body:
         txt(p("Välj <span class=\"ui\">Sluta dela</span> i samma ruta. Personer med länken kan inte längre öppna dokumentet. Filen ligger kvar i din OneDrive, så du kan ta bort den där om du vill.",
           "Choose <span class=\"ui\">Stop sharing</span> in the same box. People with the link can no longer open the document. The file stays in your OneDrive, so you can delete it there if you like.")) +
-        note("Word-filen är samma som Exportera Word ger, med skärmbilder. Kontrollera att inga känsliga värden syns innan du delar.", "The Word file is the same as Export Word gives, with screenshots. Check that no sensitive values show before you share.")
+        note("Word-filen är samma som du hämtar med Word, med skärmbilder. Kontrollera att inga känsliga värden syns innan du delar.", "The Word file is the same as the one you download with Word, with screenshots. Check that no sensitive values show before you share.")
       }
     ],
     faq: [
       { q: ["Dela länk går inte under provperioden", "Share link does not work during the trial"],
-        a: ["Dela länk lägger Word-filen i din OneDrive och ingår därför i licensen. Under provperioden väljer du Exportera PDF och skickar filen i stället. <a href=\"guide-word.html#provperiod\">Läs mer</a>.", "Share link puts the Word file in your OneDrive, so it is included in the license. During the trial, choose Export PDF and send the file instead. <a href=\"guide-word.html#provperiod\">Read more</a>."] },
+        a: ["Dela länk lägger Word-filen i din OneDrive och ingår därför i licensen. Under provperioden väljer du PDF och skickar filen i stället. <a href=\"guide-word.html#provperiod\">Läs mer</a>.", "Share link puts the Word file in your OneDrive, so it is included in the license. During the trial, choose PDF and send the file instead. <a href=\"guide-word.html#provperiod\">Read more</a>."] },
       { q: ["Microsoft-inloggningen avbröts eller godkändes inte", "The Microsoft sign-in was cancelled or not approved"],
         a: ["Försök igen. Om ditt företag kräver att en administratör godkänner nya behörigheter, be administratören godkänna OneDrive på <a href=\"admin-consent.html?lang=sv#valfria\">sidan för administratörsgodkännande</a>.", "Try again. If your company requires an administrator to approve new permissions, ask the administrator to approve OneDrive on the <a href=\"admin-consent.html#optional\">admin consent page</a>."] },
       { q: ["Företaget tillåter inte länkar för hela organisationen", "The company does not allow links for the whole organization"],
