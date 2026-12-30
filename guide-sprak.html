@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="stylesheet" href="guide.css?v=6cb7975c">
 <link rel="stylesheet" href="guide-bilder.css?v=ac52630a">
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 </head>
 <body>
 <!-- Byggd av build-guides.js från guides/12-sprak.js. Ändra där och kör node build-guides.js. -->
@@ -130,10 +130,21 @@
 </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <p data-i18n="k71">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
-    <p>© <span id="yr"></span> BC Process Studio</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
+    </div>
+    <div class="foot-legal">
+      <p data-i18n="k71">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+      <p>© <span id="yr"></span> BC Process Studio</p>
+    </div>
   </div>
 </footer>
 
@@ -141,7 +152,7 @@
 window.GUIDE_EN = {"_title":"Language and settings – BC Process Studio","_desc":"Guide: choose the language for BC Process Studio and for the documents, the appearance and the settings for screenshots.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Click the BC Process Studio button and open the language settings, or choose \u003cb>Settings\u003c/b> in the Document Library. There, the interface language is under \u003cb>General\u003c/b> and the document language under \u003cb>Document\u003c/b>.","k2":"\u003cb>Interface language\u003c/b> changes the language in BC Process Studio. Recorded content and documents are not affected.","k3":"\u003cb>Document language\u003c/b> is the language new documents and bug reports get. Business Central names are written as Business Central shows them in that language.","k4":"Changes are saved automatically.","k5":"Not active","k6":"English","k7":"Row 2 of 3","k8":"Vendor No.: 20000","k9":"Now: 20000 (2 of 3)","k10":"General","k11":"Customers","k12":"Document","k13":"Recording","k14":"Bug reports","k15":"Your own apps","k16":"License","k17":"General","k18":"English","k19":"Interface language","k20":"Buttons and texts in BC Process Studio.","k21":"Document","k22":"Swedish","k23":"Document language","k24":"The steps in the documents you create.","k25":"Overview","k26":"Documents","k27":"Tests","k28":"Settings","k29":"Two independent choices: the extension's language and the documents' language.","k30":"Swedish, English, French, German, Spanish, Danish, Finnish and Norwegian (Bokmål), both for the extension and for the documents. An existing document can change language in the review. See \u003ca href=\"guide-word.html#sprak\">Change the document's language\u003c/a>.","k31":"Text you wrote yourself, values from Business Central and error messages are never translated. They stay as they were written.","k32":"Under \u003cb>Appearance\u003c/b> you choose \u003cb>Light\u003c/b>, \u003cb>Dark\u003c/b> or \u003cb>Follow system\u003c/b>. It applies right away to every BC Process Studio page in this browser.","k33":"Click highlights while recording","k34":"Briefly outlines the control you click, so you see the click was captured. The highlights are not in the screenshots.","k35":"Outline the clicked control","k36":"New documents get a red frame around the control each step clicked, typed in or chose. You can move or remove it in the review.","k37":"Zoom in on the mark","k38":"The document shows the part of the screenshot around the marks, so the text is readable.","k39":"How many screenshots","k40":"Choose Important steps only, All actions and page changes or No screenshots.","k41":"If it says “Set by your organization.” under a setting, your IT administrator has decided it for everyone. Ask the administrator if it needs to change.","k42":"Two languages","k43":"Which languages are there?","k44":"Appearance","k45":"Screenshots","k46":"A setting is greyed out","k47":"Two languages","k48":"Which languages are there?","k49":"Appearance","k50":"Screenshots","k51":"A setting is greyed out","k52":"Next steps","k53":"Guide","k54":"Word, PDF and document language","k55":"Change the language of an existing document.","k56":"Guide","k57":"Privacy and masking","k58":"What stays on the computer.","k59":"Guides","k60":"Settings and IT","k61":"Guide · Settings and IT","k62":"Language and settings","k63":"BC Process Studio has two languages: one for the extension you work in and one for the documents you create. You can work in Swedish and write documents in English.","k64":"about 2 minutes to read","k65":"For everyone","k66":"Contents","k67":"Stuck somewhere?","k68":"Write to us and we will help you on.","k69":"Contact us","k70":"To all guides","k71":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="sprak.js?v=acd6b3b5"></script>
-<script src="guide.js?v=ca07a0f6"></script>
+<script src="guide.js?v=e895841c"></script>
 <script src="site-menu.js?v=a1637243"></script>
 </body>
 </html>

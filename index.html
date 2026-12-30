@@ -117,6 +117,7 @@ section{padding:92px 0}
 .report header b{font-size:1rem}
 .report header span{margin-left:auto;font-size:.72rem;font-weight:700;color:var(--red);background:#fdecef;padding:3px 9px;border-radius:999px}
 .report .body{padding:16px 18px;display:grid;gap:14px}
+.report .body>*{min-width:0}
 .report h5{margin:0 0 5px;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .err{background:#fdf3f4;border-left:4px solid var(--red);padding:10px 12px;border-radius:0 8px 8px 0}
 .report ol{margin:0;padding-left:18px;color:var(--ink-2);display:grid;gap:2px}
@@ -258,28 +259,14 @@ footer p{max-width:70ch}
 .partner-sec b{color:#fff;font-weight:650}
 @media (max-width:560px){.partner-sec p{flex-basis:100%}}
 
-/* Sidfot */
-.site-foot{padding:48px 0 28px}
-.site-foot .wrap{display:block}
-.foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}
-.foot-brand b{color:#fff;font-size:1rem}
-.foot-brand p{margin-top:8px;max-width:34ch}
-.foot-cols > div:not(.foot-brand){display:grid;gap:8px;align-content:start}
-.foot-h{color:#fff;font-weight:650;margin-bottom:4px}
-.site-foot a{color:rgba(255,255,255,.7);text-decoration:none}
-.site-foot a:hover{color:#fff;text-decoration:underline}
-.foot-legal{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;padding-top:22px}
-
 @media (max-width:980px){
   .prod,.role{grid-template-columns:1fr;gap:30px}
   .prod.flip .prod-text{order:0}
   .steps3,.grid3{grid-template-columns:1fr}
-  .foot-cols{grid-template-columns:1fr 1fr}
   .role{padding:28px 24px}
 }
 @media (max-width:560px){
   .prod{padding:44px 0}
-  .foot-cols{grid-template-columns:1fr}
 }
 @media (max-width:980px){
   .hero .wrap{grid-template-columns:1fr}
@@ -291,6 +278,7 @@ footer p{max-width:70ch}
   .fields{grid-template-columns:1fr}
   .suite li{grid-template-columns:22px minmax(0,1fr) auto}
   .suite li small{display:none}
+  .report pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;padding:12px 10px}
   .suite .chg{white-space:normal;text-align:right}
 }
 @media (prefers-reduced-motion:reduce){
@@ -299,7 +287,7 @@ footer p{max-width:70ch}
   html{scroll-behavior:auto}
 }
 </style>
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 <link rel="stylesheet" href="grafik.css?v=a756d940">
 </head>
 <body>
@@ -364,7 +352,7 @@ footer p{max-width:70ch}
         <a class="btn btn-ghost" href="#sa-fungerar" data-i18n="h_cta2">Se hur det fungerar</a>
       </div>
       <ul class="trust">
-        <li data-i18n="h_t1">Tillägg för Microsoft Edge</li>
+        <li data-i18n="h_t1">Tillägg för Microsoft Edge på datorn</li>
         <li data-i18n="h_t2">Inspelningar stannar på din dator</li>
         <li data-i18n="h_t3">14 dagars test</li>
       </ul>
@@ -703,9 +691,9 @@ footer p{max-width:70ch}
         <b>BC Process Studio</b>
         <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
       </div>
-      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a></div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
       <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
-      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="kontakt.html" data-i18n="ft_contact">Kontakt</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
     </div>
     <div class="foot-legal">
       <span>© <span id="yr">2026</span> Thinknine · BC Process Studio</span>
@@ -760,7 +748,7 @@ window.GUIDE_EN = {
   h_lead: "Work in Business Central as usual. The recording becomes a finished document and a test that BC Process Studio Player plays for you, before go-live and after every update.",
   h_cta1: "Get started",
   h_cta2: "See how it works",
-  h_t1: "Extension for Microsoft Edge",
+  h_t1: "Extension for Microsoft Edge on your computer",
   h_t2: "Recordings stay on your computer",
   h_t3: "14-day trial",
   m_search: "Search",

@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="stylesheet" href="guide.css?v=6cb7975c">
 <link rel="stylesheet" href="guide-bilder.css?v=ac52630a">
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 </head>
 <body>
 <!-- Byggd av build-guides.js från guides/13-integritet.js. Ändra där och kör node build-guides.js. -->
@@ -130,10 +130,21 @@
 </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <p data-i18n="k89">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
-    <p>© <span id="yr"></span> BC Process Studio</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
+    </div>
+    <div class="foot-legal">
+      <p data-i18n="k89">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+      <p>© <span id="yr"></span> BC Process Studio</p>
+    </div>
   </div>
 </footer>
 
@@ -141,7 +152,7 @@
 window.GUIDE_EN = {"_title":"Privacy and masking – BC Process Studio","_desc":"Guide: what BC Process Studio stores on the computer, what leaves it and how to hide sensitive values before you share.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Recordings, screenshots, entered values, documents, document templates and tests are stored in the browser on your computer, until someone exports, emails, shares or syncs them.","k2":"The license","k3":"Tenant ID, the extension version, the name, type (production or sandbox) and country of the tenant's Business Central environments, a random installation ID the signed-in user's Entra identity and the user's role in the license. Your own administrators see name, email, role and last sign-in. Editors in your company see name and email when they choose people for a training.","k4":"Statistics","k5":"Document type, time, a hash of the document's ID and the environment it was recorded in, and that a test was run. No titles, steps or images.","k6":"When you choose it","k7":"Share link puts the Word file in your own OneDrive. Email PDF creates a draft in your own Outlook, and emails about tests and trainings are sent from it. Share in Teams posts a bug report in the channel you chose. Sync writes to the folder you chose. If you use trainings, names, email addresses and progress are in the folder. None of it happens unless you choose it.","k8":"IT can lock which values are always masked, for example customer numbers, vendor numbers and the company name, on every computer with Edge policy (Intune or Group Policy). Locked settings are greyed out under \u003cb>Settings\u003c/b>. \u003ca href=\"kom-igang.html#it\">How IT does it\u003c/a>.","k9":"The screenshots show what is on the screen. The simplest protection is to record in a test company or with test data when the process involves customers, prices or personal data.","k10":"Tick \u003cspan class=\"ui\">Mask values\u003c/span> in the bug report.","k11":"Amounts, names, email addresses and IDs are replaced in the steps. Amounts, names and contact details are covered in the screenshots.","k12":"Choose \u003cspan class=\"ui\">Adjust masking\u003c/span> to see what is covered. Drag over the image to cover more, or choose a region to show it again.","k13":"The masking applies in the report, the PDF, the email and the summary. Passwords are always masked.","k14":"Not active","k15":"English","k16":"Row 2 of 3","k17":"Vendor No.: 20000","k18":"Now: 20000 (2 of 3)","k19":"Adjust masking","k20":"Purchase Order","k21":"Release","k22":"Post","k23":"Statistics","k24":"General","k25":"Vendor No.","k26":"Vendor Name","k27":"Posting Date","k28":"Status","k29":"Open","k30":"Lines","k31":"Type","k32":"No.","k33":"Description","k34":"Quantity","k35":"Unit","k36":"Item","k37":"PCS","k38":"Invoicing","k39":"Currency Code","k40":"Shipment Date","k41":"Payment Terms","k42":"VAT Bus. Posting","k43":"Due Date","k44":"Location Code","k45":"Customers","k46":"Vendors","k47":"Items","k48":"Add region","k49":"Restore automatic regions","k50":"Done","k51":"Cancel","k52":"Covered regions are dark. You see exactly what the recipient will not see.","k53":"The error message from Business Central is not masked, because it is what the recipient needs. Read it before you send.","k54":"In a process document you choose what shows. In the review you can rewrite the steps, choose another screenshot or show only part of the image with \u003cspan class=\"ui\">Own selection\u003c/span>. See \u003ca href=\"guide-granska.html#bild\">Change and mark up images\u003c/a>.","k55":"Sign-in, permissions, network addresses and license per tenant are described in \u003ca href=\"kom-igang.html#it\">the guide for IT and Entra\u003c/a>.","k56":"What stays on the computer?","k57":"What leaves the computer?","k58":"IT can set data protection for everyone","k59":"Before you record","k60":"Mask values in bug reports","k61":"Sensitive values in documents","k62":"For IT and data protection","k63":"What stays on the computer?","k64":"What leaves the computer?","k65":"IT can set data protection for everyone","k66":"Before you record","k67":"Mask values in bug reports","k68":"Sensitive values in documents","k69":"For IT and data protection","k70":"Next steps","k71":"Guide","k72":"Create a bug report","k73":"Masking step by step in a report.","k74":"Guide","k75":"For IT and Entra","k76":"Consent, rollout and network.","k77":"Guides","k78":"Settings and IT","k79":"Guide · Settings and IT","k80":"Privacy and masking","k81":"Recordings and documents stay in your browser until you choose to share them. Here you see exactly what leaves the computer, and how to hide sensitive values.","k82":"about 4 minutes to read","k83":"For everyone, and for whoever is responsible for data protection","k84":"Contents","k85":"Stuck somewhere?","k86":"Write to us and we will help you on.","k87":"Contact us","k88":"To all guides","k89":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="sprak.js?v=acd6b3b5"></script>
-<script src="guide.js?v=ca07a0f6"></script>
+<script src="guide.js?v=e895841c"></script>
 <script src="site-menu.js?v=a1637243"></script>
 </body>
 </html>

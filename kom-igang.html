@@ -147,6 +147,28 @@ td:first-child{white-space:nowrap}
 pre{margin:6px 0 0;background:#0f1c27;color:#c6d3de;border-radius:10px;padding:14px 16px;font:12px/1.65 var(--mono);overflow-x:auto}
 pre b{color:#7fd6d6;font-weight:400}
 
+/* Smala skärmar: varje rad blir ett eget block, så att alla kolumner syns utan att svepa i sidled. */
+@media (max-width:1100px){
+  .tbl table,.tbl.pol table{display:block;min-width:0}
+  .tbl tbody,.tbl tr,.tbl td{display:block}
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tbl{position:relative}
+  .tbl tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  .tbl tr:last-child{border-bottom:0}
+  .tbl td{padding:0;border:0;overflow-wrap:anywhere}
+  .tbl td:first-child{white-space:normal;color:var(--ink);font-weight:600}
+  .tbl td+td{margin-top:4px;color:var(--ink-2)}
+  .tbl .req{margin-left:0}
+}
+
+/* Bara på telefon och surfplatta: tillägget installeras på en dator. */
+.phone{display:none}
+.phone-t{font-size:1.05rem;font-weight:650}
+@media (hover:none) and (pointer:coarse) and (max-width:1024px){
+  .phone{display:block;margin-top:18px}
+  .phone .box{justify-items:start}
+}
+
 .sep{height:1px;background:var(--line);margin:48px 0 0}
 .final{background:var(--teal-900);color:#fff;text-align:center;padding:72px 0;margin-top:64px}
 .final h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:650;margin-bottom:12px}
@@ -173,7 +195,7 @@ footer p{max-width:70ch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 </head>
 <body>
 
@@ -244,6 +266,14 @@ footer p{max-width:70ch}
     <div><h2 data-i18n="p2_t">För IT och Entra</h2><p data-i18n="p2_p">Samtycke i Entra, utrullning, nätverk och data.</p></div>
     <span class="time" data-i18n="p2_time">ca 15 min</span>
   </a>
+</div>
+
+<div class="wrap phone">
+  <div class="box tip">
+    <h2 class="phone-t" data-i18n="ph_t">Läser du i mobilen?</h2>
+    <p data-i18n="ph_p">BC Process Studio installeras i Microsoft Edge på en dator. Skicka länken till dig själv och fortsätt där.</p>
+    <a class="btn btn-primary" id="send-link" href="mailto:?subject=Kom%20ig%C3%A5ng%20med%20BC%20Process%20Studio&amp;body=https%3A%2F%2Fbc-process-studio.com%2Fkom-igang.html" data-i18n="ph_b" data-i18n-attr="href:ph_href">Skicka länken</a>
+  </div>
 </div>
 
 <nav class="tabs" aria-label="Guider">
@@ -541,10 +571,21 @@ footer p{max-width:70ch}
 </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <span>© <span id="yr">2026</span> Thinknine · BC Process Studio</span>
-    <p data-i18n="foot">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="yr">2026</span> Thinknine · BC Process Studio</span>
+      <p data-i18n="foot">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+    </div>
   </div>
 </footer>
 
@@ -560,6 +601,8 @@ window.GUIDE_EN = {
   h_lead: "Two short guides: one for you who will record processes, and one for IT who will approve the sign-in and roll out the extension.",
   p1_t: "For users", p1_p: "Install, sign in and record your first process.", p1_time: "about 5 min",
   p2_t: "For IT and Entra", p2_p: "Consent in Entra, rollout, network and data.", p2_time: "about 15 min",
+  ph_t: "Reading on your phone?", ph_p: "BC Process Studio is installed in Microsoft Edge on a computer. Send yourself the link and continue there.", ph_b: "Send the link",
+  ph_href: "mailto:?subject=Get%20started%20with%20BC%20Process%20Studio&body=https%3A%2F%2Fbc-process-studio.com%2Fen%2Fkom-igang.html",
   u_eyebrow: "Guide for users", u_title: "Your first recording in five minutes",
   u_lead: "You need Microsoft Edge, access to Business Central online and a work Microsoft account.",
   u1_t: "Install the extension", u1_p: "Open the extension's page in Microsoft Edge Add-ons and choose <strong>Get</strong>. Approve the permissions that Edge shows.",
@@ -658,6 +701,14 @@ window.GUIDE_EN = {
 <script>
 document.documentElement.classList.add("js");
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+// Skicka länken till datorn: telefonens egen delningsmeny när den finns, annars ett mejl (href).
+const send = document.getElementById("send-link");
+if (navigator.share) send.addEventListener("click", e => {
+  e.preventDefault();
+  const url = document.querySelector('link[rel="canonical"]').href;
+  navigator.share({ title: document.title, url }).catch(err => { if (err.name !== "AbortError") location.href = send.href; });
+});
 
 // Markera den flik vars guide syns.
 const tabs = document.querySelectorAll("[data-tab]");

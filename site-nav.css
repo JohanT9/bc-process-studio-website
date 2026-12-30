@@ -43,3 +43,26 @@
 @media (max-width:560px){
   .top nav{left:-16px;right:-16px}
 }
+
+/* Sidfoten, gemensam för alla sidor (footer() i site-nav.js). */
+.site-foot{padding:48px 0 28px}
+.site-foot .wrap{display:block}
+.foot-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.1)}
+.site-foot p{margin:0}
+.foot-brand b{color:#fff;font-size:1rem}
+.site-foot .foot-brand p{margin-top:8px;max-width:34ch}
+.foot-cols > div:not(.foot-brand){display:grid;gap:8px;align-content:start}
+.site-foot .foot-h{color:#fff;font-weight:650;margin-bottom:4px}
+.site-foot a{color:rgba(255,255,255,.7);text-decoration:none}
+.site-foot a:hover{color:#fff;text-decoration:underline}
+.foot-legal{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;padding-top:22px}
+@media (max-width:980px){
+  .foot-cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .foot-cols{gap:26px 20px}
+  .foot-brand{grid-column:1/-1}
+  .foot-cols > div:nth-child(2){grid-row:span 2}
+  .foot-cols > div:not(.foot-brand){gap:0}
+  .foot-cols a{padding:7px 0}
+}

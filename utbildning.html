@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="stylesheet" href="guide.css?v=6cb7975c">
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 <link rel="stylesheet" href="produkt.css?v=2e8c734d">
 <link rel="stylesheet" href="grafik.css?v=a756d940">
 </head>
@@ -177,10 +177,21 @@
 </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <p data-i18n="p91">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
-    <p>© <span id="yr"></span> BC Process Studio</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
+    </div>
+    <div class="foot-legal">
+      <p data-i18n="p91">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+      <p>© <span id="yr"></span> BC Process Studio</p>
+    </div>
   </div>
 </footer>
 
@@ -188,7 +199,7 @@
 window.GUIDE_EN = {"_title":"Train new employees in Business Central – BC Process Studio","_desc":"Teach new employees your own Business Central processes. They see the process in pictures, practise and then do it themselves in a test company.","nav_label":"Site","ex_label":"Example of a training for the role Purchaser: one row per person and one tile per process showing how far the person has come","p1":"Purchaser","p2":"Responsible: Anna Berg","p3":"1 of 3 people know everything","p4":"Knows 4 of 4","p5":"Create a purchase order","p6":"✓ Knows it","p7":"Receive goods","p8":"✓ Knows it","p9":"Post an invoice","p10":"✓ Knows it","p11":"Register a return","p12":"✓ Knows it","p13":"Knows 2 of 4","p14":"Create a purchase order","p15":"✓ Knows it","p16":"Receive goods","p17":"Has changed","p18":"Post an invoice","p19":"✓ Knows it","p20":"Register a return","p21":"Has practiced","p22":"Knows 1 of 4","p23":"Create a purchase order","p24":"✓ Knows it","p25":"Receive goods","p26":"Has practiced","p27":"Post an invoice","p28":"Has seen it","p29":"Register a return","p30":"Not begun","p31":"Purchase Order · New","p32":"Release","p33":"Post","p34":"Vendor No.","p35":"Vendor Name","p36":"Quantity","p37":"Example","p38":"Your task","p39":"Order 5 office chairs from vendor 10000 and release the order.","p40":"3 of 5 steps","p41":"✓ Good, that step is done.","p42":"I need help","p43":"Business Central training","p44":"Teach new employees your way of working","p45":"Choose which processes a role should know. The new employee sees them in pictures, practises and then does them in a test company. It all builds on the documents you already have.","p46":"Upcoming version","p47":"Soon in BC Process Studio.","p48":"Try it free","p49":"Read the guide","p50":"Example","p51":"Simplified example with made-up sample data.","p52":"Three parts for every process","p53":"The new employee takes one process at a time, at their own pace.","p54":"Show me","p55":"See the whole process in pictures, step by step.","p56":"Let me practice","p57":"Click and type in the pictures yourself. Nothing happens in Business Central.","p58":"Show that I can","p59":"Do the process yourself in a test company. The steps are ticked off as they are done.","p60":"On your own, but not alone","p61":"A panel beside Business Central shows the task, but not how to do it. Help is one click away.","p62":"For whoever is responsible","p63":"Nothing new to record","p64":"Choose processes among the documents you already have, in the order they should be learned.","p65":"People get the link right away","p66":"Choose people in the list of those who have signed in, several at a time. Each gets an email with the link from your Outlook.","p67":"See who needs help","p68":"Overview shows who has made no progress for a week, with a finished email that you send yourself.","p69":"When the process changes","p70":"Whoever learned an older version sees that the process has changed and what is new.","p71":"Safe to ask for help","p72":"Only the learner sees whether help was needed. It is never saved in the shared folder.","p73":"Easy to hand over","p74":"Make more people responsible or let a colleague take over. Everyone sees who took over and when.","p75":"Every user is included","p76":"The license covers your whole Business Central tenant, so a new employee costs nothing extra. See \u003ca href=\"priser.html\">pricing\u003c/a>.","p77":"Good to know","p78":"Does the program check that everything was right?","p79":"It sees that the steps were done, but not whether the values were right. The new employee can enter, for example, the order number, so that whoever is responsible can look at the result in Business Central.","p80":"What does the new employee need?","p81":"Microsoft Edge with BC Process Studio, their work account and access to your \u003ca href=\"guide-delad-mapp.html\">shared folder\u003c/a>. The last part also needs a test company in Business Central and your license or trial.","p82":"Who can see the progress?","p83":"On the page, those responsible see everyone's progress and others only their own. The progress is saved in the shared folder, so whoever has access to the folder can read the files in it.","p84":"Start with a document","p85":"The training builds on the processes you have documented.","p86":"Read about process documents →","p87":"See it with your own processes","p88":"Install the extension and try it for 14 days, or get in touch and we will show you.","p89":"Get started","p90":"Contact us","p91":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="sprak.js?v=acd6b3b5"></script>
-<script src="guide.js?v=ca07a0f6"></script>
+<script src="guide.js?v=e895841c"></script>
 <script src="site-menu.js?v=a1637243"></script>
 <script src="grafik.js?v=8b03919e"></script>
 </body>
