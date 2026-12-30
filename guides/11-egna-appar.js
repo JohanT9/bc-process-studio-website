@@ -1,6 +1,6 @@
 // Egna appar. Etiketter från appErrors.* i src/ui/i18n.js.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { t, p, steps, note, txt, duo, fig, older } = h;
   return {
     file: "guide-egna-appar.html", cat: "bug",
     title: ["Egna appar och partnerappar", "Your own apps and partner apps"],
@@ -15,7 +15,7 @@ module.exports = h => {
       { id: "lagg-till", title: ["Lägg till appar", "Add apps"], body:
         duo(txt(steps([
             ["Öppna Dokumentbiblioteket och välj <b>Inställningar</b>.", "Open the Document Library and choose <b>Settings</b>."],
-            ["Välj <b>Felrapporter</b>. Under <b>Egna appar</b> väljer du <span class=\"ui\">Lägg till .app-filer…</span>.", "Choose <b>Bug reports</b>. Under <b>Your own apps</b>, choose <span class=\"ui\">Add .app files…</span>."],
+            ["Välj <b>Egna appar</b>" + older(" (i version 5.1.0 och äldre: längst ned under Felrapporter)") + " och sedan <span class=\"ui\">Lägg till .app-filer…</span>.", "Choose <b>Your own apps</b>" + older(" (in version 5.1.0 and earlier: at the bottom of Bug reports)") + " and then <span class=\"ui\">Add .app files…</span>."],
             ["Välj en eller flera .app-filer. Listan visar varje app med version och hur många felmeddelanden och namn som hittades.", "Choose one or more .app files. The list shows each app with its version and how many error messages and names were found."]
           ])),
           fig("appar-lista",

@@ -1,6 +1,6 @@
 // Granska och redigera. Etiketter från granskningsvyn i src/ui/i18n.js.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { t, p, steps, note, txt, duo, fig, older } = h;
   return {
     file: "guide-granska.html", cat: "doc",
     title: ["Granska och redigera", "Review and edit"],
@@ -30,8 +30,8 @@ module.exports = h => {
       { id: "godkann", title: ["Gå igenom stegen", "Go through the steps"], body:
         txt(p("Läs varje steg och titta på skärmbilden. Stämmer det, välj <span class=\"ui\">Godkänn och nästa</span>. Med <span class=\"ui\">Nästa ogranskade</span>, eller <kbd>Alt</kbd>+<kbd>N</kbd>, hoppar du till nästa steg som inte är granskat.",
           "Read each step and look at the screenshot. If it is right, choose <span class=\"ui\">Approve and next</span>. With <span class=\"ui\">Next unreviewed</span>, or <kbd>Alt</kbd>+<kbd>N</kbd>, you jump to the next step that has not been reviewed."),
-          p("När alla steg är godkända väljer du <span class=\"ui\">Slutför granskning</span>. Sedan blir exportknappen huvudknappen i verktygsfältet. Du kan alltid öppna dokumentet och ändra mer efteråt.",
-            "When every step is approved, choose <span class=\"ui\">Complete review</span>. Then the export button becomes the main button in the toolbar. You can always open the document and change more afterwards.")) +
+          p("När alla steg är godkända väljer du <span class=\"ui\">Slutför granskning</span>. Sedan blir <span class=\"ui\">Exportera och dela…</span> huvudknappen i verktygsfältet. Du kan alltid öppna dokumentet och ändra mer efteråt.",
+            "When every step is approved, choose <span class=\"ui\">Complete review</span>. Then <span class=\"ui\">Export and share…</span> becomes the main button in the toolbar. You can always open the document and change more afterwards.")) +
         note("Ett godkänt steg betyder att texten och bilden stämmer med det som spelades in. Det säger inte att processen i Business Central gick rätt. Det visar ett test.",
           "An approved step means the text and image match what was recorded. It does not say the process in Business Central went right. A test shows that.")
       },
@@ -45,8 +45,8 @@ module.exports = h => {
             "Texten redigeras direkt i steget och sparas automatiskt.", "The text is edited right in the step and saved automatically."))
       },
       { id: "struktur", title: ["Ändra strukturen", "Change the structure"], body:
-        txt(p("Markera ett eller flera steg (<kbd>Ctrl</kbd> för flera, <kbd>Shift</kbd> för ett intervall) så visas valen för stegen i verktygsfältet. <b>Lägg till steg</b> och <b>Återställ struktur</b> finns under <b>Fler åtgärder</b>.",
-          "Select one or more steps (<kbd>Ctrl</kbd> for several, <kbd>Shift</kbd> for a range) and the toolbar shows what you can do with them. <b>Add step</b> and <b>Reset structure</b> are under <b>More actions</b>.")) +
+        txt(p("Markera ett eller flera steg (<kbd>Ctrl</kbd> för flera, <kbd>Shift</kbd> för ett intervall) så visas valen för stegen i verktygsfältet. <b>Lägg till steg</b> finns under <b>Fler åtgärder</b>, och <b>Återställ struktur</b> under <b>Fler åtgärder</b> › <b>Avancerat</b>" + older(" (direkt under Fler åtgärder i version 5.1.0 och äldre)") + ".",
+          "Select one or more steps (<kbd>Ctrl</kbd> for several, <kbd>Shift</kbd> for a range) and the toolbar shows what you can do with them. <b>Add step</b> is under <b>More actions</b>, and <b>Reset structure</b> under <b>More actions</b> › <b>Advanced</b>" + older(" (directly under More actions in version 5.1.0 and earlier)") + ".")) +
         `<div class="tips">
           <div>${t("Slå samman", "Merge", "h3")}${p("Gör två steg som hör ihop till ett, till exempel två fält som fylls i efter varandra.", "Turns two steps that belong together into one, for example two fields filled in one after the other.")}</div>
           <div>${t("Dela", "Split", "h3")}${p("Placera markören i texten och välj Dela vid markören, så blir det två steg.", "Place the cursor in the text and choose Split at cursor, and it becomes two steps.")}</div>
@@ -75,8 +75,8 @@ module.exports = h => {
       { id: "klart", title: ["När dokumentet är klart", "When the document is done"], body:
         txt(p("Från granskningens verktygsfält går du direkt vidare:", "From the review toolbar you go straight on:"),
           steps([
-            ["<span class=\"ui\">Exportera Word</span> skapar Word-filen. Pilen bredvid visar även PDF, <a href=\"guide-interaktiv.html\">interaktiv guide och lathund</a>. Knappen minns det du valde senast. Se <a href=\"guide-word.html\">Word, PDF och dokumentspråk</a>.", "<span class=\"ui\">Export Word</span> creates the Word file. The arrow beside it also shows PDF, <a href=\"guide-interaktiv.html\">interactive guide and quick card</a>. The button remembers what you chose last. See <a href=\"guide-word.html\">Word, PDF and document language</a>."],
-            ["<span class=\"ui\">Dela länk</span> lägger dokumentet i din OneDrive. Se <a href=\"guide-dela.html\">Dela ett dokument</a>.", "<span class=\"ui\">Share link</span> puts the document in your OneDrive. See <a href=\"guide-dela.html\">Share a document</a>."],
+            ["<span class=\"ui\">Exportera och dela…</span> öppnar steget <span class=\"ui\">Dela</span>. Där ger du ut en version och hämtar dokumentet som Word, PDF, <a href=\"guide-interaktiv.html\">interaktiv guide eller lathund</a>." + older(" I version 5.1.0 och äldre heter knappen Exportera, och pilen bredvid visar formaten.") + " Se <a href=\"guide-word.html\">Word, PDF och dokumentspråk</a>.", "<span class=\"ui\">Export and share…</span> opens the step <span class=\"ui\">Share</span>. There you publish a version and download the document as Word, PDF, <a href=\"guide-interaktiv.html\">interactive guide or quick card</a>." + older(" In version 5.1.0 and earlier the button is called Export, and the arrow beside it shows the formats.") + " See <a href=\"guide-word.html\">Word, PDF and document language</a>."],
+            ["<span class=\"ui\">Dela länk</span>, i samma steg, lägger dokumentet i din OneDrive. Se <a href=\"guide-dela.html\">Dela ett dokument</a>.", "<span class=\"ui\">Share link</span>, in the same step, puts the document in your OneDrive. See <a href=\"guide-dela.html\">Share a document</a>."],
             ["<span class=\"ui\">Starta guidning</span> under <span class=\"ui\">Fler åtgärder</span> guidar en kollega genom processen i Business Central. Se <a href=\"guide-visa-mig.html\">Guidning i Business Central</a>.", "<span class=\"ui\">Start walkthrough</span> under <span class=\"ui\">More actions</span> guides a colleague through the process in Business Central. See <a href=\"guide-visa-mig.html\">Walkthrough in Business Central</a>."]
           ]))
       }

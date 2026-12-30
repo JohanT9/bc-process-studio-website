@@ -1,6 +1,6 @@
 // Page Scripting-test. Etiketter från pageScript.* och recPanel.script* i src/ui/i18n.js, flöde enligt docs/PAGE_SCRIPTING.md.
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig, older } = h;
   return {
     file: "guide-page-scripting.html", cat: "test",
     seo: ["Page Scripting-test i Business Central", "Page Scripting tests in Business Central"],
@@ -16,11 +16,11 @@ module.exports = h => {
       { id: "spara", title: ["Spara testet", "Save the test"], body:
         duo(txt(steps([
             ["Spela in processen som vanligt.", "Record the process as usual."],
-            ["Välj <span class=\"ui\">Spara som Page Scripting-test</span> i dokumentets meny <b>⋯</b> i biblioteket. På testsidan finns det också under <span class=\"ui\">Exportera</span>.", "Choose <span class=\"ui\">Save as Page Scripting test</span> in the document's <b>⋯</b> menu in the library. On the test page it is also under <span class=\"ui\">Export</span>."],
+            ["Välj <span class=\"ui\">Kör test</span> på dokumentet. På testsidan väljer du <span class=\"ui\">Exportera</span> och sedan <span class=\"ui\">Spara som Page Scripting-test</span>." + older(" I version 5.1.0 och äldre finns valet också i dokumentets meny <b>⋯</b> i biblioteket.") + "", "Choose <span class=\"ui\">Run test</span> on the document. On the test page, choose <span class=\"ui\">Export</span> and then <span class=\"ui\">Save as Page Scripting test</span>." + older(" In version 5.1.0 and earlier, the choice is also in the document's <b>⋯</b> menu in the library.") + ""],
             ["Filen hamnar bland dina nedladdningar och har dokumentets namn. Meddelandet säger hur många steg testet har.", "The file goes to your downloads and has the document's name. The message says how many steps the test has."]
           ])),
           fig("ps-spara",
-            "Testet sparas från dokumentets meny.", "The test is saved from the document's menu."))
+            "Testet sparas från testsidan.", "The test is saved from the test page."))
       },
       { id: "spela", title: ["Spela upp i Business Central", "Replay in Business Central"], body:
         txt(steps([

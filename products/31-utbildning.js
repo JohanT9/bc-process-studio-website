@@ -57,7 +57,8 @@ module.exports = ({ t }) => {
           </div>
         </div>` },
       { type: "feats", title: ["För dig som är ansvarig", "For whoever is responsible"], items: [
-        ["Ingen ny inspelning", "Nothing new to record", "Välj processer bland dokumenten ni redan har och lägg till personer med deras e-postadress.", "Choose processes among the documents you already have and add people by their email address."],
+        ["Ingen ny inspelning", "Nothing new to record", "Välj processer bland dokumenten ni redan har, i den ordning de ska läras.", "Choose processes among the documents you already have, in the order they should be learned."],
+        ["Alla får länken direkt", "People get the link right away", "Välj personer i listan över dem som har loggat in, flera på en gång. Var och en får ett mejl med länken från ditt Outlook.", "Choose people in the list of those who have signed in, several at a time. Each gets an email with the link from your Outlook."],
         ["Se vem som behöver hjälp", "See who needs help", "Översikt visar vem som inte har kommit vidare på en vecka, med ett färdigt mejl som du skickar själv.", "Overview shows who has made no progress for a week, with a finished email that you send yourself."],
         ["När processen ändras", "When the process changes", "Den som lärde sig en äldre version ser att processen har ändrats och vad som är nytt.", "Whoever learned an older version sees that the process has changed and what is new."],
         ["Tryggt att be om hjälp", "Safe to ask for help", "Bara den som lär sig ser om det behövdes hjälp. Det sparas aldrig i den delade mappen.", "Only the learner sees whether help was needed. It is never saved in the shared folder."],

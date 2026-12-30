@@ -62,8 +62,8 @@ module.exports = ({ t, ring, meter, units }) => {
             <output for="pace-days"></output>
           </div>
         </div>
-        ${t("Påhittade exempeldata. Från nästa version visar Översikt i BC Process Studio en liknande kurva, och analysen visar läget per område.",
-          "Made-up sample data. From the next version, Overview in BC Process Studio shows a similar curve, and the analysis shows the status by area.", "p", 'class="g-cap"')}` },
+        ${t("Påhittade exempeldata. Från en kommande version visar Översikt i BC Process Studio en liknande kurva, och en ruta per process.",
+          "Made-up sample data. From an upcoming version, Overview in BC Process Studio shows a similar curve, and a tile for each process.", "p", 'class="g-cap"')}` },
       { type: "feats", alt: true, title: ["Från läge till nästa steg", "From status to next step"], items: [
         ["Vad återstår", "What is left", "Processerna grupperas efter vad som ska göras, med knappar för nästa steg.", "The processes are grouped by what needs doing, with buttons for the next step."],
         ["Per område", "By area", "Se hur många som är redo inom försäljning, inköp, lager och andra områden.", "See how many are ready in sales, purchasing, inventory and other areas."],

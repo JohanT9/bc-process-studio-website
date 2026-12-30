@@ -1,7 +1,7 @@
 // Handbok, guide och lathund. Etiketter från export.*, handbook.* i src/ui/i18n.js, beteende enligt
 // docs/DOCUMENT_HANDBOOK.md. Kommer med versionen efter 5.0.4.
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig } = h;
+  const { t, p, steps, note, txt, duo, fig, older } = h;
   return {
     file: "guide-handbok.html", cat: "doc",
     seo: ["Handbok eller lathund för Business Central?", "Handbook or quick card for Business Central?"],
@@ -47,8 +47,8 @@ module.exports = h => {
         note("Sparade handböcker finns bara på din dator. De följer inte med när biblioteket synkas eller exporteras.", "Saved handbooks are only on your computer. They do not come along when the library is synced or exported.")
       },
       { id: "guide-lathund", title: ["Skapa en guide eller lathund", "Create a guide or quick card"], body:
-        txt(p("Öppna dokumentet, välj pilen bredvid exportknappen och sedan <span class=\"ui\">Interaktiv guide</span> eller <span class=\"ui\">Lathund</span>. Hur de fungerar för läsaren står i guiden <a href=\"guide-interaktiv.html\">Interaktiv guide och lathund</a>.",
-          "Open the document, choose the arrow beside the export button and then <span class=\"ui\">Interactive guide</span> or <span class=\"ui\">Quick card</span>. How they work for the reader is described in the guide <a href=\"guide-interaktiv.html\">Interactive guide and quick card</a>."))
+        txt(p("Öppna dokumentets steg <span class=\"ui\">Dela</span> och välj <span class=\"ui\">Interaktiv guide</span> eller <span class=\"ui\">Lathund</span>" + older(" (i version 5.1.0 och äldre: pilen bredvid exportknappen)") + ". Hur de fungerar för läsaren står i guiden <a href=\"guide-interaktiv.html\">Interaktiv guide och lathund</a>.",
+          "Open the document's step <span class=\"ui\">Share</span> and choose <span class=\"ui\">Interactive guide</span> or <span class=\"ui\">Quick card</span>" + older(" (in version 5.1.0 and earlier: the arrow beside the export button)") + ". How they work for the reader is described in the guide <a href=\"guide-interaktiv.html\">Interactive guide and quick card</a>."))
       }
     ],
     faq: [

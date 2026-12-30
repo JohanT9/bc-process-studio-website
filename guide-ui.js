@@ -85,7 +85,7 @@ module.exports = h => {
 
   // Granskningen: huvud, spår (Spela in, Granska, Dela), verktygsrad och innehåll.
   const review = (tab, tools, body) => win(`<div class="rh"><div>${t("Dokumentation: Skapa och släppa inköpsorder", "Documentation: Create and release a purchase order", "b")}${t("Dokument: Svenska · Gränssnitt: Svenska", "Document: English · Interface: English", "small")}</div>${btn("Stäng", "Close")}</div>
-    <div class="tr">${t("✓ Spela in", "✓ Record", "span", 'class="ok"')}<i>→</i>${t("Granska", "Review", "span", `class="p${tab === "review" ? " on" : ""}"`)}<i>→</i>${t("Dela", "Share", "span", `class="p${tab === "share" ? " on" : ""}"`)}</div>
+    <div class="tr">${t("✓ Spela in", "✓ Record", "span", 'class="ok"')}<i>→</i>${t("Granska", "Review", "span", `class="p${tab === "review" ? " on" : ""}"`)}<i>→</i>${t("Dela", "Share", "span", `class="p${tab === "share" ? " on" : ""}"`)}<span class="sp"></span><span>${t("Version", "Version", "b")} ${chip("Utkast 1.0", "Draft 1.0", "draft")}</span></div>
     <div class="tl">${tools}</div>${body}`);
   // Stegets kort i granskningen: bilden till vänster, texten till höger.
   const stepCard = (n, key, { ok, text, below = "", under = "" } = {}) => `<div class="sc${ok ? " ok" : ""}"><div class="st1"><span class="no">${n}</span>${t("Instruktion", "Instruction", "b")}${ok ? t("Godkänt", "Approved", "span", 'class="gd"') : chip("Ej granskat", "Not reviewed", "gray")}<span class="sp"></span>${btn("Redigera", "Edit", "sm")}${btn("Dölj", "Hide", "sm")}<span class="b sm">···</span></div>

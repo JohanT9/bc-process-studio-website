@@ -1,7 +1,7 @@
 // Uppdatera ett dokument och ge ut en ny version. Etiketter från version.*, granskningens verktygsfält
 // och regenereringen i src/ui/dashboard.html och src/ui/i18n.js (BC Process Studio 5.1.0).
 module.exports = h => {
-  const { t, p, steps, note, txt, duo, fig, soon } = h;
+  const { t, p, steps, note, txt, duo, fig, soon, older, coming } = h;
   // "Uppdatera skärmbilder" är inte provad i riktiga Business Central (2026-12-23). Sätt true när den är det.
   const PICTURE_UPDATE = false;
   return {
@@ -36,11 +36,12 @@ module.exports = h => {
         txt(p("BC Process Studio sparar den ursprungliga inspelningen, så dokumentet kan skrivas igen utifrån den.",
             "BC Process Studio keeps the original recording, so the document can be written again from it."),
           steps([
-            ["Välj <span class=\"ui\">Regenerera från inspelning</span> under <span class=\"ui\">Fler åtgärder</span> för hela dokumentet, eller markera några steg och välj <span class=\"ui\">Regenerera valda steg</span>.", "Choose <span class=\"ui\">Regenerate from recording</span> under <span class=\"ui\">More actions</span> for the whole document, or select some steps and choose <span class=\"ui\">Regenerate selected Steps</span>."],
+            ["Välj <span class=\"ui\">Regenerera från inspelning</span> under <span class=\"ui\">Fler åtgärder</span> › <span class=\"ui\">Avancerat</span>" + older(" (direkt under Fler åtgärder i version 5.1.0 och äldre)") + " för hela dokumentet, eller markera några steg och välj <span class=\"ui\">Regenerera valda steg</span>.", "Choose <span class=\"ui\">Regenerate from recording</span> under <span class=\"ui\">More actions</span> › <span class=\"ui\">Advanced</span>" + older(" (directly under More actions in version 5.1.0 and earlier)") + " for the whole document, or select some steps and choose <span class=\"ui\">Regenerate selected Steps</span>."],
             ["En förhandsgranskning visar vad som ändras innan något ersätts. Läs den och bekräfta.", "A preview shows what will change before anything is replaced. Read it and confirm."]
           ])) +
         note("Regenereringen ersätter de berörda stegens texter och bildval med nya från inspelningen. Har du skrivit om ett steg själv, regenerera bara de steg du vill förnya.",
-          "Regenerating replaces the texts and image choices of the steps concerned with new ones from the recording. If you rewrote a step yourself, regenerate only the steps you want renewed.", true)
+          "Regenerating replaces the texts and image choices of the steps concerned with new ones from the recording. If you rewrote a step yourself, regenerate only the steps you want renewed.", true) +
+        coming("Stegen skrivs bättre på flera punkter. Ett datum du väljer i kalendern och ett val i en meny blir ett steg var, steg i ett fönster får fönstrets namn och klick som bara gav fokus tas inte med. Dokument du redan har får förbättringarna när du regenererar dem.", "Steps are written better in several ways. A date chosen in the calendar and a choice in a menu become one step each, steps in a window get the window's name, and clicks that only gave focus are left out. Documents you already have get the improvements when you regenerate them.")
       },
       ...(PICTURE_UPDATE ? [{ id: "skarmbilder", title: ["Uppdatera skärmbilderna", "Update the screenshots"], body:
         soon("Uppdatera skärmbilder kommer med nästa version av BC Process Studio.", "Update screenshots comes with the next version of BC Process Studio.") +
@@ -57,13 +58,14 @@ module.exports = h => {
         duo(txt(p("En version ges ut när du bestämmer det, inte varje gång du sparar. Fram till dess märks Word-filer som utkast.",
             "A version is published when you decide, not every time you save. Until then, Word files are marked as a draft."),
           steps([
-            ["Öppna fliken <span class=\"ui\">Dela</span> och välj <span class=\"ui\">Ge ut version 1.1…</span>. Numret föreslås från förra versionen.", "Open the <span class=\"ui\">Share</span> tab and choose <span class=\"ui\">Publish version 1.1…</span>. The number is suggested from the previous version."],
+            ["Öppna fliken <span class=\"ui\">Dela</span>. Bredvid dokumentet står om det är ett utkast. Välj <span class=\"ui\">Ge ut version 1.1…</span>; numret föreslås från förra versionen.", "Open the <span class=\"ui\">Share</span> tab. Beside the document it says whether it is a draft. Choose <span class=\"ui\">Publish version 1.1…</span>; the number is suggested from the previous version."],
             ["Skriv under <span class=\"ui\">Vad har ändrats?</span> vad läsaren behöver veta, till exempel ”Nytt godkännandesteg före släpp”.", "Under <span class=\"ui\">What has changed?</span> write what the reader needs to know, for example “New approval step before release”."],
             ["Fyll i <span class=\"ui\">Granskad av</span>. Är det en större ändring, bocka i <span class=\"ui\">Större ändring – ge ut som 2.0</span>.", "Fill in <span class=\"ui\">Reviewed by</span>. If it is a major change, tick <span class=\"ui\">Major change – publish as 2.0</span>."],
             ["Välj <span class=\"ui\">Ge ut version 1.1</span> och sedan <span class=\"ui\">Exportera Word</span> i samma dialog. Filen får det nya versionsnumret och en rad i versionshistoriken.", "Choose <span class=\"ui\">Publish version 1.1</span> and then <span class=\"ui\">Export Word</span> in the same dialog. The file gets the new version number and a line in the version history."]
           ])),
           fig("version-ge-ut",
-            "Det du skriver hamnar i dokumentets versionshistorik.", "What you write goes into the document's version history."))
+            "Det du skriver hamnar i dokumentets versionshistorik.", "What you write goes into the document's version history.")) +
+        coming("Är några steg inte granskade säger rutan hur många, och <span class=\"ui\">Granska stegen</span> visar det första. Du kan ge ut ändå. Märket <span class=\"ui\">Version</span> högst upp i dokumentet visar om det är ett utkast eller utgivet, även medan du granskar.", "If some steps are not reviewed, the box says how many, and <span class=\"ui\">Review the steps</span> shows the first. You can publish anyway. The <span class=\"ui\">Version</span> mark at the top of the document shows whether it is a draft or published, also while you review.")
       },
       { id: "nytt", title: ["Nytt sedan förra versionen", "New since the previous version"], body:
         soon("Tabellen kommer med nästa version av BC Process Studio.", "The table comes with the next version of BC Process Studio.") +

@@ -40,10 +40,10 @@ const LINES = {
   card: "M4 4h16v16H4zM4 12h16M12 4v16", calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5", mail: "M3 6h18v13H3zM3 7l9 7 9-7", key: "M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 12l8-8M16 7l3 3", percent: "M6 18L18 6M7.500 5a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM16.500 14a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"
 };
 const ICON = {
-  "New since the previous version": "list", "Document library": "folder", "Eight languages": "globe", "The original is kept": "keep",
+  "New since the previous version": "list", "Document library": "folder", "Draft or published": "check", "Eight languages": "globe", "The original is kept": "keep",
   "Playback with BC Process Studio Player": "play", "Run beside Business Central": "panel", "Test suites and test rounds": "layers", "Prerequisites and test data": "sliders", "Page Scripting as an alternative": "code", "On to go-live": "flag",
   "What is left": "list", "By area": "grid", "Critical processes first": "star", "Gaps in the testing": "gap", "A report to share": "share", "An honest answer": "check",
-  "Nothing new to record": "doc", "See who needs help": "person", "When the process changes": "keep", "Safe to ask for help": "lock", "Easy to hand over": "swap", "Every user is included": "people",
+  "Nothing new to record": "doc", "People get the link right away": "mail", "See who needs help": "person", "When the process changes": "keep", "Safe to ask for help": "lock", "Easy to hand over": "swap", "Every user is included": "people",
   "One library per customer": "folder", "Share with the project": "people", "Every customer in one overview": "grid", "A handbook for the customer": "book", "Training for the customer": "cap", "Bug reports to the vendor": "bug", "Documents in the customer's language": "globe", "New versions": "layers", "Consultant license": "key",
   "Training for new employees": "cap", "Guidance in Business Central": "panel", "Interactive guide to practise in": "cursor", "Quick card to print": "card", "Share as a link": "link", "Shared library": "folder", "Bug reports": "bug", "Roles": "lock",
   "Test rounds": "layers", "Test protocols": "doc", "A go-live date": "calendar", "Reminders": "mail", "The whole team in one folder": "people", "Go-live report": "share",

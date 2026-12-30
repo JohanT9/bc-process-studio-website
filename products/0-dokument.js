@@ -91,6 +91,8 @@ module.exports = ({ t }) => {
       { type: "feats", alt: true, title: ["Dokumentation som går att hålla aktuell", "Documentation you can keep up to date"], items: [
         ["Nytt sedan förra versionen", "New since the previous version", "En ny version börjar med en tabell över steg som är nya, ändrade, flyttade eller borttagna.",
           "A new version starts with a table of steps that are new, changed, moved or removed."],
+        ["Utkast eller utgiven", "Draft or published", "Filerna är märkta som utkast tills du ger ut en version. Då vet läsaren vilken som gäller.",
+          "The files are marked as a draft until you publish a version, so the reader knows which one applies."],
         ["Dokumentbibliotek", "Document library", "Hitta, ordna i mappar, arkivera och synka dokumenten med kollegor.",
           "Find, organise in folders, archive and sync the documents with colleagues."],
         ["Åtta språk", "Eight languages", "Skriv om dokumentet på ett annat språk, med de namn Business Central själv använder.",

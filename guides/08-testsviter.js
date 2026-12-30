@@ -1,6 +1,6 @@
 // Testsviter. Etiketter från suite.*, testOverview.* och testHistory.* i src/ui/i18n.js.
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig, older } = h;
   return {
     file: "guide-testsviter.html", cat: "test",
     seo: ["Testa efter en uppdatering av Business Central", "Test after a Business Central update"],
@@ -15,8 +15,8 @@ module.exports = h => {
     sections: [
       { id: "skapa", title: ["Skapa en testsvit", "Create a test suite"], body:
         duo(txt(steps([
-            ["Öppna <b>Tester</b> i biblioteket och fliken <b>Processer</b>. Där ser du senaste resultatet för varje process.", "Open <b>Tests</b> in the library and the <b>Processes</b> tab. There you see the latest result for each process."],
-            ["Markera processerna som ska testas och välj <span class=\"ui\">Skapa testsvit</span>.", "Select the processes to test and choose <span class=\"ui\">Create test suite</span>."],
+            ["Öppna <b>Tester</b> i biblioteket och fliken <b>Processer</b>. Där ser du senaste resultatet för varje process, även dem som aldrig har testats. <span class=\"ui\">Filter</span> begränsar listan till en miljö, version, period eller testsvit." + older(" I version 5.1.0 och äldre ligger de valen öppet ovanför listan, och otestade dokument är dolda från början.") + "", "Open <b>Tests</b> in the library and the <b>Processes</b> tab. There you see the latest result for each process, including those never tested. <span class=\"ui\">Filters</span> narrows the list to an environment, version, period or test suite." + older(" In version 5.1.0 and earlier, those choices are always shown above the list, and untested documents are hidden at first.") + ""],
+            ["Markera processerna som ska testas. Då visas <span class=\"ui\">Skapa testsvit</span>, och du väljer den.", "Select the processes to test. <span class=\"ui\">Create test suite</span> then appears, and you choose it."],
             ["Fyll i <b>Miljö</b> och <b>Business Central-version</b>, till exempel BC 28. Namnet föreslås från dem. Fyll gärna i ett <b>Projektnamn</b>, till exempel Go-live Kund AB, så hålls projektets omgångar ihop.", "Fill in <b>Environment</b> and <b>Business Central version</b>, for example BC 28. The name is suggested from them. Fill in a <b>Project name</b> if you like, for example Go-live Contoso, so the project's rounds stay together."],
             ["Välj <span class=\"ui\">Skapa</span>. Ett test skapas för varje process.", "Choose <span class=\"ui\">Create</span>. A test is created for each process."]
           ])),

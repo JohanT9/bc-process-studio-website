@@ -1,6 +1,6 @@
 // Testa en process. Etiketter från test.*, player.* och testHistory.* i src/ui/i18n.js (BC Process Studio 5.1.0).
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig, coming } = h;
+  const { p, steps, note, txt, duo, fig, coming, older } = h;
   return {
     file: "guide-testa.html", cat: "test",
     seo: ["Testa en process i Business Central, steg för steg", "How to test a process in Business Central"],
@@ -15,7 +15,7 @@ module.exports = h => {
     sections: [
       { id: "starta", title: ["Starta testet", "Start the test"], body:
         duo(txt(steps([
-            ["Välj <span class=\"ui\">Starta test</span> i inspelningspanelen direkt efter inspelningen, eller <span class=\"ui\">Kör test</span> i dokumentets meny <b>⋯</b> i biblioteket.", "Choose <span class=\"ui\">Start test</span> in the recording panel right after recording, or <span class=\"ui\">Run test</span> in the document's <b>⋯</b> menu in the library."],
+            ["Välj <span class=\"ui\">Starta test</span> i inspelningspanelen direkt efter inspelningen, eller <span class=\"ui\">Kör test</span> på dokumentets rad i biblioteket, under <span class=\"ui\">Dokument</span> eller <span class=\"ui\">Tester</span>" + older(" (i dokumentets meny <b>⋯</b> om knappen inte syns på raden)") + ".", "Choose <span class=\"ui\">Start test</span> in the recording panel right after recording, or <span class=\"ui\">Run test</span> on the document's row in the library, under <span class=\"ui\">Documents</span> or <span class=\"ui\">Tests</span>" + older(" (in the document's <b>⋯</b> menu if the button is not on the row)") + "."],
             ["Gå till Business Central-fliken. Klicka på BC Process Studio-knappen och välj <span class=\"ui\">Starta testet</span>.", "Go to the Business Central tab. Click the BC Process Studio button and choose <span class=\"ui\">Start the test</span>."],
             ["Testpanelen öppnas bredvid Business Central. Det behövs för att skärmbilder ska fungera.", "The test panel opens beside Business Central. This is needed for screenshots to work."]
           ])),
@@ -31,8 +31,8 @@ module.exports = h => {
             ["Välj <span class=\"ui\">Spela upp från steg 1</span>. Varje steg får sitt resultat och en skärmbild med det som klickades eller fylldes i inringat.", "Choose <span class=\"ui\">Play from step 1</span>. Each step gets its result and a screenshot with what was clicked or filled in outlined."],
             ["Steg som uppspelningen inte kan göra säger panelen till om. Gör steget själv, välj resultat och sedan <span class=\"ui\">Fortsätt</span>.", "The panel tells you about steps playback cannot do. Do the step yourself, choose the result and then <span class=\"ui\">Continue</span>."]
           ]),
-          p("Uppspelningen görs av tillägget BC Process Studio Player, som installeras i Edge bredvid BC Process Studio. Panelen säger till om det behöver installeras, uppdateras eller godkännas. Medan testet spelas upp visar Edge en list om att uppspelaren felsöker webbläsaren; den försvinner när uppspelningen slutar.",
-            "Playback is done by the BC Process Studio Player extension, which is installed in Edge beside BC Process Studio. The panel tells you if it needs to be installed, updated or approved. While the test plays, Edge shows a bar saying that the player is debugging the browser; it goes away when playback ends.")) +
+          p("Uppspelningen görs av tillägget BC Process Studio Player, som installeras i Edge bredvid BC Process Studio. Panelen säger till om det behöver installeras, uppdateras eller godkännas. " + (older("I en <b>kommande version</b> tar knappen") || "Knappen") + " <span class=\"ui\">Hämta BC Process Studio Player</span>" + (older(" dig") || " tar dig") + " till rätt sida i Edge. Medan testet spelas upp visar Edge en list om att uppspelaren felsöker webbläsaren; den försvinner när uppspelningen slutar.",
+            "Playback is done by the BC Process Studio Player extension, which is installed in Edge beside BC Process Studio. The panel tells you if it needs to be installed, updated or approved. " + (older("In an <b>upcoming version</b>, the button") || "The button") + " <span class=\"ui\">Get BC Process Studio Player</span> takes you to the right page in Edge. While the test plays, Edge shows a bar saying that the player is debugging the browser; it goes away when playback ends.")) +
         note("Uppspelningen skapar och ändrar riktiga poster, och bokför om du tillåter det. Använd en testmiljö. Ser miljön ut att vara en produktionsmiljö frågar BC Process Studio först, varje gång.",
           "Playback creates and changes real records, and posts if you allow it. Use a test environment. If the environment looks like production, BC Process Studio asks first, every time.", true)
       },
@@ -66,8 +66,8 @@ module.exports = h => {
       { id: "fel", title: ["När ett steg inte fungerar", "When a step does not work"], body:
         txt(p("Underkänn steget och beskriv vad som hände i stället. Visade Business Central ett fel kan du välja <span class=\"ui\">Underkänn steget med felmeddelandet</span>.",
           "Fail the step and describe what happened instead. If Business Central showed an error, you can choose <span class=\"ui\">Fail the step with the error message</span>."),
-          p("Välj sedan <span class=\"ui\">Skapa felrapport från steget</span>. Felrapporten får stegen, felet och din beskrivning, och öppnas i en ny flik. När felet är rättat och steget godkänns i ett senare test kan du markera felrapporten som löst.",
-            "Then choose <span class=\"ui\">Create bug report from this step</span>. The bug report gets the steps, the error and your description, and opens in a new tab. When the error is fixed and the step passes in a later test, you can mark the bug report as resolved."))
+          p("Välj sedan <span class=\"ui\">Skapa felrapport från steget</span>. Felrapporten får dokumentets namn, stegen, felet och din beskrivning, och öppnas i en ny flik. När felet är rättat och steget godkänns i ett senare test kan du markera felrapporten som löst.",
+            "Then choose <span class=\"ui\">Create bug report from this step</span>. The bug report gets the document's name, the steps, the error and your description, and opens in a new tab. When the error is fixed and the step passes in a later test, you can mark the bug report as resolved."))
       },
       { id: "protokoll", title: ["Testprotokoll", "Test protocol"], body:
         duo(txt(p("Välj <span class=\"ui\">Testprotokoll</span> för att få ett protokoll. Första sidan svarar på hur det gick och visar <b>Det som inte fungerade</b> med förväntat resultat, vad som hände och skärmbilden, och har plats för underskrifter: <b>Testat av</b> och <b>Godkänt av</b>. Sedan följer <b>Alla steg</b> och övriga skärmbilder.",

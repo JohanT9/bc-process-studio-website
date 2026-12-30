@@ -1,7 +1,7 @@
 // Interaktiv guide och lathund. Etiketter från export.guide*, export.card* i src/ui/i18n.js och
 // src/exporters/guide/guide-texts.js, beteende enligt docs/INTERACTIVE_GUIDE.md.
 module.exports = h => {
-  const { p, steps, note, txt, duo, fig } = h;
+  const { p, steps, note, txt, duo, fig, older } = h;
   return {
     file: "guide-interaktiv.html", cat: "doc",
     seo: ["Interaktiv guide och lathund för Business Central", "Interactive guides and quick cards for Business Central"],
@@ -16,14 +16,14 @@ module.exports = h => {
     sections: [
       { id: "exportera", title: ["Välj vad du vill skapa", "Choose what to make"], body:
         duo(txt(steps([
-            ["Öppna dokumentet i granskningen eller dokumentvyn. Välj pilen bredvid exportknappen.", "Open the document in the review or the document view. Choose the arrow beside the export button."],
-            ["Välj <span class=\"ui\">Interaktiv guide</span> eller <span class=\"ui\">Lathund</span>.", "Choose <span class=\"ui\">Interactive guide</span> or <span class=\"ui\">Quick card</span>."],
+            ["Öppna dokumentets steg <span class=\"ui\">Dela</span>. Från biblioteket gör du det med <span class=\"ui\">Exportera och dela…</span> i dokumentets meny <b>⋯</b>." + older(" I version 5.1.0 och äldre väljer du i stället pilen bredvid exportknappen.") + "", "Open the document's step <span class=\"ui\">Share</span>. From the library, choose <span class=\"ui\">Export and share…</span> in the document's <b>⋯</b> menu." + older(" In version 5.1.0 and earlier, choose the arrow beside the export button instead.") + ""],
+            ["Välj <span class=\"ui\">Interaktiv guide</span> eller <span class=\"ui\">Lathund</span> bredvid dokumentet.", "Choose <span class=\"ui\">Interactive guide</span> or <span class=\"ui\">Quick card</span> beside the document."],
             ["Filen hamnar bland webbläsarens nedladdningar.", "The file goes to the browser's downloads."]
           ]),
-          p("I Dokumentbiblioteket finns <span class=\"ui\">Exportera guide</span> och <span class=\"ui\">Exportera lathund</span> i dokumentets meny <b>⋯</b>. Du kan också markera flera dokument och exportera alla på en gång.",
-            "In the Document Library, <span class=\"ui\">Export guide</span> and <span class=\"ui\">Export quick card</span> are in the document's <b>⋯</b> menu. You can also select several documents and export them all at once.")),
+          p("Vill du göra det för flera dokument markerar du dem i Dokumentbiblioteket och exporterar alla på en gång.",
+            "To do it for several documents, select them in the Document Library and export them all at once.")),
           fig("interaktiv-meny",
-            "Pilen visar alla sätt att exportera. Knappen minns det du valde senast.", "The arrow shows every way to export. The button remembers what you chose last."))
+            "Alla sätt att dela dokumentet, i den ordning du gör det.", "Every way to share the document, in the order you do it."))
       },
       { id: "guiden", title: ["Klicka sig igenom guiden", "Click through the guide"], body:
         duo(txt(p("Guiden är en enda fil som öppnas i vilken webbläsare som helst. Läsaren behöver varken BC Process Studio, licens eller internet.",

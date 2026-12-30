@@ -34,6 +34,7 @@ module.exports = h => {
           <div>${t("Klickmarkeringar under inspelning", "Click highlights while recording", "h3")}${p("Ramar kort in kontrollen du klickar på, så att du ser att klicket kom med. Markeringarna syns inte i skärmbilderna.", "Briefly outlines the control you click, so you see the click was captured. The highlights are not in the screenshots.")}</div>
           <div>${t("Markera den klickade kontrollen", "Outline the clicked control", "h3")}${p("Nya dokument får en röd ram runt kontrollen varje steg klickade på, skrev i eller valde. Du kan flytta eller ta bort den i granskningen.", "New documents get a red frame around the control each step clicked, typed in or chose. You can move or remove it in the review.")}</div>
           <div>${t("Zooma in på markeringen", "Zoom in on the mark", "h3")}${p("Dokumentet visar delen av skärmbilden runt markeringarna, så att texten går att läsa.", "The document shows the part of the screenshot around the marks, so the text is readable.")}</div>
+          <div>${t("Hur många skärmbilder", "How many screenshots", "h3")}${p("Välj Endast viktiga steg, Alla åtgärder och sidbyten eller Inga skärmbilder.", "Choose Important steps only, All actions and page changes or No screenshots.")}</div>
         </div>`
       },
       { id: "last", title: ["En inställning är nedtonad", "A setting is greyed out"], body:
