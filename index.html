@@ -289,6 +289,7 @@ footer p{max-width:70ch}
 </style>
 <link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 <link rel="stylesheet" href="grafik.css?v=a756d940">
+<link rel="stylesheet" href="prova.css?v=e7d4ccaa">
 </head>
 <body>
 
@@ -349,7 +350,7 @@ footer p{max-width:70ch}
       <p class="lead" data-i18n="h_lead">Arbeta i Business Central som vanligt. Inspelningen blir ett färdigt dokument och ett test som BC Process Studio Player spelar upp åt dig, inför go-live och efter varje uppdatering.</p>
       <div class="cta-row">
         <a class="btn btn-light" href="kom-igang.html" data-i18n="h_cta1">Kom igång</a>
-        <a class="btn btn-ghost" href="#sa-fungerar" data-i18n="h_cta2">Se hur det fungerar</a>
+        <a class="btn btn-ghost" href="#prova" data-i18n="h_cta2">Prova själv här</a>
       </div>
       <ul class="trust">
         <li data-i18n="h_t1">Tillägg för Microsoft Edge på datorn</li>
@@ -433,6 +434,19 @@ footer p{max-width:70ch}
         <button type="button" class="film-pause" aria-label="Pausa"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- Visas av prova.js, som också ritar innehållet i .try-app. -->
+<section id="prova" class="try" hidden>
+  <div class="wrap">
+    <div class="try-head">
+      <p class="eyebrow" data-i18n="tr_eyebrow">Prova själv</p>
+      <h2 data-i18n="tr_title">Spela in din första process här</h2>
+      <p class="lead" data-i18n="tr_lead">Lägg en order och se den bli ett dokument och ett test. Det tar en halv minut.</p>
+    </div>
+    <div class="try-app"></div>
+    <p class="try-note" data-i18n="tr_note">Förenklat exempel med påhittade data. Inget sparas eller skickas.</p>
   </div>
 </section>
 
@@ -747,7 +761,10 @@ window.GUIDE_EN = {
   h_title: "Record once. <em>Document, test and go live.</em>",
   h_lead: "Work in Business Central as usual. The recording becomes a finished document and a test that BC Process Studio Player plays for you, before go-live and after every update.",
   h_cta1: "Get started",
-  h_cta2: "See how it works",
+  h_cta2: "Try it here",
+  tr_eyebrow: "Try it yourself", tr_title: "Record your first process here",
+  tr_lead: "Enter an order and watch it become a document and a test. It takes half a minute.",
+  tr_note: "Simplified example with made-up data. Nothing is saved or sent.",
   h_t1: "Extension for Microsoft Edge on your computer",
   h_t2: "Recordings stay on your computer",
   h_t3: "14-day trial",
@@ -1013,5 +1030,6 @@ if ("IntersectionObserver" in window) {
 </script>
 <script src="site-menu.js?v=a1637243"></script>
 <script src="grafik.js?v=8b03919e"></script>
+<script src="prova.js?v=0ee264ed"></script>
 </body>
 </html>
