@@ -23,6 +23,13 @@ jobs:
       - uses: actions/checkout@v4
       # De engelska sidorna (en/) sparas inte i repot utan byggs av de svenska vid varje publicering.
       - run: node build-en.js
+      # Fyller ut filer som blivit kortare, annars blir slutet av den gamla filen kvar på sidan.
+      - run: node pad-published.js
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
       - uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -39,6 +46,7 @@ jobs:
             guide-ui.js
             guide-shots.js
             build-en.js
+            pad-published.js
             build-news.js
             news-gate.json
             update-news-gate.js
