@@ -43,6 +43,7 @@ const NAV_EN = {
   nav_faq: "FAQ", nav_faq_d: "Answers about licensing, data, documents and tests.",
   nav_news: "What's new", nav_news_d: "What is new in each version.",
   nav_privacy: "Privacy", nav_privacy_d: "Where your data is stored and when it leaves your computer.",
+  ft_tag: "From recorded process to go-live in Business Central.", ft_co: "Company", ft_policy: "Privacy policy", ft_terms: "Terms",
   nav_pricing: "Pricing", nav_contact: "Contact", nav_contact_d: "Book a demo or ask a question.", nav_partner: "Become a partner"
 };
 
@@ -68,7 +69,36 @@ function nav(current) {
     </nav>`;
 }
 
+// Sidfotens länkar. Samma på alla sidor; stilen finns i site-nav.css. legal är raderna längst ner.
+// Handskrivna sidor har en kopia: node site-nav.js --footer
+const FOOT = [
+  ["nav_product", "Produkt", [["processdokument.html", "nav_doc", "Processdokument"], ["tester.html", "nav_tests", "Tester"], ["felrapporter.html", "nav_bugs", "Felrapporter"], ["go-live.html", "nav_golive", "Go-live-analys"], ["utbildning.html", "nav_training", "Utbildning"], ["priser.html", "nav_pricing", "Priser"]]],
+  ["nav_res", "Resurser", [["kom-igang.html", "nav_start", "Kom igång"], ["guider.html", "nav_guides", "Guider"], ["vanliga-fragor.html", "nav_faq", "FAQ"], ["nyheter.html", "nav_news", "Nyheter"]]],
+  ["ft_co", "Företag", [["kontakt.html", "nav_contact", "Kontakt"], ["partner.html", "nav_partner", "Bli partner"], ["guide-integritet.html", "nav_privacy", "Integritet"], ["privacy.html?lang=sv", "ft_policy", "Integritetspolicy"], ["villkor.html", "ft_terms", "Villkor"]]]
+];
+
+function footer(legal) {
+  const cols = FOOT.map(([key, sv, links]) =>
+    `<div><p class="foot-h" data-i18n="${key}">${sv}</p>${links.map(([href, k, label]) => `<a href="${href}" data-i18n="${k}">${label}</a>`).join("")}</div>`
+  ).join("\n      ");
+  return `<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      ${cols}
+    </div>
+    <div class="foot-legal">
+      ${legal}
+    </div>
+  </div>
+</footer>`;
+}
+
 module.exports = nav;
+module.exports.footer = footer;
 module.exports.NAV_EN = NAV_EN;
 
-if (require.main === module) console.log(nav(process.argv[2] || ""));
+if (require.main === module) console.log(process.argv[2] === "--footer" ? footer("") : nav(process.argv[2] || ""));

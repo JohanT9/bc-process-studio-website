@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="stylesheet" href="guide.css?v=6cb7975c">
 <link rel="stylesheet" href="guide-bilder.css?v=ac52630a">
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 </head>
 <body>
 <!-- Byggd av build-guides.js från guides/05-dela.js. Ändra där och kör node build-guides.js. -->
@@ -125,10 +125,21 @@
 </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <p data-i18n="k74">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
-    <p>© <span id="yr"></span> BC Process Studio</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
+    </div>
+    <div class="foot-legal">
+      <p data-i18n="k74">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+      <p>© <span id="yr"></span> BC Process Studio</p>
+    </div>
   </div>
 </footer>
 
@@ -136,7 +147,7 @@
 window.GUIDE_EN = {"_title":"Share a document – BC Process Studio","_desc":"Guide: share a BC Process Studio document as a read-only link through your OneDrive.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Choose \u003cspan class=\"ui\">Share link\u003c/span>. It is in the recording panel after you save, and in the document's step \u003cspan class=\"ui\">Share\u003c/span>, last beside the document. From the library, \u003cspan class=\"ui\">Export and share…\u003c/span> in the document's \u003cb>⋯\u003c/b> menu takes you there. In version 5.1.0 and earlier, Share link is under the arrow beside the export button and directly in the menu.","k2":"Read where the file goes and who can read it, and choose \u003cspan class=\"ui\">Share\u003c/span>.","k3":"The first time, Microsoft asks whether BC Process Studio may save files in your OneDrive. Approve it.","k4":"The link is copied. Paste it into an email, Teams or a ticket.","k5":"Not active","k6":"English","k7":"Row 2 of 3","k8":"Vendor No.: 20000","k9":"Now: 20000 (2 of 3)","k10":"The document is shared","k11":"Create and release a purchase order","k12":"Link","k13":"Copy link","k14":"Open","k15":"People in your organization can read it.","k16":"Stop sharing","k17":"Close","k18":"Overview","k19":"Documents","k20":"Tests","k21":"Settings","k22":"The link works for people in your organization and only gives read access.","k23":"If you change the document after sharing it, the library shows \u003cb>Shared · changed\u003c/b>. Choose it, then \u003cspan class=\"ui\">Update\u003c/span>. The link stays the same, so everyone who already has it sees the new version.","k24":"Create and release a purchase order","k25":"Documentation · Changed today","k26":"Reviewed","k27":"Shared · changed","k28":"The document is shared","k29":"The document has changed since it was shared. Update it, and the link shows the latest version.","k30":"Copy link","k31":"Update","k32":"The shared version is updated. The link is the same.","k33":"The marker (1) says the link shows an older version.","k34":"Choose \u003cspan class=\"ui\">Stop sharing\u003c/span> in the same box. People with the link can no longer open the document. The file stays in your OneDrive, so you can delete it there if you like.","k35":"The Word file is the same as the one you download with Word, with screenshots. Check that no sensitive values show before you share.","k36":"Share the document","k37":"Update the shared document","k38":"Stop sharing","k39":"Share the document","k40":"Update the shared document","k41":"Stop sharing","k42":"Not working?","k43":"Not working?","k44":"Share link does not work during the trial","k45":"Share link puts the Word file in your OneDrive, so it is included in the license. During the trial, choose PDF and send the file instead. \u003ca href=\"guide-word.html#provperiod\">Read more\u003c/a>.","k46":"The Microsoft sign-in was cancelled or not approved","k47":"Try again. If your company requires an administrator to approve new permissions, ask the administrator to approve OneDrive on the \u003ca href=\"admin-consent.html#optional\">admin consent page\u003c/a>.","k48":"The company does not allow links for the whole organization","k49":"The file is already in your OneDrive. Open the BC Process Studio folder in OneDrive and share the file from there, for example with specific people.","k50":"The link changed","k51":"The earlier file was no longer in OneDrive, so a new file and link were created. Send the new link.","k52":"OneDrive is full","k53":"Free up space in your OneDrive and try again.","k54":"Next steps","k55":"Guide","k56":"Word, PDF and document language","k57":"Download the file instead of sharing it.","k58":"Guide","k59":"Walkthrough in Business Central","k60":"Let the document guide a colleague in Business Central.","k61":"Guides","k62":"Document","k63":"Guide · Document","k64":"Share a document","k65":"Send a link instead of a file. The document is put as a Word file in your OneDrive, and colleagues in your organization read it in the browser, without BC Process Studio.","k66":"about 3 minutes to read","k67":"For everyone who wants to spread a document","k68":"Requires: a license and OneDrive in your Microsoft 365","k69":"Contents","k70":"Stuck somewhere?","k71":"Write to us and we will help you on.","k72":"Contact us","k73":"To all guides","k74":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="sprak.js?v=acd6b3b5"></script>
-<script src="guide.js?v=ca07a0f6"></script>
+<script src="guide.js?v=e895841c"></script>
 <script src="site-menu.js?v=a1637243"></script>
 </body>
 </html>

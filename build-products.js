@@ -291,13 +291,9 @@ ${g.noFinal ? "" : `<section class="final" style="margin-top:0">
 </section>`}
 </main>
 
-<footer>
-  <div class="wrap">
-    ${t("BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.",
-      "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies.", "p")}
-    <p>© <span id="yr"></span> BC Process Studio</p>
-  </div>
-</footer>
+${nav.footer(`${t("BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.",
+        "BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies.", "p")}
+      <p>© <span id="yr"></span> BC Process Studio</p>`)}
 
 <script>
 window.GUIDE_EN = ${JSON.stringify(Object.assign({

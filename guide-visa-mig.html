@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="stylesheet" href="guide.css?v=6cb7975c">
 <link rel="stylesheet" href="guide-bilder.css?v=ac52630a">
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 </head>
 <body>
 <!-- Byggd av build-guides.js från guides/06-visa-mig.js. Ändra där och kör node build-guides.js. -->
@@ -123,10 +123,21 @@
 </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <p data-i18n="k99">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
-    <p>© <span id="yr"></span> BC Process Studio</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
+    </div>
+    <div class="foot-legal">
+      <p data-i18n="k99">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+      <p>© <span id="yr"></span> BC Process Studio</p>
+    </div>
   </div>
 </footer>
 
@@ -134,7 +145,7 @@
 window.GUIDE_EN = {"_title":"Step-by-step walkthrough in Business Central – BC Process Studio","_desc":"Guide: let a BC Process Studio document guide you or a colleague step by step inside Business Central.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open Business Central in a tab, where the process starts.","k2":"Choose \u003cspan class=\"ui\">Start walkthrough\u003c/span> in the document's \u003cb>⋯\u003c/b> menu in the library, or under \u003cspan class=\"ui\">More actions\u003c/span> in the review.","k3":"A panel opens beside Business Central with the first step.","k4":"Not active","k5":"English","k6":"Row 2 of 3","k7":"Vendor No.: 20000","k8":"Now: 20000 (2 of 3)","k9":"Walkthrough","k10":"End","k11":"Create and release a purchase order","k12":"Step 3 of 5","k13":"Enter \u003cb>10000\u003c/b> in \u003ci>Vendor No.\u003c/i>","k14":"The field is outlined in Business Central. Fill it in, and the guide moves on.","k15":"▸ Show the screenshot from the document","k16":"▸ All steps","k17":"Previous","k18":"I've done it","k19":"Purchase Order","k20":"Release","k21":"Post","k22":"Statistics","k23":"General","k24":"Vendor No.","k25":"Vendor Name","k26":"Posting Date","k27":"Status","k28":"Open","k29":"Lines","k30":"Type","k31":"No.","k32":"Description","k33":"Quantity","k34":"Unit","k35":"Item","k36":"PCS","k37":"Invoicing","k38":"Currency Code","k39":"Shipment Date","k40":"Payment Terms","k41":"VAT Bus. Posting","k42":"Due Date","k43":"Location Code","k44":"Customers","k45":"Vendors","k46":"Items","k47":"The field is outlined in Business Central. The panel says what to do.","k48":"\u003cb>Field:\u003c/b> fill in the outlined field. The step counts when you leave the field, press \u003ckbd>Enter\u003c/kbd> or choose a value in the list.","k49":"\u003cb>Button:\u003c/b> click the outlined button.","k50":"\u003cb>Page:\u003c/b> the guide outlines the search. Search for the page and open it.","k51":"\u003cb>Something else:\u003c/b> do the step and choose \u003cspan class=\"ui\">I've done it\u003c/span>.","k52":"The guide never moves the cursor away from Business Central, so you can keep typing as usual. To see how it looked in the document, choose \u003cspan class=\"ui\">Show the screenshot from the document\u003c/span>.","k53":"After the last step the panel says \u003cem>Done!\u003c/em>. Choose \u003cspan class=\"ui\">Go through it again\u003c/span> to practise once more, or \u003cspan class=\"ui\">Start as a test\u003c/span> to do the same steps as a test with results.","k54":"The walkthrough uses your own Business Central and your own data. The guide fills in nothing by itself, so what you do is real. Consider practising in a test company.","k55":"Start the walkthrough","k56":"Follow the steps","k57":"When you are done","k58":"Start the walkthrough","k59":"Follow the steps","k60":"When you are done","k61":"Not working?","k62":"Not working?","k63":"The guide cannot find the field","k64":"The panel shows: “It may be on a collapsed FastTab.”","k65":"Expand the FastTab where the field is, and it is outlined. If the field is beneath a window that is open, close the window.","k66":"The guide cannot find the button","k67":"The button may be in a menu, such as More options. Open the menu, and the button is outlined.","k68":"The guide cannot reach Business Central","k69":"The panel shows: “Reload the page (F5), and the guide continues.”","k70":"Press F5 on the Business Central tab. The guide continues on the same step.","k71":"The panel does not open","k72":"Open Business Central in a tab first, and the guide opens beside it. The panel works in Microsoft Edge.","k73":"Next steps","k74":"Guide","k75":"Create a training and follow the progress","k76":"Let someone learn several processes in order.","k77":"Guide","k78":"Interactive guide and quick card","k79":"A guide a colleague can open without BC Process Studio.","k80":"Guide","k81":"Test a process","k82":"Do the same steps as a test with results.","k83":"Guide","k84":"Share a document","k85":"Send the document to whoever is learning.","k86":"Guides","k87":"Document","k88":"Guide · Document","k89":"Walkthrough in Business Central","k90":"A document can show the way inside Business Central. The field or button of each step is outlined, and the guide moves on by itself when the step is done.","k91":"about 3 minutes to read","k92":"For new users and whoever trains them","k93":"Requires: a saved document and Business Central open","k94":"Contents","k95":"Stuck somewhere?","k96":"Write to us and we will help you on.","k97":"Contact us","k98":"To all guides","k99":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="sprak.js?v=acd6b3b5"></script>
-<script src="guide.js?v=ca07a0f6"></script>
+<script src="guide.js?v=e895841c"></script>
 <script src="site-menu.js?v=a1637243"></script>
 </body>
 </html>

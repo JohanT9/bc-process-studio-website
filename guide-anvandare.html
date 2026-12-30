@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="stylesheet" href="guide.css?v=6cb7975c">
 <link rel="stylesheet" href="guide-bilder.css?v=ac52630a">
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 </head>
 <body>
 <!-- Byggd av build-guides.js från guides/24-anvandare.js. Ändra där och kör node build-guides.js. -->
@@ -128,10 +128,21 @@
 </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <p data-i18n="k72">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
-    <p>© <span id="yr"></span> BC Process Studio</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
+    </div>
+    <div class="foot-legal">
+      <p data-i18n="k72">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+      <p>© <span id="yr"></span> BC Process Studio</p>
+    </div>
   </div>
 </footer>
 
@@ -139,7 +150,7 @@
 window.GUIDE_EN = {"_title":"Users and roles in BC Process Studio – BC Process Studio","_desc":"Guide: give each user a role in BC Process Studio, decide what new people may do and close the access of someone who has left.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Administrator","k2":"Everything an editor can do, and also manages users and sees the license.","k3":"Editor","k4":"Records, changes and shares documents, assigns tests and follows up trainings.","k5":"User","k6":"Reads documents, does their own tests and trainings and reports problems.","k7":"No access","k8":"Cannot use your license. For someone who has left.","k9":"Open the library and choose \u003cspan class=\"ui\">Users\u003c/span>. Everyone who has signed in with your license is in the list.","k10":"Choose a role beside the name. It applies the next time the person opens BC Process Studio.","k11":"Under \u003cspan class=\"ui\">New people start as\u003c/span> you decide which role the next person who signs in gets.","k12":"Not active","k13":"English","k14":"Row 2 of 3","k15":"Vendor No.: 20000","k16":"Now: 20000 (2 of 3)","k17":"Users","k18":"Administrator","k19":"Editor","k20":"User","k21":"External","k22":"Editor","k23":"User","k24":"New people start as","k25":"Overview","k26":"Documents","k27":"Tests","k28":"Settings","k29":"Users","k30":"The role is chosen beside the name. People from other companies are marked External.","k31":"Whoever starts the trial becomes the first administrator. If you already had a license, it is the first person from your company who signed in.","k32":"There is always at least one administrator: the last one cannot be given another role. Choose one more, so that you can manage users even if someone leaves.","k33":"People from another company, such as a consultant, cannot be administrators. Someone with a consultant license of their own keeps an editor's rights.","k34":"Editors in your own company see names and email addresses, but not roles, when they choose people for a \u003ca href=\"guide-utbildning-skapa.html\">training\u003c/a>.","k35":"The roles decide what BC Process Studio shows. Who can open the files in your shared folder is decided in SharePoint or Teams. Remove someone who leaves there as well.","k36":"Four roles","k37":"Change a role","k38":"Who is the administrator?","k39":"The role does not protect the files","k40":"Four roles","k41":"Change a role","k42":"Who is the administrator?","k43":"The role does not protect the files","k44":"Not working?","k45":"Not working?","k46":"The page Users is not shown","k47":"It is shown to administrators only. Sign in with your work account, or ask whoever started your trial.","k48":"A colleague cannot record","k49":"With the role User it is not possible to document processes. Give the colleague the role Editor.","k50":"Next steps","k51":"Guide","k52":"Privacy and masking","k53":"What stays on the computer and what leaves it.","k54":"Guide","k55":"For IT and Entra","k56":"Consent, rollout and network.","k57":"Guides","k58":"Settings and IT","k59":"Guide · Settings and IT","k60":"Users and roles","k61":"Everyone who signs in with your company's license gets a role. The role decides which parts of BC Process Studio the person sees.","k62":"about 3 minutes to read","k63":"For administrators","k64":"Requires: a license or trial and the role Administrator","k65":"Contents","k66":"Upcoming version","k67":"The page Users comes with an upcoming version of BC Process Studio. Everyone in the company needs that version for the roles to show; an older version shows everything.","k68":"Stuck somewhere?","k69":"Write to us and we will help you on.","k70":"Contact us","k71":"To all guides","k72":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="sprak.js?v=acd6b3b5"></script>
-<script src="guide.js?v=ca07a0f6"></script>
+<script src="guide.js?v=e895841c"></script>
 <script src="site-menu.js?v=a1637243"></script>
 </body>
 </html>

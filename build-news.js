@@ -107,12 +107,8 @@ const html = `<!doctype html>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p data-i18n="foot">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
-    <p>© <span id="yr"></span> BC Process Studio</p>
-  </div>
-</footer>
+${nav.footer(`<p data-i18n="foot">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+      <p>© <span id="yr"></span> BC Process Studio</p>`)}
 
 <script>
 window.GUIDE_EN = ${JSON.stringify(Object.assign({

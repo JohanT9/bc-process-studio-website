@@ -27,7 +27,7 @@
 <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96">
 <link rel="stylesheet" href="guide.css?v=6cb7975c">
 <link rel="stylesheet" href="guide-bilder.css?v=ac52630a">
-<link rel="stylesheet" href="site-nav.css?v=61951788">
+<link rel="stylesheet" href="site-nav.css?v=2fe933a4">
 </head>
 <body>
 <!-- Byggd av build-guides.js från guides/23-utbildning-ga.js. Ändra där och kör node build-guides.js. -->
@@ -127,10 +127,21 @@
 </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <p data-i18n="k115">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
-    <p>© <span id="yr"></span> BC Process Studio</p>
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <b>BC Process Studio</b>
+        <p data-i18n="ft_tag">Från inspelad process till go-live i Business Central.</p>
+      </div>
+      <div><p class="foot-h" data-i18n="nav_product">Produkt</p><a href="processdokument.html" data-i18n="nav_doc">Processdokument</a><a href="tester.html" data-i18n="nav_tests">Tester</a><a href="felrapporter.html" data-i18n="nav_bugs">Felrapporter</a><a href="go-live.html" data-i18n="nav_golive">Go-live-analys</a><a href="utbildning.html" data-i18n="nav_training">Utbildning</a><a href="priser.html" data-i18n="nav_pricing">Priser</a></div>
+      <div><p class="foot-h" data-i18n="nav_res">Resurser</p><a href="kom-igang.html" data-i18n="nav_start">Kom igång</a><a href="guider.html" data-i18n="nav_guides">Guider</a><a href="vanliga-fragor.html" data-i18n="nav_faq">FAQ</a><a href="nyheter.html" data-i18n="nav_news">Nyheter</a></div>
+      <div><p class="foot-h" data-i18n="ft_co">Företag</p><a href="kontakt.html" data-i18n="nav_contact">Kontakt</a><a href="partner.html" data-i18n="nav_partner">Bli partner</a><a href="guide-integritet.html" data-i18n="nav_privacy">Integritet</a><a href="privacy.html?lang=sv" data-i18n="ft_policy">Integritetspolicy</a><a href="villkor.html" data-i18n="ft_terms">Villkor</a></div>
+    </div>
+    <div class="foot-legal">
+      <p data-i18n="k115">BC Process Studio är en fristående produkt och är inte knuten till Microsoft. Microsoft, Dynamics 365, Business Central, Entra och Edge är varumärken som tillhör Microsoft-koncernen.</p>
+      <p>© <span id="yr"></span> BC Process Studio</p>
+    </div>
   </div>
 </footer>
 
@@ -138,7 +149,7 @@
 window.GUIDE_EN = {"_title":"Take a Business Central training – BC Process Studio","_desc":"Guide for new employees: see the process in pictures, practise in the pictures and show in a test company that you can do it.","nav_label":"Site","cr_label":"You are here","toc_label":"Contents","k1":"Open the link in the email in Microsoft Edge. If you do not have BC Process Studio, the page shows how to install it.","k2":"Connect the shared folder with the invitation you received.","k3":"Choose \u003cspan class=\"ui\">Training\u003c/span> and sign in with your work account.","k4":"\u003cb>Your training\u003c/b> shows which process is next. It is also in \u003cspan class=\"ui\">Overview\u003c/span>, with a button that begins it.","k5":"Not active","k6":"English","k7":"Row 2 of 3","k8":"Vendor No.: 20000","k9":"Now: 20000 (2 of 3)","k10":"Your training","k11":"You know 1 of 3 processes","k12":"Next for you","k13":"Receive goods","k14":"✓ Show me","k15":"See the whole process in pictures, step by step.","k16":"Do it again","k17":"Let me practice","k18":"Click and type in the pictures yourself. Nothing happens in Business Central.","k19":"Practice","k20":"Show that I can","k21":"Do the process yourself in a test company, without help.","k22":"Begin","k23":"Overview","k24":"Documents","k25":"Tests","k26":"Training","k27":"Settings","k28":"The next process and its three parts.","k29":"\u003cspan class=\"ui\">Show me\u003c/span> goes through the whole process in pictures, step by step.","k30":"In \u003cspan class=\"ui\">Let me practice\u003c/span> you click and type in the pictures yourself. Nothing happens in Business Central, so you cannot do anything wrong.","k31":"Open a test company in Business Central and choose \u003cspan class=\"ui\">Begin\u003c/span> at \u003cb>Show that I can\u003c/b>.","k32":"The panel beside it shows your task, but not how to do it. The steps are ticked off as you do them.","k33":"When you are done you can enter the number of what you made, such as the order number.","k34":"Show that I can","k35":"End","k36":"Create and release a purchase order","k37":"4 of 5 steps","k38":"Your task","k39":"Order 5 pedestals from vendor 10000 and release the order.","k40":"✓ Good, that step is done.","k41":"The steps are ticked off as you do them. Only you see if you ask for help.","k42":"I need help","k43":"Purchase Order","k44":"Release","k45":"Post","k46":"Statistics","k47":"General","k48":"Vendor No.","k49":"Vendor Name","k50":"Posting Date","k51":"Status","k52":"Open","k53":"Lines","k54":"Type","k55":"No.","k56":"Description","k57":"Quantity","k58":"Unit","k59":"Item","k60":"PCS","k61":"Invoicing","k62":"Currency Code","k63":"Shipment Date","k64":"Payment Terms","k65":"VAT Bus. Posting","k66":"Due Date","k67":"Location Code","k68":"Customers","k69":"Vendors","k70":"Items","k71":"The task is in the panel. The steps are ticked off as you work.","k72":"Always work in a test company, so that nothing real happens. The panel tells you if it looks like your real environment.","k73":"Choose \u003cspan class=\"ui\">I need help\u003c/span> to see the step you are on. Then do the process once more without help, and it is done.","k74":"Only you see that you got help. Whoever is responsible sees how far you have come, not what you needed help with.","k75":"If you need a reminder in your daily work, choose \u003cspan class=\"ui\">Start walkthrough\u003c/span> at the process. The steps are then shown \u003ca href=\"guide-visa-mig.html\">inside Business Central\u003c/a>.","k76":"If the process changes later, it says \u003cb>Has changed\u003c/b>, and you see what is new.","k77":"Open your training","k78":"See and practise","k79":"Show that you can","k80":"If you need help","k81":"When you know the process","k82":"Open your training","k83":"See and practise","k84":"Show that you can","k85":"If you need help","k86":"When you know the process","k87":"Not working?","k88":"Not working?","k89":"The document has not reached this computer","k90":"Check that the shared folder is connected and that OneDrive is running. Then open Training again.","k91":"Show that I can does not begin","k92":"That part needs your company's license or trial, just as a test does. Seeing and practising works anyway.","k93":"Next steps","k94":"Guide","k95":"Walkthrough in Business Central","k96":"Have the steps shown while you work.","k97":"Guide","k98":"Create a training and follow the progress","k99":"For whoever is responsible.","k100":"Guides","k101":"Train","k102":"Guide · Train","k103":"Take a training","k104":"You learn one process at a time, at your own pace: see it, practise it and then do it yourself in a test company.","k105":"about 3 minutes to read","k106":"For you who are new","k107":"Requires: an invitation from whoever is responsible","k108":"Contents","k109":"Upcoming version","k110":"Training comes with an upcoming version of BC Process Studio.","k111":"Stuck somewhere?","k112":"Write to us and we will help you on.","k113":"Contact us","k114":"To all guides","k115":"BC Process Studio is an independent product and is not affiliated with Microsoft. Microsoft, Dynamics 365, Business Central, Entra and Edge are trademarks of the Microsoft group of companies."};
 </script>
 <script src="sprak.js?v=acd6b3b5"></script>
-<script src="guide.js?v=ca07a0f6"></script>
+<script src="guide.js?v=e895841c"></script>
 <script src="site-menu.js?v=a1637243"></script>
 </body>
 </html>
