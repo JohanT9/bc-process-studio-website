@@ -3,6 +3,7 @@
 // Bara versioner med "status": "published" visas. Utkast och den interna CHANGELOG används aldrig.
 // news-gate.json spärrar dessutom nya versioner tills Edge Add-ons har certifierat dem: en version
 // från och med gateFrom visas först när butikens version (storeVersion) är minst lika ny.
+// Datumet är dagen versionen kom ut i butiken (storeDates); saknas den används datumet i release notes.
 // Sidan har svenska och engelska, som resten av webbplatsen; guide.js byter språk.
 const fs = require("fs");
 const path = require("path");
@@ -55,9 +56,11 @@ const t = (sv, eng, tag = "span", attrs = "") => {
 const date = (value, locale) => new Date(value + "T12:00:00Z")
   .toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 
+const storeDate = r => (gate.storeDates || {})[r.version] || r.date;
+
 const releases = published.length
   ? published.map(r => `<article class="news-release" id="v${esc(r.version)}">
-      <h2>${t("Version " + r.version, "Version " + r.version)} <small>${t(date(r.date, "sv-SE"), date(r.date, "en-US"), "time", `datetime="${esc(r.date)}"`)}</small></h2>
+      <h2>${t("Version " + r.version, "Version " + r.version)} <small>${t(date(storeDate(r), "sv-SE"), date(storeDate(r), "en-US"), "time", `datetime="${esc(storeDate(r))}"`)}</small></h2>
       <ul>${r.items.map(i => t(i.text["sv-SE"], i.text["en-US"], "li")).join("")}</ul>
     </article>`).join("\n    ")
   : t("Inga nyheter är publicerade än. Titta in igen efter nästa version.",

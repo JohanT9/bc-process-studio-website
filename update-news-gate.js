@@ -45,6 +45,9 @@ async function main() {
   console.log(`Edge Add-ons har version ${version}.`);
   if (!newer(version, gate.storeVersion)) return;
   gate.storeVersion = version;
+  // Dagen versionen kom ut i butiken (svensk tid). build-news.js visar den i stället för release notes egen dag.
+  gate.storeDates = Object.assign({}, gate.storeDates,
+    { [version]: new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" }) });
   fs.writeFileSync(file, JSON.stringify(gate, null, 2) + "\n", "utf8");
   console.log(`news-gate.json: storeVersion är nu ${version}.`);
 }
